@@ -1,0 +1,218 @@
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { PrismaService } from './prisma.service';
+import * as argon2 from 'argon2';
+import * as jwt from 'jsonwebtoken';
+import { randomUUID, createHash } from 'node:crypto';
+
+const TERMINAL = ['SUBMITTED', 'AUTO_SUBMITTED', 'EXPELLED'];
+const shuffle = <T>(list: T[], seed: string): T[] => {
+  const a = [...list]; let state = parseInt(createHash('sha256').update(seed).digest('hex').slice(0, 8), 16) >>> 0;
+  for (let i = a.length - 1; i > 0; i--) { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; const j = state % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+};
+@Injectable()
+export class PrototypeService {
+  constructor(private readonly db: PrismaService) {}
+  async health() { await this.db.$queryRaw`SELECT 1`; return { status: 'ok', database: 'connected' }; }
+  private token() { return process.env.JWT_SECRET || 'local-prototype-only-change-this-secret'; }
+  async login(body: any) {
+    if (!body?.username || !body?.password) throw new BadRequestException('Username and password required');
+    const user = await this.db.users.findUnique({ where: { username: String(body.username) }, include: { user_roles_user_id_rel: { include: { role_id_relation: true } } } });
+    if (!user || user.status !== 'ACTIVE' || !(await argon2.verify(user.password_hash, String(body.password)))) throw new UnauthorizedException('Invalid credentials');
+    const roles = user.user_roles_user_id_rel.map(r => r.role_id_relation.code);
+    const token = jwt.sign({ sub: user.id, roles }, this.token(), { expiresIn: '8h' });
+    return { token, user: { id: user.id, username: user.username, full_name: user.full_name, roles } };
+  }
+  private async user(auth?: string, allowed?: string[]) {
+    if (!auth?.startsWith('Bearer ')) throw new UnauthorizedException();
+    let payload: any;
+    try { payload = jwt.verify(auth.substring(7), this.token()); } catch { throw new UnauthorizedException('Expired or invalid token'); }
+    const user = await this.db.users.findUnique({ where: { id: payload.sub }, include: { user_roles_user_id_rel: { include: { role_id_relation: true } } } });
+    if (!user || user.status !== 'ACTIVE') throw new UnauthorizedException();
+    const roles = user.user_roles_user_id_rel.map(r => r.role_id_relation.code);
+    if (allowed && !allowed.some(r => roles.includes(r))) throw new ForbiddenException('Insufficient role');
+    return { id: user.id, username: user.username, full_name: user.full_name, roles };
+  }
+  async me(auth: string) { return this.user(auth); }
+  async overview(auth: string) {
+    await this.user(auth, ['KT']);
+    const [questions, campaigns, rooms, attempts] = await Promise.all([this.db.questions.count(), this.db.examCampaigns.count(), this.db.sessionRooms.count(), this.db.examAttempts.count()]);
+    return { questions, campaigns, rooms, attempts };
+  }
+  async subjects(auth: string) { await this.user(auth, ['KT']); return this.db.subjects.findMany({ orderBy: { code: 'asc' } }); }
+  async questions(auth: string, subjectId?: string) {
+    await this.user(auth, ['KT']);
+    return this.db.questions.findMany({ where: subjectId ? { pool_id_relation: { subject_id: subjectId } } : {}, include: { question_versions_question_id_rel: { orderBy: { version: 'desc' }, take: 1 }, pool_id_relation: true }, orderBy: { created_at: 'desc' } });
+  }
+  async createQuestion(auth: string, b: any) {
+    const user = await this.user(auth, ['KT']);
+    if (!b?.subjectId || !b?.content || !['MCQ_SINGLE', 'MCQ_MULTI', 'ESSAY'].includes(b.type)) throw new BadRequestException('Invalid question');
+    const type = b.type as 'MCQ_SINGLE' | 'MCQ_MULTI' | 'ESSAY';
+    const options = type === 'ESSAY' ? null : b.options;
+    if (type !== 'ESSAY' && (!Array.isArray(options) || options.length < 2 || !options.some((o: any) => o.correct === true) || options.some((o: any) => !o.key || !o.text))) throw new BadRequestException('Options with answer keys are required');
+    const pool = await this.db.questionPools.findFirst({ where: { subject_id: b.subjectId } });
+    if (!pool) throw new NotFoundException('Question pool missing');
+    return this.db.questions.create({ data: { pool_id: pool.id, type, difficulty_level: Number(b.difficulty || 1), default_score: String(b.score ?? 1), current_version: 1, status: 'ACTIVE', created_by: user.id, question_versions_question_id_rel: { create: { version: 1, content: String(b.content), options_snapshot: options ?? undefined, rubric_snapshot: type === 'ESSAY' ? (b.rubric || { description: 'Manual grading' }) : undefined } } }, include: { question_versions_question_id_rel: true } });
+  }
+  async importQuestions(auth: string, b: any) {
+    await this.user(auth, ['KT']);
+    if (!Array.isArray(b.items) || b.items.length > 100 || !b.items.length) throw new BadRequestException('Supply 1–100 parsed questions');
+    const results: any[] = [];
+    for (const [i, item] of b.items.entries()) { try { results.push({ row: i + 1, success: true, question: await this.createQuestion(auth, { ...item, subjectId: b.subjectId }) }); } catch (e: any) { results.push({ row: i + 1, success: false, error: e.message }); } }
+    return results;
+  }
+  async campaigns(auth: string) {
+    await this.user(auth, ['KT']);
+    return this.db.examCampaigns.findMany({ include: { campaign_subjects_campaign_id_rel: { include: { subject_id_relation: true, exam_papers_campaign_subject_id_rel: { include: { paper_questions_paper_id_rel: true } } } }, exam_sessions_campaign_id_rel: { include: { session_subjects_session_id_rel: { include: { session_rooms_session_subject_id_rel: { include: { room_id_relation: true } } } } } } }, orderBy: { created_at: 'desc' } });
+  }
+  async createCampaign(auth: string, b: any) {
+    const user = await this.user(auth, ['KT']);
+    if (!b?.subjectId || !b?.name) throw new BadRequestException('name and subjectId required');
+    const code = `DEMO-${Date.now()}`;
+    return this.db.examCampaigns.create({ data: { code, name: String(b.name), status: 'DRAFT', created_by: user.id, campaign_subjects_campaign_id_rel: { create: { subject_id: b.subjectId, has_essay: false, pass_score: '5', status: 'DRAFT' } } } });
+  }
+  async buildPaper(auth: string, id: string, b: any) {
+    const user = await this.user(auth, ['KT']);
+    const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: id }, include: { exam_papers_campaign_subject_id_rel: true } });
+    if (!cs) throw new NotFoundException('Campaign/subject missing');
+    if (cs.exam_papers_campaign_subject_id_rel) throw new BadRequestException('Paper already exists');
+    const count = Math.min(50, Math.max(1, Number(b.count || 5)));
+    const questions = await this.db.questions.findMany({ where: { status: 'ACTIVE', pool_id_relation: { subject_id: cs.subject_id }, type: { in: ['MCQ_SINGLE', 'MCQ_MULTI'] } }, include: { question_versions_question_id_rel: { orderBy: { version: 'desc' }, take: 1 } }, take: 1000 });
+    if (questions.length < count) throw new BadRequestException(`Need ${count} questions; have ${questions.length}`);
+    const selected = shuffle(questions, randomUUID()).slice(0, count);
+    return this.db.examPapers.create({ data: { campaign_subject_id: cs.id, title: `${id} – Original paper`, create_mode: 'MANUAL', shuffle_questions: true, shuffle_options: true, total_score: String(selected.reduce((s, q) => s + Number(q.default_score), 0)), status: 'LOCKED', created_by: user.id, locked_by: user.id, locked_at: new Date(), paper_questions_paper_id_rel: { create: selected.map((q, i) => ({ question_version_id: q.question_versions_question_id_rel[0].id, section: 'MCQ', original_sort_no: i + 1, score: q.default_score })) } } });
+  }
+  async schedule(auth: string, id: string, b: any) {
+    const user = await this.user(auth, ['KT']);
+    const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: id }, include: { exam_papers_campaign_subject_id_rel: true } });
+    if (!cs?.exam_papers_campaign_subject_id_rel || cs.exam_papers_campaign_subject_id_rel.status !== 'LOCKED') throw new BadRequestException('Lock paper first');
+    const room = await this.db.examRooms.findFirst();
+    if (!room) throw new NotFoundException('No physical room');
+    const start = new Date(Date.now() - 60_000), end = new Date(Date.now() + Math.min(180, Math.max(5, Number(b.minutes || 30))) * 60_000);
+    return this.db.$transaction(async tx => {
+      const session = await tx.examSessions.create({ data: { campaign_id: id, code: `S${Date.now()}`, name: 'Demo session', start_time: start, status: 'READY', session_subjects_session_id_rel: { create: { campaign_subject_id: cs.id, end_time: end, status: 'READY', session_rooms_session_subject_id_rel: { create: { room_id: room.id, status: 'READY' } } } } }, include: { session_subjects_session_id_rel: { include: { session_rooms_session_subject_id_rel: true } } } });
+      const sessionRoomId = session.session_subjects_session_id_rel[0].session_rooms_session_subject_id_rel[0].id;
+      const students = await tx.students.findMany({ take: 20 });
+      for (const student of students) await tx.examRegistrations.create({ data: { student_id: student.id, session_room_id: sessionRoomId, attendance: 'UNKNOWN', status: 'REGISTERED' } });
+      const lecturer = await tx.lecturers.findFirst();
+      if (lecturer) await tx.roomProctors.create({ data: { lecturer_id: lecturer.id, session_room_id: sessionRoomId, assigned_by: user.id, status: 'ACTIVE' } });
+      await tx.examCampaigns.update({ where: { id }, data: { status: 'READY' } });
+      return { sessionId: session.id, roomId: sessionRoomId, registered: students.length };
+    });
+  }
+  private async proctor(auth: string, roomId: string) {
+    const u = await this.user(auth, ['GT']);
+    const l = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
+    if (!l || !(await this.db.roomProctors.findFirst({ where: { lecturer_id: l.id, session_room_id: roomId } }))) throw new ForbiddenException('Not assigned to this room');
+    return u;
+  }
+  async rooms(auth: string) {
+    const u = await this.user(auth, ['KT', 'GT']);
+    const l = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
+    return this.db.sessionRooms.findMany({ where: u.roles.includes('KT') ? {} : { room_proctors_session_room_id_rel: { some: { lecturer_id: l?.id || '' } } }, include: { room_id_relation: true, session_subject_id_relation: { include: { session_id_relation: true, campaign_subject_id_relation: { include: { subject_id_relation: true } } } }, exam_registrations_session_room_id_rel: true }, orderBy: { session_subject_id: 'desc' } });
+  }
+  async openRoom(auth: string, id: string) { await this.proctor(auth, id); return this.db.sessionRooms.update({ where: { id }, data: { opened_at: new Date(), status: 'OPEN' } }); }
+  async releaseRoom(auth: string, id: string) { await this.proctor(auth, id); const room = await this.db.sessionRooms.findUnique({ where: { id } }); if (!room?.opened_at) throw new BadRequestException('Open room first'); return this.db.sessionRooms.update({ where: { id }, data: { released_at: new Date(), status: 'RELEASED' } }); }
+  async monitor(auth: string, id: string) { await this.proctor(auth, id); return this.db.examRegistrations.findMany({ where: { session_room_id: id }, include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } }, exam_attempts_registration_id_rel: { include: { attempt_questions_attempt_id_rel: { include: { attempt_answers_attempt_question_id_rel: { select: { id: true } } } } } } } }); }
+  private async student(auth: string) { const u = await this.user(auth, ['SV']); const s = await this.db.students.findUnique({ where: { user_id: u.id } }); if (!s) throw new ForbiddenException('Student profile absent'); return s; }
+  async studentExams(auth: string) {
+    const s = await this.student(auth);
+    return this.db.examRegistrations.findMany({
+      where: { student_id: s.id },
+      include: {
+        session_room_id_relation: { include: {
+          room_id_relation: true,
+          session_subject_id_relation: { include: {
+            session_id_relation: true,
+            campaign_subject_id_relation: { include: { subject_id_relation: true } }
+          } }
+        } },
+        exam_attempts_registration_id_rel: { select: { id: true, status: true } }
+      }
+    });
+  }
+  async enter(auth: string, registrationId: string) {
+    const s = await this.student(auth);
+    const registration = await this.db.examRegistrations.findUnique({
+      where: { id: registrationId },
+      include: { session_room_id_relation: { include: {
+        session_subject_id_relation: { include: {
+          campaign_subject_id_relation: { include: {
+            exam_papers_campaign_subject_id_rel: { include: {
+              paper_questions_paper_id_rel: { include: { question_version_id_relation: true } }
+            } }
+          } }
+        } }
+      } } }
+    });
+    if (!registration || registration.student_id !== s.id) throw new ForbiddenException();
+    const room = registration.session_room_id_relation, paper = room.session_subject_id_relation.campaign_subject_id_relation.exam_papers_campaign_subject_id_rel;
+    if (!room.opened_at || !paper || paper.status !== 'LOCKED') throw new BadRequestException('Room is not open or paper not locked');
+    let existing = await this.db.examAttempts.findUnique({ where: { registration_id: registrationId } });
+    if (existing) return { attemptId: existing.id, status: existing.status };
+    const seed = randomUUID();
+    try {
+      existing = await this.db.$transaction(async tx => tx.examAttempts.create({ data: { registration_id: registrationId, paper_id: paper.id, shuffle_seed: seed, deadline_at: room.session_subject_id_relation.end_time, status: 'WAITING', attempt_questions_attempt_id_rel: { create: (paper.shuffle_questions ? shuffle(paper.paper_questions_paper_id_rel, seed) : [...paper.paper_questions_paper_id_rel].sort((a,b)=>a.original_sort_no-b.original_sort_no)).map((pq, i) => ({ paper_question_id: pq.id, display_sort_no: i + 1, option_order: (() => { const opts = pq.question_version_id_relation.options_snapshot as any; const keys = Array.isArray(opts) ? opts.map((o:any)=>o.key) : []; return paper.shuffle_options ? shuffle(keys, `${seed}:${pq.id}`) : keys; })() })) } } }));
+    } catch (e) { existing = await this.db.examAttempts.findUnique({ where: { registration_id: registrationId } }); if (!existing) throw e; }
+    return { attemptId: existing.id, status: existing.status };
+  }
+  private async ownedAttempt(auth: string, attemptId: string) {
+    const s = await this.student(auth);
+    const attempt = await this.db.examAttempts.findUnique({ where: { id: attemptId }, include: { registration_id_relation: { include: { session_room_id_relation: true } }, paper_id_relation: true } });
+    if (!attempt || attempt.registration_id_relation.student_id !== s.id) throw new ForbiddenException();
+    return attempt;
+  }
+  async attempt(auth: string, id: string): Promise<unknown> {
+    const a = await this.ownedAttempt(auth, id);
+    const room = a.registration_id_relation.session_room_id_relation;
+    if (room.released_at && new Date() >= a.deadline_at && !TERMINAL.includes(a.status)) return this.submit(auth, id);
+    if (a.status === 'WAITING' && room.released_at) await this.db.examAttempts.update({ where: { id }, data: { status: 'IN_PROGRESS', started_at: new Date() } });
+    const active = room.released_at !== null && !TERMINAL.includes(a.status) && new Date() < a.deadline_at;
+    const qs = await this.db.attemptQuestions.findMany({ where: { attempt_id: id }, orderBy: { display_sort_no: 'asc' }, include: { paper_question_id_relation: { include: { question_version_id_relation: true } }, attempt_answers_attempt_question_id_rel: { include: { attempt_answer_options_answer_id_rel: true } } } });
+    // Deliberately strip correct-answer flags from all student-facing snapshots.
+    const questions = active ? qs.map(q => { const pv = q.paper_question_id_relation.question_version_id_relation; const opts: any[] = Array.isArray(pv.options_snapshot) ? pv.options_snapshot as any[] : []; const order = Array.isArray(q.option_order) ? q.option_order as string[] : opts.map(o => o.key); return { id: q.id, type: q.paper_question_id_relation.section, content: pv.content, score: Number(q.paper_question_id_relation.score), options: order.map(key => { const o = opts.find(x => x.key === key); return { key, text: o?.text || '' }; }), selected: q.attempt_answers_attempt_question_id_rel?.attempt_answer_options_answer_id_rel.map(o => o.option_key) || [], essay: q.attempt_answers_attempt_question_id_rel?.essay_text || '', flagged: !!q.attempt_answers_attempt_question_id_rel?.is_flagged, version: q.attempt_answers_attempt_question_id_rel?.client_seq || 0 }; }) : [];
+    const result = TERMINAL.includes(a.status) ? await this.db.examResults.findUnique({ where: { attempt_id: id } }) : null;
+    return { id, status: a.status === 'WAITING' && room.released_at ? 'IN_PROGRESS' : a.status, active, deadline: a.deadline_at, serverTime: new Date(), questions, result: result ? { mcqScore: result.mcq_score === null ? null : Number(result.mcq_score), finalScore: result.essay_score === null && result.final_score !== null ? Number(result.final_score) : null } : null };
+  }
+  async save(auth: string, attemptId: string, questionId: string, b: any) {
+    const a = await this.ownedAttempt(auth, attemptId);
+    if (TERMINAL.includes(a.status) || !a.registration_id_relation.session_room_id_relation.released_at || new Date() >= a.deadline_at) throw new ForbiddenException('Exam not active');
+    const q = await this.db.attemptQuestions.findFirst({ where: { id: questionId, attempt_id: attemptId }, include: { paper_question_id_relation: { include: { question_version_id_relation: true } }, attempt_answers_attempt_question_id_rel: true } });
+    if (!q) throw new NotFoundException('Question not on this attempt');
+    const seq = Number(b.seq);
+    if (!Number.isSafeInteger(seq) || seq < 1) throw new BadRequestException('seq must be positive integer');
+    if (seq <= (q.attempt_answers_attempt_question_id_rel?.client_seq || 0)) return { saved: false, stale: true, seq: q.attempt_answers_attempt_question_id_rel?.client_seq || 0 };
+    const opt = q.paper_question_id_relation.question_version_id_relation.options_snapshot as any;
+    const valid = Array.isArray(opt) ? opt.map((x:any)=>x.key) : [];
+    const selected: string[] = Array.isArray(b.selected)
+      ? [...new Set<string>(b.selected.map((value: unknown) => String(value)))]
+      : [];
+    if (q.paper_question_id_relation.question_version_id_relation && selected.length > 1 && valid.length && (await this.db.questions.findUnique({where: {id: q.paper_question_id_relation.question_version_id_relation.question_id}}))?.type === 'MCQ_SINGLE') throw new BadRequestException('Only one option allowed');
+    if (selected.some((x: any) => !valid.includes(x))) throw new BadRequestException('Invalid option');
+    const result = await this.db.$transaction(async tx => {
+      const existing = await tx.attemptAnswers.findUnique({ where: { attempt_question_id: questionId } });
+      if (existing && seq <= existing.client_seq) return { saved: false, stale: true, seq: existing.client_seq };
+      const answer = await tx.attemptAnswers.upsert({ where: { attempt_question_id: questionId }, create: { attempt_question_id: questionId, client_seq: seq, is_flagged: !!b.flagged, essay_text: b.essay ? String(b.essay) : null }, update: { client_seq: seq, answer_version: { increment: 1 }, is_flagged: !!b.flagged, essay_text: b.essay ? String(b.essay) : null } });
+      await tx.attemptAnswerOptions.deleteMany({ where: { answer_id: answer.id } });
+      if (selected.length) await tx.attemptAnswerOptions.createMany({ data: selected.map((option_key: string) => ({ answer_id: answer.id, option_key })) });
+      return { saved: true, seq, at: new Date() };
+    });
+    return result;
+  }
+  async submit(auth: string, id: string): Promise<unknown> {
+    const a = await this.ownedAttempt(auth, id);
+    if (TERMINAL.includes(a.status)) return this.attempt(auth, id);
+    if (!a.registration_id_relation.session_room_id_relation.released_at) throw new ForbiddenException('Not released');
+    const auto = new Date() >= a.deadline_at;
+    await this.db.$transaction(async tx => {
+      const updated = await tx.examAttempts.updateMany({ where: { id, status: { in: ['WAITING', 'IN_PROGRESS', 'PAUSED'] } }, data: { status: auto ? 'AUTO_SUBMITTED' : 'SUBMITTED', submit_type: auto ? 'AUTO' : 'MANUAL', submitted_at: new Date() } });
+      if (!updated.count) return;
+      const qs = await tx.attemptQuestions.findMany({ where: { attempt_id: id }, include: { paper_question_id_relation: { include: { question_version_id_relation: true } }, attempt_answers_attempt_question_id_rel: { include: { attempt_answer_options_answer_id_rel: true } } } });
+      let mcq = 0, hasEssay = false;
+      for (const q of qs) { const pq = q.paper_question_id_relation; if (pq.section === 'ESSAY') { hasEssay = true; continue; } const opts = pq.question_version_id_relation.options_snapshot as any; const correct = Array.isArray(opts) ? opts.filter((o:any)=>o.correct).map((o:any)=>o.key).sort() : []; const selected = (q.attempt_answers_attempt_question_id_rel?.attempt_answer_options_answer_id_rel || []).map(o=>o.option_key).sort(); if (correct.length && JSON.stringify(correct) === JSON.stringify(selected)) mcq += Number(pq.score); }
+      await tx.examResults.create({ data: { attempt_id: id, mcq_score: String(mcq), final_score: hasEssay ? null : String(mcq), status: hasEssay ? 'PENDING_ESSAY' : 'MCQ_GRADED' } });
+    });
+    return this.attempt(auth, id);
+  }
+  async results(auth: string) { await this.user(auth, ['KT']); return this.db.examResults.findMany({ include: { attempt_id_relation: { include: { registration_id_relation: { include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } } } } } } }, orderBy: { attempt_id: 'desc' } }); }
+}

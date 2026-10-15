@@ -1,69 +1,65 @@
-import Image from "next/image";
-
+'use client';
+import { useCallback, useEffect, useState } from 'react';
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/prototype';
+type Obj = Record<string, any>;
+const demoUsers = [{ username: 'khaothi', label: 'Khảo thí' }, { username: 'giamthi', label: 'Giám thị' }, { username: 'sv001', label: 'Sinh viên 001' }, { username: 'sv002', label: 'Sinh viên 002' }];
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  const [auth, setAuth] = useState<{token:string,user:Obj}|null>(null);
+  const [login, setLogin] = useState({ username: 'khaothi', password: 'Demo12345!' });
+  const [tab, setTab] = useState('overview');
+  const [data, setData] = useState<Obj>({});
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [subjectId, setSubjectId] = useState('');
+  const [newQuestion, setNewQuestion] = useState({ content: '', correct: 'B', options: ['','','',''] });
+  const [newCampaign, setNewCampaign] = useState('');
+  const [attemptId, setAttemptId] = useState('');
+  const [exam, setExam] = useState<Obj|null>(null);
+  const [seqs, setSeqs] = useState<Record<string,number>>({});
+  const [saveState, setSaveState] = useState('');
+  const [now, setNow] = useState(Date.now());
+  const api = useCallback(async (path: string, method='GET', body?: Obj) => {
+    const r = await fetch(`${API}${path}`, { method, headers: { ...(auth ? { Authorization: `Bearer ${auth.token}` } : {}), ...(body ? { 'Content-Type':'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+    const json = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(Array.isArray(json.message) ? json.message.join(', ') : json.message || `HTTP ${r.status}`);
+    return json;
+  }, [auth]);
+  const exec = async (fn:()=>Promise<any>) => { setBusy(true); setError(''); try { await fn(); } catch (e:any) { setError(e.message || String(e)); } finally { setBusy(false); } };
+  const refresh = useCallback(async () => {
+    if (!auth) return;
+    const role = auth.user.roles[0];
+    if (role === 'KT') { const [overview, subjects, questions, campaigns, rooms, results] = await Promise.all([api('/overview'),api('/subjects'),api('/questions'),api('/campaigns'),api('/rooms'),api('/results')]); setData({ overview, subjects, questions, campaigns, rooms, results }); setSubjectId(x=> x || subjects[0]?.id || ''); }
+    else if (role === 'GT') setData({ rooms: await api('/rooms') });
+    else setData({ registrations: await api('/student/exams') });
+  },[api,auth]);
+  useEffect(()=>{ if(auth) refresh().catch(e=>setError(e.message)); },[auth,refresh]);
+  useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t)},[]);
+  const role = auth?.user?.roles?.[0];
+  const loginNow = () => exec(async()=> { const r = await fetch(`${API}/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(login) }); const j=await r.json(); if(!r.ok) throw new Error(j.message||'Login failed'); setAuth(j); setExam(null); setAttemptId(''); setTab('overview'); });
+  const logout = () => { setAuth(null);setData({});setExam(null);setAttemptId(''); };
+  const showAttempt = (id:string) => exec(async()=>{ const a=await api(`/student/attempt/${id}`);setAttemptId(id);setExam(a);setTab('exam'); });
+  const answer = (q:Obj, selected:string[], flagged=q.flagged, essay=q.essay) => exec(async()=>{
+    const seq=Math.max((seqs[q.id]||0),q.version||0)+1;
+    setSeqs(v=>({...v,[q.id]:seq}));setSaveState('Đang lưu…');
+    const res=await api(`/student/attempt/${attemptId}/answers/${q.id}`,'PATCH',{seq,selected,flagged,essay});
+    if(res.stale) throw new Error('Outdated answer rejected');
+    setSaveState(`Đã lưu trên server lúc ${new Date().toLocaleTimeString('vi-VN')}`);
+    setExam((v:Obj|null)=>v?{...v,questions:v.questions.map((x:Obj)=>x.id===q.id?{...x,selected,flagged,essay,version:seq}:x)}:v);
+  });
+  const card = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm';
+  const btn = 'rounded-xl bg-blue-700 px-4 py-2.5 text-white font-medium disabled:opacity-50 hover:bg-blue-800';
+  const input = 'w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white text-slate-900';
+  if (!auth) return <main className="min-h-screen bg-slate-100 grid place-items-center p-5"><section className="w-full max-w-md rounded-3xl bg-white p-8 shadow-xl"><div className="mb-6 text-blue-700 font-bold tracking-widest text-xs">EXAM SYSTEM · PROTOTYPE</div><h1 className="text-2xl font-bold mb-2">Đăng nhập hệ thống thi</h1><p className="text-sm text-slate-500 mb-6">Bản demo dành cho Phòng Khảo thí và Đảm bảo chất lượng</p><label className="text-sm font-semibold">Tài khoản demo</label><select className={`${input} mt-2 mb-4`} value={login.username} onChange={e=>setLogin(v=>({...v,username:e.target.value}))}>{demoUsers.map(x=><option key={x.username} value={x.username}>{x.label} — {x.username}</option>)}</select><label className="text-sm font-semibold">Mật khẩu</label><input type="password" className={`${input} mt-2 mb-4`} value={login.password} onChange={e=>setLogin(v=>({...v,password:e.target.value}))} /><button className={`${btn} w-full`} disabled={busy} onClick={loginNow}>Đăng nhập</button>{error&&<p className="mt-4 text-red-700 text-sm">{error}</p>}<p className="mt-6 text-xs text-slate-400">Chỉ dùng dữ liệu minh họa. Không sử dụng cho kỳ thi thực tế.</p></section></main>;
+  return <main className="min-h-screen bg-slate-50 text-slate-800"><header className="bg-white border-b border-slate-200 sticky top-0 z-10"><div className="max-w-7xl mx-auto p-4 flex flex-wrap gap-3 justify-between items-center"><div><div className="text-xs tracking-widest font-bold text-blue-700">EXAM SYSTEM</div><h1 className="text-xl font-semibold">{role==='KT'?'Quản lý khảo thí':role==='GT'?'Giám sát phòng thi':'Cổng thi sinh viên'}</h1></div><div className="flex items-center gap-3 text-sm"><span>{auth.user.full_name}</span><span className="bg-blue-50 text-blue-700 px-3 py-1 rounded-lg font-semibold">{role}</span><button className="border border-slate-300 rounded-lg px-3 py-2" onClick={logout}>Đăng xuất</button></div></div></header><div className="max-w-7xl mx-auto p-5 space-y-5">{error&&<div className="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 flex justify-between">{error}<button onClick={()=>setError('')}>✕</button></div>}
+  {role==='KT'&&<><nav className="flex flex-wrap gap-2">{[['overview','Tổng quan'],['questions','Ngân hàng câu hỏi'],['campaigns','Đợt thi & đề'],['rooms','Phòng thi'],['results','Kết quả']].map(([id,label])=><button key={id} onClick={()=>setTab(id)} className={`px-4 py-2 rounded-xl text-sm ${tab===id?'bg-blue-700 text-white':'bg-white border border-slate-200'}`}>{label}</button>)}<button className="ml-auto border px-3 py-2 rounded-xl" onClick={()=>exec(refresh)}>Làm mới</button></nav>
+  {tab==='overview'&&<div className="grid md:grid-cols-4 gap-4">{Object.entries(data.overview||{}).map(([k,v])=><div key={k} className={card}><p className="text-slate-500 text-sm uppercase">{k}</p><p className="text-3xl font-bold mt-2">{String(v)}</p></div>)}</div>}
+  {tab==='questions'&&<div className="grid lg:grid-cols-[360px_1fr] gap-5"><section className={`${card} space-y-3`}><h2 className="font-bold text-lg">Thêm câu trắc nghiệm</h2><select className={input} value={subjectId} onChange={e=>setSubjectId(e.target.value)}>{(data.subjects||[]).map((s:Obj)=><option value={s.id} key={s.id}>{s.name}</option>)}</select><textarea className={input} placeholder="Nội dung câu hỏi" value={newQuestion.content} onChange={e=>setNewQuestion(v=>({...v,content:e.target.value}))}/>{newQuestion.options.map((v,i)=><div className="flex gap-2 items-center" key={i}><input type="radio" checked={newQuestion.correct===String.fromCharCode(65+i)} onChange={()=>setNewQuestion(x=>({...x,correct:String.fromCharCode(65+i)}))}/><span>{String.fromCharCode(65+i)}</span><input className={input} placeholder={`Đáp án ${i+1}`} value={v} onChange={e=>setNewQuestion(x=>({...x,options:x.options.map((o,j)=>j===i?e.target.value:o)}))}/></div>)}<button className={btn} disabled={busy} onClick={()=>exec(async()=>{await api('/questions','POST',{subjectId,type:'MCQ_SINGLE',content:newQuestion.content,options:newQuestion.options.map((text,i)=>({key:String.fromCharCode(65+i),text,correct:newQuestion.correct===String.fromCharCode(65+i)})),score:1,difficulty:1});setNewQuestion({content:'',correct:'B',options:['','','','']});await refresh()})}>Lưu vào ngân hàng</button><p className="text-xs text-slate-500">File McMix Pro thực tế chưa được cung cấp; hiện có API import dữ liệu JSON đã parse.</p></section><section className={card}><h2 className="font-bold text-lg mb-3">Danh sách câu hỏi ({data.questions?.length||0})</h2><div className="space-y-2 max-h-[550px] overflow-auto">{(data.questions||[]).map((q:Obj,i:number)=><div key={q.id} className="border-b py-3"><span className="text-xs text-blue-600">#{i+1} · {q.type} · Mức {q.difficulty_level}</span><p>{q.question_versions_question_id_rel?.[0]?.content}</p></div>)}</div></section></div>}
+  {tab==='campaigns'&&<div className="grid lg:grid-cols-[330px_1fr] gap-5"><section className={`${card} space-y-3`}><h2 className="font-bold">Tạo đợt thi</h2><input className={input} placeholder="Tên đợt thi" value={newCampaign} onChange={e=>setNewCampaign(e.target.value)}/><select className={input} value={subjectId} onChange={e=>setSubjectId(e.target.value)}>{(data.subjects||[]).map((s:Obj)=><option key={s.id} value={s.id}>{s.name}</option>)}</select><button className={btn} disabled={busy} onClick={()=>exec(async()=>{await api('/campaigns','POST',{name:newCampaign,subjectId});setNewCampaign('');await refresh()})}>Tạo đợt thi</button></section><section className={`${card} space-y-3`}><h2 className="font-bold">Các đợt thi</h2>{(data.campaigns||[]).map((c:Obj)=><div className="border rounded-xl p-4 space-y-3" key={c.id}><div className="font-semibold">{c.name} <span className="text-xs font-normal text-slate-500">{c.status}</span></div><div className="text-xs text-slate-500">{c.campaign_subjects_campaign_id_rel?.[0]?.subject_id_relation?.name}</div><div className="text-sm">Đề gốc: {c.campaign_subjects_campaign_id_rel?.[0]?.exam_papers_campaign_subject_id_rel?.status||'Chưa tạo'} · Phiên: {c.exam_sessions_campaign_id_rel?.length||0}</div><div className="flex flex-wrap gap-2"><button className={btn} disabled={busy||!!c.campaign_subjects_campaign_id_rel?.[0]?.exam_papers_campaign_subject_id_rel} onClick={()=>exec(async()=>{await api(`/campaigns/${c.id}/paper`,'POST',{count:5});await refresh()})}>1. Tạo & khóa đề 5 câu</button><button className="bg-emerald-700 text-white rounded-xl px-4 py-2.5 disabled:opacity-50" disabled={busy||!c.campaign_subjects_campaign_id_rel?.[0]?.exam_papers_campaign_subject_id_rel} onClick={()=>exec(async()=>{await api(`/campaigns/${c.id}/schedule`,'POST',{minutes:30});await refresh()})}>2. Tạo phiên/phòng + phân SV</button></div></div>)}</section></div>}
+  {tab==='rooms'&&<div className={`${card} space-y-3`}><h2 className="font-bold">Danh sách phòng thi</h2>{(data.rooms||[]).map((r:Obj)=><div className="border rounded-xl p-4" key={r.id}><strong>{r.room_id_relation?.name}</strong> · {r.status} · {r.exam_registrations_session_room_id_rel?.length||0} sinh viên<p className="text-xs text-slate-500 mt-2">{r.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name}</p></div>)}</div>}
+  {tab==='results'&&<div className={card}><h2 className="font-bold mb-3">Kết quả trắc nghiệm</h2>{(data.results||[]).map((r:Obj)=><div className="border-b py-3 flex justify-between" key={r.id}><span>{r.attempt_id_relation?.registration_id_relation?.student_id_relation?.user_id_relation?.full_name}</span><span>{r.mcq_score?.toString()} điểm · {r.status}</span></div>)}</div>}
+  </>}
+  {role==='GT'&&<div className="space-y-4"><button className={btn} onClick={()=>exec(refresh)}>Cập nhật danh sách phòng</button>{(data.rooms||[]).map((r:Obj)=><section key={r.id} className={`${card} space-y-3`}><div className="flex justify-between"><h2 className="font-bold text-lg">{r.room_id_relation?.name}</h2><span className="text-blue-700">{r.status}</span></div><p className="text-sm text-slate-500">{r.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name}</p><div className="flex gap-2"><button disabled={busy||!!r.opened_at} className={btn} onClick={()=>exec(async()=>{await api(`/rooms/${r.id}/open`,'POST');await refresh()})}>Mở phòng</button><button disabled={busy||!r.opened_at||!!r.released_at} className="rounded-xl bg-emerald-700 disabled:opacity-50 text-white px-4" onClick={()=>exec(async()=>{await api(`/rooms/${r.id}/release`,'POST');await refresh()})}>Mở đề cho SV</button><button className="border rounded-xl px-4" onClick={()=>exec(async()=>setData(v=>({...v,monitor:await api(`/rooms/${r.id}/monitor`)})))}>Theo dõi tiến độ</button></div>{data.monitor&&<div className="space-y-2">{data.monitor.map((m:Obj)=><div className="border-b py-2 flex justify-between" key={m.id}><span>{m.student_id_relation?.user_id_relation?.full_name}</span><span>{m.exam_attempts_registration_id_rel?.status||'Chưa vào'} · {m.exam_attempts_registration_id_rel?.attempt_questions_attempt_id_rel?.filter((q:Obj)=>q.attempt_answers_attempt_question_id_rel).length||0} câu lưu</span></div>)}</div>}</section>)}</div>}
+  {role==='SV'&&<div className="space-y-4">{tab!=='exam'&&<><h2 className="text-xl font-bold">Các kỳ thi của tôi</h2><button className={btn} onClick={()=>exec(refresh)}>Cập nhật danh sách</button>{(data.registrations||[]).map((r:Obj)=><section key={r.id} className={card}><h3 className="font-semibold">{r.session_room_id_relation?.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name}</h3><p className="text-sm text-slate-500 my-2">{r.session_room_id_relation?.room_id_relation?.name} · {r.exam_attempts_registration_id_rel?.status||'Chưa vào phòng'}</p><button className={btn} onClick={()=>exec(async()=>{const a=await api(`/student/enter/${r.id}`,'POST');await showAttempt(a.attemptId)})}>Vào phòng / Tiếp tục bài</button></section>)}</>}
+  {tab==='exam'&&exam&&<section className={card}><div className="flex justify-between items-center mb-4"><h2 className="text-xl font-bold">Bài thi của tôi</h2><button className="border px-3 py-2 rounded-lg" onClick={()=>{setTab('overview');setExam(null)}}>Quay lại</button></div><p className="text-sm mb-3">Trạng thái: <strong>{exam.status}</strong> · Còn {Math.max(0,Math.floor((new Date(exam.deadline).getTime()-now)/1000/60))} phút</p>{!exam.active?<div className="rounded-xl bg-slate-100 p-5">{exam.result?<strong>Đã nộp bài · Điểm trắc nghiệm: {exam.result.mcqScore} {exam.result.finalScore!==null?`· Điểm cuối: ${exam.result.finalScore}`:''}</strong>:'Đang trong phòng chờ. Giám thị chưa mở đề (hoặc bài đã hết hạn).'}<button className={`${btn} ml-3`} onClick={()=>showAttempt(attemptId)}>Kiểm tra lại</button></div>:<><div className="flex flex-wrap gap-2 mb-3">{exam.questions.map((q:Obj,i:number)=><span key={q.id} className={`text-xs rounded-lg px-2 py-1 ${q.selected?.length?'bg-blue-100 text-blue-800':'bg-slate-100'}`}>{i+1}{q.flagged?' 🚩':''}</span>)}</div><div className="space-y-4">{exam.questions.map((q:Obj,i:number)=><div className="rounded-xl border p-4" key={q.id}><p className="font-semibold mb-3">Câu {i+1}. {q.content}</p>{q.options?.map((o:Obj)=><label className="flex items-center gap-3 py-2 cursor-pointer" key={o.key}><input type="checkbox" checked={q.selected?.includes(o.key)||false} onChange={e=>answer(q,q.type==='MCQ'?[o.key]:e.target.checked?[...(q.selected||[]),o.key]:(q.selected||[]).filter((x:string)=>x!==o.key))}/><span>{o.key}. {o.text}</span></label>)}<button className="text-sm text-amber-700 mt-2" onClick={()=>answer(q,q.selected||[],!q.flagged)}>🚩 {q.flagged?'Bỏ đánh dấu':'Đánh dấu câu'}</button></div>)}</div><div className="mt-5 flex justify-between items-center gap-3"><p className="text-sm text-slate-500">{saveState||'Chưa có thay đổi'}</p><button className="rounded-xl bg-red-700 text-white px-5 py-3 font-semibold" disabled={busy} onClick={()=>{if(confirm('Bạn chắc chắn muốn nộp bài?'))exec(async()=>{const a=await api(`/student/attempt/${attemptId}/submit`,'POST');setExam(a)})}}>Nộp bài</button></div></>}</section>}
+  </div>}</div></main>;
 }
