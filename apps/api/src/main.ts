@@ -1,3 +1,4 @@
+﻿import { configureSwagger } from './swagger';
 import { json } from 'express';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
@@ -10,6 +11,8 @@ async function bootstrap() {
   app.use(json({ limit: '6mb' }));
   app.enableCors({ origin: process.env.WEB_ORIGIN || 'http://localhost:3000' });
   app.setGlobalPrefix('api');
+  configureSwagger(app);
   await app.listen(Number(process.env.API_PORT || 4000));
 }
 void bootstrap();
+

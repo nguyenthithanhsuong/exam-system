@@ -1,5 +1,9 @@
 # Exam System Prototype V3
 
+[![CI](https://github.com/nguyenthithanhsuong/exam-system-prototype/actions/workflows/ci.yml/badge.svg)](https://github.com/nguyenthithanhsuong/exam-system-prototype/actions/workflows/ci.yml)
+[![Release](https://github.com/nguyenthithanhsuong/exam-system-prototype/actions/workflows/release.yml/badge.svg)](https://github.com/nguyenthithanhsuong/exam-system-prototype/actions/workflows/release.yml)
+
+
 A full-stack, local demonstration of a university computer-based examination system (**Hệ thống thi trên máy tính**) for the **Phòng Khảo thí và Đảm bảo chất lượng**.
 
 **Repository:** https://github.com/nguyenthithanhsuong/exam-system-prototype
@@ -29,46 +33,64 @@ The application has three role-specific workflows:
 
 Features above are **implemented in the supplied V3 source**, but your merged local checkout still needs successful build and live workflow testing before a demonstration.
 
-## Technology stack
+## Tech Stack
 
 | Layer | Technology |
-| --- | --- |
-| Web | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
-| API | NestJS 12, TypeScript, Express adapter |
-| Persistence | PostgreSQL 16, Prisma ORM 7, versioned SQL migrations |
-| Authentication | Argon2 password hashing, signed JWT (local demo) |
-| DOCX import | `jszip`, `@xmldom/xmldom` |
-| Local infrastructure | Docker Compose: PostgreSQL and optional pgAdmin 4 |
-| Development | npm workspaces, `concurrently`, ESLint/oxlint, Jest |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Backend | NestJS 12, TypeScript, REST API |
+| Database | PostgreSQL 16 |
+| ORM & Migration | Prisma 7 |
+| Authentication | JWT, Argon2 |
+| Monorepo | npm Workspaces + Turborepo |
+| Development Terminal | Turborepo Interactive TUI |
+| Containers | Docker Compose |
+| Database Management | pgAdmin 4, Prisma Studio |
+| Unit Testing | Jest |
+| API Testing | Security, Functional, Smoke and Load Tests |
+| CI/CD | GitHub Actions |
+
+The repository uses npm Workspaces for dependency management and
+Turborepo for orchestrating development and build tasks.
+
+Turborepo does not replace npm or the existing application frameworks.
 
 ## Architecture and repository layout
 
 ```text
 exam-system-prototype/
 ├── apps/
-│   ├── api/
-│   │   ├── src/prototype/         # API routes, workflow, Prisma service, DOCX parser
-│   │   ├── src/generated/prisma/ # Generated Prisma Client (do not edit by hand)
-│   │   ├── prisma/
-│   │   │   ├── schema.prisma
-│   │   │   └── migrations/       # Initial schema and data integrity guards
-│   │   ├── prisma7.config.ts
-│   │   └── scripts/seed-demo.ts
-│   └── web/src/app/             # Role-based Next.js UI
-├── docker/pgadmin/servers.json   # Optional pre-registered local DB server
-├── examples/mau-import-gach-chan.docx
+│   ├── api/                    # NestJS backend
+│   └── web/                    # Next.js frontend
+├── docker/
+│   └── pgadmin/
+├── examples/
 ├── scripts/
-│   ├── clean.mjs
-│   └── smoke-demo.mjs
+├── .github/
+│   └── workflows/             # GitHub Actions CI/CD
 ├── docker-compose.yml
-├── .env.example
-├── package.json                # npm workspace scripts
+├── turbo.json                  # Turborepo task configuration
+├── package.json                # Root npm scripts/workspaces
 ├── package-lock.json
+├── .env.example
 ├── README.md
 └── SetUP.md
 ```
 
 The Step 9 schema contains **43 business tables**, including users/roles, faculties/students/lecturers, question banks and versions, campaigns/papers, rooms/registrations, attempts/answers/events, and grading/results. Prisma migrations and PostgreSQL constraints enforce part of the domain model; some cross-table and workflow protections are implemented at the service layer. **Do not confuse the presence of tables with completed business features.**
+
+## Development with Turborepo
+
+This project uses Turborepo to manage the Next.js frontend and NestJS
+backend from a single terminal.
+
+### Start development
+
+From the repository root:
+
+```powershell
+npm run db:up
+npm run dev
 
 ### API and local services
 
@@ -132,10 +154,16 @@ LIMIT 20;
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start API and web together |
-| `npm run dev:api` / `npm run dev:web` | Start individually |
-| `npm run build` | Build both API and web |
-| `npm run build:api` / `npm run build:web` | Build individually |
+| `npm run dev` | Start FE and BE using Turborepo interactive TUI |
+| `npm run dev:web` | Run only the Next.js frontend |
+| `npm run dev:api` | Run only the NestJS backend |
+| `npm run build` | Build all configured workspaces using Turborepo |
+| `npm run build:web` | Build only the frontend |
+| `npm run build:api` | Build only the backend |
+| `npx turbo run dev --ui=stream` | Start apps with combined terminal logs |
+| `npx turbo run dev --filter=web` | Start frontend through Turbo |
+| `npx turbo run dev --filter=api` | Start backend through Turbo |
+| `npm run check:all` | Run lint, build and the complete test suite |
 | `npm run lint` / `npm run lint:fix` | Check code / apply supported fixes |
 | `npm run typecheck` | Check TypeScript |
 | `npm test` | Run backend unit tests (Jest) |

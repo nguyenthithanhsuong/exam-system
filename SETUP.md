@@ -1,97 +1,170 @@
-# SetUP — One-command installation (Windows)
+## Turborepo Setup
 
-This guide is intentionally only about installation and first launch. Run commands in **Windows PowerShell**.
+This project uses npm Workspaces and Turborepo to run the Next.js frontend and NestJS backend together with an interactive terminal interface.
 
-## 1. Install once
+### 1. Install dependencies
 
-Install **Git**, **Docker Desktop** (Linux containers), and **Node.js 24.15.0 or later in the 24.x line**, with npm. VS Code is optional. Start Docker Desktop and ensure it is running. Ports **3000**, **4000**, **5050**, and **5432** should be available.
-
-- Git: https://git-scm.com/download/win
-- Node.js: https://nodejs.org/
-- Docker Desktop: https://www.docker.com/products/docker-desktop/
-- VS Code: https://code.visualstudio.com/
-
-If using nvm-windows, run `nvm install 24.15.0` and `nvm use 24.15.0`, then open a new terminal.
-
-## 2. Clone, set up and launch — one paste
-
-Run this **single PowerShell command** from the folder where you want the repository:
+From the project root:
 
 ```powershell
-git clone https://github.com/nguyenthithanhsuong/exam-system-prototype.git; if ($LASTEXITCODE -ne 0) { throw 'git clone failed' }; Set-Location exam-system-prototype; powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
+npm ci
 ```
 
-If you have **already cloned** the repository, run **just one command** from the repository root:
+Turborepo must be declared as a development dependency in the root `package.json`.
+
+If Turborepo has not been installed yet:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
+npm install -D turbo
 ```
 
-The script automatically:
+Verify:
 
-1. Checks Node.js, Git, npm, Docker, and required project files.
-2. Creates root `.env` **only if missing** using `.env.example`, with strong random local credentials and JWT secret. **Existing `.env` is never overwritten.**
-3. Installs exact committed workspace dependencies with `npm ci`.
-4. Starts PostgreSQL and pgAdmin with Docker Compose; waits until PostgreSQL is healthy.
-5. Validates Prisma schema, applies unapplied migrations, generates Prisma Client.
-6. Seeds local demonstration accounts and questions.
-7. Builds NestJS and Next.js.
-8. Runs **both** applications in the foreground with `npm run dev`.
+```powershell
+npx turbo --version
+```
 
-If any step fails, the script stops at that step with an error. It **does not** reset the database or delete Docker volumes.
+### 2. Configure Turborepo
 
-> The repo must already contain the complete V3 source, Prisma migrations, Docker Compose/pgAdmin configuration, committed dependencies in `package-lock.json`, and `scripts/setup.ps1`. If these have not been pushed to GitHub, clone alone cannot recreate them. The script deliberately refuses to install missing dependencies ad hoc and tells you what is missing.
+Create `turbo.json` in the repository root:
 
-## 3. Open the application
+```json
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**"
+      ]
+    },
+    "lint": {
+      "outputs": []
+    },
+    "typecheck": {
+      "outputs": []
+    }
+  }
+}
+```
 
-Once started:
+Ensure the root `package.json` contains the following scripts:
+
+```json
+{
+  "dev": "turbo run dev --ui=tui",
+  "dev:api": "npm run start:dev --workspace=api",
+  "dev:web": "npm run dev --workspace=web",
+  "build": "turbo run build",
+  "build:api": "npm run build --workspace=api",
+  "build:web": "npm run build --workspace=web",
+  "check:all": "npm run lint && npm run build && npm test"
+}
+```
+
+Merge these entries into the existing `scripts` object. Keep all database, testing, cleanup and CI/CD scripts.
+
+### 3. Start the database
+
+Ensure Docker Desktop is running.
+
+```powershell
+npm run db:up
+```
+
+For a first-time installation, follow the database initialization steps in this guide to apply Prisma migrations, generate Prisma Client and seed demo accounts.
+
+### 4. Start frontend and backend
+
+```powershell
+npm run dev
+```
+
+Turborepo launches both applications and displays an interactive terminal interface.
+
+Select the desired task in the left sidebar using the arrow keys:
+
+- `web:dev`: Next.js frontend
+- `api:dev`: NestJS backend
+
+Application addresses:
 
 | Service | URL |
 |---|---|
-| Web frontend | http://localhost:3000 |
-| API database health | http://localhost:4000/api/prototype/health |
+| Frontend | http://localhost:3000 |
+| Backend | http://localhost:4000 |
+| Backend health | http://localhost:4000/api/prototype/health |
 | pgAdmin | http://localhost:5050 |
 
-Demo accounts (for a freshly seeded database): `khaothi`, `giamthi`, `sv001`, `sv002`. Their password is `DEMO_PASSWORD` in the root `.env` (defaults to `Demo12345!`). pgAdmin sign-in is from `PGADMIN_DEFAULT_EMAIL` and `PGADMIN_DEFAULT_PASSWORD` in that same `.env`. The pgAdmin database connection uses the PostgreSQL password from `POSTGRES_PASSWORD`.
+### 5. Verify application startup
 
-## 4. Verify and test
-
-Open **another** PowerShell terminal at the repository root:
+Open a second PowerShell terminal:
 
 ```powershell
 Invoke-RestMethod http://localhost:4000/api/prototype/health
+```
+
+```powershell
 Invoke-WebRequest http://localhost:3000 -UseBasicParsing | Select-Object StatusCode
-npm run lint
-npm test
-node scripts/smoke-demo.mjs
 ```
 
-The smoke test **inserts additional demonstration records**. Only run it on a disposable/local database after confirming the API is running. A successful build is not a substitute for testing the three roles in separate browser sessions.
+The backend should report a successful database connection, and the frontend should return HTTP 200.
 
-## 5. Later runs and safe stopping
+### 6. Run code checks and tests
 
-After the first successful setup, to start the existing database and both apps again:
+Keep the backend and database running because the integration and load tests call the live API.
+
+In a separate terminal:
 
 ```powershell
-docker compose up -d; npm run dev
+npm run check:all
 ```
 
-Press **Ctrl+C** to stop both applications. To stop Docker services while preserving database data:
+This executes:
+
+1. Lint
+2. Build both applications
+3. Jest unit tests
+4. Security tests
+5. Functional tests
+6. Bounded load tests
+
+The functional tests create demonstration records in PostgreSQL. Run them only against a local disposable/test database.
+
+### 7. Alternative development commands
+
+Run only the frontend:
 
 ```powershell
-docker compose down
+npm run dev:web
 ```
 
-To repeat the safe setup (e.g. after pulling new migrations):
+Run only the backend:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
+npm run dev:api
 ```
 
-To prepare everything **without starting development servers**:
+Run both with traditional combined logs:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -NoStart
+npx turbo run dev --ui=stream
 ```
 
-**Never** use `docker compose down -v` or `prisma migrate reset` on a database whose data you want to keep. If an older PostgreSQL Docker volume has different credentials, retain its original `.env` credentials. Never commit `.env`.
+Stop development servers using `Ctrl+C`.
+
+### 8. Important notes
+
+- Always run root npm scripts from the repository root.
+- Use an interactive terminal for Turbo TUI.
+- Keep `.env` private and do not commit credentials.
+- Do not delete PostgreSQL volumes when cleaning build artifacts.
+- Commit `turbo.json`, root `package.json` and `package-lock.json` to GitHub.
+- Turborepo coordinates builds and development servers; it does not automatically start PostgreSQL or deploy the applications.

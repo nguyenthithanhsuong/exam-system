@@ -2,6 +2,7 @@
   "name": "exam-system-prototype",
   "version": "0.2.0",
   "private": true,
+  "packageManager": "npm@11.12.1",
   "workspaces": [
     "apps/*"
   ],
@@ -9,10 +10,11 @@
     "node": ">=24.15.0 <25"
   },
   "scripts": {
-    "dev": "concurrently --kill-others -n API,WEB -c cyan,blue \"npm:dev:api\" \"npm:dev:web\"",
+    "dev": "turbo run dev --ui=tui",
+    "dev:all": "npm run db:up && turbo run dev studio --ui=tui",
     "dev:api": "npm run start:dev --workspace=api",
     "dev:web": "npm run dev --workspace=web",
-    "build": "npm run build:api && npm run build:web",
+    "build": "turbo run build",
     "build:api": "npm run build --workspace=api",
     "build:web": "npm run build --workspace=web",
     "start:api": "npm run start:prod --workspace=api",
@@ -32,7 +34,7 @@
     "test:e2e": "npm run test:e2e --workspace=api",
     "clean": "node scripts/clean.mjs",
     "clean:all": "node scripts/clean.mjs --all",
-    "db:up": "docker compose up -d postgres",
+    "db:up": "docker compose up -d postgres pgadmin",
     "db:down": "docker compose down",
     "db:status": "docker compose ps",
     "db:logs": "docker compose logs --tail=100 postgres",
@@ -54,6 +56,6 @@
     "check:all": "npm run lint && npm run build && npm test"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1"
+    "turbo": "^2.11.8"
   }
 }
