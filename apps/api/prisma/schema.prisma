@@ -1,0 +1,793 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  ACTIVE
+  LOCKED
+}
+
+enum QuestionType {
+  MCQ_SINGLE
+  MCQ_MULTI
+  ESSAY
+}
+
+enum SelectionRuleStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum CampaignStatus {
+  DRAFT
+  READY
+  RUNNING
+  ENDED
+  CLOSED
+}
+
+enum PaperCreateMode {
+  MANUAL
+  RULE_ASSISTED
+}
+
+enum PaperStatus {
+  DRAFT
+  LOCKED
+  RETIRED
+}
+
+enum PaperSection {
+  MCQ
+  ESSAY
+}
+
+enum AttemptStatus {
+  WAITING
+  IN_PROGRESS
+  PAUSED
+  SUBMITTED
+  AUTO_SUBMITTED
+  EXPELLED
+}
+
+enum TimeAdjustmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  APPLIED
+}
+
+enum GradingAssignmentStatus {
+  ASSIGNED
+  IN_PROGRESS
+  DONE
+  LOCKED
+}
+
+enum GradingReviewStatus {
+  WAITING
+  ACCEPTED
+  NEED_REGRADE
+}
+
+enum ResultVersionReason {
+  INITIAL
+  REGRADE
+  APPEAL
+  CORRECTION
+}
+
+model Users {
+  id String @id @default(uuid()) @db.Uuid
+  username String @unique
+  password_hash String
+  full_name String
+  email String?
+  status UserStatus
+  created_at DateTime @db.Timestamptz(3) @default(now())
+  updated_at DateTime @db.Timestamptz(3) @updatedAt
+  user_roles_user_id_rel UserRoles[] @relation("UserRoles_user_id")
+  auth_sessions_user_id_rel AuthSessions[] @relation("AuthSessions_user_id")
+  audit_logs_actor_user_id_rel AuditLogs[] @relation("AuditLogs_actor_user_id")
+  files_uploaded_by_rel Files[] @relation("Files_uploaded_by")
+  import_jobs_created_by_rel ImportJobs[] @relation("ImportJobs_created_by")
+  faculties_dean_user_id_rel Faculties[] @relation("Faculties_dean_user_id")
+  students_user_id_rel Students? @relation("Students_user_id")
+  lecturers_user_id_rel Lecturers? @relation("Lecturers_user_id")
+  questions_created_by_rel Questions[] @relation("Questions_created_by")
+  selection_rules_proposed_by_rel SelectionRules[] @relation("SelectionRules_proposed_by")
+  selection_rules_published_by_rel SelectionRules[] @relation("SelectionRules_published_by")
+  exam_campaigns_created_by_rel ExamCampaigns[] @relation("ExamCampaigns_created_by")
+  exam_papers_created_by_rel ExamPapers[] @relation("ExamPapers_created_by")
+  exam_papers_locked_by_rel ExamPapers[] @relation("ExamPapers_locked_by")
+  room_proctors_assigned_by_rel RoomProctors[] @relation("RoomProctors_assigned_by")
+  time_adjustment_requests_requested_by_rel TimeAdjustmentRequests[] @relation("TimeAdjustmentRequests_requested_by")
+  time_adjustment_requests_reviewed_by_rel TimeAdjustmentRequests[] @relation("TimeAdjustmentRequests_reviewed_by")
+  grading_assignments_assigned_by_rel GradingAssignments[] @relation("GradingAssignments_assigned_by")
+  exam_results_finalized_by_rel ExamResults[] @relation("ExamResults_finalized_by")
+  result_versions_created_by_rel ResultVersions[] @relation("ResultVersions_created_by")
+  @@map("users")
+}
+
+model Roles {
+  id String @id @default(uuid()) @db.Uuid
+  code String @unique
+  name String
+  user_roles_role_id_rel UserRoles[] @relation("UserRoles_role_id")
+  @@map("roles")
+}
+
+model UserRoles {
+  user_id String @db.Uuid
+  role_id String @db.Uuid
+  user_id_relation Users @relation("UserRoles_user_id", fields: [user_id], references: [id], onDelete: Restrict)
+  role_id_relation Roles @relation("UserRoles_role_id", fields: [role_id], references: [id], onDelete: Restrict)
+  @@id([user_id, role_id])
+  @@index([user_id])
+  @@index([role_id])
+  @@map("user_roles")
+}
+
+model AuthSessions {
+  id String @id @default(uuid()) @db.Uuid
+  user_id String @db.Uuid
+  token_hash String
+  device_identifier String?
+  ip_address String
+  device_info Json?
+  is_active Boolean @default(true)
+  expires_at DateTime @db.Timestamptz(3)
+  revoked_at DateTime? @db.Timestamptz(3)
+  last_seen_at DateTime @db.Timestamptz(3) @default(now())
+  user_id_relation Users @relation("AuthSessions_user_id", fields: [user_id], references: [id], onDelete: Restrict)
+  exam_attempts_active_session_id_rel ExamAttempts[] @relation("ExamAttempts_active_session_id")
+  @@index([user_id])
+  @@map("auth_sessions")
+}
+
+model AuditLogs {
+  id String @id @default(uuid()) @db.Uuid
+  actor_user_id String? @db.Uuid
+  action String
+  entity_type String
+  entity_id String
+  before_data Json?
+  after_data Json?
+  reason String?
+  created_at DateTime @db.Timestamptz(3) @default(now())
+  actor_user_id_relation Users? @relation("AuditLogs_actor_user_id", fields: [actor_user_id], references: [id], onDelete: Restrict)
+  @@index([actor_user_id])
+  @@map("audit_logs")
+}
+
+model Files {
+  id String @id @default(uuid()) @db.Uuid
+  file_type String
+  storage_key String @unique
+  filename String
+  mime_type String
+  size_bytes Int
+  checksum String?
+  uploaded_by String @db.Uuid
+  created_at DateTime @db.Timestamptz(3) @default(now())
+  retention_status String
+  uploaded_by_relation Users @relation("Files_uploaded_by", fields: [uploaded_by], references: [id], onDelete: Restrict)
+  import_jobs_file_id_rel ImportJobs[] @relation("ImportJobs_file_id")
+  attempt_answers_answer_file_id_rel AttemptAnswers[] @relation("AttemptAnswers_answer_file_id")
+  @@index([uploaded_by])
+  @@map("files")
+}
+
+model ImportJobs {
+  id String @id @default(uuid()) @db.Uuid
+  type String
+  file_id String @db.Uuid
+  parser_version String?
+  status String
+  total_count Int @default(0)
+  success_count Int @default(0)
+  error_count Int @default(0)
+  created_by String @db.Uuid
+  accepted_at DateTime? @db.Timestamptz(3)
+  file_id_relation Files @relation("ImportJobs_file_id", fields: [file_id], references: [id], onDelete: Restrict)
+  created_by_relation Users @relation("ImportJobs_created_by", fields: [created_by], references: [id], onDelete: Restrict)
+  import_job_items_import_job_id_rel ImportJobItems[] @relation("ImportJobItems_import_job_id")
+  question_import_sources_import_job_id_rel QuestionImportSources[] @relation("QuestionImportSources_import_job_id")
+  exam_registrations_import_job_id_rel ExamRegistrations[] @relation("ExamRegistrations_import_job_id")
+  @@index([file_id])
+  @@index([created_by])
+  @@map("import_jobs")
+}
+
+model ImportJobItems {
+  id String @id @default(uuid()) @db.Uuid
+  import_job_id String @db.Uuid
+  source_position String
+  raw_data Json?
+  status String
+  target_id String?
+  error_detail Json?
+  import_job_id_relation ImportJobs @relation("ImportJobItems_import_job_id", fields: [import_job_id], references: [id], onDelete: Restrict)
+  @@index([import_job_id])
+  @@map("import_job_items")
+}
+
+model Faculties {
+  id String @id @default(uuid()) @db.Uuid
+  code String @unique
+  name String
+  dean_user_id String? @db.Uuid
+  dean_user_id_relation Users? @relation("Faculties_dean_user_id", fields: [dean_user_id], references: [id], onDelete: Restrict)
+  classes_faculty_id_rel Classes[] @relation("Classes_faculty_id")
+  lecturers_faculty_id_rel Lecturers[] @relation("Lecturers_faculty_id")
+  subjects_faculty_id_rel Subjects[] @relation("Subjects_faculty_id")
+  @@index([dean_user_id])
+  @@map("faculties")
+}
+
+model Classes {
+  id String @id @default(uuid()) @db.Uuid
+  faculty_id String @db.Uuid
+  code String @unique
+  name String
+  faculty_id_relation Faculties @relation("Classes_faculty_id", fields: [faculty_id], references: [id], onDelete: Restrict)
+  students_class_id_rel Students[] @relation("Students_class_id")
+  lecturer_classes_class_id_rel LecturerClasses[] @relation("LecturerClasses_class_id")
+  @@index([faculty_id])
+  @@map("classes")
+}
+
+model Students {
+  id String @id @default(uuid()) @db.Uuid
+  user_id String @db.Uuid @unique
+  student_code String @unique
+  class_id String @db.Uuid
+  user_id_relation Users @relation("Students_user_id", fields: [user_id], references: [id], onDelete: Restrict)
+  class_id_relation Classes @relation("Students_class_id", fields: [class_id], references: [id], onDelete: Restrict)
+  exam_registrations_student_id_rel ExamRegistrations[] @relation("ExamRegistrations_student_id")
+  @@index([class_id])
+  @@map("students")
+}
+
+model Lecturers {
+  id String @id @default(uuid()) @db.Uuid
+  user_id String @db.Uuid @unique
+  lecturer_code String @unique
+  faculty_id String @db.Uuid
+  user_id_relation Users @relation("Lecturers_user_id", fields: [user_id], references: [id], onDelete: Restrict)
+  faculty_id_relation Faculties @relation("Lecturers_faculty_id", fields: [faculty_id], references: [id], onDelete: Restrict)
+  lecturer_classes_lecturer_id_rel LecturerClasses[] @relation("LecturerClasses_lecturer_id")
+  room_proctors_lecturer_id_rel RoomProctors[] @relation("RoomProctors_lecturer_id")
+  room_events_proctor_id_rel RoomEvents[] @relation("RoomEvents_proctor_id")
+  grading_assignments_grader_id_rel GradingAssignments[] @relation("GradingAssignments_grader_id")
+  @@index([faculty_id])
+  @@map("lecturers")
+}
+
+model LecturerClasses {
+  lecturer_id String @db.Uuid
+  class_id String @db.Uuid
+  lecturer_id_relation Lecturers @relation("LecturerClasses_lecturer_id", fields: [lecturer_id], references: [id], onDelete: Restrict)
+  class_id_relation Classes @relation("LecturerClasses_class_id", fields: [class_id], references: [id], onDelete: Restrict)
+  @@id([lecturer_id, class_id])
+  @@index([lecturer_id])
+  @@index([class_id])
+  @@map("lecturer_classes")
+}
+
+model Subjects {
+  id String @id @default(uuid()) @db.Uuid
+  code String @unique
+  name String
+  faculty_id String? @db.Uuid
+  status String
+  faculty_id_relation Faculties? @relation("Subjects_faculty_id", fields: [faculty_id], references: [id], onDelete: Restrict)
+  knowledge_units_subject_id_rel KnowledgeUnits[] @relation("KnowledgeUnits_subject_id")
+  question_pools_subject_id_rel QuestionPools[] @relation("QuestionPools_subject_id")
+  selection_rules_subject_id_rel SelectionRules[] @relation("SelectionRules_subject_id")
+  campaign_subjects_subject_id_rel CampaignSubjects[] @relation("CampaignSubjects_subject_id")
+  @@index([faculty_id])
+  @@map("subjects")
+}
+
+model KnowledgeUnits {
+  id String @id @default(uuid()) @db.Uuid
+  subject_id String @db.Uuid
+  parent_id String? @db.Uuid
+  code String
+  name String
+  subject_id_relation Subjects @relation("KnowledgeUnits_subject_id", fields: [subject_id], references: [id], onDelete: Restrict)
+  parent_id_relation KnowledgeUnits? @relation("KnowledgeUnits_parent_id", fields: [parent_id], references: [id], onDelete: Restrict)
+  knowledge_units_parent_id_rel KnowledgeUnits[] @relation("KnowledgeUnits_parent_id")
+  questions_knowledge_unit_id_rel Questions[] @relation("Questions_knowledge_unit_id")
+  selection_rule_items_knowledge_unit_id_rel SelectionRuleItems[] @relation("SelectionRuleItems_knowledge_unit_id")
+  @@unique([subject_id, code])
+  @@index([subject_id])
+  @@index([parent_id])
+  @@map("knowledge_units")
+}
+
+model QuestionPools {
+  id String @id @default(uuid()) @db.Uuid
+  subject_id String @db.Uuid
+  name String
+  status String
+  subject_id_relation Subjects @relation("QuestionPools_subject_id", fields: [subject_id], references: [id], onDelete: Restrict)
+  questions_pool_id_rel Questions[] @relation("Questions_pool_id")
+  selection_rule_items_pool_id_rel SelectionRuleItems[] @relation("SelectionRuleItems_pool_id")
+  @@index([subject_id])
+  @@map("question_pools")
+}
+
+model Questions {
+  id String @id @default(uuid()) @db.Uuid
+  pool_id String @db.Uuid
+  knowledge_unit_id String? @db.Uuid
+  type QuestionType
+  difficulty_level Int
+  default_score Decimal @db.Decimal(12, 4)
+  current_version Int @default(1)
+  status String
+  created_by String @db.Uuid
+  created_at DateTime @db.Timestamptz(3) @default(now())
+  pool_id_relation QuestionPools @relation("Questions_pool_id", fields: [pool_id], references: [id], onDelete: Restrict)
+  knowledge_unit_id_relation KnowledgeUnits? @relation("Questions_knowledge_unit_id", fields: [knowledge_unit_id], references: [id], onDelete: Restrict)
+  created_by_relation Users @relation("Questions_created_by", fields: [created_by], references: [id], onDelete: Restrict)
+  question_versions_question_id_rel QuestionVersions[] @relation("QuestionVersions_question_id")
+  question_import_sources_question_id_rel QuestionImportSources[] @relation("QuestionImportSources_question_id")
+  @@index([pool_id])
+  @@index([knowledge_unit_id])
+  @@index([created_by])
+  @@map("questions")
+}
+
+model QuestionVersions {
+  id String @id @default(uuid()) @db.Uuid
+  question_id String @db.Uuid
+  version Int
+  content String
+  options_snapshot Json?
+  rubric_snapshot Json?
+  created_at DateTime @db.Timestamptz(3) @default(now())
+  question_id_relation Questions @relation("QuestionVersions_question_id", fields: [question_id], references: [id], onDelete: Restrict)
+  paper_questions_question_version_id_rel PaperQuestions[] @relation("PaperQuestions_question_version_id")
+  @@unique([question_id, version])
+  @@index([question_id])
+  @@map("question_versions")
+}
+
+model QuestionImportSources {
+  id String @id @default(uuid()) @db.Uuid
+  question_id String @db.Uuid
+  import_job_id String @db.Uuid
+  fingerprint String
+  source_identifier String?
+  question_id_relation Questions @relation("QuestionImportSources_question_id", fields: [question_id], references: [id], onDelete: Restrict)
+  import_job_id_relation ImportJobs @relation("QuestionImportSources_import_job_id", fields: [import_job_id], references: [id], onDelete: Restrict)
+  @@index([question_id])
+  @@index([import_job_id])
+  @@map("question_import_sources")
+}
+
+model SelectionRules {
+  id String @id @default(uuid()) @db.Uuid
+  subject_id String @db.Uuid
+  name String
+  status SelectionRuleStatus
+  proposed_by String @db.Uuid
+  published_by String? @db.Uuid
+  subject_id_relation Subjects @relation("SelectionRules_subject_id", fields: [subject_id], references: [id], onDelete: Restrict)
+  proposed_by_relation Users @relation("SelectionRules_proposed_by", fields: [proposed_by], references: [id], onDelete: Restrict)
+  published_by_relation Users? @relation("SelectionRules_published_by", fields: [published_by], references: [id], onDelete: Restrict)
+  selection_rule_items_rule_id_rel SelectionRuleItems[] @relation("SelectionRuleItems_rule_id")
+  exam_papers_rule_id_rel ExamPapers[] @relation("ExamPapers_rule_id")
+  @@index([subject_id])
+  @@index([proposed_by])
+  @@index([published_by])
+  @@map("selection_rules")
+}
+
+model SelectionRuleItems {
+  id String @id @default(uuid()) @db.Uuid
+  rule_id String @db.Uuid
+  pool_id String? @db.Uuid
+  knowledge_unit_id String? @db.Uuid
+  difficulty_level Int?
+  question_type QuestionType?
+  quantity Int
+  score_each Decimal? @db.Decimal(12, 4)
+  rule_id_relation SelectionRules @relation("SelectionRuleItems_rule_id", fields: [rule_id], references: [id], onDelete: Restrict)
+  pool_id_relation QuestionPools? @relation("SelectionRuleItems_pool_id", fields: [pool_id], references: [id], onDelete: Restrict)
+  knowledge_unit_id_relation KnowledgeUnits? @relation("SelectionRuleItems_knowledge_unit_id", fields: [knowledge_unit_id], references: [id], onDelete: Restrict)
+  @@index([rule_id])
+  @@index([pool_id])
+  @@index([knowledge_unit_id])
+  @@map("selection_rule_items")
+}
+
+model ExamCampaigns {
+  id String @id @default(uuid()) @db.Uuid
+  code String @unique
+  name String
+  status CampaignStatus
+  created_by String @db.Uuid
+  created_at DateTime @db.Timestamptz(3) @default(now())
+  closed_at DateTime? @db.Timestamptz(3)
+  created_by_relation Users @relation("ExamCampaigns_created_by", fields: [created_by], references: [id], onDelete: Restrict)
+  campaign_subjects_campaign_id_rel CampaignSubjects[] @relation("CampaignSubjects_campaign_id")
+  exam_sessions_campaign_id_rel ExamSessions[] @relation("ExamSessions_campaign_id")
+  @@index([created_by])
+  @@map("exam_campaigns")
+}
+
+model CampaignSubjects {
+  id String @id @default(uuid()) @db.Uuid
+  campaign_id String @db.Uuid
+  subject_id String @db.Uuid
+  pass_score Decimal? @db.Decimal(12, 4)
+  has_essay Boolean @default(false)
+  status String
+  campaign_id_relation ExamCampaigns @relation("CampaignSubjects_campaign_id", fields: [campaign_id], references: [id], onDelete: Restrict)
+  subject_id_relation Subjects @relation("CampaignSubjects_subject_id", fields: [subject_id], references: [id], onDelete: Restrict)
+  session_subjects_campaign_subject_id_rel SessionSubjects[] @relation("SessionSubjects_campaign_subject_id")
+  exam_papers_campaign_subject_id_rel ExamPapers? @relation("ExamPapers_campaign_subject_id")
+  @@unique([campaign_id, subject_id])
+  @@index([campaign_id])
+  @@index([subject_id])
+  @@map("campaign_subjects")
+}
+
+model ExamSessions {
+  id String @id @default(uuid()) @db.Uuid
+  campaign_id String @db.Uuid
+  code String
+  name String
+  start_time DateTime @db.Timestamptz(3)
+  status String
+  campaign_id_relation ExamCampaigns @relation("ExamSessions_campaign_id", fields: [campaign_id], references: [id], onDelete: Restrict)
+  session_subjects_session_id_rel SessionSubjects[] @relation("SessionSubjects_session_id")
+  @@unique([campaign_id, code])
+  @@index([campaign_id])
+  @@map("exam_sessions")
+}
+
+model SessionSubjects {
+  id String @id @default(uuid()) @db.Uuid
+  session_id String @db.Uuid
+  campaign_subject_id String @db.Uuid
+  end_time DateTime @db.Timestamptz(3)
+  status String
+  session_id_relation ExamSessions @relation("SessionSubjects_session_id", fields: [session_id], references: [id], onDelete: Restrict)
+  campaign_subject_id_relation CampaignSubjects @relation("SessionSubjects_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Restrict)
+  session_rooms_session_subject_id_rel SessionRooms[] @relation("SessionRooms_session_subject_id")
+  @@unique([session_id, campaign_subject_id])
+  @@index([session_id])
+  @@index([campaign_subject_id])
+  @@map("session_subjects")
+}
+
+model ExamPapers {
+  id String @id @default(uuid()) @db.Uuid
+  campaign_subject_id String @db.Uuid @unique
+  title String
+  create_mode PaperCreateMode
+  rule_id String? @db.Uuid
+  shuffle_questions Boolean @default(true)
+  shuffle_options Boolean @default(true)
+  total_score Decimal @db.Decimal(12, 4)
+  status PaperStatus
+  created_by String @db.Uuid
+  locked_by String? @db.Uuid
+  locked_at DateTime? @db.Timestamptz(3)
+  campaign_subject_id_relation CampaignSubjects @relation("ExamPapers_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Restrict)
+  rule_id_relation SelectionRules? @relation("ExamPapers_rule_id", fields: [rule_id], references: [id], onDelete: Restrict)
+  created_by_relation Users @relation("ExamPapers_created_by", fields: [created_by], references: [id], onDelete: Restrict)
+  locked_by_relation Users? @relation("ExamPapers_locked_by", fields: [locked_by], references: [id], onDelete: Restrict)
+  paper_questions_paper_id_rel PaperQuestions[] @relation("PaperQuestions_paper_id")
+  exam_attempts_paper_id_rel ExamAttempts[] @relation("ExamAttempts_paper_id")
+  @@index([rule_id])
+  @@index([created_by])
+  @@index([locked_by])
+  @@map("exam_papers")
+}
+
+model PaperQuestions {
+  id String @id @default(uuid()) @db.Uuid
+  paper_id String @db.Uuid
+  question_version_id String @db.Uuid
+  section PaperSection
+  original_sort_no Int
+  score Decimal @db.Decimal(12, 4)
+  paper_id_relation ExamPapers @relation("PaperQuestions_paper_id", fields: [paper_id], references: [id], onDelete: Restrict)
+  question_version_id_relation QuestionVersions @relation("PaperQuestions_question_version_id", fields: [question_version_id], references: [id], onDelete: Restrict)
+  attempt_questions_paper_question_id_rel AttemptQuestions[] @relation("AttemptQuestions_paper_question_id")
+  @@unique([paper_id, original_sort_no])
+  @@index([paper_id])
+  @@index([question_version_id])
+  @@map("paper_questions")
+}
+
+model ExamRooms {
+  id String @id @default(uuid()) @db.Uuid
+  code String @unique
+  name String
+  location String?
+  capacity Int?
+  status String
+  session_rooms_room_id_rel SessionRooms[] @relation("SessionRooms_room_id")
+  @@map("exam_rooms")
+}
+
+model SessionRooms {
+  id String @id @default(uuid()) @db.Uuid
+  session_subject_id String @db.Uuid
+  room_id String @db.Uuid
+  status String
+  opened_at DateTime? @db.Timestamptz(3)
+  released_at DateTime? @db.Timestamptz(3)
+  closed_at DateTime? @db.Timestamptz(3)
+  session_subject_id_relation SessionSubjects @relation("SessionRooms_session_subject_id", fields: [session_subject_id], references: [id], onDelete: Restrict)
+  room_id_relation ExamRooms @relation("SessionRooms_room_id", fields: [room_id], references: [id], onDelete: Restrict)
+  room_proctors_session_room_id_rel RoomProctors[] @relation("RoomProctors_session_room_id")
+  exam_registrations_session_room_id_rel ExamRegistrations[] @relation("ExamRegistrations_session_room_id")
+  room_events_session_room_id_rel RoomEvents[] @relation("RoomEvents_session_room_id")
+  time_adjustment_requests_session_room_id_rel TimeAdjustmentRequests[] @relation("TimeAdjustmentRequests_session_room_id")
+  @@unique([session_subject_id, room_id])
+  @@index([session_subject_id])
+  @@index([room_id])
+  @@map("session_rooms")
+}
+
+model RoomProctors {
+  id String @id @default(uuid()) @db.Uuid
+  session_room_id String @db.Uuid
+  lecturer_id String @db.Uuid
+  assigned_by String @db.Uuid
+  status String
+  session_room_id_relation SessionRooms @relation("RoomProctors_session_room_id", fields: [session_room_id], references: [id], onDelete: Restrict)
+  lecturer_id_relation Lecturers @relation("RoomProctors_lecturer_id", fields: [lecturer_id], references: [id], onDelete: Restrict)
+  assigned_by_relation Users @relation("RoomProctors_assigned_by", fields: [assigned_by], references: [id], onDelete: Restrict)
+  @@unique([session_room_id, lecturer_id])
+  @@index([session_room_id])
+  @@index([lecturer_id])
+  @@index([assigned_by])
+  @@map("room_proctors")
+}
+
+model ExamRegistrations {
+  id String @id @default(uuid()) @db.Uuid
+  session_room_id String @db.Uuid
+  student_id String @db.Uuid
+  attendance String
+  status String
+  import_job_id String? @db.Uuid
+  session_room_id_relation SessionRooms @relation("ExamRegistrations_session_room_id", fields: [session_room_id], references: [id], onDelete: Restrict)
+  student_id_relation Students @relation("ExamRegistrations_student_id", fields: [student_id], references: [id], onDelete: Restrict)
+  import_job_id_relation ImportJobs? @relation("ExamRegistrations_import_job_id", fields: [import_job_id], references: [id], onDelete: Restrict)
+  exam_attempts_registration_id_rel ExamAttempts? @relation("ExamAttempts_registration_id")
+  room_events_registration_id_rel RoomEvents[] @relation("RoomEvents_registration_id")
+  @@unique([session_room_id, student_id])
+  @@index([session_room_id])
+  @@index([student_id])
+  @@index([import_job_id])
+  @@map("exam_registrations")
+}
+
+model ExamAttempts {
+  id String @id @default(uuid()) @db.Uuid
+  registration_id String @db.Uuid @unique
+  paper_id String @db.Uuid
+  shuffle_seed String
+  generated_at DateTime @db.Timestamptz(3) @default(now())
+  started_at DateTime? @db.Timestamptz(3)
+  deadline_at DateTime @db.Timestamptz(3)
+  submitted_at DateTime? @db.Timestamptz(3)
+  submit_type String?
+  status AttemptStatus
+  active_session_id String? @db.Uuid
+  registration_id_relation ExamRegistrations @relation("ExamAttempts_registration_id", fields: [registration_id], references: [id], onDelete: Restrict)
+  paper_id_relation ExamPapers @relation("ExamAttempts_paper_id", fields: [paper_id], references: [id], onDelete: Restrict)
+  active_session_id_relation AuthSessions? @relation("ExamAttempts_active_session_id", fields: [active_session_id], references: [id], onDelete: Restrict)
+  attempt_questions_attempt_id_rel AttemptQuestions[] @relation("AttemptQuestions_attempt_id")
+  attempt_events_attempt_id_rel AttemptEvents[] @relation("AttemptEvents_attempt_id")
+  time_adjustment_requests_attempt_id_rel TimeAdjustmentRequests[] @relation("TimeAdjustmentRequests_attempt_id")
+  grading_assignments_attempt_id_rel GradingAssignments[] @relation("GradingAssignments_attempt_id")
+  grading_reviews_attempt_id_rel GradingReviews[] @relation("GradingReviews_attempt_id")
+  exam_results_attempt_id_rel ExamResults? @relation("ExamResults_attempt_id")
+  @@index([paper_id])
+  @@index([active_session_id])
+  @@map("exam_attempts")
+}
+
+model AttemptQuestions {
+  id String @id @default(uuid()) @db.Uuid
+  attempt_id String @db.Uuid
+  paper_question_id String @db.Uuid
+  display_sort_no Int
+  option_order Json?
+  attempt_id_relation ExamAttempts @relation("AttemptQuestions_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  paper_question_id_relation PaperQuestions @relation("AttemptQuestions_paper_question_id", fields: [paper_question_id], references: [id], onDelete: Restrict)
+  attempt_answers_attempt_question_id_rel AttemptAnswers? @relation("AttemptAnswers_attempt_question_id")
+  @@unique([attempt_id, paper_question_id])
+  @@unique([attempt_id, display_sort_no])
+  @@index([attempt_id])
+  @@index([paper_question_id])
+  @@map("attempt_questions")
+}
+
+model AttemptAnswers {
+  id String @id @default(uuid()) @db.Uuid
+  attempt_question_id String @db.Uuid @unique
+  essay_text String?
+  answer_file_id String? @db.Uuid
+  is_flagged Boolean @default(false)
+  client_seq Int @default(0)
+  answer_version Int @default(1)
+  updated_at DateTime @db.Timestamptz(3) @updatedAt
+  attempt_question_id_relation AttemptQuestions @relation("AttemptAnswers_attempt_question_id", fields: [attempt_question_id], references: [id], onDelete: Restrict)
+  answer_file_id_relation Files? @relation("AttemptAnswers_answer_file_id", fields: [answer_file_id], references: [id], onDelete: Restrict)
+  attempt_answer_options_answer_id_rel AttemptAnswerOptions[] @relation("AttemptAnswerOptions_answer_id")
+  essay_grades_answer_id_rel EssayGrades[] @relation("EssayGrades_answer_id")
+  @@index([answer_file_id])
+  @@map("attempt_answers")
+}
+
+model AttemptAnswerOptions {
+  answer_id String @db.Uuid
+  option_key String
+  answer_id_relation AttemptAnswers @relation("AttemptAnswerOptions_answer_id", fields: [answer_id], references: [id], onDelete: Restrict)
+  @@id([answer_id, option_key])
+  @@index([answer_id])
+  @@map("attempt_answer_options")
+}
+
+model AttemptEvents {
+  id String @id @default(uuid()) @db.Uuid
+  attempt_id String @db.Uuid
+  event_type String
+  data Json?
+  created_at DateTime @db.Timestamptz(3) @default(now())
+  attempt_id_relation ExamAttempts @relation("AttemptEvents_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  @@index([attempt_id])
+  @@map("attempt_events")
+}
+
+model RoomEvents {
+  id String @id @default(uuid()) @db.Uuid
+  session_room_id String @db.Uuid
+  registration_id String? @db.Uuid
+  proctor_id String? @db.Uuid
+  type String
+  detail Json
+  created_at DateTime @db.Timestamptz(3) @default(now())
+  session_room_id_relation SessionRooms @relation("RoomEvents_session_room_id", fields: [session_room_id], references: [id], onDelete: Restrict)
+  registration_id_relation ExamRegistrations? @relation("RoomEvents_registration_id", fields: [registration_id], references: [id], onDelete: Restrict)
+  proctor_id_relation Lecturers? @relation("RoomEvents_proctor_id", fields: [proctor_id], references: [id], onDelete: Restrict)
+  @@index([session_room_id])
+  @@index([registration_id])
+  @@index([proctor_id])
+  @@map("room_events")
+}
+
+model TimeAdjustmentRequests {
+  id String @id @default(uuid()) @db.Uuid
+  session_room_id String @db.Uuid
+  attempt_id String? @db.Uuid
+  requested_by String @db.Uuid
+  requested_minutes Int
+  reason String
+  status TimeAdjustmentStatus
+  reviewed_by String? @db.Uuid
+  reviewed_at DateTime? @db.Timestamptz(3)
+  applied_at DateTime? @db.Timestamptz(3)
+  session_room_id_relation SessionRooms @relation("TimeAdjustmentRequests_session_room_id", fields: [session_room_id], references: [id], onDelete: Restrict)
+  attempt_id_relation ExamAttempts? @relation("TimeAdjustmentRequests_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  requested_by_relation Users @relation("TimeAdjustmentRequests_requested_by", fields: [requested_by], references: [id], onDelete: Restrict)
+  reviewed_by_relation Users? @relation("TimeAdjustmentRequests_reviewed_by", fields: [reviewed_by], references: [id], onDelete: Restrict)
+  @@index([session_room_id])
+  @@index([attempt_id])
+  @@index([requested_by])
+  @@index([reviewed_by])
+  @@map("time_adjustment_requests")
+}
+
+model GradingAssignments {
+  id String @id @default(uuid()) @db.Uuid
+  attempt_id String @db.Uuid
+  grader_id String @db.Uuid
+  slot Int
+  round Int
+  status GradingAssignmentStatus
+  assigned_by String @db.Uuid
+  assigned_at DateTime @db.Timestamptz(3) @default(now())
+  done_at DateTime? @db.Timestamptz(3)
+  attempt_id_relation ExamAttempts @relation("GradingAssignments_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  grader_id_relation Lecturers @relation("GradingAssignments_grader_id", fields: [grader_id], references: [id], onDelete: Restrict)
+  assigned_by_relation Users @relation("GradingAssignments_assigned_by", fields: [assigned_by], references: [id], onDelete: Restrict)
+  essay_grades_assignment_id_rel EssayGrades[] @relation("EssayGrades_assignment_id")
+  @@unique([attempt_id, round, slot])
+  @@unique([attempt_id, round, grader_id])
+  @@index([attempt_id])
+  @@index([grader_id])
+  @@index([assigned_by])
+  @@map("grading_assignments")
+}
+
+model EssayGrades {
+  id String @id @default(uuid()) @db.Uuid
+  assignment_id String @db.Uuid
+  answer_id String @db.Uuid
+  score Decimal @db.Decimal(12, 4)
+  comment String?
+  graded_at DateTime @db.Timestamptz(3) @default(now())
+  assignment_id_relation GradingAssignments @relation("EssayGrades_assignment_id", fields: [assignment_id], references: [id], onDelete: Restrict)
+  answer_id_relation AttemptAnswers @relation("EssayGrades_answer_id", fields: [answer_id], references: [id], onDelete: Restrict)
+  @@unique([assignment_id, answer_id])
+  @@index([assignment_id])
+  @@index([answer_id])
+  @@map("essay_grades")
+}
+
+model GradingReviews {
+  id String @id @default(uuid()) @db.Uuid
+  attempt_id String @db.Uuid
+  round Int
+  grader1_total Decimal @db.Decimal(12, 4)
+  grader2_total Decimal @db.Decimal(12, 4)
+  score_gap Decimal @db.Decimal(12, 4)
+  average_score Decimal? @db.Decimal(12, 4)
+  status GradingReviewStatus
+  evaluated_at DateTime @db.Timestamptz(3) @default(now())
+  attempt_id_relation ExamAttempts @relation("GradingReviews_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  @@unique([attempt_id, round])
+  @@index([attempt_id])
+  @@map("grading_reviews")
+}
+
+model ExamResults {
+  id String @id @default(uuid()) @db.Uuid
+  attempt_id String @db.Uuid @unique
+  mcq_score Decimal? @db.Decimal(12, 4)
+  essay_score Decimal? @db.Decimal(12, 4)
+  final_score Decimal? @db.Decimal(12, 4)
+  passed Boolean?
+  status String
+  finalized_by String? @db.Uuid
+  finalized_at DateTime? @db.Timestamptz(3)
+  published_at DateTime? @db.Timestamptz(3)
+  attempt_id_relation ExamAttempts @relation("ExamResults_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  finalized_by_relation Users? @relation("ExamResults_finalized_by", fields: [finalized_by], references: [id], onDelete: Restrict)
+  result_versions_result_id_rel ResultVersions[] @relation("ResultVersions_result_id")
+  @@index([finalized_by])
+  @@map("exam_results")
+}
+
+model ResultVersions {
+  id String @id @default(uuid()) @db.Uuid
+  result_id String @db.Uuid
+  version Int
+  reason ResultVersionReason
+  mcq_score Decimal @db.Decimal(12, 4)
+  essay_score Decimal? @db.Decimal(12, 4)
+  final_score Decimal @db.Decimal(12, 4)
+  previous_version_id String? @db.Uuid
+  created_by String @db.Uuid
+  reason_note String?
+  created_at DateTime @db.Timestamptz(3) @default(now())
+  result_id_relation ExamResults @relation("ResultVersions_result_id", fields: [result_id], references: [id], onDelete: Restrict)
+  previous_version_id_relation ResultVersions? @relation("ResultVersions_previous_version_id", fields: [previous_version_id], references: [id], onDelete: Restrict)
+  created_by_relation Users @relation("ResultVersions_created_by", fields: [created_by], references: [id], onDelete: Restrict)
+  result_versions_previous_version_id_rel ResultVersions[] @relation("ResultVersions_previous_version_id")
+  @@unique([result_id, version])
+  @@index([result_id])
+  @@index([previous_version_id])
+  @@index([created_by])
+  @@map("result_versions")
+}
