@@ -1,0 +1,12 @@
+{
+  "name": "exam-system-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=web",
+    "dev:api": "npm run start:dev --workspace=api"
+  }
+}
