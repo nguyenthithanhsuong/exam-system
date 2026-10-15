@@ -3,7 +3,7 @@ import { PrismaClient } from '../generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { config } from 'dotenv';
 import { resolve } from 'node:path';
-config({ path: resolve(process.cwd(), '../../.env') });
+config({ path: resolve(process.cwd(), process.cwd().endsWith('api') ? '../../.env' : '.env') });
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   constructor() {

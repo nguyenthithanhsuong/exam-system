@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Exam System - PostgreSQL (Docker)",
+      "Group": "Local Development",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "exam_system",
+      "Username": "exam_admin",
+      "SSLMode": "prefer",
+      "PassFile": ""
+    }
+  }
+}

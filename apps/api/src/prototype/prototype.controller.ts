@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Headers, Param, Patch, Post, Query, Req } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, Param, Patch, Post, Query, Req } from '@nestjs/common';
 import { PrototypeService } from './prototype.service';
 @Controller('prototype')
 export class PrototypeController {
@@ -10,6 +10,13 @@ export class PrototypeController {
   @Get('subjects') subjects(@Headers('authorization') auth: string) { return this.app.subjects(auth); }
   @Get('questions') questions(@Headers('authorization') auth: string, @Query('subjectId') subjectId?: string) { return this.app.questions(auth, subjectId); }
   @Post('questions') createQuestion(@Headers('authorization') auth: string, @Body() body: any) { return this.app.createQuestion(auth, body); }
+  @Patch('questions/:id') editQuestion(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.editQuestion(auth, id, body); }
+  @Post('questions/import-docx/preview') previewDocx(@Headers('authorization') auth: string, @Body() body: { base64?: string }) { return this.app.previewDocx(auth, body); }
+  @Delete('questions/:id') archiveQuestion(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.archiveQuestion(auth, id); }
+  @Post('questions/:id/restore') restoreQuestion(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.restoreQuestion(auth, id); }
+  @Get('students') students(@Headers('authorization') auth: string) { return this.app.students(auth); }
+  @Get('proctors') proctors(@Headers('authorization') auth: string) { return this.app.proctors(auth); }
+  @Get('campaigns/:id/paper') paper(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.paperPreview(auth, id); }
   @Post('questions/import') importQuestions(@Headers('authorization') auth: string, @Body() body: any) { return this.app.importQuestions(auth, body); }
   @Get('campaigns') campaigns(@Headers('authorization') auth: string) { return this.app.campaigns(auth); }
   @Post('campaigns') createCampaign(@Headers('authorization') auth: string, @Body() body: any) { return this.app.createCampaign(auth, body); }

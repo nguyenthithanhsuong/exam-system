@@ -3,6 +3,7 @@ import { PrismaService } from './prisma.service';
 import * as argon2 from 'argon2';
 import * as jwt from 'jsonwebtoken';
 import { randomUUID, createHash } from 'node:crypto';
+import { parseQuestionDocx } from './docx-import';
 
 const TERMINAL = ['SUBMITTED', 'AUTO_SUBMITTED', 'EXPELLED'];
 const shuffle = <T>(list: T[], seed: string): T[] => {
@@ -49,10 +50,56 @@ export class PrototypeService {
     if (!b?.subjectId || !b?.content || !['MCQ_SINGLE', 'MCQ_MULTI', 'ESSAY'].includes(b.type)) throw new BadRequestException('Invalid question');
     const type = b.type as 'MCQ_SINGLE' | 'MCQ_MULTI' | 'ESSAY';
     const options = type === 'ESSAY' ? null : b.options;
-    if (type !== 'ESSAY' && (!Array.isArray(options) || options.length < 2 || !options.some((o: any) => o.correct === true) || options.some((o: any) => !o.key || !o.text))) throw new BadRequestException('Options with answer keys are required');
+    if (type !== 'ESSAY' && (!Array.isArray(options) || options.length < 2 || options.some((o: any) => !o.key || !String(o.text || '').trim()) || options.filter((o: any) => o.correct === true).length !== (type === 'MCQ_SINGLE' ? 1 : options.filter((o: any) => o.correct === true).length) || !options.some((o: any) => o.correct === true) || new Set(options.map((o: any) => o.key)).size !== options.length)) throw new BadRequestException('Single choice requires exactly one correct option; multi choice requires at least one. Option keys must be unique.');
     const pool = await this.db.questionPools.findFirst({ where: { subject_id: b.subjectId } });
     if (!pool) throw new NotFoundException('Question pool missing');
     return this.db.questions.create({ data: { pool_id: pool.id, type, difficulty_level: Number(b.difficulty || 1), default_score: String(b.score ?? 1), current_version: 1, status: 'ACTIVE', created_by: user.id, question_versions_question_id_rel: { create: { version: 1, content: String(b.content), options_snapshot: options ?? undefined, rubric_snapshot: type === 'ESSAY' ? (b.rubric || { description: 'Manual grading' }) : undefined } } }, include: { question_versions_question_id_rel: true } });
+  }
+  async editQuestion(auth: string, id: string, b: any) {
+    await this.user(auth, ['KT']);
+    const q = await this.db.questions.findUnique({ where: { id }, include: { question_versions_question_id_rel: { orderBy: { version: 'desc' }, take: 1 } } });
+    if (!q) throw new NotFoundException('Question missing');
+    const content = String(b.content || '').trim();
+    const options = b.options;
+    if (!content || !Array.isArray(options) || options.length < 2 || options.some((o:any) => !o.key || !String(o.text || '').trim())) throw new BadRequestException('Invalid content/options');
+    const correctCount = options.filter((o:any) => o.correct === true).length;
+    if (!correctCount || (q.type === 'MCQ_SINGLE' && correctCount !== 1) || new Set(options.map((o:any)=>o.key)).size !== options.length) throw new BadRequestException('Invalid correct options');
+    const next = (q.question_versions_question_id_rel[0]?.version || 0) + 1;
+    return this.db.$transaction(async tx => {
+      await tx.questionVersions.create({ data: { question_id: id, version: next, content, options_snapshot: options } });
+      return tx.questions.update({ where: { id }, data: { current_version: next, difficulty_level: Number(b.difficulty || q.difficulty_level), default_score: String(b.score ?? q.default_score) } });
+    });
+  }
+  async archiveQuestion(auth: string, id: string) {
+    await this.user(auth, ['KT']);
+    const q = await this.db.questions.findUnique({ where: { id } });
+    if (!q) throw new NotFoundException('Question not found');
+    // Do not destroy historical versions referenced by exam papers.
+    return this.db.questions.update({ where: { id }, data: { status: 'ARCHIVED' } });
+  }
+  async restoreQuestion(auth: string, id: string) {
+    await this.user(auth, ['KT']);
+    const q = await this.db.questions.findUnique({ where: { id } });
+    if (!q) throw new NotFoundException('Question not found');
+    return this.db.questions.update({ where: { id }, data: { status: 'ACTIVE' } });
+  }
+  async previewDocx(auth: string, body: { base64?: string }) {
+    await this.user(auth, ['KT']);
+    return parseQuestionDocx(String(body?.base64 || ''));
+  }
+  async students(auth: string) {
+    await this.user(auth, ['KT']);
+    return this.db.students.findMany({ include: { user_id_relation: { select: { full_name: true, username: true } } }, orderBy: { student_code: 'asc' } });
+  }
+  async proctors(auth: string) {
+    await this.user(auth, ['KT']);
+    return this.db.lecturers.findMany({ where: { user_id_relation: { user_roles_user_id_rel: { some: { role_id_relation: { code: 'GT' } } } } }, include: { user_id_relation: { select: { full_name: true, username: true } } } });
+  }
+  async paperPreview(auth: string, campaignId: string) {
+    await this.user(auth, ['KT']);
+    const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: campaignId }, include: { exam_papers_campaign_subject_id_rel: { include: { paper_questions_paper_id_rel: { include: { question_version_id_relation: true } }, orderBy: { original_sort_no: 'asc' } } } } });
+    if (!cs) throw new NotFoundException('Campaign subject missing');
+    return cs.exam_papers_campaign_subject_id_rel;
   }
   async importQuestions(auth: string, b: any) {
     await this.user(auth, ['KT']);
@@ -76,25 +123,31 @@ export class PrototypeService {
     const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: id }, include: { exam_papers_campaign_subject_id_rel: true } });
     if (!cs) throw new NotFoundException('Campaign/subject missing');
     if (cs.exam_papers_campaign_subject_id_rel) throw new BadRequestException('Paper already exists');
-    const count = Math.min(50, Math.max(1, Number(b.count || 5)));
+    const count = Math.min(50, Math.max(1, Number(b.count || (Array.isArray(b.questionIds) ? b.questionIds.length : 5))));
     const questions = await this.db.questions.findMany({ where: { status: 'ACTIVE', pool_id_relation: { subject_id: cs.subject_id }, type: { in: ['MCQ_SINGLE', 'MCQ_MULTI'] } }, include: { question_versions_question_id_rel: { orderBy: { version: 'desc' }, take: 1 } }, take: 1000 });
     if (questions.length < count) throw new BadRequestException(`Need ${count} questions; have ${questions.length}`);
-    const selected = shuffle(questions, randomUUID()).slice(0, count);
-    return this.db.examPapers.create({ data: { campaign_subject_id: cs.id, title: `${id} – Original paper`, create_mode: 'MANUAL', shuffle_questions: true, shuffle_options: true, total_score: String(selected.reduce((s, q) => s + Number(q.default_score), 0)), status: 'LOCKED', created_by: user.id, locked_by: user.id, locked_at: new Date(), paper_questions_paper_id_rel: { create: selected.map((q, i) => ({ question_version_id: q.question_versions_question_id_rel[0].id, section: 'MCQ', original_sort_no: i + 1, score: q.default_score })) } } });
+    const ids: string[] = Array.isArray(b.questionIds) ? [...new Set<string>(b.questionIds.map((x:unknown)=>String(x)))] : [];
+    const selected = ids.length ? ids.map(id => questions.find(q => q.id === id)).filter((q): q is typeof questions[number] => !!q) : shuffle(questions, randomUUID()).slice(0, count);
+    if (ids.length && (selected.length !== ids.length || selected.length > 50)) throw new BadRequestException('Question selection contains invalid IDs');
+    if (!selected.length) throw new BadRequestException('Select at least one question');
+    return this.db.examPapers.create({ data: { campaign_subject_id: cs.id, title: `${id} – Original paper`, create_mode: 'MANUAL', shuffle_questions: b.shuffleQuestions !== false, shuffle_options: b.shuffleOptions !== false, total_score: String(selected.reduce((s, q) => s + Number(q.default_score), 0)), status: 'LOCKED', created_by: user.id, locked_by: user.id, locked_at: new Date(), paper_questions_paper_id_rel: { create: selected.map((q, i) => ({ question_version_id: q.question_versions_question_id_rel[0].id, section: 'MCQ', original_sort_no: i + 1, score: q.default_score })) } } });
   }
   async schedule(auth: string, id: string, b: any) {
     const user = await this.user(auth, ['KT']);
     const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: id }, include: { exam_papers_campaign_subject_id_rel: true } });
     if (!cs?.exam_papers_campaign_subject_id_rel || cs.exam_papers_campaign_subject_id_rel.status !== 'LOCKED') throw new BadRequestException('Lock paper first');
-    const room = await this.db.examRooms.findFirst();
+    const room = b.roomId ? await this.db.examRooms.findUnique({ where: { id: String(b.roomId) } }) : await this.db.examRooms.findFirst();
     if (!room) throw new NotFoundException('No physical room');
     const start = new Date(Date.now() - 60_000), end = new Date(Date.now() + Math.min(180, Math.max(5, Number(b.minutes || 30))) * 60_000);
     return this.db.$transaction(async tx => {
       const session = await tx.examSessions.create({ data: { campaign_id: id, code: `S${Date.now()}`, name: 'Demo session', start_time: start, status: 'READY', session_subjects_session_id_rel: { create: { campaign_subject_id: cs.id, end_time: end, status: 'READY', session_rooms_session_subject_id_rel: { create: { room_id: room.id, status: 'READY' } } } } }, include: { session_subjects_session_id_rel: { include: { session_rooms_session_subject_id_rel: true } } } });
       const sessionRoomId = session.session_subjects_session_id_rel[0].session_rooms_session_subject_id_rel[0].id;
-      const students = await tx.students.findMany({ take: 20 });
+      const selectedIds: string[] = Array.isArray(b.studentIds) ? [...new Set<string>(b.studentIds.map((x: unknown)=>String(x)))] : [];
+      const students = await tx.students.findMany({ where: selectedIds.length ? { id: { in: selectedIds } } : {}, take: 100 });
+      if (selectedIds.length && students.length !== selectedIds.length) throw new BadRequestException('Invalid student selection');
+      if (!students.length) throw new BadRequestException('Select students');
       for (const student of students) await tx.examRegistrations.create({ data: { student_id: student.id, session_room_id: sessionRoomId, attendance: 'UNKNOWN', status: 'REGISTERED' } });
-      const lecturer = await tx.lecturers.findFirst();
+      const lecturer = b.proctorId ? await tx.lecturers.findUnique({ where: { id: String(b.proctorId) } }) : await tx.lecturers.findFirst();
       if (lecturer) await tx.roomProctors.create({ data: { lecturer_id: lecturer.id, session_room_id: sessionRoomId, assigned_by: user.id, status: 'ACTIVE' } });
       await tx.examCampaigns.update({ where: { id }, data: { status: 'READY' } });
       return { sessionId: session.id, roomId: sessionRoomId, registered: students.length };
@@ -113,7 +166,16 @@ export class PrototypeService {
   }
   async openRoom(auth: string, id: string) { await this.proctor(auth, id); return this.db.sessionRooms.update({ where: { id }, data: { opened_at: new Date(), status: 'OPEN' } }); }
   async releaseRoom(auth: string, id: string) { await this.proctor(auth, id); const room = await this.db.sessionRooms.findUnique({ where: { id } }); if (!room?.opened_at) throw new BadRequestException('Open room first'); return this.db.sessionRooms.update({ where: { id }, data: { released_at: new Date(), status: 'RELEASED' } }); }
-  async monitor(auth: string, id: string) { await this.proctor(auth, id); return this.db.examRegistrations.findMany({ where: { session_room_id: id }, include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } }, exam_attempts_registration_id_rel: { include: { attempt_questions_attempt_id_rel: { include: { attempt_answers_attempt_question_id_rel: { select: { id: true } } } } } } } }); }
+  async monitor(auth: string, id: string) {
+    await this.proctor(auth, id);
+    const registrations = await this.db.examRegistrations.findMany({ where: { session_room_id: id }, include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } }, exam_attempts_registration_id_rel: { include: { attempt_questions_attempt_id_rel: { include: { attempt_answers_attempt_question_id_rel: { select: { updated_at: true, id: true } } } } } } } });
+    // Return ONLY status / count / last save. Never expose score, answer keys or selected options.
+    return registrations.map(r => { const a = r.exam_attempts_registration_id_rel; const qs = a?.attempt_questions_attempt_id_rel || [];
+      const saved = qs.map(q=>q.attempt_answers_attempt_question_id_rel).filter(x=>!!x);
+      const lastSave = saved.length ? new Date(Math.max(...saved.map(x=>new Date(x!.updated_at).getTime()))) : null;
+      return { registrationId:r.id, name:r.student_id_relation.user_id_relation.full_name, studentCode:r.student_id_relation.student_code, attendance:r.attendance, status:a?.status || 'NOT_JOINED', progress:saved.length, total:qs.length, lastSave };
+    });
+  }
   private async student(auth: string) { const u = await this.user(auth, ['SV']); const s = await this.db.students.findUnique({ where: { user_id: u.id } }); if (!s) throw new ForbiddenException('Student profile absent'); return s; }
   async studentExams(auth: string) {
     const s = await this.student(auth);
@@ -168,16 +230,16 @@ export class PrototypeService {
     if (room.released_at && new Date() >= a.deadline_at && !TERMINAL.includes(a.status)) return this.submit(auth, id);
     if (a.status === 'WAITING' && room.released_at) await this.db.examAttempts.update({ where: { id }, data: { status: 'IN_PROGRESS', started_at: new Date() } });
     const active = room.released_at !== null && !TERMINAL.includes(a.status) && new Date() < a.deadline_at;
-    const qs = await this.db.attemptQuestions.findMany({ where: { attempt_id: id }, orderBy: { display_sort_no: 'asc' }, include: { paper_question_id_relation: { include: { question_version_id_relation: true } }, attempt_answers_attempt_question_id_rel: { include: { attempt_answer_options_answer_id_rel: true } } } });
+    const qs = await this.db.attemptQuestions.findMany({ where: { attempt_id: id }, orderBy: { display_sort_no: 'asc' }, include: { paper_question_id_relation: { include: { question_version_id_relation: { include: { question_id_relation: { select: { type: true } } } } } }, attempt_answers_attempt_question_id_rel: { include: { attempt_answer_options_answer_id_rel: true } } } });
     // Deliberately strip correct-answer flags from all student-facing snapshots.
-    const questions = active ? qs.map(q => { const pv = q.paper_question_id_relation.question_version_id_relation; const opts: any[] = Array.isArray(pv.options_snapshot) ? pv.options_snapshot as any[] : []; const order = Array.isArray(q.option_order) ? q.option_order as string[] : opts.map(o => o.key); return { id: q.id, type: q.paper_question_id_relation.section, content: pv.content, score: Number(q.paper_question_id_relation.score), options: order.map(key => { const o = opts.find(x => x.key === key); return { key, text: o?.text || '' }; }), selected: q.attempt_answers_attempt_question_id_rel?.attempt_answer_options_answer_id_rel.map(o => o.option_key) || [], essay: q.attempt_answers_attempt_question_id_rel?.essay_text || '', flagged: !!q.attempt_answers_attempt_question_id_rel?.is_flagged, version: q.attempt_answers_attempt_question_id_rel?.client_seq || 0 }; }) : [];
+    const questions = active ? qs.map(q => { const pv = q.paper_question_id_relation.question_version_id_relation; const opts: any[] = Array.isArray(pv.options_snapshot) ? pv.options_snapshot as any[] : []; const order = Array.isArray(q.option_order) ? q.option_order as string[] : opts.map(o => o.key); return { id: q.id, type: pv.question_id_relation.type, content: pv.content, score: Number(q.paper_question_id_relation.score), options: order.map(key => { const o = opts.find(x => x.key === key); return { key, text: o?.text || '' }; }), selected: q.attempt_answers_attempt_question_id_rel?.attempt_answer_options_answer_id_rel.map(o => o.option_key) || [], essay: q.attempt_answers_attempt_question_id_rel?.essay_text || '', flagged: !!q.attempt_answers_attempt_question_id_rel?.is_flagged, version: q.attempt_answers_attempt_question_id_rel?.client_seq || 0 }; }) : [];
     const result = TERMINAL.includes(a.status) ? await this.db.examResults.findUnique({ where: { attempt_id: id } }) : null;
     return { id, status: a.status === 'WAITING' && room.released_at ? 'IN_PROGRESS' : a.status, active, deadline: a.deadline_at, serverTime: new Date(), questions, result: result ? { mcqScore: result.mcq_score === null ? null : Number(result.mcq_score), finalScore: result.essay_score === null && result.final_score !== null ? Number(result.final_score) : null } : null };
   }
   async save(auth: string, attemptId: string, questionId: string, b: any) {
     const a = await this.ownedAttempt(auth, attemptId);
     if (TERMINAL.includes(a.status) || !a.registration_id_relation.session_room_id_relation.released_at || new Date() >= a.deadline_at) throw new ForbiddenException('Exam not active');
-    const q = await this.db.attemptQuestions.findFirst({ where: { id: questionId, attempt_id: attemptId }, include: { paper_question_id_relation: { include: { question_version_id_relation: true } }, attempt_answers_attempt_question_id_rel: true } });
+    const q = await this.db.attemptQuestions.findFirst({ where: { id: questionId, attempt_id: attemptId }, include: { paper_question_id_relation: { include: { question_version_id_relation: { include: { question_id_relation: { select: { type: true } } } } } }, attempt_answers_attempt_question_id_rel: true } });
     if (!q) throw new NotFoundException('Question not on this attempt');
     const seq = Number(b.seq);
     if (!Number.isSafeInteger(seq) || seq < 1) throw new BadRequestException('seq must be positive integer');
@@ -207,7 +269,7 @@ export class PrototypeService {
     await this.db.$transaction(async tx => {
       const updated = await tx.examAttempts.updateMany({ where: { id, status: { in: ['WAITING', 'IN_PROGRESS', 'PAUSED'] } }, data: { status: auto ? 'AUTO_SUBMITTED' : 'SUBMITTED', submit_type: auto ? 'AUTO' : 'MANUAL', submitted_at: new Date() } });
       if (!updated.count) return;
-      const qs = await tx.attemptQuestions.findMany({ where: { attempt_id: id }, include: { paper_question_id_relation: { include: { question_version_id_relation: true } }, attempt_answers_attempt_question_id_rel: { include: { attempt_answer_options_answer_id_rel: true } } } });
+      const qs = await tx.attemptQuestions.findMany({ where: { attempt_id: id }, include: { paper_question_id_relation: { include: { question_version_id_relation: { include: { question_id_relation: { select: { type: true } } } } } }, attempt_answers_attempt_question_id_rel: { include: { attempt_answer_options_answer_id_rel: true } } } });
       let mcq = 0, hasEssay = false;
       for (const q of qs) { const pq = q.paper_question_id_relation; if (pq.section === 'ESSAY') { hasEssay = true; continue; } const opts = pq.question_version_id_relation.options_snapshot as any; const correct = Array.isArray(opts) ? opts.filter((o:any)=>o.correct).map((o:any)=>o.key).sort() : []; const selected = (q.attempt_answers_attempt_question_id_rel?.attempt_answer_options_answer_id_rel || []).map(o=>o.option_key).sort(); if (correct.length && JSON.stringify(correct) === JSON.stringify(selected)) mcq += Number(pq.score); }
       await tx.examResults.create({ data: { attempt_id: id, mcq_score: String(mcq), final_score: hasEssay ? null : String(mcq), status: hasEssay ? 'PENDING_ESSAY' : 'MCQ_GRADED' } });

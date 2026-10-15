@@ -3,7 +3,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { config } from 'dotenv';
 import { resolve } from 'node:path';
 import * as argon2 from 'argon2';
-config({ path: resolve(process.cwd(), '../../.env') });
+config({ path: resolve(process.cwd(), process.cwd().endsWith('api') ? '../../.env' : '.env') });
 if (!process.env.DATABASE_URL) throw new Error('root DATABASE_URL missing');
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 const pass = process.env.DEMO_PASSWORD || 'Demo12345!';
