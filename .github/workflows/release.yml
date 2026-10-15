@@ -1,0 +1,52 @@
+name: CD - Build release artifacts
+
+# Release delivery only; DOES NOT deploy to an unconfigured server.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package build outputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run db:validate
+      - run: npm run db:generate
+        env:
+          DATABASE_URL: postgresql://example:example@localhost:5432/example?schema=public
+      - run: npm run build
+        env:
+          NODE_ENV: production
+          DATABASE_URL: postgresql://example:example@localhost:5432/example?schema=public
+          NEXT_PUBLIC_API_URL: http://localhost:4000/api
+      - name: Prepare build bundle (no secrets / node_modules)
+        run: |
+          mkdir -p release/api release/web release/config
+          cp -R apps/api/dist release/api/
+          cp -R apps/api/prisma release/api/
+          cp apps/api/prisma7.config.ts release/api/
+          cp -R apps/web/.next release/web/
+          cp -R apps/web/public release/web/ 2>/dev/null || true
+          cp package.json package-lock.json release/config/
+          cp apps/api/package.json release/config/api-package.json
+          cp apps/web/package.json release/config/web-package.json
+          printf 'This is a build artifact, not a standalone deployable image.\nDeploy requires environment variables, runtime npm dependencies, Prisma generated client, and deployment platform integration.\n' > release/DEPLOYMENT_NOTE.txt
+          tar -czf exam-prototype-${GITHUB_SHA}.tar.gz -C release .
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: exam-prototype-${{ github.sha }}
+          path: exam-prototype-${{ github.sha }}.tar.gz
+          retention-days: 30

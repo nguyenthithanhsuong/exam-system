@@ -96,11 +96,34 @@ export class PrototypeService {
     return this.db.lecturers.findMany({ where: { user_id_relation: { user_roles_user_id_rel: { some: { role_id_relation: { code: 'GT' } } } } }, include: { user_id_relation: { select: { full_name: true, username: true } } } });
   }
   async paperPreview(auth: string, campaignId: string) {
-    await this.user(auth, ['KT']);
-    const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: campaignId }, include: { exam_papers_campaign_subject_id_rel: { include: { paper_questions_paper_id_rel: { include: { question_version_id_relation: true } }, orderBy: { original_sort_no: 'asc' } } } } });
-    if (!cs) throw new NotFoundException('Campaign subject missing');
-    return cs.exam_papers_campaign_subject_id_rel;
+  await this.user(auth, ['KT']);
+
+  const cs = await this.db.campaignSubjects.findFirst({
+    where: {
+      campaign_id: campaignId,
+    },
+    include: {
+      exam_papers_campaign_subject_id_rel: {
+        include: {
+          paper_questions_paper_id_rel: {
+            orderBy: {
+              original_sort_no: 'asc',
+            },
+            include: {
+              question_version_id_relation: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!cs) {
+    throw new NotFoundException('Campaign subject missing');
   }
+
+  return cs.exam_papers_campaign_subject_id_rel;
+}
   async importQuestions(auth: string, b: any) {
     await this.user(auth, ['KT']);
     if (!Array.isArray(b.items) || b.items.length > 100 || !b.items.length) throw new BadRequestException('Supply 1–100 parsed questions');

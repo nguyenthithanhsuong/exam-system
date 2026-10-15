@@ -2,7 +2,9 @@
   "name": "exam-system-prototype",
   "version": "0.2.0",
   "private": true,
-  "workspaces": ["apps/*"],
+  "workspaces": [
+    "apps/*"
+  ],
   "engines": {
     "node": ">=24.15.0 <25"
   },
@@ -24,7 +26,7 @@
     "typecheck": "npm run typecheck:api && npm run typecheck:web",
     "typecheck:api": "npm exec --workspace=api -- tsc --noEmit --project tsconfig.json",
     "typecheck:web": "npm exec --workspace=web -- tsc --noEmit --project tsconfig.json",
-    "test": "npm run test --workspace=api",
+    "test": "node scripts/run-tests.mjs",
     "test:watch": "npm run test:watch --workspace=api",
     "test:cov": "npm run test:cov --workspace=api",
     "test:e2e": "npm run test:e2e --workspace=api",
@@ -42,7 +44,14 @@
     "db:seed": "npm exec --workspace=api -- tsx scripts/seed-demo.ts",
     "db:studio": "npm exec --workspace=api -- prisma studio --config prisma7.config.ts",
     "check": "npm run db:validate && npm run lint && npm run build && npm test",
-    "setup": "npm run db:up && npm run db:validate && npm run db:migrate:deploy && npm run db:generate && npm run db:seed"
+    "setup": "npm run db:up && npm run db:validate && npm run db:migrate:deploy && npm run db:generate && npm run db:seed",
+    "test:unit": "npm run test --workspace=api",
+    "test:security": "node scripts/test-security.mjs",
+    "test:functional": "node scripts/test-functional.mjs",
+    "test:load": "node scripts/test-load.mjs",
+    "test:smoke": "node scripts/smoke-demo.mjs",
+    "test:all": "npm test",
+    "check:all": "npm run lint && npm run build && npm test"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
