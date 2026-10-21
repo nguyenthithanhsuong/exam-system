@@ -188,6 +188,17 @@ private questionSignature(item: any): string {
     }
     return this.db.questions.create({ data: { pool_id: pool.id, type, difficulty_level: Number(b.difficulty || 1), default_score: String(b.score ?? 1), current_version: 1, status: 'ACTIVE', created_by: user.id, question_versions_question_id_rel: { create: { version: 1, content: String(b.content), options_snapshot: options ?? undefined, rubric_snapshot: type === 'ESSAY' ? (b.rubric || { description: 'Manual grading' }) : undefined } } }, include: { question_versions_question_id_rel: true } });
   }
+  async updateQuestionDifficulty(auth: string, id: string, difficulty: number) {
+    await this.user(auth, ['KT']);
+    if (!Number.isInteger(difficulty) || difficulty < 1 || difficulty > 5) {
+      throw new BadRequestException('Độ khó phải là số nguyên từ 1 đến 5');
+    }
+    const existing = await this.db.questions.findUnique({ where: { id } });
+    if (!existing || existing.status !== 'ACTIVE') throw new NotFoundException('Không tìm thấy câu hỏi đang hoạt động');
+    // Difficulty is bank metadata. Do not alter the locked question-version snapshot.
+    return this.db.questions.update({ where: { id }, data: { difficulty_level: difficulty } });
+  }
+
   async editQuestion(auth: string, id: string, b: any) {
     await this.user(auth, ['KT']);
     const q = await this.db.questions.findUnique({ where: { id }, include: { question_versions_question_id_rel: { orderBy: { version: 'desc' }, take: 1 } } });
@@ -371,6 +382,7 @@ private questionSignature(item: any): string {
     if (!cs?.exam_papers_campaign_subject_id_rel || cs.exam_papers_campaign_subject_id_rel.status !== 'LOCKED') throw new BadRequestException('Khóa bộ đề trước khi lập phiên');
     const room = b.roomId ? await this.db.examRooms.findUnique({ where: { id: String(b.roomId) } }) : await this.db.examRooms.findFirst({where:{status:'ACTIVE'}});
     if (!room || room.status !== 'ACTIVE') throw new BadRequestException('Phòng thi không tồn tại hoặc không hoạt động');
+    if (typeof b.startTime !== 'string' || !/([zZ]|[+-]\d{2}:\d{2})$/.test(b.startTime)) throw new BadRequestException('Giờ bắt đầu phải có múi giờ UTC/GMT+7 rõ ràng');
     const start = new Date(b.startTime);
     const minutes = Number(b.minutes);
     if (!b.startTime || !Number.isFinite(start.getTime()) || start.getTime() <= Date.now()) throw new BadRequestException('Chọn giờ bắt đầu hợp lệ trong tương lai');
@@ -456,8 +468,8 @@ private questionSignature(item: any): string {
     const l = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
     return this.db.sessionRooms.findMany({ where: { ...(u.roles.includes('KT') ? {} : { closed_at: null, status: { not: 'CLOSED' } }), session_subject_id_relation: { session_id_relation: { ...(u.roles.includes('KT') ? {} : { status: { not: 'CLOSED' }, campaign_id_relation: { status: { not: 'CLOSED' } } }) }, campaign_subject_id_relation: { exam_papers_campaign_subject_id_rel: { isNot: { status: 'RETIRED' } } } }, ...(u.roles.includes('KT') ? {} : { room_proctors_session_room_id_rel: { some: { lecturer_id: l?.id || '' } } }) }, include: { room_id_relation: true, session_subject_id_relation: { include: { session_id_relation: { include: { campaign_id_relation: true } }, campaign_subject_id_relation: { include: { subject_id_relation: true } } } }, exam_registrations_session_room_id_rel: true }, orderBy: { session_subject_id: 'desc' } });
   }
-  async openRoom(auth: string, id: string) { await this.proctor(auth, id); return this.db.sessionRooms.update({ where: { id }, data: { opened_at: new Date(), status: 'OPEN' } }); }
-  async releaseRoom(auth: string, id: string) { await this.proctor(auth, id); const room = await this.db.sessionRooms.findUnique({ where: { id } }); if (!room?.opened_at) throw new BadRequestException('Open room first'); const ss = await this.db.sessionSubjects.findUnique({ where: { id: room.session_subject_id }, include: { session_id_relation: true } }); if (!ss || new Date() < ss.session_id_relation.start_time) throw new BadRequestException('Chưa đến giờ bắt đầu thi'); return this.db.sessionRooms.update({ where: { id }, data: { released_at: new Date(), status: 'RELEASED' } }); }
+  async openRoom(auth: string, id: string) { await this.proctor(auth, id); const room = await this.db.sessionRooms.findUnique({ where: { id } }); if (!room) throw new NotFoundException('Room not found'); if (room.opened_at || room.released_at) throw new BadRequestException('Phòng đã được mở hoặc được đặt lịch tự động'); return this.db.sessionRooms.update({ where: { id }, data: { opened_at: new Date(), status: 'OPEN' } }); }
+  async releaseRoom(auth: string, id: string) { await this.proctor(auth, id); const room = await this.db.sessionRooms.findUnique({ where: { id } }); if (!room?.opened_at) throw new BadRequestException('Open room first'); if (room.released_at) throw new BadRequestException('Đề đã được phát hoặc đã đặt lịch tự động'); const ss = await this.db.sessionSubjects.findUnique({ where: { id: room.session_subject_id }, include: { session_id_relation: true } }); if (!ss || new Date() < ss.session_id_relation.start_time) throw new BadRequestException('Chưa đến giờ bắt đầu thi'); return this.db.sessionRooms.update({ where: { id }, data: { released_at: new Date(), status: 'RELEASED' } }); }
   async monitor(auth: string, id: string) {
     await this.proctor(auth, id);
     const registrations = await this.db.examRegistrations.findMany({ where: { session_room_id: id }, include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } }, exam_attempts_registration_id_rel: { include: { attempt_questions_attempt_id_rel: { include: { attempt_answers_attempt_question_id_rel: { select: { updated_at: true, id: true } } } } } } } });

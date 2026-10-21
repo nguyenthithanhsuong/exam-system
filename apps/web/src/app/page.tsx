@@ -30,6 +30,16 @@ const B =
   "px-4 py-2.5 bg-[#1E4DB7] hover:bg-blue-800 text-white rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed";
 const C =
   "bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_2px_12px_rgba(31,41,55,.035)]";
+// datetime-local represents Vietnam wall time, independent of the browser's timezone.
+function vietnamDateTimeToIso(value: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) throw Error('Chọn ngày và giờ bắt đầu (GMT+7).');
+  const d = new Date(`${value}:00+07:00`);
+  if (!Number.isFinite(d.getTime()) || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d).replace(' ', 'T') !== value) throw Error('Ngày/giờ bắt đầu không hợp lệ.');
+  return d.toISOString();
+}
+function displayVietnamDateTime(value: string | Date | null | undefined): string {
+  return value ? new Date(value).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false }) : '—';
+}
 const initQ = {
   id: "",
   type: "MCQ_SINGLE",
@@ -357,6 +367,175 @@ function CampaignDetail({
     </section>
   );
 }
+type BankQuestion = {
+  id: string;
+  type: string;
+  status: string;
+  difficulty_level: number;
+  default_score: number | string;
+  current_version?: number;
+  pool_id_relation?: { subject_id?: string };
+  question_versions_question_id_rel?: { content?: string; options_snapshot?: { key: string; text: string; correct: boolean }[] }[];
+};
+
+type SubjectOption = { id: string; code?: string; name: string };
+
+function PaperQuestionPicker({ questions, subjects, campaignSubjectId, selected, onSelectionChange, onDifficultyChange, disabled }: {
+  questions: BankQuestion[];
+  subjects: SubjectOption[];
+  campaignSubjectId: string | null;
+  selected: string[];
+  onSelectionChange: (ids: string[]) => void;
+  onDifficultyChange: (id: string, difficulty: number) => Promise<void>;
+  disabled: boolean;
+}) {
+  const [query, setQuery] = useState('');
+  const [subjectId, setSubjectId] = useState('ALL');
+  const [difficulty, setDifficulty] = useState('ALL');
+  const [type, setType] = useState('ALL');
+  const [scoreFrom, setScoreFrom] = useState('');
+  const [scoreTo, setScoreTo] = useState('');
+  const [sort, setSort] = useState('difficulty-asc');
+  const [onlySelected, setOnlySelected] = useState(false);
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const [savingId, setSavingId] = useState('');
+  const [localError, setLocalError] = useState('');
+
+  const allowed = questions.filter(q => q.status === 'ACTIVE' && !!campaignSubjectId && q.pool_id_relation?.subject_id === campaignSubjectId);
+  const selectedSet = new Set(selected);
+  const from = scoreFrom.trim() === '' ? null : Number(scoreFrom);
+  const to = scoreTo.trim() === '' ? null : Number(scoreTo);
+  const badRange = (from !== null && (!Number.isFinite(from) || from < 0)) || (to !== null && (!Number.isFinite(to) || to < 0)) || (from !== null && to !== null && from > to);
+  const normalized = query.trim().toLocaleLowerCase('vi');
+  const visible = (badRange ? [] : allowed.filter(q => {
+    const v = q.question_versions_question_id_rel?.[0];
+    const text = [v?.content || '', ...(v?.options_snapshot || []).map(o => o.text)].join(' ').toLocaleLowerCase('vi');
+    const score = Number(q.default_score);
+    return (subjectId === 'ALL' || q.pool_id_relation?.subject_id === subjectId)
+      && (difficulty === 'ALL' || String(q.difficulty_level) === difficulty)
+      && (type === 'ALL' || q.type === type)
+      && (from === null || score >= from)
+      && (to === null || score <= to)
+      && (!onlySelected || selectedSet.has(q.id))
+      && text.includes(normalized);
+  })).sort((a, b) => {
+    const ac = a.question_versions_question_id_rel?.[0]?.content || '';
+    const bc = b.question_versions_question_id_rel?.[0]?.content || '';
+    switch (sort) {
+      case 'difficulty-desc': return b.difficulty_level - a.difficulty_level || ac.localeCompare(bc, 'vi');
+      case 'score-asc': return Number(a.default_score) - Number(b.default_score) || ac.localeCompare(bc, 'vi');
+      case 'score-desc': return Number(b.default_score) - Number(a.default_score) || ac.localeCompare(bc, 'vi');
+      case 'name-asc': return ac.localeCompare(bc, 'vi');
+      case 'name-desc': return bc.localeCompare(ac, 'vi');
+      default: return a.difficulty_level - b.difficulty_level || ac.localeCompare(bc, 'vi');
+    }
+  });
+  const visibleIds = visible.map(q => q.id);
+  const visibleSelected = visibleIds.filter(id => selectedSet.has(id)).length;
+  const allowedIds = new Set(allowed.map(q => q.id));
+  const usableSelected = selected.filter(id => allowedIds.has(id));
+  const totalScore = allowed.filter(q => selectedSet.has(q.id)).reduce((sum, q) => sum + Number(q.default_score), 0);
+
+  const resetFilters = () => { setQuery(''); setSubjectId('ALL'); setDifficulty('ALL'); setType('ALL'); setScoreFrom(''); setScoreTo(''); setSort('difficulty-asc'); setOnlySelected(false); };
+  const toggleVisible = (checked: boolean) => onSelectionChange(checked ? [...new Set([...usableSelected, ...visibleIds])] : usableSelected.filter(id => !visibleIds.includes(id)));
+
+  return (
+    <details className="group space-y-4">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 marker:hidden [&::-webkit-details-marker]:hidden">
+        <div>
+          <h3 className="font-bold text-lg">Chọn câu hỏi cho bộ đề</h3>
+          <p className="text-xs text-slate-500 mt-1">Lọc theo nhiều tiêu chí đồng thời, xem đáp án, chỉnh độ khó và chọn câu hàng loạt.</p>
+          <p className="text-xs font-semibold text-blue-700 mt-2">{usableSelected.length} câu đã chọn · {formatScore(totalScore)} điểm</p>
+        </div>
+        <span className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-blue-700">
+          <span className="group-open:hidden">Mở rộng ▾</span>
+          <span className="hidden group-open:inline">Thu gọn ▴</span>
+        </span>
+      </summary>
+      <div className="space-y-4 pt-3">
+      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <label className="text-xs font-semibold">Tìm nội dung / đáp án
+          <input className={`${I} mt-1`} value={query} onChange={e => setQuery(e.target.value)} placeholder="Nhập từ khóa..." />
+        </label>
+        <label className="text-xs font-semibold">Môn học
+          <select className={`${I} mt-1`} value={campaignSubjectId || subjectId} disabled={!!campaignSubjectId} onChange={e => setSubjectId(e.target.value)}>
+            <option value="ALL">-- Chọn đợt thi trước --</option>
+            {subjects.filter(s => s.id === campaignSubjectId).map(s => <option key={s.id} value={s.id}>{s.code ? `${s.code} · ` : ''}{s.name}</option>)}
+          </select>
+        </label>
+        <label className="text-xs font-semibold">Độ khó
+          <select className={`${I} mt-1`} value={difficulty} onChange={e => setDifficulty(e.target.value)}>
+            <option value="ALL">Mọi độ khó</option>
+            {[1, 2, 3, 4, 5].map(n => <option key={n} value={String(n)}>Độ khó {n}</option>)}
+          </select>
+        </label>
+        <label className="text-xs font-semibold">Loại câu
+          <select className={`${I} mt-1`} value={type} onChange={e => setType(e.target.value)}>
+            <option value="ALL">Mọi loại</option><option value="MCQ_SINGLE">Một đáp án</option><option value="MCQ_MULTI">Nhiều đáp án</option><option value="ESSAY">Tự luận</option>
+          </select>
+        </label>
+        <label className="text-xs font-semibold">Điểm từ
+          <input className={`${I} mt-1`} type="number" step="0.25" min="0" placeholder="Không giới hạn" value={scoreFrom} onChange={e => setScoreFrom(e.target.value)} />
+        </label>
+        <label className="text-xs font-semibold">Điểm đến
+          <input className={`${I} mt-1`} type="number" step="0.25" min="0" placeholder="Không giới hạn" value={scoreTo} onChange={e => setScoreTo(e.target.value)} />
+        </label>
+        <label className="text-xs font-semibold">Sắp xếp
+          <select className={`${I} mt-1`} value={sort} onChange={e => setSort(e.target.value)}>
+            <option value="difficulty-asc">Độ khó tăng dần</option><option value="difficulty-desc">Độ khó giảm dần</option>
+            <option value="score-asc">Điểm tăng dần</option><option value="score-desc">Điểm giảm dần</option>
+            <option value="name-asc">Nội dung A–Z</option><option value="name-desc">Nội dung Z–A</option>
+          </select>
+        </label>
+        <label className="flex items-center gap-2 text-sm self-end pb-2"><input type="checkbox" checked={onlySelected} onChange={e => setOnlySelected(e.target.checked)} /> Chỉ hiện câu đã chọn</label>
+        <button type="button" className="text-blue-700 text-sm font-semibold justify-self-start self-end pb-2" onClick={resetFilters}>Xóa bộ lọc</button>
+      </div>
+      {campaignSubjectId ? <p className="text-xs text-blue-700">Chỉ hiển thị câu hỏi thuộc môn của đợt thi đang được chọn ở mục 'Chọn đợt để thiết kế đề'.</p> : <p className="text-sm text-amber-700">Hãy chọn một đợt thi ở cột bên trái để xem các câu hỏi đúng môn.</p>}
+      {badRange && <p className="text-sm text-rose-700">Khoảng điểm không hợp lệ: điểm phải ≥ 0 và điểm từ không lớn hơn điểm đến.</p>}
+      {localError && <p role="alert" className="text-sm text-rose-700">{localError}</p>}
+      <div className="flex flex-wrap gap-3 items-center justify-between text-sm">
+        <div><strong>{visible.length}</strong> / {allowed.length} câu phù hợp · <strong>{usableSelected.length}</strong> đã chọn · <strong>{formatScore(totalScore)}</strong> điểm</div>
+        <div className="flex flex-wrap gap-3">
+          <button disabled={disabled || !visible.length} className="text-blue-700 font-semibold disabled:opacity-40" onClick={() => toggleVisible(true)}>Chọn tất cả kết quả lọc ({visible.length})</button>
+          <button disabled={disabled || !visibleSelected} className="text-rose-700 font-semibold disabled:opacity-40" onClick={() => toggleVisible(false)}>Bỏ chọn kết quả lọc ({visibleSelected})</button>
+          <button disabled={disabled || !usableSelected.length} className="text-slate-600 font-semibold disabled:opacity-40" onClick={() => onSelectionChange([])}>Bỏ chọn tất cả</button>
+        </div>
+      </div>
+      <div className="space-y-2 max-h-[610px] overflow-y-auto pr-1">
+        {visible.map((q, index) => {
+          const checked = selectedSet.has(q.id);
+          const details = expanded.includes(q.id);
+          const v = q.question_versions_question_id_rel?.[0];
+          return <div key={q.id} className={`rounded-xl border p-3 ${checked ? 'border-blue-300 bg-blue-50' : 'border-slate-200'}`}>
+            <div className="flex items-start gap-3">
+              <input aria-label={`Chọn câu ${index + 1}`} className="mt-1" disabled={disabled} type="checkbox" checked={checked} onChange={e => onSelectionChange(e.target.checked ? [...new Set([...usableSelected, q.id])] : usableSelected.filter(id => id !== q.id))} />
+              <div className="flex-1 min-w-0 space-y-2">
+                <p className="text-sm font-medium break-words">{v?.content || '(Chưa có nội dung)'}</p>
+                <div className="flex flex-wrap gap-2 text-xs items-center text-slate-600">
+                  <span>{q.type === 'MCQ_SINGLE' ? 'Một đáp án' : q.type === 'MCQ_MULTI' ? 'Nhiều đáp án' : 'Tự luận'}</span>
+                  <span>· {formatScore(Number(q.default_score))} điểm</span>
+                  <span>· v{q.current_version || 1}</span>
+                  <span>· Độ khó</span>
+                  <select aria-label="Chỉnh độ khó câu hỏi" className="border bg-white rounded-md px-1 py-1" value={q.difficulty_level} disabled={disabled || savingId === q.id} onChange={async e => {
+                    const value = Number(e.target.value);
+                    setSavingId(q.id); setLocalError('');
+                    try { await onDifficultyChange(q.id, value); } catch (error) { setLocalError(error instanceof Error ? error.message : 'Không cập nhật được độ khó'); } finally { setSavingId(''); }
+                  }}>{[1, 2, 3, 4, 5].map(d => <option key={d} value={d}>{d}</option>)}</select>
+                  {savingId === q.id && <span>Đang lưu...</span>}
+                  <button className="text-blue-700 font-semibold ml-auto" type="button" onClick={() => setExpanded(old => details ? old.filter(id => id !== q.id) : [...old, q.id])}>{details ? 'Ẩn đáp án' : 'Xem đáp án'}</button>
+                </div>
+                {details && <ul className="text-xs space-y-1 rounded-lg bg-white p-3 border">{(v?.options_snapshot || []).map(o => <li key={o.key} className={o.correct ? 'font-semibold text-emerald-700' : 'text-slate-600'}>{o.key}. {o.text}{o.correct ? ' ✓' : ''}</li>)}{!(v?.options_snapshot?.length) && <li>Không có đáp án trắc nghiệm.</li>}</ul>}
+              </div>
+            </div>
+          </div>;
+        })}
+        {!visible.length && <p className="py-10 text-center text-sm text-slate-500">Không tìm thấy câu phù hợp. Thử xóa bớt bộ lọc.</p>}
+      </div>
+      </div>
+    </details>
+  );
+}
+
 export default function Home() {
   const [auth, setAuth] = useState<{ token: string; user: D } | null>(null),
     [login, setLogin] = useState({
@@ -376,9 +555,12 @@ export default function Home() {
     [selectedCampaign, setSelectedCampaign] = useState(""),
     [selectedQuestions, setSelectedQuestions] = useState<string[]>([]),
     [selectedStudents, setSelectedStudents] = useState<string[]>([]),
+    [studentsExpanded, setStudentsExpanded] = useState(false),
     [selectedProctor, setSelectedProctor] = useState(""),
     [selectedRoom, setSelectedRoom] = useState(""),
     [minutes, setMinutes] = useState(30),
+    [startTimeVN, setStartTimeVN] = useState(""),
+    [autoStart, setAutoStart] = useState(true),
     [monitorRoom, setMonitorRoom] = useState(""),
     [monitor, setMonitor] = useState<D[]>([]),
     [attemptId, setAttemptId] = useState(""),
@@ -926,6 +1108,13 @@ export default function Home() {
   const buildPaper = () =>
     run(async () => {
       if (!selectedCampaign) throw Error("Chọn đợt thi");
+      const campaign = (data.campaigns || []).find((c: D) => c.id === selectedCampaign);
+      const targetSubject = campaign?.campaign_subjects_campaign_id_rel?.[0]?.subject_id;
+      if (!targetSubject) throw Error("Không xác định được môn học của đợt thi.");
+      const validIds = new Set((data.questions || []).filter((q: D) => q.status === "ACTIVE" && q.pool_id_relation?.subject_id === targetSubject).map((q: D) => q.id));
+      if (!selectedQuestions.length || selectedQuestions.some(id => !validIds.has(id))) {
+        throw Error("Danh sách chọn chứa câu ngoài môn học hoặc đã không còn hợp lệ. Hãy chọn lại câu hỏi.");
+      }
       const x = await api(`/campaigns/${selectedCampaign}/paper`, "POST", {
         questionIds: selectedQuestions,
         shuffleQuestions: true,
@@ -939,13 +1128,17 @@ export default function Home() {
   const schedule = () =>
     run(async () => {
       if (!selectedCampaign) throw Error("Chọn đợt thi");
+      const isoStart = vietnamDateTimeToIso(startTimeVN);
+      if (new Date(isoStart).getTime() <= Date.now()) throw Error('Giờ bắt đầu phải ở tương lai (GMT+7).');
       const a = await api(`/campaigns/${selectedCampaign}/schedule`, "POST", {
+        startTime: isoStart,
+        autoStart,
         studentIds: selectedStudents,
         proctorId: selectedProctor,
         roomId: selectedRoom || undefined,
         minutes,
       });
-      setInfo(`Đã tạo phiên thi, phân ${a.registered} sinh viên vào phòng.`);
+      setInfo(`Đã tạo phiên thi lúc ${displayVietnamDateTime(a.startTime)} (GMT+7), phân ${a.registered} sinh viên. ${autoStart ? "Đề tự động mở theo lịch." : "Giám thị phát đề sau giờ đã đặt."}`);
       await refresh();
     });
   const viewCampaign = (id: string) =>
@@ -2209,6 +2402,7 @@ export default function Home() {
                                 subjectId: subject,
                               });
                               setSelectedCampaign(c.id);
+                              setSelectedQuestions([]);
                               setInfo("Đợt thi đã được tạo.");
                             }
                             setCampaignName("");
@@ -2268,52 +2462,18 @@ export default function Home() {
                       </button>
                     </section>
                     <section className={C}>
-                      <h3 className="font-bold mb-3">Chọn câu hỏi cho bộ đề</h3>
-                      <div className="space-y-2 max-h-[520px] overflow-y-auto">
-                        {(data.questions || [])
-                          .filter(
-                            (q: D) =>
-                              q.status === "ACTIVE" &&
-                              (!selectedCampaign ||
-                                q.pool_id_relation?.subject_id ===
-                                  data.campaigns?.find(
-                                    (c: D) => c.id === selectedCampaign,
-                                  )?.campaign_subjects_campaign_id_rel?.[0]
-                                    ?.subject_id),
-                          )
-                          .map((q: D) => {
-                            const checked = selectedQuestions.includes(q.id);
-                            return (
-                              <label
-                                className={`flex gap-3 cursor-pointer rounded-xl p-3 border ${checked ? "border-blue-300 bg-blue-50" : "border-slate-100"}`}
-                                key={q.id}
-                              >
-                                <input
-                                  type="checkbox"
-                                  checked={checked}
-                                  onChange={() =>
-                                    setSelectedQuestions((a) =>
-                                      checked
-                                        ? a.filter((x) => x !== q.id)
-                                        : [...a, q.id],
-                                    )
-                                  }
-                                />
-                                <div>
-                                  <div className="font-medium text-sm">
-                                    {
-                                      q.question_versions_question_id_rel?.[0]
-                                        ?.content
-                                    }
-                                  </div>
-                                  <div className="text-xs text-slate-500 mt-1">
-                                    {q.type} · {q.default_score} điểm
-                                  </div>
-                                </div>
-                              </label>
-                            );
-                          })}
-                      </div>
+                      <PaperQuestionPicker
+                        questions={data.questions || []}
+                        subjects={data.subjects || []}
+                        campaignSubjectId={data.campaigns?.find((c: D) => c.id === selectedCampaign)?.campaign_subjects_campaign_id_rel?.[0]?.subject_id || null}
+                        selected={selectedQuestions}
+                        onSelectionChange={setSelectedQuestions}
+                        disabled={busy || !selectedCampaign || !!data.campaigns?.find((c: D) => c.id === selectedCampaign)?.campaign_subjects_campaign_id_rel?.[0]?.exam_papers_campaign_subject_id_rel}
+                        onDifficultyChange={async (id, difficulty) => {
+                          await api(`/questions/${id}/difficulty`, 'PATCH', { difficulty });
+                          await refresh();
+                        }}
+                      />
                       <div className="mt-5 border-t pt-4">
                         <h3 className="font-bold mb-3">Các đợt đã tạo</h3>
                         {(data.campaigns || []).map((c: D) => (
@@ -2410,7 +2570,7 @@ export default function Home() {
                 <>
                   <Heading
                     title="Phân phòng & phân công"
-                    sub="Gán sinh viên, giám thị và thời lượng vào phiên thi"
+                    sub="Đặt lịch thi theo giờ Việt Nam (GMT+7), phân phòng và phân công giám thị"
                   />
                   <div className="grid xl:grid-cols-[420px_1fr] gap-5">
                     <section className={`${C} space-y-4`}>
@@ -2471,69 +2631,106 @@ export default function Home() {
                           onChange={(e) => setMinutes(Number(e.target.value))}
                         />
                       </label>
+                      <label className="block font-semibold text-sm">
+                        Ngày và giờ bắt đầu thi (GMT+7 · Asia/Ho_Chi_Minh)
+                        <input
+                          className={`${I} mt-2`}
+                          type="datetime-local"
+                          step="60"
+                          value={startTimeVN}
+                          onChange={(e) => setStartTimeVN(e.target.value)}
+                        />
+                      </label>
+                      <fieldset className="space-y-2 rounded-xl border border-slate-200 p-3 text-sm">
+                        <legend className="px-1 font-semibold">Cách bắt đầu thi</legend>
+                        <label className="flex items-start gap-2">
+                          <input type="radio" name="exam-start-mode" checked={autoStart} onChange={() => setAutoStart(true)} />
+                          <span>Tự động bắt đầu đúng giờ đã đặt (không cần giám thị phát đề)</span>
+                        </label>
+                        <label className="flex items-start gap-2">
+                          <input type="radio" name="exam-start-mode" checked={!autoStart} onChange={() => setAutoStart(false)} />
+                          <span>Giám thị phát đề thủ công sau giờ bắt đầu đã đặt</span>
+                        </label>
+                      </fieldset>
+                      <p className="text-xs text-slate-500">Thời gian được hiểu cố định là GMT+7, kể cả khi máy đang ở múi giờ khác. Sinh viên không thể vào làm bài trước giờ bắt đầu.</p>
                       <button
                         className={`${B} w-full`}
-                        disabled={busy || !selectedCampaign}
+                        disabled={busy || !selectedCampaign || !startTimeVN}
                         onClick={schedule}
                       >
                         Tạo phiên & phân công (
                         {selectedStudents.length || "tất cả"} SV)
                       </button>
                       <p className="text-xs text-slate-500">
-                        Để trống danh sách chọn SV sẽ sử dụng toàn bộ SV demo.
-                        Chưa hỗ trợ lịch thi nhiều môn trong một phiên trên UI.
+                        Chọn danh sách sinh viên ở đây; nếu không chọn ai, phiên thi sẽ được tạo với 0 sinh viên để phân bổ sau. Kiểm tra trùng lịch phòng, giám thị và sinh viên ở API.
                       </p>
                     </section>
                     <section className={C}>
-                      <h3 className="font-bold mb-4">
-                        Danh sách sinh viên ({selectedStudents.length} đã chọn)
-                      </h3>
-                      <div className="flex gap-2 mb-3">
-                        <button
-                          className="text-sm text-blue-700 font-semibold"
-                          onClick={() =>
-                            setSelectedStudents(
-                              (data.students || []).map((x: D) => x.id),
-                            )
-                          }
-                        >
-                          Chọn tất cả
-                        </button>
-                        <button
-                          className="text-sm text-slate-500"
-                          onClick={() => setSelectedStudents([])}
-                        >
-                          Bỏ chọn
-                        </button>
-                      </div>
-                      <div className="space-y-2">
-                        {(data.students || []).map((s: D) => (
-                          <label
-                            key={s.id}
-                            className="flex items-center gap-3 border rounded-xl p-3 cursor-pointer"
+                      <button
+                        type="button"
+                        className="mb-4 flex w-full items-center justify-between gap-3 text-left"
+                        aria-expanded={studentsExpanded}
+                        aria-controls="assignment-student-list"
+                        onClick={() => setStudentsExpanded((expanded) => !expanded)}
+                      >
+                        <span className="font-bold">
+                          Danh sách sinh viên ({selectedStudents.length} đã chọn)
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-blue-700">
+                          {studentsExpanded ? "Thu gọn" : "Mở rộng"}
+                          <span aria-hidden="true">{studentsExpanded ? "▴" : "▾"}</span>
+                        </span>
+                      </button>
+                      {studentsExpanded && (
+                        <div id="assignment-student-list">
+                        <div className="flex gap-2 mb-3">
+                          <button
+                            className="text-sm text-blue-700 font-semibold"
+                            onClick={() =>
+                              setSelectedStudents(
+                                (data.students || []).map((x: D) => x.id),
+                              )
+                            }
                           >
-                            <input
-                              type="checkbox"
-                              checked={selectedStudents.includes(s.id)}
-                              onChange={(e) =>
-                                setSelectedStudents((a) =>
-                                  e.target.checked
-                                    ? [...a, s.id]
-                                    : a.filter((x) => x !== s.id),
-                                )
-                              }
-                            />
-                            <div>
-                              <p className="text-sm font-semibold">
-                                {s.user_id_relation.full_name}
-                              </p>
-                              <p className="text-xs text-slate-500">
-                                {s.student_code} · {s.user_id_relation.username}
-                              </p>
-                            </div>
-                          </label>
-                        ))}
-                      </div>
+                            Chọn tất cả
+                          </button>
+                          <button
+                            className="text-sm text-slate-500"
+                            onClick={() => setSelectedStudents([])}
+                          >
+                            Bỏ chọn
+                          </button>
+                        </div>
+                        <div className="space-y-2">
+                          {(data.students || []).map((s: D) => (
+                            <label
+                              key={s.id}
+                              className="flex items-center gap-3 border rounded-xl p-3 cursor-pointer"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={selectedStudents.includes(s.id)}
+                                onChange={(e) =>
+                                  setSelectedStudents((a) =>
+                                    e.target.checked
+                                      ? [...a, s.id]
+                                      : a.filter((x) => x !== s.id),
+                                  )
+                                }
+                              />
+                              <div>
+                                <p className="text-sm font-semibold">
+                                  {s.user_id_relation.full_name}
+                                </p>
+                                <p className="text-xs text-slate-500">
+                                  {s.student_code} · {s.user_id_relation.username}
+                                </p>
+                              </div>
+                            </label>
+                          ))}
+                        </div>
+                        </div>
+                      )}
                       <div className="mt-6">
                         <h3 className="font-bold mb-3">Phiên đã phân phòng</h3>
                         {(data.rooms || []).map((r: D) => (
@@ -2543,10 +2740,12 @@ export default function Home() {
                               0}{" "}
                             SV <Chip tone="gray">{r.status}</Chip>
                             <p className="text-xs text-slate-500 mt-1">
-                              {
-                                r.session_subject_id_relation
-                                  ?.session_id_relation?.name
-                              }
+                              {r.session_subject_id_relation?.session_id_relation?.campaign_id_relation?.name || '—'}
+                              {' · '}{r.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name || '—'}
+                            </p>
+                            <p className="text-xs text-slate-500 mt-1">
+                              Bắt đầu: {displayVietnamDateTime(r.session_subject_id_relation?.session_id_relation?.start_time)} (GMT+7)
+                              {' · '}{r.released_at ? (new Date(r.released_at).getTime() > Date.now() ? 'Tự động theo lịch' : 'Đề đã phát') : 'Chờ giám thị phát đề'}
                             </p>
                           </div>
                         ))}
@@ -2745,7 +2944,7 @@ export default function Home() {
                       }
                     >
                       {r.released_at
-                        ? "Đề đã mở"
+                        ? new Date(r.released_at).getTime() > now ? "Đã hẹn giờ tự động" : "Đề đã mở"
                         : r.opened_at
                           ? "Phòng đã mở"
                           : "Chưa mở"}
@@ -2966,12 +3165,12 @@ export default function Home() {
                           Giám thị chưa phát đề hoặc bài đã hết hạn.
                         </p>
                       )}
-                      <button
+                      {/* <button
                         className={`${B} mt-5`}
                         onClick={() => getExam(attemptId)}
                       >
                         Kiểm tra lại
-                      </button>
+                      </button> */}
                     </section>
                   ) : (
                     <div className="grid lg:grid-cols-[265px_1fr] gap-5">

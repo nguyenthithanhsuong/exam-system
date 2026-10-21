@@ -15,6 +15,7 @@ export class PrototypeController {
   @Post('questions/batch') batchQuestions(@Headers('authorization') auth: string, @Body() body: any) { return this.app.batchQuestions(auth, body); }
   @Post('questions/import/preview') importPreview(@Headers('authorization') auth: string, @Body() body: any) { return this.app.importPreview(auth, body); }
   @Post('questions') createQuestion(@Headers('authorization') auth: string, @Body() body: any) { return this.app.createQuestion(auth, body); }
+  @Patch('questions/:id/difficulty') updateQuestionDifficulty(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.updateQuestionDifficulty(auth, id, body?.difficulty); }
   @Patch('questions/:id') editQuestion(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.editQuestion(auth, id, body); }
   @Post('questions/import-docx/preview') previewDocx(@Headers('authorization') auth: string, @Body() body: { base64?: string }) { return this.app.previewDocx(auth, body); }
   @Post('questions/permanent-delete') permanentlyDeleteArchivedQuestions(@Headers('authorization') auth: string, @Body() body: any) { return this.app.permanentlyDeleteArchivedQuestions(auth, body); }
