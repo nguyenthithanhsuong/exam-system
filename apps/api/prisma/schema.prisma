@@ -434,7 +434,7 @@ model CampaignSubjects {
   pass_score Decimal? @db.Decimal(12, 4)
   has_essay Boolean @default(false)
   status String
-  campaign_id_relation ExamCampaigns @relation("CampaignSubjects_campaign_id", fields: [campaign_id], references: [id], onDelete: Restrict)
+  campaign_id_relation ExamCampaigns @relation("CampaignSubjects_campaign_id", fields: [campaign_id], references: [id], onDelete: Cascade)
   subject_id_relation Subjects @relation("CampaignSubjects_subject_id", fields: [subject_id], references: [id], onDelete: Restrict)
   session_subjects_campaign_subject_id_rel SessionSubjects[] @relation("SessionSubjects_campaign_subject_id")
   exam_papers_campaign_subject_id_rel ExamPapers? @relation("ExamPapers_campaign_subject_id")
@@ -451,7 +451,7 @@ model ExamSessions {
   name String
   start_time DateTime @db.Timestamptz(3)
   status String
-  campaign_id_relation ExamCampaigns @relation("ExamSessions_campaign_id", fields: [campaign_id], references: [id], onDelete: Restrict)
+  campaign_id_relation ExamCampaigns @relation("ExamSessions_campaign_id", fields: [campaign_id], references: [id], onDelete: Cascade)
   session_subjects_session_id_rel SessionSubjects[] @relation("SessionSubjects_session_id")
   @@unique([campaign_id, code])
   @@index([campaign_id])
@@ -464,8 +464,8 @@ model SessionSubjects {
   campaign_subject_id String @db.Uuid
   end_time DateTime @db.Timestamptz(3)
   status String
-  session_id_relation ExamSessions @relation("SessionSubjects_session_id", fields: [session_id], references: [id], onDelete: Restrict)
-  campaign_subject_id_relation CampaignSubjects @relation("SessionSubjects_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Restrict)
+  session_id_relation ExamSessions @relation("SessionSubjects_session_id", fields: [session_id], references: [id], onDelete: Cascade)
+  campaign_subject_id_relation CampaignSubjects @relation("SessionSubjects_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Cascade)
   session_rooms_session_subject_id_rel SessionRooms[] @relation("SessionRooms_session_subject_id")
   @@unique([session_id, campaign_subject_id])
   @@index([session_id])
@@ -486,7 +486,7 @@ model ExamPapers {
   created_by String @db.Uuid
   locked_by String? @db.Uuid
   locked_at DateTime? @db.Timestamptz(3)
-  campaign_subject_id_relation CampaignSubjects @relation("ExamPapers_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Restrict)
+  campaign_subject_id_relation CampaignSubjects @relation("ExamPapers_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Cascade)
   rule_id_relation SelectionRules? @relation("ExamPapers_rule_id", fields: [rule_id], references: [id], onDelete: Restrict)
   created_by_relation Users @relation("ExamPapers_created_by", fields: [created_by], references: [id], onDelete: Restrict)
   locked_by_relation Users? @relation("ExamPapers_locked_by", fields: [locked_by], references: [id], onDelete: Restrict)
@@ -505,7 +505,7 @@ model PaperQuestions {
   section PaperSection
   original_sort_no Int
   score Decimal @db.Decimal(12, 4)
-  paper_id_relation ExamPapers @relation("PaperQuestions_paper_id", fields: [paper_id], references: [id], onDelete: Restrict)
+  paper_id_relation ExamPapers @relation("PaperQuestions_paper_id", fields: [paper_id], references: [id], onDelete: Cascade)
   question_version_id_relation QuestionVersions @relation("PaperQuestions_question_version_id", fields: [question_version_id], references: [id], onDelete: Restrict)
   attempt_questions_paper_question_id_rel AttemptQuestions[] @relation("AttemptQuestions_paper_question_id")
   @@unique([paper_id, original_sort_no])
@@ -533,7 +533,7 @@ model SessionRooms {
   opened_at DateTime? @db.Timestamptz(3)
   released_at DateTime? @db.Timestamptz(3)
   closed_at DateTime? @db.Timestamptz(3)
-  session_subject_id_relation SessionSubjects @relation("SessionRooms_session_subject_id", fields: [session_subject_id], references: [id], onDelete: Restrict)
+  session_subject_id_relation SessionSubjects @relation("SessionRooms_session_subject_id", fields: [session_subject_id], references: [id], onDelete: Cascade)
   room_id_relation ExamRooms @relation("SessionRooms_room_id", fields: [room_id], references: [id], onDelete: Restrict)
   room_proctors_session_room_id_rel RoomProctors[] @relation("RoomProctors_session_room_id")
   exam_registrations_session_room_id_rel ExamRegistrations[] @relation("ExamRegistrations_session_room_id")
@@ -551,7 +551,7 @@ model RoomProctors {
   lecturer_id String @db.Uuid
   assigned_by String @db.Uuid
   status String
-  session_room_id_relation SessionRooms @relation("RoomProctors_session_room_id", fields: [session_room_id], references: [id], onDelete: Restrict)
+  session_room_id_relation SessionRooms @relation("RoomProctors_session_room_id", fields: [session_room_id], references: [id], onDelete: Cascade)
   lecturer_id_relation Lecturers @relation("RoomProctors_lecturer_id", fields: [lecturer_id], references: [id], onDelete: Restrict)
   assigned_by_relation Users @relation("RoomProctors_assigned_by", fields: [assigned_by], references: [id], onDelete: Restrict)
   @@unique([session_room_id, lecturer_id])
@@ -568,7 +568,7 @@ model ExamRegistrations {
   attendance String
   status String
   import_job_id String? @db.Uuid
-  session_room_id_relation SessionRooms @relation("ExamRegistrations_session_room_id", fields: [session_room_id], references: [id], onDelete: Restrict)
+  session_room_id_relation SessionRooms @relation("ExamRegistrations_session_room_id", fields: [session_room_id], references: [id], onDelete: Cascade)
   student_id_relation Students @relation("ExamRegistrations_student_id", fields: [student_id], references: [id], onDelete: Restrict)
   import_job_id_relation ImportJobs? @relation("ExamRegistrations_import_job_id", fields: [import_job_id], references: [id], onDelete: Restrict)
   exam_attempts_registration_id_rel ExamAttempts? @relation("ExamAttempts_registration_id")
@@ -592,8 +592,8 @@ model ExamAttempts {
   submit_type String?
   status AttemptStatus
   active_session_id String? @db.Uuid
-  registration_id_relation ExamRegistrations @relation("ExamAttempts_registration_id", fields: [registration_id], references: [id], onDelete: Restrict)
-  paper_id_relation ExamPapers @relation("ExamAttempts_paper_id", fields: [paper_id], references: [id], onDelete: Restrict)
+  registration_id_relation ExamRegistrations @relation("ExamAttempts_registration_id", fields: [registration_id], references: [id], onDelete: Cascade)
+  paper_id_relation ExamPapers @relation("ExamAttempts_paper_id", fields: [paper_id], references: [id], onDelete: Cascade)
   active_session_id_relation AuthSessions? @relation("ExamAttempts_active_session_id", fields: [active_session_id], references: [id], onDelete: Restrict)
   attempt_questions_attempt_id_rel AttemptQuestions[] @relation("AttemptQuestions_attempt_id")
   attempt_events_attempt_id_rel AttemptEvents[] @relation("AttemptEvents_attempt_id")
@@ -612,8 +612,8 @@ model AttemptQuestions {
   paper_question_id String @db.Uuid
   display_sort_no Int
   option_order Json?
-  attempt_id_relation ExamAttempts @relation("AttemptQuestions_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
-  paper_question_id_relation PaperQuestions @relation("AttemptQuestions_paper_question_id", fields: [paper_question_id], references: [id], onDelete: Restrict)
+  attempt_id_relation ExamAttempts @relation("AttemptQuestions_attempt_id", fields: [attempt_id], references: [id], onDelete: Cascade)
+  paper_question_id_relation PaperQuestions @relation("AttemptQuestions_paper_question_id", fields: [paper_question_id], references: [id], onDelete: Cascade)
   attempt_answers_attempt_question_id_rel AttemptAnswers? @relation("AttemptAnswers_attempt_question_id")
   @@unique([attempt_id, paper_question_id])
   @@unique([attempt_id, display_sort_no])
@@ -631,7 +631,7 @@ model AttemptAnswers {
   client_seq Int @default(0)
   answer_version Int @default(1)
   updated_at DateTime @db.Timestamptz(3) @updatedAt
-  attempt_question_id_relation AttemptQuestions @relation("AttemptAnswers_attempt_question_id", fields: [attempt_question_id], references: [id], onDelete: Restrict)
+  attempt_question_id_relation AttemptQuestions @relation("AttemptAnswers_attempt_question_id", fields: [attempt_question_id], references: [id], onDelete: Cascade)
   answer_file_id_relation Files? @relation("AttemptAnswers_answer_file_id", fields: [answer_file_id], references: [id], onDelete: Restrict)
   attempt_answer_options_answer_id_rel AttemptAnswerOptions[] @relation("AttemptAnswerOptions_answer_id")
   essay_grades_answer_id_rel EssayGrades[] @relation("EssayGrades_answer_id")
@@ -642,7 +642,7 @@ model AttemptAnswers {
 model AttemptAnswerOptions {
   answer_id String @db.Uuid
   option_key String
-  answer_id_relation AttemptAnswers @relation("AttemptAnswerOptions_answer_id", fields: [answer_id], references: [id], onDelete: Restrict)
+  answer_id_relation AttemptAnswers @relation("AttemptAnswerOptions_answer_id", fields: [answer_id], references: [id], onDelete: Cascade)
   @@id([answer_id, option_key])
   @@index([answer_id])
   @@map("attempt_answer_options")
@@ -654,7 +654,7 @@ model AttemptEvents {
   event_type String
   data Json?
   created_at DateTime @db.Timestamptz(3) @default(now())
-  attempt_id_relation ExamAttempts @relation("AttemptEvents_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  attempt_id_relation ExamAttempts @relation("AttemptEvents_attempt_id", fields: [attempt_id], references: [id], onDelete: Cascade)
   @@index([attempt_id])
   @@map("attempt_events")
 }
@@ -667,8 +667,8 @@ model RoomEvents {
   type String
   detail Json
   created_at DateTime @db.Timestamptz(3) @default(now())
-  session_room_id_relation SessionRooms @relation("RoomEvents_session_room_id", fields: [session_room_id], references: [id], onDelete: Restrict)
-  registration_id_relation ExamRegistrations? @relation("RoomEvents_registration_id", fields: [registration_id], references: [id], onDelete: Restrict)
+  session_room_id_relation SessionRooms @relation("RoomEvents_session_room_id", fields: [session_room_id], references: [id], onDelete: Cascade)
+  registration_id_relation ExamRegistrations? @relation("RoomEvents_registration_id", fields: [registration_id], references: [id], onDelete: Cascade)
   proctor_id_relation Lecturers? @relation("RoomEvents_proctor_id", fields: [proctor_id], references: [id], onDelete: Restrict)
   @@index([session_room_id])
   @@index([registration_id])
@@ -687,8 +687,8 @@ model TimeAdjustmentRequests {
   reviewed_by String? @db.Uuid
   reviewed_at DateTime? @db.Timestamptz(3)
   applied_at DateTime? @db.Timestamptz(3)
-  session_room_id_relation SessionRooms @relation("TimeAdjustmentRequests_session_room_id", fields: [session_room_id], references: [id], onDelete: Restrict)
-  attempt_id_relation ExamAttempts? @relation("TimeAdjustmentRequests_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  session_room_id_relation SessionRooms @relation("TimeAdjustmentRequests_session_room_id", fields: [session_room_id], references: [id], onDelete: Cascade)
+  attempt_id_relation ExamAttempts? @relation("TimeAdjustmentRequests_attempt_id", fields: [attempt_id], references: [id], onDelete: Cascade)
   requested_by_relation Users @relation("TimeAdjustmentRequests_requested_by", fields: [requested_by], references: [id], onDelete: Restrict)
   reviewed_by_relation Users? @relation("TimeAdjustmentRequests_reviewed_by", fields: [reviewed_by], references: [id], onDelete: Restrict)
   @@index([session_room_id])
@@ -708,7 +708,7 @@ model GradingAssignments {
   assigned_by String @db.Uuid
   assigned_at DateTime @db.Timestamptz(3) @default(now())
   done_at DateTime? @db.Timestamptz(3)
-  attempt_id_relation ExamAttempts @relation("GradingAssignments_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  attempt_id_relation ExamAttempts @relation("GradingAssignments_attempt_id", fields: [attempt_id], references: [id], onDelete: Cascade)
   grader_id_relation Lecturers @relation("GradingAssignments_grader_id", fields: [grader_id], references: [id], onDelete: Restrict)
   assigned_by_relation Users @relation("GradingAssignments_assigned_by", fields: [assigned_by], references: [id], onDelete: Restrict)
   essay_grades_assignment_id_rel EssayGrades[] @relation("EssayGrades_assignment_id")
@@ -727,8 +727,8 @@ model EssayGrades {
   score Decimal @db.Decimal(12, 4)
   comment String?
   graded_at DateTime @db.Timestamptz(3) @default(now())
-  assignment_id_relation GradingAssignments @relation("EssayGrades_assignment_id", fields: [assignment_id], references: [id], onDelete: Restrict)
-  answer_id_relation AttemptAnswers @relation("EssayGrades_answer_id", fields: [answer_id], references: [id], onDelete: Restrict)
+  assignment_id_relation GradingAssignments @relation("EssayGrades_assignment_id", fields: [assignment_id], references: [id], onDelete: Cascade)
+  answer_id_relation AttemptAnswers @relation("EssayGrades_answer_id", fields: [answer_id], references: [id], onDelete: Cascade)
   @@unique([assignment_id, answer_id])
   @@index([assignment_id])
   @@index([answer_id])
@@ -745,7 +745,7 @@ model GradingReviews {
   average_score Decimal? @db.Decimal(12, 4)
   status GradingReviewStatus
   evaluated_at DateTime @db.Timestamptz(3) @default(now())
-  attempt_id_relation ExamAttempts @relation("GradingReviews_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  attempt_id_relation ExamAttempts @relation("GradingReviews_attempt_id", fields: [attempt_id], references: [id], onDelete: Cascade)
   @@unique([attempt_id, round])
   @@index([attempt_id])
   @@map("grading_reviews")
@@ -762,7 +762,7 @@ model ExamResults {
   finalized_by String? @db.Uuid
   finalized_at DateTime? @db.Timestamptz(3)
   published_at DateTime? @db.Timestamptz(3)
-  attempt_id_relation ExamAttempts @relation("ExamResults_attempt_id", fields: [attempt_id], references: [id], onDelete: Restrict)
+  attempt_id_relation ExamAttempts @relation("ExamResults_attempt_id", fields: [attempt_id], references: [id], onDelete: Cascade)
   finalized_by_relation Users? @relation("ExamResults_finalized_by", fields: [finalized_by], references: [id], onDelete: Restrict)
   result_versions_result_id_rel ResultVersions[] @relation("ResultVersions_result_id")
   @@index([finalized_by])
@@ -781,8 +781,8 @@ model ResultVersions {
   created_by String @db.Uuid
   reason_note String?
   created_at DateTime @db.Timestamptz(3) @default(now())
-  result_id_relation ExamResults @relation("ResultVersions_result_id", fields: [result_id], references: [id], onDelete: Restrict)
-  previous_version_id_relation ResultVersions? @relation("ResultVersions_previous_version_id", fields: [previous_version_id], references: [id], onDelete: Restrict)
+  result_id_relation ExamResults @relation("ResultVersions_result_id", fields: [result_id], references: [id], onDelete: Cascade)
+  previous_version_id_relation ResultVersions? @relation("ResultVersions_previous_version_id", fields: [previous_version_id], references: [id], onDelete: Cascade)
   created_by_relation Users @relation("ResultVersions_created_by", fields: [created_by], references: [id], onDelete: Restrict)
   result_versions_previous_version_id_rel ResultVersions[] @relation("ResultVersions_previous_version_id")
   @@unique([result_id, version])
