@@ -389,6 +389,7 @@ private questionSignature(item: any): string {
     if (!Number.isInteger(minutes) || minutes < 5 || minutes > 180) throw new BadRequestException('Thời lượng phải từ 5 đến 180 phút');
     const end = new Date(start.getTime() + minutes * 60000);
     const selectedIds: string[] = Array.isArray(b.studentIds) ? [...new Set<string>(b.studentIds.map((x: unknown) => String(x)))] : [];
+    if (!selectedIds.length) throw new BadRequestException('Phải chọn ít nhất một sinh viên trước khi phân phòng.');
     return this.db.$transaction(async tx => {
       const students = await tx.students.findMany({ where: { id: { in: selectedIds } } });
       if (students.length !== selectedIds.length) throw new BadRequestException('Danh sách sinh viên không hợp lệ');
@@ -472,12 +473,13 @@ private questionSignature(item: any): string {
   async releaseRoom(auth: string, id: string) { await this.proctor(auth, id); const room = await this.db.sessionRooms.findUnique({ where: { id } }); if (!room?.opened_at) throw new BadRequestException('Open room first'); if (room.released_at) throw new BadRequestException('Đề đã được phát hoặc đã đặt lịch tự động'); const ss = await this.db.sessionSubjects.findUnique({ where: { id: room.session_subject_id }, include: { session_id_relation: true } }); if (!ss || new Date() < ss.session_id_relation.start_time) throw new BadRequestException('Chưa đến giờ bắt đầu thi'); return this.db.sessionRooms.update({ where: { id }, data: { released_at: new Date(), status: 'RELEASED' } }); }
   async monitor(auth: string, id: string) {
     await this.proctor(auth, id);
-    const registrations = await this.db.examRegistrations.findMany({ where: { session_room_id: id }, include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } }, exam_attempts_registration_id_rel: { include: { attempt_questions_attempt_id_rel: { include: { attempt_answers_attempt_question_id_rel: { select: { updated_at: true, id: true } } } } } } } });
+    const registrations = await this.db.examRegistrations.findMany({ where: { session_room_id: id }, include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } }, exam_attempts_registration_id_rel: { include: { attempt_questions_attempt_id_rel: { include: { attempt_answers_attempt_question_id_rel: { select: { updated_at: true, id: true, attempt_answer_options_answer_id_rel: { select: { option_key: true } }, essay_text: true } } } } } } } });
     // Return ONLY status / count / last save. Never expose score, answer keys or selected options.
     return registrations.map(r => { const a = r.exam_attempts_registration_id_rel; const qs = a?.attempt_questions_attempt_id_rel || [];
-      const saved = qs.map(q=>q.attempt_answers_attempt_question_id_rel).filter(x=>!!x);
-      const lastSave = saved.length ? new Date(Math.max(...saved.map(x=>new Date(x!.updated_at).getTime()))) : null;
-      return { registrationId:r.id, name:r.student_id_relation.user_id_relation.full_name, studentCode:r.student_id_relation.student_code, attendance:r.attendance, status:a?.status || 'NOT_JOINED', progress:saved.length, total:qs.length, lastSave };
+      const saved = qs.map(q => q.attempt_answers_attempt_question_id_rel).filter(x => !!x);
+      const answered = saved.filter(x => (x!.attempt_answer_options_answer_id_rel.length > 0) || !!x!.essay_text?.trim());
+      const lastSave = saved.length ? new Date(Math.max(...saved.map(x => new Date(x!.updated_at).getTime()))) : null;
+      return { registrationId:r.id, name:r.student_id_relation.user_id_relation.full_name, studentCode:r.student_id_relation.student_code, attendance:r.attendance, status:a?.status || 'NOT_JOINED', progress:answered.length, total:qs.length, lastSave };
     });
   }
   private async student(auth: string) { const u = await this.user(auth, ['SV']); const s = await this.db.students.findUnique({ where: { user_id: u.id } }); if (!s) throw new ForbiddenException('Student profile absent'); return s; }

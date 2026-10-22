@@ -695,6 +695,10 @@ export default function Home() {
     return () => clearTimeout(timer);
   }, [refresh]);
   useEffect(() => {
+    if (tab !== "questions" || role !== "KT") return;
+    void refresh().catch((e) => setError(errorMessage(e)));
+  }, [tab, role, refresh]);
+  useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
@@ -957,7 +961,15 @@ export default function Home() {
       setImportRows([]);
       setImportValidated(false);
       setImportIssues([]);
+      setImportText("");
+      setDocErrors([]);
+      setSelectedBank([]);
+      setSearchQ("");
+      setSortQ("az");
+      setFilterQ("ALL");
+      setQuestionSubjectFilter(subject);
       await refresh();
+      setTab("questions");
     });
   const addSubject = () =>
     run(async () => {
@@ -992,7 +1004,11 @@ export default function Home() {
       )
         return;
       await api(`/subjects/${s.id}`, "DELETE");
-      if (subject === s.id) setSubject("");
+      if (subject === s.id) {
+        const replacement = (data.subjects || []).find((item: D) => item.id !== s.id);
+        setSubject(replacement?.id || "");
+      }
+      if (questionSubjectFilter === s.id) setQuestionSubjectFilter("ALL");
       if (editingSubject === s.id) {
         setEditingSubject("");
         setNewSubjectCode("");
@@ -1128,6 +1144,10 @@ export default function Home() {
   const schedule = () =>
     run(async () => {
       if (!selectedCampaign) throw Error("Chọn đợt thi");
+      if (!selectedStudents.length) {
+        setStudentsExpanded(true);
+        throw Error("Phải chọn ít nhất một sinh viên trước khi tạo phiên thi.");
+      }
       const isoStart = vietnamDateTimeToIso(startTimeVN);
       if (new Date(isoStart).getTime() <= Date.now()) throw Error('Giờ bắt đầu phải ở tương lai (GMT+7).');
       const a = await api(`/campaigns/${selectedCampaign}/schedule`, "POST", {
@@ -1418,7 +1438,14 @@ export default function Home() {
                   <Heading
                     title="Ngân hàng câu hỏi"
                     sub="Thêm mới và chỉnh sửa theo phiên bản; hỗ trợ một đáp án hoặc nhiều đáp án đúng"
-                    action={<Chip>{data.questions?.length || 0} câu hỏi</Chip>}
+                    action={
+                      <div className="flex items-center gap-3">
+                        <Chip>{data.questions?.length || 0} câu hỏi</Chip>
+                        <button type="button" className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-blue-700 disabled:opacity-40" disabled={busy} onClick={() => run(refresh)}>
+                          Làm mới danh sách
+                        </button>
+                      </div>
+                    }
                   />
                   <section className={`${C} mb-4`}>
                     <h3 className="font-semibold mb-3">
@@ -1491,13 +1518,14 @@ export default function Home() {
                           >
                             Sửa
                           </button>
-                          {/* <button
-                            className="text-rose-700 text-sm font-semibold"
+                          <button
+                            type="button"
+                            className="text-rose-700 text-sm font-semibold disabled:opacity-40"
                             disabled={busy}
                             onClick={() => deleteSubject(item)}
                           >
                             Xóa
-                          </button> */}
+                          </button>
                         </div>
                       ))}
                     </div>
@@ -2653,16 +2681,17 @@ export default function Home() {
                         </label>
                       </fieldset>
                       <p className="text-xs text-slate-500">Thời gian được hiểu cố định là GMT+7, kể cả khi máy đang ở múi giờ khác. Sinh viên không thể vào làm bài trước giờ bắt đầu.</p>
+                      {selectedStudents.length === 0 && <p className="text-sm font-semibold text-amber-700">Chưa chọn sinh viên. Mở rộng danh sách sinh viên bên phải để chọn trước khi tạo phiên.</p>}
                       <button
                         className={`${B} w-full`}
-                        disabled={busy || !selectedCampaign || !startTimeVN}
+                        disabled={busy || !selectedCampaign || !startTimeVN || selectedStudents.length === 0}
                         onClick={schedule}
                       >
                         Tạo phiên & phân công (
-                        {selectedStudents.length || "tất cả"} SV)
+                        {selectedStudents.length} SV)
                       </button>
                       <p className="text-xs text-slate-500">
-                        Chọn danh sách sinh viên ở đây; nếu không chọn ai, phiên thi sẽ được tạo với 0 sinh viên để phân bổ sau. Kiểm tra trùng lịch phòng, giám thị và sinh viên ở API.
+                        Bắt buộc chọn ít nhất 1 sinh viên trước khi phân phòng. Hệ thống kiểm tra trùng lịch phòng, giám thị và sinh viên tại API.
                       </p>
                     </section>
                     <section className={C}>
@@ -2999,7 +3028,7 @@ export default function Home() {
                                 "MSSV",
                                 "Họ tên",
                                 "Trạng thái",
-                                "Số câu đã lưu",
+                                "Số câu đã trả lời",
                                 "Lưu gần nhất",
                               ].map((t) => (
                                 <th className="p-3" key={t}>
@@ -3268,9 +3297,19 @@ export default function Home() {
                               ? "Bỏ đánh dấu"
                               : "⚑ Đánh dấu câu này"}
                           </button>
-                          <p className="text-xs text-slate-500">
-                            {saveState || "Chưa có cập nhật mới"}
-                          </p>
+                          <div className="flex flex-wrap items-center gap-3">
+                            <button
+                              type="button"
+                              className="text-sm font-semibold text-rose-700 disabled:opacity-40"
+                              disabled={busy || !current?.selected?.length}
+                              onClick={() => answer(current, [])}
+                            >
+                              Xóa lựa chọn
+                            </button>
+                            <p className="text-xs text-slate-500">
+                              {saveState || "Chưa có cập nhật mới"}
+                            </p>
+                          </div>
                         </div>
                         <div className="border-t mt-7 pt-5 flex flex-wrap justify-between gap-3">
                           <button
