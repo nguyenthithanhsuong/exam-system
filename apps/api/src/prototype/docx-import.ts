@@ -4,7 +4,7 @@ import { DOMParser, type Element as XmlElement, type Node as XmlNode } from '@xm
 
 export type ParsedQuestion = {
   number: number;
-  type: 'MCQ_SINGLE' | 'MCQ_MULTI';
+  type: 'MCQ_SINGLE' | 'MCQ_MULTI' | 'ESSAY';
   content: string;
   options: { key: string; text: string; correct: boolean }[];
   difficulty: number;
@@ -68,13 +68,22 @@ export async function parseQuestionDocx(fileBase64: string): Promise<ImportPrevi
   const blocks: typeof lines[] = [];
   let current: typeof lines = [];
   for (const line of lines) {
-    if (/^<end>$/i.test(line.text.trim())) { if (current.some(x => x.text)) blocks.push(current); current = []; }
-    else if (line.text.trim()) current.push(line);
+    const segments = line.text.split(/\n/).map(part => part.trim()).filter(Boolean);
+    for (const text of segments) {
+      const normalized = { ...line, text };
+      if (/^<end>$/i.test(text)) {
+        if (current.length) blocks.push(current);
+        current = [];
+      } else if (/^Câu\s+\d+\s*[.．:)\-]/iu.test(text) && current.length) {
+        blocks.push(current);
+        current = [normalized];
+      } else if (text && !/^<br\s*\/?\s*>$/i.test(text)) current.push(normalized);
+    }
   }
-  // Require the explicit terminator so omitted <end> cannot silently import partial questions.
-  const errors: ImportDiagnostic[] = [];
-  if (current.some(x => x.text)) errors.push({ block: blocks.length + 1, message: 'Missing <end> terminator' });
+  // Format trường: Câu 1. ... <Độ khó: 1> <Điểm: 1>; không bắt buộc <end>.
+  if (current.length) blocks.push(current);
   if (blocks.length > 100) throw new BadRequestException('Maximum 100 questions per file');
+  const errors: ImportDiagnostic[] = [];
   const items: ParsedQuestion[] = [];
   const seen = new Set<number>();
   blocks.forEach((block, i) => {
@@ -83,9 +92,22 @@ export async function parseQuestionDocx(fileBase64: string): Promise<ImportPrevi
     const number = Number(header[1]);
     if (seen.has(number)) { errors.push({ block: i + 1, message: `Duplicate question number ${number}` }); return; }
     seen.add(number);
-    const content = header[2]?.trim();
+    let content = header[2]?.trim();
+    let difficulty = 1, score = 1, essay = false;
+    const inlineDiff = /<\s*(?:Độ khó|Do kho|Difficulty)\s*:\s*(\d+)\s*>/iu.exec(content);
+    const inlineScore = /<\s*(?:Điểm|Diem|Score)\s*:\s*(\d+(?:[.,]\d+)?)\s*>/iu.exec(content);
+    if (inlineDiff) difficulty = Number(inlineDiff[1]);
+    if (inlineScore) score = Number(inlineScore[1].replace(',', '.'));
+    if (/<\s*(?:Loại|Loai|Type)\s*:\s*(?:Tự luận|Tu luan|ESSAY)\s*>/iu.test(content)) essay = true;
+    content = content.replace(/<\s*(?:Độ khó|Do kho|Difficulty|Điểm|Diem|Score|Loại|Loai|Type)\s*:\s*[^>]*>/giu, '').replace(/<br\s*\/?>/giu, '').trim();
+
     const options: ParsedQuestion['options'] = [];
     for (const entry of block.slice(1)) {
+      const diff = /^(?:Độ khó|Do kho|Difficulty)\s*[:=]\s*(\d+)$/iu.exec(entry.text);
+      if (diff) { difficulty = Number(diff[1]); continue; }
+      const point = /^(?:Điểm|Diem|Score)\s*[:=]\s*(\d+(?:[.,]\d+)?)$/iu.exec(entry.text);
+      if (point) { score = Number(point[1].replace(',', '.')); continue; }
+      if (/^(?:Loại|Loai|Type)\s*[:=]\s*(?:Tự luận|Tu luan|ESSAY)$/iu.test(entry.text)) { essay = true; continue; }
       const match = /^([A-Z])\s*[.．:)\-]\s*(.+)$/iu.exec(entry.text);
       if (!match) { errors.push({ block: i + 1, message: `Unexpected line: ${entry.text.slice(0, 80)}` }); return; }
       const [, key, value] = match;
@@ -96,14 +118,18 @@ export async function parseQuestionDocx(fileBase64: string): Promise<ImportPrevi
       const correct = entry.markedOffsets.some(pos => pos >= bodyStart && pos < bodyStart + optionBody.length);
       options.push({ key, text: optionBody, correct });
     }
-    if (options.length < 2) { errors.push({ block: i + 1, message: 'Need at least two options' }); return; }
+    if (!Number.isInteger(difficulty) || difficulty < 1 || difficulty > 5 || !Number.isFinite(score) || score <= 0) { errors.push({ block: i + 1, message: 'Difficulty must be 1–5 and score must be positive' }); return; }
+    // No A./B./C./D. choices = essay. Optional standalone <br> only separates questions.
+    if (options.length === 0) { items.push({ number, content, type: 'ESSAY', options: [], difficulty, score }); return; }
+    if (essay) { errors.push({ block: i + 1, message: 'Câu tự luận không được có phương án A./B./C.' }); return; }
+    if (options.length < 2) { errors.push({ block: i + 1, message: 'Câu trắc nghiệm phải có ít nhất hai phương án' }); return; }
     if (options.length > 10) { errors.push({ block: i + 1, message: 'Maximum 10 options' }); return; }
     const expected = Array.from({ length: options.length }, (_, n) => String.fromCharCode(65 + n));
     if (options.some((o, n) => o.key !== expected[n])) { errors.push({ block: i + 1, message: 'Options must be ordered A., B., C., ...' }); return; }
     const correctCount = options.filter(o => o.correct).length;
     if (!correctCount) { errors.push({ block: i + 1, message: 'Underline at least one correct answer in Word' }); return; }
-    items.push({ number, content, type: correctCount === 1 ? 'MCQ_SINGLE' : 'MCQ_MULTI', options, difficulty: 1, score: 1 });
+    items.push({ number, content, type: correctCount === 1 ? 'MCQ_SINGLE' : 'MCQ_MULTI', options, difficulty, score });
   });
-  if (!blocks.length && !errors.length) errors.push({ block: 1, message: 'No question blocks found. Use Câu 1. ... and <end>' });
-  return { items, errors, totalBlocks: blocks.length + Number(current.some(x => x.text)) };
+  if (!blocks.length && !errors.length) errors.push({ block: 1, message: 'Không tìm thấy Câu N. trong DOCX' });
+  return { items, errors, totalBlocks: blocks.length };
 }

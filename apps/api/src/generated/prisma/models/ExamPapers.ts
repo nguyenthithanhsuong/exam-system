@@ -277,6 +277,7 @@ export type ExamPapersWhereInput = {
   created_by_relation?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   locked_by_relation?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.UsersWhereInput> | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsListRelationFilter
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsListRelationFilter
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsListRelationFilter
 }
 
@@ -298,6 +299,7 @@ export type ExamPapersOrderByWithRelationInput = {
   created_by_relation?: Prisma.UsersOrderByWithRelationInput
   locked_by_relation?: Prisma.UsersOrderByWithRelationInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsOrderByRelationAggregateInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsOrderByRelationAggregateInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsOrderByRelationAggregateInput
 }
 
@@ -322,6 +324,7 @@ export type ExamPapersWhereUniqueInput = Prisma.AtLeast<{
   created_by_relation?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   locked_by_relation?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.UsersWhereInput> | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsListRelationFilter
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsListRelationFilter
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsListRelationFilter
 }, "id" | "campaign_subject_id">
 
@@ -377,6 +380,7 @@ export type ExamPapersCreateInput = {
   created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_papers_created_by_relInput
   locked_by_relation?: Prisma.UsersCreateNestedOneWithoutExam_papers_locked_by_relInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -394,6 +398,7 @@ export type ExamPapersUncheckedCreateInput = {
   locked_by?: string | null
   locked_at?: Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -411,6 +416,7 @@ export type ExamPapersUpdateInput = {
   created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_papers_created_by_relNestedInput
   locked_by_relation?: Prisma.UsersUpdateOneWithoutExam_papers_locked_by_relNestedInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -428,6 +434,7 @@ export type ExamPapersUncheckedUpdateInput = {
   locked_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -711,6 +718,20 @@ export type EnumPaperStatusFieldUpdateOperationsInput = {
   set?: $Enums.PaperStatus
 }
 
+export type ExamPapersCreateNestedOneWithoutExam_paper_subjects_paper_id_relInput = {
+  create?: Prisma.XOR<Prisma.ExamPapersCreateWithoutExam_paper_subjects_paper_id_relInput, Prisma.ExamPapersUncheckedCreateWithoutExam_paper_subjects_paper_id_relInput>
+  connectOrCreate?: Prisma.ExamPapersCreateOrConnectWithoutExam_paper_subjects_paper_id_relInput
+  connect?: Prisma.ExamPapersWhereUniqueInput
+}
+
+export type ExamPapersUpdateOneRequiredWithoutExam_paper_subjects_paper_id_relNestedInput = {
+  create?: Prisma.XOR<Prisma.ExamPapersCreateWithoutExam_paper_subjects_paper_id_relInput, Prisma.ExamPapersUncheckedCreateWithoutExam_paper_subjects_paper_id_relInput>
+  connectOrCreate?: Prisma.ExamPapersCreateOrConnectWithoutExam_paper_subjects_paper_id_relInput
+  upsert?: Prisma.ExamPapersUpsertWithoutExam_paper_subjects_paper_id_relInput
+  connect?: Prisma.ExamPapersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ExamPapersUpdateToOneWithWhereWithoutExam_paper_subjects_paper_id_relInput, Prisma.ExamPapersUpdateWithoutExam_paper_subjects_paper_id_relInput>, Prisma.ExamPapersUncheckedUpdateWithoutExam_paper_subjects_paper_id_relInput>
+}
+
 export type ExamPapersCreateNestedOneWithoutPaper_questions_paper_id_relInput = {
   create?: Prisma.XOR<Prisma.ExamPapersCreateWithoutPaper_questions_paper_id_relInput, Prisma.ExamPapersUncheckedCreateWithoutPaper_questions_paper_id_relInput>
   connectOrCreate?: Prisma.ExamPapersCreateOrConnectWithoutPaper_questions_paper_id_relInput
@@ -752,6 +773,7 @@ export type ExamPapersCreateWithoutCreated_by_relationInput = {
   rule_id_relation?: Prisma.SelectionRulesCreateNestedOneWithoutExam_papers_rule_id_relInput
   locked_by_relation?: Prisma.UsersCreateNestedOneWithoutExam_papers_locked_by_relInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -768,6 +790,7 @@ export type ExamPapersUncheckedCreateWithoutCreated_by_relationInput = {
   locked_by?: string | null
   locked_at?: Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -794,6 +817,7 @@ export type ExamPapersCreateWithoutLocked_by_relationInput = {
   rule_id_relation?: Prisma.SelectionRulesCreateNestedOneWithoutExam_papers_rule_id_relInput
   created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_papers_created_by_relInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -810,6 +834,7 @@ export type ExamPapersUncheckedCreateWithoutLocked_by_relationInput = {
   created_by: string
   locked_at?: Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -886,6 +911,7 @@ export type ExamPapersCreateWithoutRule_id_relationInput = {
   created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_papers_created_by_relInput
   locked_by_relation?: Prisma.UsersCreateNestedOneWithoutExam_papers_locked_by_relInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -902,6 +928,7 @@ export type ExamPapersUncheckedCreateWithoutRule_id_relationInput = {
   locked_by?: string | null
   locked_at?: Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -944,6 +971,7 @@ export type ExamPapersCreateWithoutCampaign_subject_id_relationInput = {
   created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_papers_created_by_relInput
   locked_by_relation?: Prisma.UsersCreateNestedOneWithoutExam_papers_locked_by_relInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -960,6 +988,7 @@ export type ExamPapersUncheckedCreateWithoutCampaign_subject_id_relationInput = 
   locked_by?: string | null
   locked_at?: Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -992,11 +1021,97 @@ export type ExamPapersUpdateWithoutCampaign_subject_id_relationInput = {
   created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_papers_created_by_relNestedInput
   locked_by_relation?: Prisma.UsersUpdateOneWithoutExam_papers_locked_by_relNestedInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUpdateManyWithoutPaper_id_relationNestedInput
 }
 
 export type ExamPapersUncheckedUpdateWithoutCampaign_subject_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPaperStatusFieldUpdateOperationsInput | $Enums.PaperStatus
+  created_by?: Prisma.StringFieldUpdateOperationsInput | string
+  locked_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
+  exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
+}
+
+export type ExamPapersCreateWithoutExam_paper_subjects_paper_id_relInput = {
+  id?: string
+  title: string
+  create_mode: $Enums.PaperCreateMode
+  shuffle_questions?: boolean
+  shuffle_options?: boolean
+  total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: $Enums.PaperStatus
+  locked_at?: Date | string | null
+  campaign_subject_id_relation: Prisma.CampaignSubjectsCreateNestedOneWithoutExam_papers_campaign_subject_id_relInput
+  rule_id_relation?: Prisma.SelectionRulesCreateNestedOneWithoutExam_papers_rule_id_relInput
+  created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_papers_created_by_relInput
+  locked_by_relation?: Prisma.UsersCreateNestedOneWithoutExam_papers_locked_by_relInput
+  paper_questions_paper_id_rel?: Prisma.PaperQuestionsCreateNestedManyWithoutPaper_id_relationInput
+  exam_attempts_paper_id_rel?: Prisma.ExamAttemptsCreateNestedManyWithoutPaper_id_relationInput
+}
+
+export type ExamPapersUncheckedCreateWithoutExam_paper_subjects_paper_id_relInput = {
+  id?: string
+  campaign_subject_id: string
+  title: string
+  create_mode: $Enums.PaperCreateMode
+  rule_id?: string | null
+  shuffle_questions?: boolean
+  shuffle_options?: boolean
+  total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: $Enums.PaperStatus
+  created_by: string
+  locked_by?: string | null
+  locked_at?: Date | string | null
+  paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedCreateNestedManyWithoutPaper_id_relationInput
+  exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedCreateNestedManyWithoutPaper_id_relationInput
+}
+
+export type ExamPapersCreateOrConnectWithoutExam_paper_subjects_paper_id_relInput = {
+  where: Prisma.ExamPapersWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExamPapersCreateWithoutExam_paper_subjects_paper_id_relInput, Prisma.ExamPapersUncheckedCreateWithoutExam_paper_subjects_paper_id_relInput>
+}
+
+export type ExamPapersUpsertWithoutExam_paper_subjects_paper_id_relInput = {
+  update: Prisma.XOR<Prisma.ExamPapersUpdateWithoutExam_paper_subjects_paper_id_relInput, Prisma.ExamPapersUncheckedUpdateWithoutExam_paper_subjects_paper_id_relInput>
+  create: Prisma.XOR<Prisma.ExamPapersCreateWithoutExam_paper_subjects_paper_id_relInput, Prisma.ExamPapersUncheckedCreateWithoutExam_paper_subjects_paper_id_relInput>
+  where?: Prisma.ExamPapersWhereInput
+}
+
+export type ExamPapersUpdateToOneWithWhereWithoutExam_paper_subjects_paper_id_relInput = {
+  where?: Prisma.ExamPapersWhereInput
+  data: Prisma.XOR<Prisma.ExamPapersUpdateWithoutExam_paper_subjects_paper_id_relInput, Prisma.ExamPapersUncheckedUpdateWithoutExam_paper_subjects_paper_id_relInput>
+}
+
+export type ExamPapersUpdateWithoutExam_paper_subjects_paper_id_relInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPaperStatusFieldUpdateOperationsInput | $Enums.PaperStatus
+  locked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneRequiredWithoutExam_papers_campaign_subject_id_relNestedInput
+  rule_id_relation?: Prisma.SelectionRulesUpdateOneWithoutExam_papers_rule_id_relNestedInput
+  created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_papers_created_by_relNestedInput
+  locked_by_relation?: Prisma.UsersUpdateOneWithoutExam_papers_locked_by_relNestedInput
+  paper_questions_paper_id_rel?: Prisma.PaperQuestionsUpdateManyWithoutPaper_id_relationNestedInput
+  exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUpdateManyWithoutPaper_id_relationNestedInput
+}
+
+export type ExamPapersUncheckedUpdateWithoutExam_paper_subjects_paper_id_relInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1024,6 +1139,7 @@ export type ExamPapersCreateWithoutPaper_questions_paper_id_relInput = {
   rule_id_relation?: Prisma.SelectionRulesCreateNestedOneWithoutExam_papers_rule_id_relInput
   created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_papers_created_by_relInput
   locked_by_relation?: Prisma.UsersCreateNestedOneWithoutExam_papers_locked_by_relInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -1040,6 +1156,7 @@ export type ExamPapersUncheckedCreateWithoutPaper_questions_paper_id_relInput = 
   created_by: string
   locked_by?: string | null
   locked_at?: Date | string | null
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutPaper_id_relationInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedCreateNestedManyWithoutPaper_id_relationInput
 }
 
@@ -1072,6 +1189,7 @@ export type ExamPapersUpdateWithoutPaper_questions_paper_id_relInput = {
   rule_id_relation?: Prisma.SelectionRulesUpdateOneWithoutExam_papers_rule_id_relNestedInput
   created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_papers_created_by_relNestedInput
   locked_by_relation?: Prisma.UsersUpdateOneWithoutExam_papers_locked_by_relNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -1088,6 +1206,7 @@ export type ExamPapersUncheckedUpdateWithoutPaper_questions_paper_id_relInput = 
   created_by?: Prisma.StringFieldUpdateOperationsInput | string
   locked_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -1105,6 +1224,7 @@ export type ExamPapersCreateWithoutExam_attempts_paper_id_relInput = {
   created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_papers_created_by_relInput
   locked_by_relation?: Prisma.UsersCreateNestedOneWithoutExam_papers_locked_by_relInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutPaper_id_relationInput
 }
 
 export type ExamPapersUncheckedCreateWithoutExam_attempts_paper_id_relInput = {
@@ -1121,6 +1241,7 @@ export type ExamPapersUncheckedCreateWithoutExam_attempts_paper_id_relInput = {
   locked_by?: string | null
   locked_at?: Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedCreateNestedManyWithoutPaper_id_relationInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutPaper_id_relationInput
 }
 
 export type ExamPapersCreateOrConnectWithoutExam_attempts_paper_id_relInput = {
@@ -1153,6 +1274,7 @@ export type ExamPapersUpdateWithoutExam_attempts_paper_id_relInput = {
   created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_papers_created_by_relNestedInput
   locked_by_relation?: Prisma.UsersUpdateOneWithoutExam_papers_locked_by_relNestedInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutPaper_id_relationNestedInput
 }
 
 export type ExamPapersUncheckedUpdateWithoutExam_attempts_paper_id_relInput = {
@@ -1169,6 +1291,7 @@ export type ExamPapersUncheckedUpdateWithoutExam_attempts_paper_id_relInput = {
   locked_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
 }
 
 export type ExamPapersCreateManyCreated_by_relationInput = {
@@ -1212,6 +1335,7 @@ export type ExamPapersUpdateWithoutCreated_by_relationInput = {
   rule_id_relation?: Prisma.SelectionRulesUpdateOneWithoutExam_papers_rule_id_relNestedInput
   locked_by_relation?: Prisma.UsersUpdateOneWithoutExam_papers_locked_by_relNestedInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -1228,6 +1352,7 @@ export type ExamPapersUncheckedUpdateWithoutCreated_by_relationInput = {
   locked_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -1258,6 +1383,7 @@ export type ExamPapersUpdateWithoutLocked_by_relationInput = {
   rule_id_relation?: Prisma.SelectionRulesUpdateOneWithoutExam_papers_rule_id_relNestedInput
   created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_papers_created_by_relNestedInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -1274,6 +1400,7 @@ export type ExamPapersUncheckedUpdateWithoutLocked_by_relationInput = {
   created_by?: Prisma.StringFieldUpdateOperationsInput | string
   locked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -1318,6 +1445,7 @@ export type ExamPapersUpdateWithoutRule_id_relationInput = {
   created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_papers_created_by_relNestedInput
   locked_by_relation?: Prisma.UsersUpdateOneWithoutExam_papers_locked_by_relNestedInput
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -1334,6 +1462,7 @@ export type ExamPapersUncheckedUpdateWithoutRule_id_relationInput = {
   locked_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paper_questions_paper_id_rel?: Prisma.PaperQuestionsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
+  exam_paper_subjects_paper_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
   exam_attempts_paper_id_rel?: Prisma.ExamAttemptsUncheckedUpdateManyWithoutPaper_id_relationNestedInput
 }
 
@@ -1358,11 +1487,13 @@ export type ExamPapersUncheckedUpdateManyWithoutRule_id_relationInput = {
 
 export type ExamPapersCountOutputType = {
   paper_questions_paper_id_rel: number
+  exam_paper_subjects_paper_id_rel: number
   exam_attempts_paper_id_rel: number
 }
 
 export type ExamPapersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   paper_questions_paper_id_rel?: boolean | ExamPapersCountOutputTypeCountPaper_questions_paper_id_relArgs
+  exam_paper_subjects_paper_id_rel?: boolean | ExamPapersCountOutputTypeCountExam_paper_subjects_paper_id_relArgs
   exam_attempts_paper_id_rel?: boolean | ExamPapersCountOutputTypeCountExam_attempts_paper_id_relArgs
 }
 
@@ -1381,6 +1512,13 @@ export type ExamPapersCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
  */
 export type ExamPapersCountOutputTypeCountPaper_questions_paper_id_relArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaperQuestionsWhereInput
+}
+
+/**
+ * ExamPapersCountOutputType without action
+ */
+export type ExamPapersCountOutputTypeCountExam_paper_subjects_paper_id_relArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExamPaperSubjectsWhereInput
 }
 
 /**
@@ -1409,6 +1547,7 @@ export type ExamPapersSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   created_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   locked_by_relation?: boolean | Prisma.ExamPapers$locked_by_relationArgs<ExtArgs>
   paper_questions_paper_id_rel?: boolean | Prisma.ExamPapers$paper_questions_paper_id_relArgs<ExtArgs>
+  exam_paper_subjects_paper_id_rel?: boolean | Prisma.ExamPapers$exam_paper_subjects_paper_id_relArgs<ExtArgs>
   exam_attempts_paper_id_rel?: boolean | Prisma.ExamPapers$exam_attempts_paper_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.ExamPapersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["examPapers"]>
@@ -1473,6 +1612,7 @@ export type ExamPapersInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   created_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   locked_by_relation?: boolean | Prisma.ExamPapers$locked_by_relationArgs<ExtArgs>
   paper_questions_paper_id_rel?: boolean | Prisma.ExamPapers$paper_questions_paper_id_relArgs<ExtArgs>
+  exam_paper_subjects_paper_id_rel?: boolean | Prisma.ExamPapers$exam_paper_subjects_paper_id_relArgs<ExtArgs>
   exam_attempts_paper_id_rel?: boolean | Prisma.ExamPapers$exam_attempts_paper_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.ExamPapersCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1497,6 +1637,7 @@ export type $ExamPapersPayload<ExtArgs extends runtime.Types.Extensions.Internal
     created_by_relation: Prisma.$UsersPayload<ExtArgs>
     locked_by_relation: Prisma.$UsersPayload<ExtArgs> | null
     paper_questions_paper_id_rel: Prisma.$PaperQuestionsPayload<ExtArgs>[]
+    exam_paper_subjects_paper_id_rel: Prisma.$ExamPaperSubjectsPayload<ExtArgs>[]
     exam_attempts_paper_id_rel: Prisma.$ExamAttemptsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1911,6 +2052,7 @@ export interface Prisma__ExamPapersClient<T, Null = never, ExtArgs extends runti
   created_by_relation<T extends Prisma.UsersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   locked_by_relation<T extends Prisma.ExamPapers$locked_by_relationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamPapers$locked_by_relationArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   paper_questions_paper_id_rel<T extends Prisma.ExamPapers$paper_questions_paper_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamPapers$paper_questions_paper_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaperQuestionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  exam_paper_subjects_paper_id_rel<T extends Prisma.ExamPapers$exam_paper_subjects_paper_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamPapers$exam_paper_subjects_paper_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamPaperSubjectsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exam_attempts_paper_id_rel<T extends Prisma.ExamPapers$exam_attempts_paper_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamPapers$exam_attempts_paper_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamAttemptsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2413,6 +2555,30 @@ export type ExamPapers$paper_questions_paper_id_relArgs<ExtArgs extends runtime.
   take?: number
   skip?: number
   distinct?: Prisma.PaperQuestionsScalarFieldEnum | Prisma.PaperQuestionsScalarFieldEnum[]
+}
+
+/**
+ * ExamPapers.exam_paper_subjects_paper_id_rel
+ */
+export type ExamPapers$exam_paper_subjects_paper_id_relArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExamPaperSubjects
+   */
+  select?: Prisma.ExamPaperSubjectsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExamPaperSubjects
+   */
+  omit?: Prisma.ExamPaperSubjectsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamPaperSubjectsInclude<ExtArgs> | null
+  where?: Prisma.ExamPaperSubjectsWhereInput
+  orderBy?: Prisma.ExamPaperSubjectsOrderByWithRelationInput | Prisma.ExamPaperSubjectsOrderByWithRelationInput[]
+  cursor?: Prisma.ExamPaperSubjectsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExamPaperSubjectsScalarFieldEnum | Prisma.ExamPaperSubjectsScalarFieldEnum[]
 }
 
 /**

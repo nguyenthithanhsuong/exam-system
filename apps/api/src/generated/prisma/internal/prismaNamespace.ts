@@ -423,6 +423,7 @@ export const ModelName = {
   ExamSessions: 'ExamSessions',
   SessionSubjects: 'SessionSubjects',
   ExamPapers: 'ExamPapers',
+  ExamPaperSubjects: 'ExamPaperSubjects',
   PaperQuestions: 'PaperQuestions',
   ExamRooms: 'ExamRooms',
   SessionRooms: 'SessionRooms',
@@ -455,7 +456,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "roles" | "userRoles" | "authSessions" | "auditLogs" | "files" | "importJobs" | "importJobItems" | "faculties" | "classes" | "students" | "lecturers" | "lecturerClasses" | "subjects" | "knowledgeUnits" | "questionPools" | "questions" | "questionVersions" | "questionImportSources" | "selectionRules" | "selectionRuleItems" | "examCampaigns" | "campaignSubjects" | "examSessions" | "sessionSubjects" | "examPapers" | "paperQuestions" | "examRooms" | "sessionRooms" | "roomProctors" | "examRegistrations" | "examAttempts" | "attemptQuestions" | "attemptAnswers" | "attemptAnswerOptions" | "attemptEvents" | "roomEvents" | "timeAdjustmentRequests" | "gradingAssignments" | "essayGrades" | "gradingReviews" | "examResults" | "resultVersions"
+    modelProps: "users" | "roles" | "userRoles" | "authSessions" | "auditLogs" | "files" | "importJobs" | "importJobItems" | "faculties" | "classes" | "students" | "lecturers" | "lecturerClasses" | "subjects" | "knowledgeUnits" | "questionPools" | "questions" | "questionVersions" | "questionImportSources" | "selectionRules" | "selectionRuleItems" | "examCampaigns" | "campaignSubjects" | "examSessions" | "sessionSubjects" | "examPapers" | "examPaperSubjects" | "paperQuestions" | "examRooms" | "sessionRooms" | "roomProctors" | "examRegistrations" | "examAttempts" | "attemptQuestions" | "attemptAnswers" | "attemptAnswerOptions" | "attemptEvents" | "roomEvents" | "timeAdjustmentRequests" | "gradingAssignments" | "essayGrades" | "gradingReviews" | "examResults" | "resultVersions"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2383,6 +2384,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ExamPaperSubjects: {
+      payload: Prisma.$ExamPaperSubjectsPayload<ExtArgs>
+      fields: Prisma.ExamPaperSubjectsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExamPaperSubjectsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExamPaperSubjectsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload>
+        }
+        findFirst: {
+          args: Prisma.ExamPaperSubjectsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExamPaperSubjectsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload>
+        }
+        findMany: {
+          args: Prisma.ExamPaperSubjectsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload>[]
+        }
+        create: {
+          args: Prisma.ExamPaperSubjectsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload>
+        }
+        createMany: {
+          args: Prisma.ExamPaperSubjectsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExamPaperSubjectsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload>[]
+        }
+        delete: {
+          args: Prisma.ExamPaperSubjectsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload>
+        }
+        update: {
+          args: Prisma.ExamPaperSubjectsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExamPaperSubjectsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExamPaperSubjectsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExamPaperSubjectsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExamPaperSubjectsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamPaperSubjectsPayload>
+        }
+        aggregate: {
+          args: Prisma.ExamPaperSubjectsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExamPaperSubjects>
+        }
+        groupBy: {
+          args: Prisma.ExamPaperSubjectsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExamPaperSubjectsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExamPaperSubjectsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExamPaperSubjectsCountAggregateOutputType> | number
+        }
+      }
+    }
     PaperQuestions: {
       payload: Prisma.$PaperQuestionsPayload<ExtArgs>
       fields: Prisma.PaperQuestionsFieldRefs
@@ -3686,6 +3761,7 @@ export const UsersScalarFieldEnum = {
   password_hash: 'password_hash',
   full_name: 'full_name',
   email: 'email',
+  phone: 'phone',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -3999,6 +4075,14 @@ export const ExamPapersScalarFieldEnum = {
 export type ExamPapersScalarFieldEnum = (typeof ExamPapersScalarFieldEnum)[keyof typeof ExamPapersScalarFieldEnum]
 
 
+export const ExamPaperSubjectsScalarFieldEnum = {
+  paper_id: 'paper_id',
+  campaign_subject_id: 'campaign_subject_id'
+} as const
+
+export type ExamPaperSubjectsScalarFieldEnum = (typeof ExamPaperSubjectsScalarFieldEnum)[keyof typeof ExamPaperSubjectsScalarFieldEnum]
+
+
 export const PaperQuestionsScalarFieldEnum = {
   id: 'id',
   paper_id: 'paper_id',
@@ -4017,6 +4101,7 @@ export const ExamRoomsScalarFieldEnum = {
   name: 'name',
   location: 'location',
   capacity: 'capacity',
+  room_type: 'room_type',
   status: 'status'
 } as const
 
@@ -4713,6 +4798,7 @@ export type GlobalOmitConfig = {
   examSessions?: Prisma.ExamSessionsOmit
   sessionSubjects?: Prisma.SessionSubjectsOmit
   examPapers?: Prisma.ExamPapersOmit
+  examPaperSubjects?: Prisma.ExamPaperSubjectsOmit
   paperQuestions?: Prisma.PaperQuestionsOmit
   examRooms?: Prisma.ExamRoomsOmit
   sessionRooms?: Prisma.SessionRoomsOmit

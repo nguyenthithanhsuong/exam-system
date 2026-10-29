@@ -40,6 +40,7 @@ export type ExamRoomsMinAggregateOutputType = {
   name: string | null
   location: string | null
   capacity: number | null
+  room_type: string | null
   status: string | null
 }
 
@@ -49,6 +50,7 @@ export type ExamRoomsMaxAggregateOutputType = {
   name: string | null
   location: string | null
   capacity: number | null
+  room_type: string | null
   status: string | null
 }
 
@@ -58,6 +60,7 @@ export type ExamRoomsCountAggregateOutputType = {
   name: number
   location: number
   capacity: number
+  room_type: number
   status: number
   _all: number
 }
@@ -77,6 +80,7 @@ export type ExamRoomsMinAggregateInputType = {
   name?: true
   location?: true
   capacity?: true
+  room_type?: true
   status?: true
 }
 
@@ -86,6 +90,7 @@ export type ExamRoomsMaxAggregateInputType = {
   name?: true
   location?: true
   capacity?: true
+  room_type?: true
   status?: true
 }
 
@@ -95,6 +100,7 @@ export type ExamRoomsCountAggregateInputType = {
   name?: true
   location?: true
   capacity?: true
+  room_type?: true
   status?: true
   _all?: true
 }
@@ -191,6 +197,7 @@ export type ExamRoomsGroupByOutputType = {
   name: string
   location: string | null
   capacity: number | null
+  room_type: string
   status: string
   _count: ExamRoomsCountAggregateOutputType | null
   _avg: ExamRoomsAvgAggregateOutputType | null
@@ -223,6 +230,7 @@ export type ExamRoomsWhereInput = {
   name?: Prisma.StringFilter<"ExamRooms"> | string
   location?: Prisma.StringNullableFilter<"ExamRooms"> | string | null
   capacity?: Prisma.IntNullableFilter<"ExamRooms"> | number | null
+  room_type?: Prisma.StringFilter<"ExamRooms"> | string
   status?: Prisma.StringFilter<"ExamRooms"> | string
   session_rooms_room_id_rel?: Prisma.SessionRoomsListRelationFilter
 }
@@ -233,6 +241,7 @@ export type ExamRoomsOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   capacity?: Prisma.SortOrderInput | Prisma.SortOrder
+  room_type?: Prisma.SortOrder
   status?: Prisma.SortOrder
   session_rooms_room_id_rel?: Prisma.SessionRoomsOrderByRelationAggregateInput
 }
@@ -246,6 +255,7 @@ export type ExamRoomsWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"ExamRooms"> | string
   location?: Prisma.StringNullableFilter<"ExamRooms"> | string | null
   capacity?: Prisma.IntNullableFilter<"ExamRooms"> | number | null
+  room_type?: Prisma.StringFilter<"ExamRooms"> | string
   status?: Prisma.StringFilter<"ExamRooms"> | string
   session_rooms_room_id_rel?: Prisma.SessionRoomsListRelationFilter
 }, "id" | "code">
@@ -256,6 +266,7 @@ export type ExamRoomsOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   capacity?: Prisma.SortOrderInput | Prisma.SortOrder
+  room_type?: Prisma.SortOrder
   status?: Prisma.SortOrder
   _count?: Prisma.ExamRoomsCountOrderByAggregateInput
   _avg?: Prisma.ExamRoomsAvgOrderByAggregateInput
@@ -273,6 +284,7 @@ export type ExamRoomsScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"ExamRooms"> | string
   location?: Prisma.StringNullableWithAggregatesFilter<"ExamRooms"> | string | null
   capacity?: Prisma.IntNullableWithAggregatesFilter<"ExamRooms"> | number | null
+  room_type?: Prisma.StringWithAggregatesFilter<"ExamRooms"> | string
   status?: Prisma.StringWithAggregatesFilter<"ExamRooms"> | string
 }
 
@@ -282,6 +294,7 @@ export type ExamRoomsCreateInput = {
   name: string
   location?: string | null
   capacity?: number | null
+  room_type?: string
   status: string
   session_rooms_room_id_rel?: Prisma.SessionRoomsCreateNestedManyWithoutRoom_id_relationInput
 }
@@ -292,6 +305,7 @@ export type ExamRoomsUncheckedCreateInput = {
   name: string
   location?: string | null
   capacity?: number | null
+  room_type?: string
   status: string
   session_rooms_room_id_rel?: Prisma.SessionRoomsUncheckedCreateNestedManyWithoutRoom_id_relationInput
 }
@@ -302,6 +316,7 @@ export type ExamRoomsUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room_type?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_rooms_room_id_rel?: Prisma.SessionRoomsUpdateManyWithoutRoom_id_relationNestedInput
 }
@@ -312,6 +327,7 @@ export type ExamRoomsUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room_type?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_rooms_room_id_rel?: Prisma.SessionRoomsUncheckedUpdateManyWithoutRoom_id_relationNestedInput
 }
@@ -322,6 +338,7 @@ export type ExamRoomsCreateManyInput = {
   name: string
   location?: string | null
   capacity?: number | null
+  room_type?: string
   status: string
 }
 
@@ -331,6 +348,7 @@ export type ExamRoomsUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room_type?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -340,6 +358,7 @@ export type ExamRoomsUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room_type?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -349,6 +368,7 @@ export type ExamRoomsCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
   capacity?: Prisma.SortOrder
+  room_type?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
 
@@ -362,6 +382,7 @@ export type ExamRoomsMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
   capacity?: Prisma.SortOrder
+  room_type?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
 
@@ -371,6 +392,7 @@ export type ExamRoomsMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
   capacity?: Prisma.SortOrder
+  room_type?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
 
@@ -403,6 +425,7 @@ export type ExamRoomsCreateWithoutSession_rooms_room_id_relInput = {
   name: string
   location?: string | null
   capacity?: number | null
+  room_type?: string
   status: string
 }
 
@@ -412,6 +435,7 @@ export type ExamRoomsUncheckedCreateWithoutSession_rooms_room_id_relInput = {
   name: string
   location?: string | null
   capacity?: number | null
+  room_type?: string
   status: string
 }
 
@@ -437,6 +461,7 @@ export type ExamRoomsUpdateWithoutSession_rooms_room_id_relInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room_type?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -446,6 +471,7 @@ export type ExamRoomsUncheckedUpdateWithoutSession_rooms_room_id_relInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room_type?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -486,6 +512,7 @@ export type ExamRoomsSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   name?: boolean
   location?: boolean
   capacity?: boolean
+  room_type?: boolean
   status?: boolean
   session_rooms_room_id_rel?: boolean | Prisma.ExamRooms$session_rooms_room_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.ExamRoomsCountOutputTypeDefaultArgs<ExtArgs>
@@ -497,6 +524,7 @@ export type ExamRoomsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   name?: boolean
   location?: boolean
   capacity?: boolean
+  room_type?: boolean
   status?: boolean
 }, ExtArgs["result"]["examRooms"]>
 
@@ -506,6 +534,7 @@ export type ExamRoomsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   name?: boolean
   location?: boolean
   capacity?: boolean
+  room_type?: boolean
   status?: boolean
 }, ExtArgs["result"]["examRooms"]>
 
@@ -515,10 +544,11 @@ export type ExamRoomsSelectScalar = {
   name?: boolean
   location?: boolean
   capacity?: boolean
+  room_type?: boolean
   status?: boolean
 }
 
-export type ExamRoomsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "location" | "capacity" | "status", ExtArgs["result"]["examRooms"]>
+export type ExamRoomsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "location" | "capacity" | "room_type" | "status", ExtArgs["result"]["examRooms"]>
 export type ExamRoomsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   session_rooms_room_id_rel?: boolean | Prisma.ExamRooms$session_rooms_room_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.ExamRoomsCountOutputTypeDefaultArgs<ExtArgs>
@@ -537,6 +567,7 @@ export type $ExamRoomsPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     name: string
     location: string | null
     capacity: number | null
+    room_type: string
     status: string
   }, ExtArgs["result"]["examRooms"]>
   composites: {}
@@ -967,6 +998,7 @@ export interface ExamRoomsFieldRefs {
   readonly name: Prisma.FieldRef<"ExamRooms", 'String'>
   readonly location: Prisma.FieldRef<"ExamRooms", 'String'>
   readonly capacity: Prisma.FieldRef<"ExamRooms", 'Int'>
+  readonly room_type: Prisma.FieldRef<"ExamRooms", 'String'>
   readonly status: Prisma.FieldRef<"ExamRooms", 'String'>
 }
     

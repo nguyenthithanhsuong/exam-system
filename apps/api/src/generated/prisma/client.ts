@@ -170,6 +170,11 @@ export type SessionSubjects = Prisma.SessionSubjectsModel
  */
 export type ExamPapers = Prisma.ExamPapersModel
 /**
+ * Model ExamPaperSubjects
+ * 
+ */
+export type ExamPaperSubjects = Prisma.ExamPaperSubjectsModel
+/**
  * Model PaperQuestions
  * 
  */

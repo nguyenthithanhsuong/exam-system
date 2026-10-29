@@ -4,6 +4,7 @@ import * as argon2 from 'argon2';
 import * as jwt from 'jsonwebtoken';
 import { randomUUID, createHash } from 'node:crypto';
 import { parseQuestionDocx } from './docx-import';
+import { parseStudentXlsx } from './student-sheet';
 
 const TERMINAL = ['SUBMITTED', 'AUTO_SUBMITTED', 'EXPELLED'];
 const shuffle = <T>(list: T[], seed: string): T[] => {
@@ -17,12 +18,13 @@ export class PrototypeService {
   async health() { await this.db.$queryRaw`SELECT 1`; return { status: 'ok', database: 'connected' }; }
   private token() { return process.env.JWT_SECRET || 'local-prototype-only-change-this-secret'; }
   async login(body: any) {
-    if (!body?.username || !body?.password) throw new BadRequestException('Username and password required');
-    const user = await this.db.users.findUnique({ where: { username: String(body.username) }, include: { user_roles_user_id_rel: { include: { role_id_relation: true } } } });
+    const email = String(body?.email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !body?.password) throw new BadRequestException('Cần email hợp lệ và mật khẩu');
+    const user = await this.db.users.findFirst({ where: { email: { equals: email, mode: 'insensitive' } }, include: { user_roles_user_id_rel: { include: { role_id_relation: true } } } });
     if (!user || user.status !== 'ACTIVE' || !(await argon2.verify(user.password_hash, String(body.password)))) throw new UnauthorizedException('Invalid credentials');
     const roles = user.user_roles_user_id_rel.map(r => r.role_id_relation.code);
     const token = jwt.sign({ sub: user.id, roles }, this.token(), { expiresIn: '8h' });
-    return { token, user: { id: user.id, username: user.username, full_name: user.full_name, roles } };
+    return { token, user: { id: user.id, username: user.username, email: user.email, full_name: user.full_name, roles } };
   }
   private async user(auth?: string, allowed?: string[]) {
     if (!auth?.startsWith('Bearer ')) throw new UnauthorizedException();
@@ -32,13 +34,19 @@ export class PrototypeService {
     if (!user || user.status !== 'ACTIVE') throw new UnauthorizedException();
     const roles = user.user_roles_user_id_rel.map(r => r.role_id_relation.code);
     if (allowed && !allowed.some(r => roles.includes(r))) throw new ForbiddenException('Insufficient role');
-    return { id: user.id, username: user.username, full_name: user.full_name, roles };
+    return { id: user.id, username: user.username, email: user.email, full_name: user.full_name, roles };
   }
   async me(auth: string) { return this.user(auth); }
   async overview(auth: string) {
     await this.user(auth, ['KT']);
-    const [questions, campaigns, rooms, attempts] = await Promise.all([this.db.questions.count(), this.db.examCampaigns.count(), this.db.sessionRooms.count(), this.db.examAttempts.count()]);
-    return { questions, campaigns, rooms, attempts };
+    const [questions, campaigns, rooms, attempts, students, proctors, graders, pendingEssays, activeCampaigns, byType] = await Promise.all([
+      this.db.questions.count({ where: { status: 'ACTIVE' } }), this.db.examCampaigns.count(), this.db.sessionRooms.count(), this.db.examAttempts.count(),
+      this.db.students.count(), this.db.lecturers.count({ where: { user_id_relation: { user_roles_user_id_rel: { some: { role_id_relation: { code: 'GT' } } } } } }),
+      this.db.lecturers.count({ where: { user_id_relation: { user_roles_user_id_rel: { some: { role_id_relation: { code: 'GV' } } } } } }),
+      this.db.examResults.count({ where: { status: 'PENDING_ESSAY' } }), this.db.examCampaigns.count({ where: { status: { in: ['READY', 'RUNNING'] } } }),
+      this.db.questions.groupBy({ by: ['type'], where: { status: 'ACTIVE' }, _count: { id: true } }),
+    ]);
+    return { questions, campaigns, rooms, attempts, students, proctors, graders, pendingEssays, activeCampaigns, byType: byType.map(x => ({ type: x.type, count: x._count.id })) };
   }
   private normalizeQuestionText(value: unknown): string {
     return String(value ?? '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi');
@@ -72,7 +80,10 @@ private questionSignature(item: any): string {
   private validateImportedItem(item: any): string[] {
     const issues: string[] = [];
     if (!this.normalizeQuestionText(item?.content)) issues.push('Thiếu nội dung câu hỏi');
-    if (!['MCQ_SINGLE', 'MCQ_MULTI'].includes(item?.type)) issues.push('Loại câu hỏi không hợp lệ');
+    if (!['MCQ_SINGLE', 'MCQ_MULTI', 'ESSAY'].includes(item?.type)) issues.push('Loại câu hỏi không hợp lệ');
+    if (!Number.isInteger(Number(item?.difficulty ?? 1)) || Number(item?.difficulty ?? 1) < 1 || Number(item?.difficulty ?? 1) > 5) issues.push('Độ khó cần từ 1 đến 5');
+    if (!Number.isFinite(Number(item?.score ?? 1)) || Number(item?.score ?? 1) <= 0) issues.push('Điểm phải lớn hơn 0');
+    if (item?.type === 'ESSAY') return issues;
     const opts = item?.options;
     if (!Array.isArray(opts) || opts.length < 2) issues.push('Phải có ít nhất hai đáp án');
     else {
@@ -90,7 +101,7 @@ private questionSignature(item: any): string {
     const pool = await this.db.questionPools.findFirst({ where: { subject_id: String(b.subjectId) } });
     if (!pool) throw new NotFoundException('Học phần chưa có ngân hàng câu hỏi');
     const existing = await this.db.questions.findMany({
-      where: { pool_id_relation: { subject_id: String(b.subjectId) } },
+      where: {}, // Dedupe across the full bank, including archived questions and other subjects.
       include: { question_versions_question_id_rel: { orderBy: { version: 'desc' }, take: 1 } },
     });
     const known = new Set(existing.map(q => this.questionSignature(q.question_versions_question_id_rel[0] || {})));
@@ -99,7 +110,7 @@ private questionSignature(item: any): string {
       const issues = this.validateImportedItem(item);
       if (!issues.length) {
         const signature = this.questionSignature(item);
-        if (known.has(signature)) issues.push('Trùng hoàn toàn với câu hỏi đang có trong học phần');
+        if (known.has(signature)) issues.push('Trùng câu hỏi đã có trong toàn ngân hàng');
         if (seen.has(signature)) issues.push('Trùng câu hỏi trong cùng lần import');
         seen.add(signature);
       }
@@ -179,10 +190,14 @@ private questionSignature(item: any): string {
     if (!b?.subjectId || !b?.content || !['MCQ_SINGLE', 'MCQ_MULTI', 'ESSAY'].includes(b.type)) throw new BadRequestException('Invalid question');
     const type = b.type as 'MCQ_SINGLE' | 'MCQ_MULTI' | 'ESSAY';
     const options = type === 'ESSAY' ? null : b.options;
+    if (!Number.isInteger(Number(b.difficulty ?? 1)) || Number(b.difficulty ?? 1) < 1 || Number(b.difficulty ?? 1) > 5 || !Number.isFinite(Number(b.score ?? 1)) || Number(b.score ?? 1) <= 0) throw new BadRequestException('Độ khó 1–5 và điểm dương là bắt buộc');
     if (type !== 'ESSAY' && (!Array.isArray(options) || options.length < 2 || options.some((o: any) => !o.key || !String(o.text || '').trim()) || options.filter((o: any) => o.correct === true).length !== (type === 'MCQ_SINGLE' ? 1 : options.filter((o: any) => o.correct === true).length) || !options.some((o: any) => o.correct === true) || new Set(options.map((o: any) => o.key)).size !== options.length)) throw new BadRequestException('Single choice requires exactly one correct option; multi choice requires at least one. Option keys must be unique.');
     const pool = await this.db.questionPools.findFirst({ where: { subject_id: b.subjectId } });
     if (!pool) throw new NotFoundException('Question pool missing');
-    if (type !== 'ESSAY') {
+    if (type === 'ESSAY') {
+      const preview = await this.importPreview(auth, { subjectId: b.subjectId, items: [{ ...b, type, options: [] }] });
+      if (!preview.rows[0].valid) throw new BadRequestException(preview.rows[0].issues.join('; '));
+    } else {
       const preview = await this.importPreview(auth, { subjectId: b.subjectId, items: [{ ...b, options }] });
       if (!preview.rows[0].valid) throw new BadRequestException(preview.rows[0].issues.join('; '));
     }
@@ -205,12 +220,12 @@ private questionSignature(item: any): string {
     if (!q) throw new NotFoundException('Question missing');
     const content = String(b.content || '').trim();
     const options = b.options;
-    if (!content || !Array.isArray(options) || options.length < 2 || options.some((o:any) => !o.key || !String(o.text || '').trim())) throw new BadRequestException('Invalid content/options');
-    const correctCount = options.filter((o:any) => o.correct === true).length;
-    if (!correctCount || (q.type === 'MCQ_SINGLE' && correctCount !== 1) || new Set(options.map((o:any)=>o.key)).size !== options.length) throw new BadRequestException('Invalid correct options');
+    if (!content || (q.type !== 'ESSAY' && (!Array.isArray(options) || options.length < 2 || options.some((o:any) => !o.key || !String(o.text || '').trim())))) throw new BadRequestException('Invalid content/options');
+    const correctCount = Array.isArray(options) ? options.filter((o:any) => o.correct === true).length : 0;
+    if (q.type !== 'ESSAY' && (!correctCount || (q.type === 'MCQ_SINGLE' && correctCount !== 1) || new Set(options.map((o:any)=>o.key)).size !== options.length)) throw new BadRequestException('Invalid correct options');
     const next = (q.question_versions_question_id_rel[0]?.version || 0) + 1;
     return this.db.$transaction(async tx => {
-      await tx.questionVersions.create({ data: { question_id: id, version: next, content, options_snapshot: options } });
+      await tx.questionVersions.create({ data: { question_id: id, version: next, content, options_snapshot: q.type === 'ESSAY' ? undefined : options, rubric_snapshot: q.type === 'ESSAY' ? (b.rubric || { description: 'Manual grading' }) : undefined } });
       return tx.questions.update({ where: { id }, data: { current_version: next, difficulty_level: Number(b.difficulty || q.difficulty_level), default_score: String(b.score ?? q.default_score) } });
     });
   }
@@ -229,39 +244,17 @@ private questionSignature(item: any): string {
   }
   async permanentlyDeleteArchivedQuestions(auth: string, body: any) {
     await this.user(auth, ['KT']);
-    const ids = Array.isArray(body?.ids) ? [...new Set<string>(body.ids.map((x: unknown) => String(x)))] : [];
-    if (!ids.length || ids.length > 100 || ids.some(id => !/^[0-9a-f-]{36}$/i.test(id))) throw new BadRequestException('Select 1–100 valid archived questions');
+    const ids: string[] = Array.isArray(body?.ids) ? [...new Set<string>(body.ids.map((x: unknown) => String(x)))] : [];
+    if (!ids.length || ids.length > 100 || ids.some(id => !/^[0-9a-f-]{36}$/i.test(id))) throw new BadRequestException('Chọn 1–100 câu hỏi đã lưu trữ');
     return this.db.$transaction(async tx => {
-      const questions = await tx.questions.findMany({ where: { id: { in: ids }, status: 'ARCHIVED' }, select: { id: true } });
-      if (questions.length !== ids.length) throw new BadRequestException('Only archived questions can be deleted; reload the list');
-      const questionIds = questions.map((q: any) => q.id);
-      const versions = await tx.questionVersions.findMany({ where: { question_id: { in: questionIds } }, select: { id: true } });
-      const versionIds = versions.map((v: any) => v.id);
-      const paperQuestions = versionIds.length ? await tx.paperQuestions.findMany({ where: { question_version_id: { in: versionIds } }, select: { id: true } }) : [];
-      const paperQuestionIds = paperQuestions.map((q: any) => q.id);
-      const attemptQuestions = paperQuestionIds.length ? await tx.attemptQuestions.findMany({ where: { paper_question_id: { in: paperQuestionIds } }, select: { id: true, attempt_id: true } }) : [];
-      const attemptQuestionIds = attemptQuestions.map((q: any) => q.id);
-      const attemptIds = [...new Set(attemptQuestions.map((q: any) => q.attempt_id))];
-      const answers = attemptQuestionIds.length ? await tx.attemptAnswers.findMany({ where: { attempt_question_id: { in: attemptQuestionIds } }, select: { id: true } }) : [];
-      const answerIds = answers.map((a: any) => a.id);
-      if (answerIds.length) {
-        await tx.essayGrades.deleteMany({ where: { answer_id: { in: answerIds } } });
-        await tx.attemptAnswerOptions.deleteMany({ where: { answer_id: { in: answerIds } } });
-        await tx.attemptAnswers.deleteMany({ where: { id: { in: answerIds } } });
-      }
-      const results = attemptIds.length ? await tx.examResults.findMany({ where: { attempt_id: { in: attemptIds } }, select: { id: true } }) : [];
-      const resultIds = results.map((r: any) => r.id);
-      if (resultIds.length) {
-        await tx.resultVersions.updateMany({ where: { result_id: { in: resultIds } }, data: { previous_version_id: null } });
-        await tx.resultVersions.deleteMany({ where: { result_id: { in: resultIds } } });
-        await tx.examResults.deleteMany({ where: { id: { in: resultIds } } });
-      }
-      if (attemptQuestionIds.length) await tx.attemptQuestions.deleteMany({ where: { id: { in: attemptQuestionIds } } });
-      if (paperQuestionIds.length) await tx.paperQuestions.deleteMany({ where: { id: { in: paperQuestionIds } } });
-      await tx.questionImportSources.deleteMany({ where: { question_id: { in: questionIds } } });
-      if (versionIds.length) await tx.questionVersions.deleteMany({ where: { id: { in: versionIds } } });
-      await tx.questions.deleteMany({ where: { id: { in: questionIds } } });
-      return { deleted: questionIds.length, removedPaperQuestions: paperQuestionIds.length, removedAttemptQuestions: attemptQuestionIds.length, removedAnswers: answerIds.length, invalidatedResults: resultIds.length };
+      const found = await tx.questions.count({ where: { id: { in: ids }, status: 'ARCHIVED' } });
+      if (found !== ids.length) throw new BadRequestException('Chỉ xóa được câu hỏi đã lưu trữ');
+      const references = await tx.paperQuestions.count({ where: { question_version_id_relation: { question_id: { in: ids } } } });
+      if (references) throw new BadRequestException('Không xóa cứng câu hỏi đã dùng trong đề thi; phải bảo toàn hồ sơ và đáp án phục vụ phúc khảo (BR20)');
+      await tx.questionImportSources.deleteMany({ where: { question_id: { in: ids } } });
+      await tx.questionVersions.deleteMany({ where: { question_id: { in: ids } } });
+      await tx.questions.deleteMany({ where: { id: { in: ids } } });
+      return { deleted: ids.length };
     });
   }
   async previewDocx(auth: string, body: { base64?: string }) {
@@ -270,60 +263,63 @@ private questionSignature(item: any): string {
   }
   async students(auth: string) {
     await this.user(auth, ['KT']);
-    return this.db.students.findMany({ include: { user_id_relation: { select: { full_name: true, username: true } } }, orderBy: { student_code: 'asc' } });
+    return this.db.students.findMany({ include: { user_id_relation: { select: { full_name: true, username: true, email: true, phone: true } } }, orderBy: { student_code: 'asc' } });
   }
   async proctors(auth: string) {
     await this.user(auth, ['KT']);
     return this.db.lecturers.findMany({ where: { user_id_relation: { user_roles_user_id_rel: { some: { role_id_relation: { code: 'GT' } } } } }, include: { user_id_relation: { select: { full_name: true, username: true } } } });
   }
-    async paperPreview(auth: string, campaignId: string) {
+  async paperPreview(auth: string, campaignId: string, campaignSubjectId?: string) {
     await this.user(auth, ['KT']);
-    if (!/^[0-9a-f-]{36}$/i.test(campaignId)) throw new BadRequestException('Invalid campaign ID');
-    const cs = await this.db.campaignSubjects.findFirst({
-      where: { campaign_id: campaignId },
-      include: {
-        exam_papers_campaign_subject_id_rel: {
-          include: {
-            paper_questions_paper_id_rel: {
-              orderBy: { original_sort_no: 'asc' },
-              include: {
-                question_version_id_relation: {
-                  include: {
-                    question_id_relation: {
-                      select: { id: true, type: true, difficulty_level: true, default_score: true, current_version: true, status: true },
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-      },
-    });
-    if (!cs) throw new NotFoundException('Campaign subject missing');
-    return cs.exam_papers_campaign_subject_id_rel;
+    const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: campaignId, ...(campaignSubjectId?{id:campaignSubjectId}:{}) } });
+    if (!cs) throw new NotFoundException('Không tìm thấy môn thuộc đợt');
+    const paper = await this.paperForSubject(cs.id);
+    if (!paper) return null;
+    return this.db.examPapers.findUnique({where:{id:paper.id},include:{
+      exam_paper_subjects_paper_id_rel:{include:{campaign_subject_id_relation:{include:{subject_id_relation:true}}}},
+      paper_questions_paper_id_rel:{orderBy:{original_sort_no:'asc'},include:{question_version_id_relation:{include:{
+        question_id_relation:{include:{pool_id_relation:{include:{subject_id_relation:true}}}}
+      }}}}
+    }});
   }
   async importQuestions(auth: string, b: any) {
-    await this.user(auth, ['KT']);
+    const actor = await this.user(auth, ['KT']);
     const preview = await this.importPreview(auth, b);
     if (preview.errorCount) throw new BadRequestException({ message: 'Import bị chặn: có câu hỏi lỗi hoặc trùng', rows: preview.rows.filter((r: any) => !r.valid) });
-    const results: any[] = [];
-    for (const [i, item] of b.items.entries()) {
-      const question = await this.createQuestion(auth, { ...item, subjectId: b.subjectId });
-      results.push({ row: i + 1, success: true, question });
-    }
-    return results;
+    // All-or-nothing batch; do not partially import before a later row fails.
+    return this.db.$transaction(async tx => {
+      const pool = await tx.questionPools.findFirst({ where: { subject_id: String(b.subjectId) } });
+      if (!pool) throw new NotFoundException('Ngân hàng học phần không tồn tại');
+      const existing = await tx.questions.findMany({ include: { question_versions_question_id_rel: { orderBy: { version: 'desc' }, take: 1 } } });
+      const signatures = new Set(existing.map(q => this.questionSignature(q.question_versions_question_id_rel[0] || {})));
+      const results: any[] = [];
+      for (const [i, item] of b.items.entries()) {
+        const key = this.questionSignature(item);
+        if (signatures.has(key)) throw new BadRequestException(`Câu ${i + 1} trùng toàn ngân hàng (không ghi một phần lô)`);
+        signatures.add(key);
+        const question = await tx.questions.create({ data: { pool_id: pool.id, type: item.type, difficulty_level: Number(item.difficulty ?? 1), default_score: String(item.score ?? 1), status: 'ACTIVE', created_by: actor.id,
+          question_versions_question_id_rel: { create: { version: 1, content: String(item.content).trim(), options_snapshot: item.type === 'ESSAY' ? undefined : item.options, rubric_snapshot: item.type === 'ESSAY' ? (item.rubric || { description: 'Manual grading' }) : undefined } } } });
+        results.push({ row: i + 1, success: true, question });
+      }
+      return results;
+    }, { isolationLevel: 'Serializable' });
   }
 
   async campaigns(auth: string) {
     await this.user(auth, ['KT']);
-    return this.db.examCampaigns.findMany({ include: { campaign_subjects_campaign_id_rel: { include: { subject_id_relation: true, exam_papers_campaign_subject_id_rel: { include: { paper_questions_paper_id_rel: true } } } }, exam_sessions_campaign_id_rel: { include: { session_subjects_session_id_rel: { include: { session_rooms_session_subject_id_rel: { include: { room_id_relation: true } } } } } } }, orderBy: { created_at: 'desc' } });
+    return this.db.examCampaigns.findMany({ include: { campaign_subjects_campaign_id_rel: { include: { subject_id_relation: true, exam_papers_campaign_subject_id_rel: { include: { paper_questions_paper_id_rel: true } }, exam_paper_subjects_campaign_subject_id_rel: { include: { paper_id_relation: { select: { id:true, status:true, title:true } } } } } }, exam_sessions_campaign_id_rel: { include: { session_subjects_session_id_rel: { include: { session_rooms_session_subject_id_rel: { include: { room_id_relation: true } } } } } } }, orderBy: { created_at: 'desc' } });
   }
   async createCampaign(auth: string, b: any) {
     const user = await this.user(auth, ['KT']);
-    if (!b?.subjectId || !b?.name) throw new BadRequestException('name and subjectId required');
-    const code = `DEMO-${Date.now()}`;
-    return this.db.examCampaigns.create({ data: { code, name: String(b.name), status: 'DRAFT', created_by: user.id, campaign_subjects_campaign_id_rel: { create: { subject_id: b.subjectId, has_essay: false, pass_score: '5', status: 'DRAFT' } } } });
+    const name = String(b?.name || '').trim();
+    const ids: string[] = Array.isArray(b?.subjectIds) ? [...new Set<string>(b.subjectIds.map((v: unknown) => String(v)))] : b?.subjectId ? [String(b.subjectId)] : [];
+    if (!name || !ids.length || ids.length > 20) throw new BadRequestException('Cần tên đợt thi và 1–20 học phần');
+    const found = await this.db.subjects.count({ where: { id: { in: ids }, status: 'ACTIVE' } });
+    if (found !== ids.length) throw new BadRequestException('Có học phần không tồn tại hoặc không hoạt động');
+    return this.db.examCampaigns.create({ data: {
+      code: `DEMO-${Date.now()}-${randomUUID().slice(0, 6)}`, name, status: 'DRAFT', created_by: user.id,
+      campaign_subjects_campaign_id_rel: { create: ids.map(subject_id => ({ subject_id, has_essay: false, pass_score: '5', status: 'DRAFT' })) },
+    } });
   }
   async updateCampaign(auth: string, id: string, b: any) {
     await this.user(auth, ['KT']);
@@ -344,26 +340,117 @@ private questionSignature(item: any): string {
   }
   async deleteCampaign(auth: string, id: string) {
     await this.user(auth, ['KT']);
-    if (!(await this.db.examCampaigns.findUnique({ where: { id } }))) throw new NotFoundException('Campaign not found');
+    const campaign = await this.db.examCampaigns.findUnique({ where: { id } });
+    if (!campaign) throw new NotFoundException('Campaign not found');
+    const attempts = await this.db.examAttempts.count({ where: { registration_id_relation: { session_room_id_relation: { session_subject_id_relation: { session_id_relation: { campaign_id: id } } } } } });
+    if (attempts) throw new BadRequestException('Không xóa đợt đã phát sinh bài thi; chỉ được kết thúc và lưu hồ sơ');
     // Database migration changes ONLY campaign-owned descendant FKs to CASCADE.
     // One DELETE atomically removes registrations, attempts, responses and results.
     await this.db.examCampaigns.delete({ where: { id } });
     return { success: true };
   }
-  async buildPaper(auth: string, id: string, b: any) {
-    const user = await this.user(auth, ['KT']);
-    const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: id }, include: { exam_papers_campaign_subject_id_rel: true } });
-    if (!cs) throw new NotFoundException('Campaign/subject missing');
-    if (cs.exam_papers_campaign_subject_id_rel) throw new BadRequestException('Paper already exists');
-    const count = Math.min(50, Math.max(1, Number(b.count || (Array.isArray(b.questionIds) ? b.questionIds.length : 5))));
-    const questions = await this.db.questions.findMany({ where: { status: 'ACTIVE', pool_id_relation: { subject_id: cs.subject_id }, type: { in: ['MCQ_SINGLE', 'MCQ_MULTI'] } }, include: { question_versions_question_id_rel: { orderBy: { version: 'desc' }, take: 1 } }, take: 1000 });
-    if (questions.length < count) throw new BadRequestException(`Need ${count} questions; have ${questions.length}`);
-    const ids: string[] = Array.isArray(b.questionIds) ? [...new Set<string>(b.questionIds.map((x:unknown)=>String(x)))] : [];
-    const selected = ids.length ? ids.map(id => questions.find(q => q.id === id)).filter((q): q is typeof questions[number] => !!q) : shuffle(questions, randomUUID()).slice(0, count);
-    if (ids.length && (selected.length !== ids.length || selected.length > 50)) throw new BadRequestException('Question selection contains invalid IDs');
-    if (!selected.length) throw new BadRequestException('Select at least one question');
-    return this.db.examPapers.create({ data: { campaign_subject_id: cs.id, title: `${id} – Original paper`, create_mode: 'MANUAL', shuffle_questions: b.shuffleQuestions !== false, shuffle_options: b.shuffleOptions !== false, total_score: String(selected.reduce((s, q) => s + Number(q.default_score), 0)), status: 'LOCKED', created_by: user.id, locked_by: user.id, locked_at: new Date(), paper_questions_paper_id_rel: { create: selected.map((q, i) => ({ question_version_id: q.question_versions_question_id_rel[0].id, section: 'MCQ', original_sort_no: i + 1, score: q.default_score })) } } });
+  // Supervisor CR: một đề gốc có thể bao gồm câu hỏi từ nhiều học phần trong cùng đợt.
+  // exam_paper_subjects links multiple campaign_subject rows to the SAME immutable paper.
+  private async paperForSubject(campaignSubjectId: string) {
+    const link = await this.db.examPaperSubjects.findUnique({ where: { campaign_subject_id: campaignSubjectId },
+      include: { paper_id_relation: { include: { paper_questions_paper_id_rel: { include: { question_version_id_relation: true } } } } } });
+    if (link) return link.paper_id_relation;
+    // Compatibility when old data has not been backfilled (migration must still run before creating multi-subject papers).
+    return this.db.examPapers.findUnique({ where: { campaign_subject_id: campaignSubjectId },
+      include: { paper_questions_paper_id_rel: { include: { question_version_id_relation: true } } } });
   }
+
+  async buildPaper(auth: string, campaignId: string, b: any) {
+    const u = await this.user(auth, ['KT']);
+    const selectedIds: string[] = Array.isArray(b?.campaignSubjectIds) && b.campaignSubjectIds.length
+      ? [...new Set<string>(b.campaignSubjectIds.map((id: unknown) => String(id)))]
+      : [String(b?.campaignSubjectId || '')];
+    if (!selectedIds.length || selectedIds.length > 20 || selectedIds.some(id => !id)) throw new BadRequestException('Chọn 1–20 môn thuộc đợt');
+    const subjects = await this.db.campaignSubjects.findMany({ where: { id: { in: selectedIds }, campaign_id: campaignId }, include: {
+      exam_papers_campaign_subject_id_rel: true, exam_paper_subjects_campaign_subject_id_rel: true,
+      subject_id_relation: { select: { name: true } } } });
+    if (subjects.length !== selectedIds.length) throw new BadRequestException('Môn được chọn không thuộc cùng đợt');
+    if (subjects.some(cs => cs.exam_papers_campaign_subject_id_rel || cs.exam_paper_subjects_campaign_subject_id_rel.length)) throw new BadRequestException('Một hoặc nhiều môn đã thuộc đề khác');
+    const rulesBySubject = b?.ruleIdsBySubject && typeof b.ruleIdsBySubject === 'object' ? b.ruleIdsBySubject : {};
+    const manualIds: string[] = Array.isArray(b?.questionIds) ? [...new Set<string>(b.questionIds.map((v: unknown) => String(v)))] : [];
+    if (!manualIds.length && subjects.some(cs => !rulesBySubject[cs.id] && !(subjects.length === 1 && b?.ruleId))) throw new BadRequestException('Chọn câu thủ công hoặc barem đã ban hành cho từng môn');
+    const poolIds = subjects.map(cs => cs.subject_id);
+    const available = await this.db.questions.findMany({ where: { status: 'ACTIVE', pool_id_relation: { subject_id: { in: poolIds } } },
+      include: { pool_id_relation: true, question_versions_question_id_rel: { orderBy: { version: 'desc' }, take: 1 } }, take: 10000 });
+    const selected: typeof available = [];
+    const scoreById = new Map<string, number>();
+    const ruleNames: string[] = [];
+    for (const cs of subjects) {
+      const pool = available.filter(q => q.pool_id_relation.subject_id === cs.subject_id);
+      const ruleId = rulesBySubject[cs.id] || (subjects.length === 1 ? b?.ruleId : null);
+      const rule = ruleId ? await this.db.selectionRules.findFirst({ where: { id: String(ruleId), subject_id: cs.subject_id, status: 'PUBLISHED' }, include: { selection_rule_items_rule_id_rel: true } }) : null;
+      if (ruleId && !rule) throw new BadRequestException(`Barem không hợp lệ cho môn ${cs.subject_id_relation.name}`);
+      const picked = manualIds.length ? pool.filter(q => manualIds.includes(q.id)) : [];
+      if (!manualIds.length && rule) {
+        const remaining = [...pool];
+        for (const item of rule.selection_rule_items_rule_id_rel) {
+          const candidates = shuffle(remaining.filter(q => (item.difficulty_level == null || item.difficulty_level === q.difficulty_level)
+            && (item.question_type == null || item.question_type === q.type)
+            && (item.pool_id == null || item.pool_id === q.pool_id)), randomUUID()).slice(0, item.quantity);
+          if (candidates.length !== item.quantity) throw new BadRequestException(`Môn ${cs.subject_id_relation.name} thiếu câu độ khó ${item.difficulty_level}: cần ${item.quantity}`);
+          picked.push(...candidates);
+          for (const q of candidates) remaining.splice(remaining.findIndex(x => x.id === q.id), 1);
+        }
+      }
+      if (!picked.length) throw new BadRequestException(`Môn ${cs.subject_id_relation.name} chưa có câu hỏi`);
+      if (rule) {
+        const remaining = [...picked];
+        for (const item of rule.selection_rule_items_rule_id_rel) {
+          const matching = remaining.filter(q => (item.difficulty_level == null || item.difficulty_level === q.difficulty_level)
+            && (item.question_type == null || item.question_type === q.type)
+            && (item.pool_id == null || item.pool_id === q.pool_id)).slice(0, item.quantity);
+          if (matching.length !== item.quantity) throw new BadRequestException(`Môn ${cs.subject_id_relation.name} chưa đạt % SỐ CÂU theo barem`);
+          for (const q of matching) {
+            // % dựa trên số lượng câu, không dựa trên điểm; điểm/câu chỉ phục vụ chấm.
+            scoreById.set(q.id, item.score_each == null ? Number(q.default_score) : Number(item.score_each));
+            remaining.splice(remaining.findIndex(x => x.id === q.id), 1);
+          }
+        }
+        if (remaining.length) throw new BadRequestException(`Môn ${cs.subject_id_relation.name} có câu ngoài barem`);
+        ruleNames.push(rule.name);
+      }
+      selected.push(...picked);
+    }
+    if (manualIds.length && (selected.length !== manualIds.length || new Set(selected.map(q=>q.id)).size !== manualIds.length)) throw new BadRequestException('Có câu không nằm trong các môn được chọn');
+    if (!selected.length || selected.length > 200) throw new BadRequestException('Đề phải có 1–200 câu');
+    if (selected.some(q => !q.question_versions_question_id_rel[0])) throw new BadRequestException('Có câu thiếu phiên bản nội dung');
+    const anchor = subjects.find(cs => cs.id === selectedIds[0])!;
+    return this.db.$transaction(async tx => {
+      for (const cs of subjects) {
+        if (await tx.examPaperSubjects.findUnique({ where: { campaign_subject_id: cs.id } })) throw new BadRequestException('Môn vừa được đưa vào đề khác');
+      }
+      const paper = await tx.examPapers.create({ data: {
+        campaign_subject_id: anchor.id, title: subjects.length > 1 ? `Đề tổng hợp ${subjects.map(cs=>cs.subject_id_relation.name).join(' + ')}` : `Đề ${anchor.subject_id_relation.name}`,
+        create_mode: ruleNames.length ? 'RULE_ASSISTED' : 'MANUAL', shuffle_questions: b?.shuffleQuestions !== false, shuffle_options: b?.shuffleOptions !== false,
+        total_score: String(selected.reduce((sum,q)=>sum+(scoreById.get(q.id) ?? Number(q.default_score)),0)), status: 'DRAFT', created_by: u.id,
+        paper_questions_paper_id_rel: { create: selected.map((q,i)=>({question_version_id:q.question_versions_question_id_rel[0].id,
+          section: q.type === 'ESSAY' ? 'ESSAY' : 'MCQ', original_sort_no:i+1, score:String(scoreById.get(q.id) ?? Number(q.default_score))})) }
+      }, include: {paper_questions_paper_id_rel:true} });
+      await tx.examPaperSubjects.createMany({ data: subjects.map(cs=>({paper_id:paper.id,campaign_subject_id:cs.id})) });
+      for (const cs of subjects) await tx.campaignSubjects.update({where:{id:cs.id},data:{has_essay: selected.some(q=>q.type==='ESSAY')}});
+      return { ...paper, includedSubjects: subjects.map(cs=>({id:cs.id,name:cs.subject_id_relation.name})) };
+    }, {isolationLevel:'Serializable'});
+  }
+
+  async lockPaper(auth: string, campaignId: string, paperId: string) {
+    const u = await this.user(auth, ['KT']);
+    const paper = await this.db.examPapers.findFirst({ where: { id: paperId,
+      campaign_subject_id_relation: {campaign_id:campaignId} }, include: { paper_questions_paper_id_rel:true } });
+    if (!paper || paper.status !== 'DRAFT' || !paper.paper_questions_paper_id_rel.length) throw new BadRequestException('Chỉ khóa đề DRAFT đã có câu hỏi');
+    return this.db.$transaction(async tx => {
+      const updated = await tx.examPapers.updateMany({where:{id:paperId,status:'DRAFT'},data:{status:'LOCKED',locked_by:u.id,locked_at:new Date()}});
+      if (!updated.count) throw new BadRequestException('Đề đã đổi trạng thái');
+      await tx.auditLogs.create({data:{actor_user_id:u.id,action:'PAPER_LOCKED',entity_type:'exam_papers',entity_id:paperId,
+        after_data:{paperId,questionCount:paper.paper_questions_paper_id_rel.length},created_at:new Date()}});
+      return tx.examPapers.findUnique({where:{id:paperId}});
+    });
+  }
+
   private timeWindow(start: Date, end: Date) { return { start, end }; }
   private async ensureNoConflict(tx: any, start: Date, end: Date, roomId: string, lecturerId?: string, studentIds: string[] = []) {
     const existing = await tx.sessionRooms.findMany({
@@ -378,8 +465,11 @@ private questionSignature(item: any): string {
   }
   async schedule(auth: string, id: string, b: any) {
     const user = await this.user(auth, ['KT']);
-    const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: id }, include: { exam_papers_campaign_subject_id_rel: true } });
-    if (!cs?.exam_papers_campaign_subject_id_rel || cs.exam_papers_campaign_subject_id_rel.status !== 'LOCKED') throw new BadRequestException('Khóa bộ đề trước khi lập phiên');
+    const cs = await this.db.campaignSubjects.findFirst({ where: { campaign_id: id, ...(b.campaignSubjectId ? { id: String(b.campaignSubjectId) } : {}) }, include: { exam_papers_campaign_subject_id_rel: true } });
+    if (!cs) throw new BadRequestException('Môn thi không thuộc đợt thi này');
+    const paperForSession = await this.paperForSubject(cs.id);
+    if (!paperForSession || paperForSession.status !== 'LOCKED') throw new BadRequestException('KT phải duyệt và khóa bộ đề trước khi lập phiên');
+    if (paperForSession.campaign_subject_id !== cs.id) throw new BadRequestException('Đề đa môn: chọn môn đại diện (môn gắn đề gốc) khi lập phiên');
     const room = b.roomId ? await this.db.examRooms.findUnique({ where: { id: String(b.roomId) } }) : await this.db.examRooms.findFirst({where:{status:'ACTIVE'}});
     if (!room || room.status !== 'ACTIVE') throw new BadRequestException('Phòng thi không tồn tại hoặc không hoạt động');
     if (typeof b.startTime !== 'string' || !/([zZ]|[+-]\d{2}:\d{2})$/.test(b.startTime)) throw new BadRequestException('Giờ bắt đầu phải có múi giờ UTC/GMT+7 rõ ràng');
@@ -397,7 +487,7 @@ private questionSignature(item: any): string {
       const lecturer = b.proctorId ? await tx.lecturers.findUnique({ where: { id: String(b.proctorId) } }) : null;
       if (b.proctorId && !lecturer) throw new BadRequestException('Giám thị không hợp lệ');
       await this.ensureNoConflict(tx, start, end, room.id, lecturer?.id, selectedIds);
-      const session = await tx.examSessions.create({ data: { campaign_id: id, code: `S${Date.now()}`, name: 'Phiên thi', start_time: start, status: 'READY', session_subjects_session_id_rel: { create: { campaign_subject_id: cs.id, end_time: end, status: 'READY', session_rooms_session_subject_id_rel: { create: { room_id: room.id, status: 'READY', ...(b.autoStart !== false ? { opened_at: start, released_at: start } : {}) } } } } }, include: { session_subjects_session_id_rel: { include: { session_rooms_session_subject_id_rel: true } } } });
+      const session = await tx.examSessions.create({ data: { campaign_id: id, code: `S${Date.now()}`, name: 'Phiên thi', start_time: start, status: 'READY', session_subjects_session_id_rel: { create: { campaign_subject_id: cs.id, end_time: end, status: 'READY', session_rooms_session_subject_id_rel: { create: { room_id: room.id, status: 'READY', opened_at: start, released_at: start } } } } }, include: { session_subjects_session_id_rel: { include: { session_rooms_session_subject_id_rel: true } } } });
       const sessionRoomId = session.session_subjects_session_id_rel[0].session_rooms_session_subject_id_rel[0].id;
       if (selectedIds.length) await tx.examRegistrations.createMany({ data: selectedIds.map(student_id => ({ student_id, session_room_id: sessionRoomId, attendance: 'UNKNOWN', status: 'REGISTERED' })) });
       if (lecturer) await tx.roomProctors.create({ data: { lecturer_id: lecturer.id, session_room_id: sessionRoomId, assigned_by: user.id, status: 'ACTIVE' } });
@@ -441,9 +531,11 @@ private questionSignature(item: any): string {
     const code = String(b?.code ?? '').trim();
     const name = String(b?.name ?? '').trim();
     const capacity = b?.capacity === '' || b?.capacity == null ? null : Number(b.capacity);
+    const roomType = String(b?.roomType || 'COMPUTER').trim().toUpperCase();
+    if (!['COMPUTER', 'CLASSROOM', 'OTHER'].includes(roomType)) throw new BadRequestException('Loại phòng không hợp lệ');
     if (!code || !name) throw new BadRequestException('Room code and name are required');
     if (capacity !== null && (!Number.isInteger(capacity) || capacity < 1)) throw new BadRequestException('Capacity must be a positive whole number');
-    return this.db.examRooms.create({ data: { code, name, location: String(b?.location ?? '').trim() || null, capacity, status: 'ACTIVE' } });
+    return this.db.examRooms.create({ data: { code, name, location: String(b?.location ?? '').trim() || null, capacity, room_type: roomType, status: 'ACTIVE' } });
   }
   async updateExamRoom(auth: string, id: string, b: any) {
     await this.user(auth, ['KT']);
@@ -454,7 +546,7 @@ private questionSignature(item: any): string {
     const capacity = b?.capacity === undefined ? current.capacity : b.capacity === '' || b.capacity === null ? null : Number(b.capacity);
     if (!code || !name) throw new BadRequestException('Room code and name are required');
     if (capacity !== null && (!Number.isInteger(capacity) || capacity < 1)) throw new BadRequestException('Capacity must be a positive whole number');
-    return this.db.examRooms.update({ where: { id }, data: { code, name, location: b?.location === undefined ? current.location : String(b.location).trim() || null, capacity, status: b?.status === undefined ? current.status : b.status === 'INACTIVE' ? 'INACTIVE' : 'ACTIVE' } });
+    return this.db.examRooms.update({ where: { id }, data: { code, name, location: b?.location === undefined ? current.location : String(b.location).trim() || null, capacity, room_type: b?.roomType === undefined ? current.room_type : String(b.roomType).toUpperCase(), status: b?.status === undefined ? current.status : b.status === 'INACTIVE' ? 'INACTIVE' : 'ACTIVE' } });
   }
   async deleteExamRoom(auth: string, id: string) {
     await this.user(auth, ['KT']);
@@ -464,15 +556,85 @@ private questionSignature(item: any): string {
     await this.db.examRooms.delete({ where: { id } });
     return { success: true };
   }
+  // Close expired sessions when queried, even if a proctor never clicked “end”.
+  // Do not delete attempts or results; historical retrieval remains available to KT.
+  private async closeExpiredRooms(now = new Date()) {
+    await this.db.sessionRooms.updateMany({
+      where: {
+        closed_at: null,
+        status: { not: 'CLOSED' },
+        session_subject_id_relation: { end_time: { lte: now } },
+      },
+      data: { status: 'CLOSED', closed_at: now },
+    });
+  }
   async rooms(auth: string) {
     const u = await this.user(auth, ['KT', 'GT']);
-    const l = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
-    return this.db.sessionRooms.findMany({ where: { ...(u.roles.includes('KT') ? {} : { closed_at: null, status: { not: 'CLOSED' } }), session_subject_id_relation: { session_id_relation: { ...(u.roles.includes('KT') ? {} : { status: { not: 'CLOSED' }, campaign_id_relation: { status: { not: 'CLOSED' } } }) }, campaign_subject_id_relation: { exam_papers_campaign_subject_id_rel: { isNot: { status: 'RETIRED' } } } }, ...(u.roles.includes('KT') ? {} : { room_proctors_session_room_id_rel: { some: { lecturer_id: l?.id || '' } } }) }, include: { room_id_relation: true, session_subject_id_relation: { include: { session_id_relation: { include: { campaign_id_relation: true } }, campaign_subject_id_relation: { include: { subject_id_relation: true } } } }, exam_registrations_session_room_id_rel: true }, orderBy: { session_subject_id: 'desc' } });
+    await this.closeExpiredRooms();
+    const isOffice = u.roles.includes('KT');
+    const now = new Date();
+    const lecturer = isOffice ? null : await this.db.lecturers.findUnique({ where: { user_id: u.id } });
+    return this.db.sessionRooms.findMany({
+      where: {
+        ...(isOffice ? {} : {
+          closed_at: null,
+          status: { not: 'CLOSED' },
+          opened_at: { lte: now },
+          session_subject_id_relation: {
+            end_time: { gt: now },
+            status: { not: 'CLOSED' },
+            session_id_relation: {
+              start_time: { lte: now },
+              status: { not: 'CLOSED' },
+              campaign_id_relation: { status: { not: 'CLOSED' } },
+            },
+            campaign_subject_id_relation: { status: { not: 'CLOSED' } },
+          },
+          room_proctors_session_room_id_rel: { some: { lecturer_id: lecturer?.id || '' } },
+        }),
+      },
+      include: {
+        room_id_relation: true,
+        session_subject_id_relation: {
+          include: {
+            session_id_relation: { include: { campaign_id_relation: true } },
+            campaign_subject_id_relation: { include: { subject_id_relation: true } },
+          },
+        },
+        exam_registrations_session_room_id_rel: true,
+      },
+      orderBy: { session_subject_id: 'desc' },
+    });
   }
-  async openRoom(auth: string, id: string) { await this.proctor(auth, id); const room = await this.db.sessionRooms.findUnique({ where: { id } }); if (!room) throw new NotFoundException('Room not found'); if (room.opened_at || room.released_at) throw new BadRequestException('Phòng đã được mở hoặc được đặt lịch tự động'); return this.db.sessionRooms.update({ where: { id }, data: { opened_at: new Date(), status: 'OPEN' } }); }
-  async releaseRoom(auth: string, id: string) { await this.proctor(auth, id); const room = await this.db.sessionRooms.findUnique({ where: { id } }); if (!room?.opened_at) throw new BadRequestException('Open room first'); if (room.released_at) throw new BadRequestException('Đề đã được phát hoặc đã đặt lịch tự động'); const ss = await this.db.sessionSubjects.findUnique({ where: { id: room.session_subject_id }, include: { session_id_relation: true } }); if (!ss || new Date() < ss.session_id_relation.start_time) throw new BadRequestException('Chưa đến giờ bắt đầu thi'); return this.db.sessionRooms.update({ where: { id }, data: { released_at: new Date(), status: 'RELEASED' } }); }
+  private async requireLiveRoom(id: string) {
+    const now = new Date();
+    const room = await this.db.sessionRooms.findUnique({
+      where: { id },
+      include: {
+        session_subject_id_relation: {
+          include: { session_id_relation: { include: { campaign_id_relation: true } }, campaign_subject_id_relation: true },
+        },
+      },
+    });
+    if (!room) throw new NotFoundException('Không tìm thấy phòng thi');
+    const subject = room.session_subject_id_relation;
+    const session = subject.session_id_relation;
+    if (room.closed_at || room.status === 'CLOSED' || subject.status === 'CLOSED' ||
+        session.status === 'CLOSED' || session.campaign_id_relation.status === 'CLOSED' ||
+        subject.campaign_subject_id_relation.status === 'CLOSED' ||
+        session.start_time > now || subject.end_time <= now ||
+        !room.opened_at || room.opened_at > now || !room.released_at || room.released_at > now) {
+      throw new BadRequestException('Phòng thi chưa bắt đầu hoặc đã kết thúc; không thể giám sát hay xử lý sự cố');
+    }
+    return room;
+  }
+  async openRoom(auth: string, id: string) { await this.proctor(auth, id); throw new BadRequestException('Phòng và đề mở tự động đúng giờ theo lịch; không hỗ trợ mở thủ công.'); }
+  async releaseRoom(auth: string, id: string) { await this.proctor(auth, id); throw new BadRequestException('Đề tự mở theo lịch, không hỗ trợ phát thủ công.'); }
   async monitor(auth: string, id: string) {
-    await this.proctor(auth, id);
+    const u = await this.user(auth, ['KT', 'GT']);
+    if (!u.roles.includes('KT')) await this.proctor(auth, id);
+    // KT can view only progress/connection-like status, never answers or scores.
+    await this.requireLiveRoom(id);
     const registrations = await this.db.examRegistrations.findMany({ where: { session_room_id: id }, include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } }, exam_attempts_registration_id_rel: { include: { attempt_questions_attempt_id_rel: { include: { attempt_answers_attempt_question_id_rel: { select: { updated_at: true, id: true, attempt_answer_options_answer_id_rel: { select: { option_key: true } }, essay_text: true } } } } } } } });
     // Return ONLY status / count / last save. Never expose score, answer keys or selected options.
     return registrations.map(r => { const a = r.exam_attempts_registration_id_rel; const qs = a?.attempt_questions_attempt_id_rel || [];
@@ -486,7 +648,7 @@ private questionSignature(item: any): string {
   async studentExams(auth: string) {
     const s = await this.student(auth);
     return this.db.examRegistrations.findMany({
-      where: { student_id: s.id, session_room_id_relation: { closed_at: null, status: { not: 'CLOSED' }, session_subject_id_relation: { session_id_relation: { status: { not: 'CLOSED' }, campaign_id_relation: { status: { not: 'CLOSED' } } }, campaign_subject_id_relation: { exam_papers_campaign_subject_id_rel: { isNot: { status: 'RETIRED' } } } } } },
+      where: { student_id: s.id, session_room_id_relation: { closed_at: null, status: { not: 'CLOSED' }, session_subject_id_relation: { session_id_relation: { status: { not: 'CLOSED' }, campaign_id_relation: { status: { not: 'CLOSED' } } }, campaign_subject_id_relation: { status: { not: 'CLOSED' } } } } },
       include: {
         session_room_id_relation: { include: {
           room_id_relation: true,
@@ -514,7 +676,10 @@ private questionSignature(item: any): string {
       } } }
     });
     if (!registration || registration.student_id !== s.id) throw new ForbiddenException();
-    const room = registration.session_room_id_relation, paper = room.session_subject_id_relation.campaign_subject_id_relation.exam_papers_campaign_subject_id_rel;
+    const room = registration.session_room_id_relation;
+    const sessionSubject = await this.db.sessionSubjects.findUnique({ where: { id: room.session_subject_id }, include: { session_id_relation: true } });
+    if (!sessionSubject || sessionSubject.end_time <= new Date() || room.closed_at || room.status === 'CLOSED') throw new BadRequestException('Phiên thi đã kết thúc, không thể nhận đề');
+    const paper = await this.paperForSubject(room.session_subject_id_relation.campaign_subject_id); 
     if (new Date() < (await this.db.sessionSubjects.findUnique({ where: { id: room.session_subject_id }, include: { session_id_relation: true } }))!.session_id_relation.start_time) throw new BadRequestException('Chưa đến giờ bắt đầu');
     if (!room.opened_at || room.opened_at > new Date() || !paper || paper.status !== 'LOCKED') throw new BadRequestException('Room is not open or paper not locked');
     let existing = await this.db.examAttempts.findUnique({ where: { registration_id: registrationId } });
@@ -542,7 +707,10 @@ private questionSignature(item: any): string {
     const questions = active ? qs.map(q => { const pv = q.paper_question_id_relation.question_version_id_relation; const opts: any[] = Array.isArray(pv.options_snapshot) ? pv.options_snapshot as any[] : []; const order = Array.isArray(q.option_order) ? q.option_order as string[] : opts.map(o => o.key); return { id: q.id, type: pv.question_id_relation.type, content: pv.content, score: Number(q.paper_question_id_relation.score), options: order.map(key => { const o = opts.find(x => x.key === key); return { key, text: o?.text || '' }; }), selected: q.attempt_answers_attempt_question_id_rel?.attempt_answer_options_answer_id_rel.map(o => o.option_key) || [], essay: q.attempt_answers_attempt_question_id_rel?.essay_text || '', flagged: !!q.attempt_answers_attempt_question_id_rel?.is_flagged, version: q.attempt_answers_attempt_question_id_rel?.client_seq || 0 }; }) : [];
     const result = TERMINAL.includes(a.status) ? await this.db.examResults.findUnique({ where: { attempt_id: id } }) : null;
     const mcqTotal = qs.filter(q => q.paper_question_id_relation.section === 'MCQ').reduce((sum, q) => sum + Number(q.paper_question_id_relation.score), 0);
-    return { id, status: a.status === 'WAITING' && room.released_at && room.released_at <= new Date() ? 'IN_PROGRESS' : a.status, active, deadline: a.deadline_at, serverTime: new Date(), questions, result: result ? { mcqScore: result.mcq_score === null ? null : Number(result.mcq_score), mcqTotal, finalScore: result.essay_score === null && result.final_score !== null ? Number(result.final_score) : null } : null };
+    const hasEssay=qs.some(q=>q.paper_question_id_relation.section === 'ESSAY');
+    return { id, status: a.status === 'WAITING' && room.released_at && room.released_at <= new Date() ? 'IN_PROGRESS' : a.status, active, deadline: a.deadline_at, serverTime: new Date(), questions,
+      result: result ? { mcqScore: hasEssay ? null : result.mcq_score === null ? null : Number(result.mcq_score), mcqTotal: hasEssay?null:mcqTotal,
+        finalScore: hasEssay ? null : result.final_score === null ? null : Number(result.final_score), hasEssay } : null };
   }
   async save(auth: string, attemptId: string, questionId: string, b: any) {
     const a = await this.ownedAttempt(auth, attemptId);
@@ -590,7 +758,7 @@ private questionSignature(item: any): string {
       include: {
         attempt_id_relation: {
           include: {
-            paper_id_relation: { select: { total_score: true } },
+            paper_id_relation: { select: { total_score: true, title: true } },
             registration_id_relation: {
               include: {
                 student_id_relation: { include: { user_id_relation: { select: { full_name: true, username: true } } } },
@@ -613,4 +781,479 @@ private questionSignature(item: any): string {
       orderBy: { attempt_id: 'desc' },
     });
   }
+
+  /** UC53 – audit-friendly KT inspection of the persisted personal question/option shuffle and last accepted answers. */
+  async resultDetail(auth: string, resultId: string) {
+    await this.user(auth, ['KT']);
+    const result = await this.db.examResults.findUnique({ where: { id: resultId },
+      include: { result_versions_result_id_rel: { orderBy: { version: 'asc' }, select: { version: true, reason: true, final_score: true, created_at: true } } } });
+    if (!result) throw new NotFoundException('Không tìm thấy kết quả thi');
+    const attempt = await this.db.examAttempts.findUnique({ where: { id: result.attempt_id }, include: {
+      paper_id_relation: { select: { id: true, title: true, total_score: true, shuffle_questions: true, shuffle_options: true } },
+      registration_id_relation: { include: {
+        student_id_relation: { include: { user_id_relation: { select: { full_name: true, email: true } } } },
+        session_room_id_relation: { include: { room_id_relation: { select: { code: true, name: true, location: true } },
+          session_subject_id_relation: { include: { session_id_relation: { include: { campaign_id_relation: { select: { name: true } } } },
+            campaign_subject_id_relation: { include: { subject_id_relation: { select: { name: true, code: true } } } } } } } },
+      } },
+      attempt_questions_attempt_id_rel: { orderBy: { display_sort_no: 'asc' }, include: {
+        paper_question_id_relation: { include: { question_version_id_relation: { include: { question_id_relation: { select: { type: true } } } } } },
+        attempt_answers_attempt_question_id_rel: { include: { attempt_answer_options_answer_id_rel: true } },
+      } },
+      attempt_events_attempt_id_rel: { orderBy: { created_at: 'asc' } },
+    } });
+    if (!attempt) throw new NotFoundException('Không tìm thấy bài làm của sinh viên');
+    const registration = attempt.registration_id_relation;
+    const room = registration.session_room_id_relation;
+    const events = [
+      { type: 'CREATED', at: attempt.generated_at, detail: 'Đã tạo bài thi cá nhân' },
+      ...(attempt.started_at ? [{ type: 'STARTED', at: attempt.started_at, detail: 'Bắt đầu làm bài' }] : []),
+      ...attempt.attempt_questions_attempt_id_rel.flatMap(q => q.attempt_answers_attempt_question_id_rel
+        ? [{ type: 'LAST_SAVE', at: q.attempt_answers_attempt_question_id_rel.updated_at, question: q.display_sort_no,
+            detail: 'Lần lưu mới nhất; không phải lịch sử mọi lần sửa đáp án' }] : []),
+      ...attempt.attempt_events_attempt_id_rel.map(e => ({ type: e.event_type, at: e.created_at, detail: e.data })),
+      ...(attempt.submitted_at ? [{ type: 'SUBMITTED', at: attempt.submitted_at, detail: attempt.submit_type || attempt.status }] : []),
+      ...(result.finalized_at ? [{ type: 'FINALIZED', at: result.finalized_at, detail: 'Khảo thí đã chốt điểm' }] : []),
+    ].sort((a,b) => +new Date(a.at) - +new Date(b.at));
+    return {
+      resultId: result.id, status: result.status, finalizedAt: result.finalized_at,
+      scores: { mcq: result.mcq_score, essay: result.essay_score, final: result.final_score, total: attempt.paper_id_relation.total_score },
+      student: { code: registration.student_id_relation.student_code, name: registration.student_id_relation.user_id_relation.full_name,
+        email: registration.student_id_relation.user_id_relation.email },
+      campaign: room.session_subject_id_relation.session_id_relation.campaign_id_relation.name,
+      subject: room.session_subject_id_relation.campaign_subject_id_relation.subject_id_relation.name,
+      room: room.room_id_relation, paper: attempt.paper_id_relation,
+      attempt: { id: attempt.id, status: attempt.status, generatedAt: attempt.generated_at,
+        startedAt: attempt.started_at, deadlineAt: attempt.deadline_at, submittedAt: attempt.submitted_at, submitType: attempt.submit_type,
+        shuffleSeed: attempt.shuffle_seed },
+      questions: attempt.attempt_questions_attempt_id_rel.map(q => {
+        const pq = q.paper_question_id_relation;
+        const version = pq.question_version_id_relation;
+        const raw = Array.isArray(version.options_snapshot) ? version.options_snapshot as Array<{key:string;text:string;correct?:boolean}> : [];
+        const order = Array.isArray(q.option_order) ? q.option_order.filter((v):v is string=>typeof v === 'string') : raw.map(o=>o.key);
+        const answer = q.attempt_answers_attempt_question_id_rel;
+        return { order: q.display_sort_no, originalOrder: pq.original_sort_no, type: version.question_id_relation.type,
+          content: version.content, score: pq.score, options: order.map((key,i)=>({displayOrder:i+1,key,text:raw.find(o=>o.key===key)?.text||'',
+            correct:!!raw.find(o=>o.key===key)?.correct})), selected: answer?.attempt_answer_options_answer_id_rel.map(o=>o.option_key)||[],
+          essay: answer?.essay_text||'', flagged:answer?.is_flagged||false, lastSavedAt:answer?.updated_at||null,
+          clientSeq:answer?.client_seq||0, answerVersion:answer?.answer_version||0 };
+      }),
+      timeline: events, versions: result.result_versions_result_id_rel,
+      limitations: ['Chỉ có mốc lưu cuối của mỗi câu; phiên bản trước của câu trả lời không được lưu.',
+        'Các sự kiện chỉ hiển thị khi đã được hệ thống ghi vào attempt_events.']
+    };
+  }
+
+  // UC11–12: Barem theo từng môn; sum(quantity) is the required N.
+  async selectionRules(auth: string, subjectId?: string) {
+    await this.user(auth, ['KT']);
+    return this.db.selectionRules.findMany({ where: subjectId ? { subject_id: subjectId } : {},
+      include: { selection_rule_items_rule_id_rel: true, subject_id_relation: { select: { name: true, code: true } } } });
+  }
+  async createSelectionRule(auth: string, b: any) {
+    const u = await this.user(auth, ['KT']);
+    const subjectId = String(b?.subjectId || '');
+    const name = String(b?.name || '').trim();
+    const items: any[] = Array.isArray(b?.items) ? b.items : [];
+    if (!name || !subjectId || !items.length || items.length > 10) throw new BadRequestException('Cần tên barem, môn và điều kiện');
+    if (!(await this.db.subjects.findUnique({ where: { id: subjectId } }))) throw new NotFoundException('Môn học không tồn tại');
+    const normalized = items.map(x => ({
+      difficulty_level: Number(x.difficulty), quantity: Number(x.quantity),
+      score_each: String(x.score ?? 1), question_type: x.type === 'ESSAY' ? 'ESSAY' as const : x.type === 'MCQ_MULTI' ? 'MCQ_MULTI' as const : x.type === 'MCQ_SINGLE' ? 'MCQ_SINGLE' as const : null,
+    }));
+    if (normalized.some(x => !Number.isInteger(x.difficulty_level) || x.difficulty_level < 1 || x.difficulty_level > 5 || !Number.isInteger(x.quantity) || x.quantity < 1 || !Number.isFinite(Number(x.score_each)) || Number(x.score_each) <= 0)) throw new BadRequestException('Độ khó 1–5; số câu nguyên dương; điểm/câu dương');
+    if (normalized.reduce((sum, x) => sum + x.quantity, 0) > 100) throw new BadRequestException('Barem tối đa 100 câu');
+    return this.db.selectionRules.create({ data: { name, subject_id: subjectId, proposed_by: u.id, status: 'DRAFT',
+      selection_rule_items_rule_id_rel: { create: normalized } }, include: { selection_rule_items_rule_id_rel: true } });
+  }
+  async publishSelectionRule(auth: string, id: string) {
+    const u = await this.user(auth, ['KT']);
+    const rule = await this.db.selectionRules.findUnique({ where: { id }, include: { selection_rule_items_rule_id_rel: true } });
+    if (!rule || rule.status !== 'DRAFT' || !rule.selection_rule_items_rule_id_rel.length) throw new BadRequestException('Chỉ ban hành barem DRAFT hợp lệ');
+    const available = await this.db.questions.findMany({ where: { status: 'ACTIVE', pool_id_relation: { subject_id: rule.subject_id } }, select: { id: true, difficulty_level: true, type: true, pool_id: true } });
+    const spare = [...available];
+    for (const item of rule.selection_rule_items_rule_id_rel) {
+      const matching = spare.filter(q => (item.difficulty_level == null || item.difficulty_level === q.difficulty_level) && (item.question_type == null || item.question_type === q.type));
+      if (matching.length < item.quantity) throw new BadRequestException(`Thiếu câu nguồn độ khó ${item.difficulty_level}: cần ${item.quantity}, có ${matching.length}`);
+      for (const q of matching.slice(0, item.quantity)) spare.splice(spare.findIndex(s => s.id === q.id), 1);
+    }
+    return this.db.selectionRules.update({ where: { id }, data: { status: 'PUBLISHED', published_by: u.id } });
+  }
+  // KT can inspect accounts, but only ADM may create/change roles per V3.0.
+  async accounts(auth: string) {
+    await this.user(auth, ['KT','ADM']);
+    return this.db.users.findMany({ select: { id: true, full_name: true, username: true, email: true, phone: true, status: true,
+      user_roles_user_id_rel: { select: { role_id_relation: { select: { code: true, name: true } } } } }, orderBy: { username: 'asc' } });
+  }
+  // Chỉ dùng dữ liệu demo. Tài khoản mới nhận mật khẩu mặc định 'password', lưu dưới dạng Argon2 hash.
+  async createDemoAccount(auth: string, body: any) {
+    const actor = await this.user(auth, ['KT', 'ADM']);
+    if (process.env.NODE_ENV === 'production') throw new ForbiddenException('Tạo tài khoản demo bị tắt trong môi trường production');
+    const email = String(body?.email ?? '').trim().toLowerCase();
+    const fullName = String(body?.fullName ?? '').normalize('NFKC').trim();
+    const roleCode = String(body?.role ?? 'SV').toUpperCase().trim();
+    const phone = String(body?.phone ?? '').trim();
+    const studentCode = String(body?.studentCode ?? '').trim().toUpperCase();
+    const className = String(body?.className ?? '').trim();
+    const allowed = ['SV', 'GT', 'GV', 'QLD', 'TK', 'KT', 'ADM'];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) throw new BadRequestException('Email không hợp lệ');
+    if (fullName.length < 2 || fullName.length > 160) throw new BadRequestException('Họ và tên cần từ 2 đến 160 ký tự');
+    if (!allowed.includes(roleCode)) throw new BadRequestException('Vai trò không hợp lệ');
+    if (!actor.roles.includes('ADM') && ['KT','ADM'].includes(roleCode)) throw new ForbiddenException('Chỉ Admin được tạo tài khoản KT/ADM');
+    if (phone && !/^[+0-9().\s-]{7,24}$/.test(phone)) throw new BadRequestException('Số điện thoại không hợp lệ');
+    if (roleCode === 'SV' && (studentCode && !/^[A-Z0-9_-]{3,30}$/.test(studentCode))) throw new BadRequestException('MSSV không hợp lệ');
+    if (roleCode === 'SV' && className && className.length > 60) throw new BadRequestException('Tên lớp quá dài');
+    const existing = await this.db.users.findFirst({ where: { email: { equals: email, mode: 'insensitive' } }, select: { id: true } });
+    if (existing) throw new BadRequestException('Email đã tồn tại; hãy dùng chức năng phân quyền cho tài khoản hiện có');
+    const passwordHash = await argon2.hash('password');
+    return this.db.$transaction(async tx => {
+      const role = await tx.roles.findUnique({ where: { code: roleCode } });
+      if (!role) throw new BadRequestException('Vai trò chưa được khởi tạo trong database');
+      const duplicate = await tx.users.findFirst({ where: { email: { equals: email, mode: 'insensitive' } }, select: { id: true } });
+      if (duplicate) throw new BadRequestException('Email đã tồn tại');
+      const user = await tx.users.create({ data: {
+        username: email, email, full_name: fullName, phone: phone || null, password_hash: passwordHash, status: 'ACTIVE',
+      } });
+      await tx.userRoles.create({ data: { user_id: user.id, role_id: role.id } });
+      let studentInfo: { studentCode: string; className: string } | undefined;
+      let lecturerCode: string | undefined;
+      if (roleCode === 'SV') {
+        const finalCode = studentCode || `DEMO${randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase()}`;
+        const finalClass = className || 'DEMO01';
+        const faculty = await tx.faculties.upsert({ where: { code: 'DEMO' }, update: {}, create: { code: 'DEMO', name: 'Khoa demo' } });
+        const classroom = await tx.classes.upsert({ where: { code: finalClass }, update: {}, create: { code: finalClass, name: finalClass, faculty_id: faculty.id } });
+        await tx.students.create({ data: { user_id: user.id, student_code: finalCode, class_id: classroom.id } });
+        studentInfo = { studentCode: finalCode, className: finalClass };
+      }
+      if (roleCode === 'GT' || roleCode === 'GV') {
+        const faculty = await tx.faculties.upsert({ where: { code: 'DEMO' }, update: {}, create: { code: 'DEMO', name: 'Khoa demo' } });
+        lecturerCode = `DEMO${randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase()}`;
+        await tx.lecturers.create({ data: { user_id: user.id, lecturer_code: lecturerCode, faculty_id: faculty.id } });
+      }
+      await tx.auditLogs.create({ data: {
+        actor_user_id: actor.id, action: 'DEMO_ACCOUNT_CREATED', entity_type: 'users', entity_id: user.id,
+        after_data: { email, role: roleCode, demo: true, studentCode: studentInfo?.studentCode ?? null, lecturerCode: lecturerCode ?? null },
+      } });
+      return { id: user.id, email, fullName, role: roleCode, ...studentInfo, lecturerCode,
+        notice: `Đã tạo tài khoản demo ${email} (${roleCode}). Mật khẩu mặc định: password.`,
+      };
+    });
+  }
+
+  // Supervisor: KT may assign SV, GT, GV, QLD, TK. Only ADM may assign KT/ADM.
+  async setAccountRoles(auth: string, targetId: string, b: any) {
+    const actor = await this.user(auth, ['KT','ADM']);
+    const requested: string[] = Array.isArray(b?.roles) ? [...new Set<string>(b.roles.map((r: unknown)=>String(r).toUpperCase()))] : [];
+    const permitted = ['SV','GT','GV','QLD','TK','KT','ADM'];
+    if (!requested.length || requested.some(r=>!permitted.includes(r))) throw new BadRequestException('Cần danh sách vai trò hợp lệ');
+    if (!actor.roles.includes('ADM') && requested.some(r=>r==='KT'||r==='ADM')) throw new ForbiddenException('Chỉ Admin được cấp vai trò KT hoặc ADM');
+    const target = await this.db.users.findUnique({where:{id:targetId},include:{user_roles_user_id_rel:{include:{role_id_relation:true}}}});
+    if (!target) throw new NotFoundException('Tài khoản không tồn tại');
+    const oldRoles = target.user_roles_user_id_rel.map(x=>x.role_id_relation.code);
+    if (!actor.roles.includes('ADM') && oldRoles.some(r=>r==='KT'||r==='ADM')) throw new ForbiddenException('Khảo thí không được chỉnh vai trò tài khoản Admin/Khảo thí');
+    if (actor.id===targetId && oldRoles.includes('ADM') && !requested.includes('ADM')) throw new ForbiddenException('Không thể tự tước quyền Admin');
+    if (oldRoles.includes('ADM') && !requested.includes('ADM') && await this.db.userRoles.count({where:{role_id_relation:{code:'ADM'}}})<=1)
+      throw new ForbiddenException('Phải giữ ít nhất một Admin trong hệ thống');
+    if (requested.includes('SV') && !(await this.db.students.findUnique({where:{user_id:targetId}}))) throw new BadRequestException('Tài khoản chưa có hồ sơ Sinh viên');
+    if (requested.some(r=>['GT','GV'].includes(r)) && !(await this.db.lecturers.findUnique({where:{user_id:targetId}}))) throw new BadRequestException('Tài khoản chưa có hồ sơ Giảng viên');
+    return this.db.$transaction(async tx=>{
+      const roles = await tx.roles.findMany({where:{code:{in:requested}}});
+      if (roles.length!==requested.length) throw new BadRequestException('Chưa khởi tạo đầy đủ vai trò trong DB');
+      await tx.userRoles.deleteMany({where:{user_id:targetId}});
+      await tx.userRoles.createMany({data:roles.map(r=>({user_id:targetId,role_id:r.id}))});
+      await tx.auditLogs.create({data:{actor_user_id:actor.id,action:'ACCOUNT_ROLES_CHANGED',entity_type:'users',entity_id:targetId,
+        before_data:{roles:oldRoles},after_data:{roles:requested},created_at:new Date()}});
+      return {id:targetId,roles:requested};
+    });
+  }
+
+  async roomEvents(auth: string, roomId?: string) {
+    const u = await this.user(auth, ['KT', 'GT']);
+    if (u.roles.includes('GT')) {
+      if (!roomId) throw new BadRequestException('Giám thị phải chọn phòng');
+      await this.proctor(auth, roomId);
+    }
+    return this.db.roomEvents.findMany({ where: roomId ? { session_room_id: roomId } : {}, orderBy: { created_at: 'desc' }, take: 200 });
+  }
+  async addRoomEvent(auth: string, roomId: string, b: any) {
+    const u = await this.proctor(auth, roomId);
+    await this.requireLiveRoom(roomId);
+    const type = String(b?.type || 'NOTE');
+    const note = String(b?.note || '').trim();
+    const registrationId = String(b?.registrationId || '');
+    if (!['NOTE', 'INCIDENT', 'CHEATING', 'EXPEL'].includes(type) || !note || note.length > 2000) throw new BadRequestException('Loại sự kiện hoặc nội dung không hợp lệ');
+    const reg = await this.db.examRegistrations.findFirst({ where: { id: registrationId, session_room_id: roomId }, include: { exam_attempts_registration_id_rel: true } });
+    if (!reg) throw new NotFoundException('Sinh viên không thuộc phòng');
+    const lecturer = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
+    if (type === 'EXPEL' && !reg.exam_attempts_registration_id_rel) throw new BadRequestException('Sinh viên chưa có bài để đình chỉ');
+    return this.db.$transaction(async tx => {
+      if (type === 'EXPEL') {
+        const attempt = reg.exam_attempts_registration_id_rel!;
+        if (TERMINAL.includes(attempt.status)) throw new BadRequestException('Bài đã kết thúc');
+        await tx.examAttempts.update({ where: { id: attempt.id }, data: { status: 'EXPELLED', submitted_at: new Date(), submit_type: 'EXPELLED' } });
+      }
+      return tx.roomEvents.create({ data: { session_room_id: roomId, registration_id: reg.id, proctor_id: lecturer?.id, type, detail: { note, actor: u.id, timestamp: new Date().toISOString() } } });
+    });
+  }
+  // UC40–47: independent grade slots, no disclosure of the other grader's points.
+  async gradingCandidates(auth: string) {
+    await this.user(auth, ['KT']);
+    const [attempts, graders] = await Promise.all([
+      this.db.examAttempts.findMany({ where: { status: { in: ['SUBMITTED', 'AUTO_SUBMITTED'] }, paper_id_relation: { paper_questions_paper_id_rel: { some: { section: 'ESSAY' } } } },
+        include: { registration_id_relation: { include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } } } }, grading_assignments_attempt_id_rel: true } }),
+      this.db.lecturers.findMany({ where: { user_id_relation: { user_roles_user_id_rel: { some: { role_id_relation: { code: 'GV' } } } } }, include: { user_id_relation: { select: { full_name: true } } } }),
+    ]);
+    return { attempts: attempts.map(a => ({ id: a.id, student: a.registration_id_relation.student_id_relation.user_id_relation.full_name, assigned: a.grading_assignments_attempt_id_rel.length > 0 })), graders };
+  }
+  async assignGrading(auth: string, attemptId: string, b: any) {
+    const u = await this.user(auth, ['KT']);
+    const ids: string[] = Array.isArray(b?.graderIds) ? [...new Set<string>(b.graderIds.map((v: unknown) => String(v)))] : [];
+    if (ids.length !== 2) throw new BadRequestException('Cần đúng hai giảng viên khác nhau');
+    return this.db.$transaction(async tx => {
+      const attempt = await tx.examAttempts.findUnique({ where: { id: attemptId }, include: { registration_id_relation: { include: { student_id_relation: true } }, grading_assignments_attempt_id_rel: true,
+        attempt_questions_attempt_id_rel: { include: { paper_question_id_relation: true } } } });
+      if (!attempt || !['SUBMITTED', 'AUTO_SUBMITTED'].includes(attempt.status)) throw new BadRequestException('Bài tự luận phải được nộp trước khi phân chấm');
+      if (attempt.grading_assignments_attempt_id_rel.length) throw new BadRequestException('Bài đã được phân chấm');
+      const essayQuestions = attempt.attempt_questions_attempt_id_rel.filter(q => q.paper_question_id_relation.section === 'ESSAY');
+      if (!essayQuestions.length) throw new BadRequestException('Bài không có câu tự luận');
+      const graders = await tx.lecturers.findMany({ where: { id: { in: ids }, user_id_relation: { user_roles_user_id_rel: { some: { role_id_relation: { code: 'GV' } } } } } });
+      if (graders.length !== 2) throw new BadRequestException('Hai tài khoản phải có vai trò GV');
+      const ownClass = await tx.lecturerClasses.count({ where: { lecturer_id: { in: ids }, class_id: attempt.registration_id_relation.student_id_relation.class_id } });
+      if (ownClass) throw new BadRequestException('Giảng viên không được chấm lớp mình');
+      for (const q of essayQuestions) await tx.attemptAnswers.upsert({ where: { attempt_question_id: q.id }, update: {}, create: { attempt_question_id: q.id } });
+      return tx.gradingAssignments.createMany({ data: ids.map((grader_id, i) => ({ attempt_id: attemptId, grader_id, slot: i + 1, round: 1, assigned_by: u.id, status: 'ASSIGNED' })) });
+    });
+  }
+  async myGrading(auth: string) {
+    const u = await this.user(auth, ['GV']);
+    const lecturer = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
+    if (!lecturer) throw new ForbiddenException('Không có hồ sơ giảng viên');
+    const assignments = await this.db.gradingAssignments.findMany({ where: { grader_id: lecturer.id }, orderBy: { assigned_at: 'desc' },
+      include: { essay_grades_assignment_id_rel: true, attempt_id_relation: { include: {
+        registration_id_relation: { include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } } } },
+        attempt_questions_attempt_id_rel: { where: { paper_question_id_relation: { section: 'ESSAY' } }, include: {
+          paper_question_id_relation: { include: { question_version_id_relation: true } }, attempt_answers_attempt_question_id_rel: true } },
+      } } } });
+    return assignments.map(a => ({ id: a.id, status: a.status, round: a.round, student: a.attempt_id_relation.registration_id_relation.student_id_relation.user_id_relation.full_name,
+      questions: a.attempt_id_relation.attempt_questions_attempt_id_rel.map(q => ({ answerId: q.attempt_answers_attempt_question_id_rel?.id, content: q.paper_question_id_relation.question_version_id_relation.content, response: q.attempt_answers_attempt_question_id_rel?.essay_text, maxScore: Number(q.paper_question_id_relation.score), myGrade: a.essay_grades_assignment_id_rel.find(g => g.answer_id === q.attempt_answers_attempt_question_id_rel?.id)?.score })) }));
+  }
+  async saveGrade(auth: string, assignmentId: string, b: any) {
+    const u = await this.user(auth, ['GV']);
+    const lecturer = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
+    const assignment = await this.db.gradingAssignments.findFirst({ where: { id: assignmentId, grader_id: lecturer?.id || '' } });
+    if (!assignment || !['ASSIGNED', 'IN_PROGRESS'].includes(assignment.status)) throw new ForbiddenException('Không được sửa lượt chấm đã khóa');
+    const answerId = String(b?.answerId || ''); const score = Number(b?.score);
+    const question = await this.db.attemptQuestions.findFirst({ where: { attempt_id: assignment.attempt_id, paper_question_id_relation: { section: 'ESSAY' }, attempt_answers_attempt_question_id_rel: { id: answerId } }, include: { paper_question_id_relation: true } });
+    if (!question || !Number.isFinite(score) || score < 0 || score > Number(question.paper_question_id_relation.score)) throw new BadRequestException('Điểm phải nằm trong thang của câu tự luận được phân');
+    return this.db.$transaction(async tx => {
+      const grade = await tx.essayGrades.upsert({ where: { assignment_id_answer_id: { assignment_id: assignmentId, answer_id: answerId } }, create: { assignment_id: assignmentId, answer_id: answerId, score: String(score), comment: String(b?.comment || '').slice(0, 2000) }, update: { score: String(score), comment: String(b?.comment || '').slice(0, 2000) } });
+      await tx.gradingAssignments.update({ where: { id: assignmentId }, data: { status: 'IN_PROGRESS' } });
+      return grade;
+    });
+  }
+  async finishGrading(auth: string, assignmentId: string) {
+    const u = await this.user(auth, ['GV']);
+    const lecturer = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
+    const assignment = await this.db.gradingAssignments.findFirst({ where: { id: assignmentId, grader_id: lecturer?.id || '' } });
+    if (!assignment || !['ASSIGNED', 'IN_PROGRESS'].includes(assignment.status)) throw new ForbiddenException('Lượt chấm không hợp lệ');
+    return this.db.$transaction(async tx => {
+      const total = await tx.attemptQuestions.count({ where: { attempt_id: assignment.attempt_id, paper_question_id_relation: { section: 'ESSAY' } } });
+      const count = await tx.essayGrades.count({ where: { assignment_id: assignmentId } });
+      if (total !== count || !total) throw new BadRequestException('Phải chấm đủ tất cả câu tự luận trước khi chốt');
+      await tx.gradingAssignments.update({ where: { id: assignmentId }, data: { status: 'LOCKED', done_at: new Date() } });
+      const round = await tx.gradingAssignments.findMany({ where: { attempt_id: assignment.attempt_id, round: assignment.round }, include: { essay_grades_assignment_id_rel: true } });
+      if (round.length !== 2 || round.some(a => a.status !== 'LOCKED')) return { status: 'WAITING_FOR_OTHER_GRADER' };
+      const totals = round.map(a => a.essay_grades_assignment_id_rel.reduce((sum, g) => sum + Number(g.score), 0));
+      const gap = Math.abs(totals[0] - totals[1]);
+      const averageQuarter = Math.round(((totals[0] + totals[1]) / 2) * 4) / 4;
+      await tx.gradingReviews.create({ data: { attempt_id: assignment.attempt_id, round: assignment.round, grader1_total: String(totals[0]), grader2_total: String(totals[1]), score_gap: String(gap), average_score: gap <= 1 ? String(averageQuarter) : null, status: gap <= 1 ? 'ACCEPTED' : 'NEED_REGRADE' } });
+      if (gap > 1) {
+        await tx.gradingAssignments.createMany({ data: round.map(a => ({ attempt_id: a.attempt_id, grader_id: a.grader_id, slot: a.slot, round: a.round + 1, status: 'ASSIGNED' as const, assigned_by: assignment.assigned_by })) });
+        return { status: 'NEED_REGRADE', round: assignment.round + 1 };
+      }
+      // Retain precise decimal until official rounding/issuance policy is approved.
+      await tx.examResults.update({ where: { attempt_id: assignment.attempt_id }, data: { essay_score: String(averageQuarter), status: 'ESSAY_GRADED' } });
+      return { status: 'ACCEPTED', average: averageQuarter };
+    });
+  }
+
+  // Preview is read-only. Missing accounts are created only after explicit confirmation.
+  async previewStudentSheet(auth: string, b: any) {
+    await this.user(auth, ['KT', 'ADM']);
+    const sheet = await parseStudentXlsx(String(b?.base64 || ''));
+    const codes = sheet.rows.map(r => r.studentCode);
+    const emails = sheet.rows.map(r => r.email.toLowerCase());
+    const [students, users] = await Promise.all([
+      this.db.students.findMany({ where: { student_code: { in: codes } }, include: { user_id_relation: { select: { id: true, full_name: true, email: true } }, class_id_relation: { select: { code: true } } } }),
+      this.db.users.findMany({ where: { email: { in: emails, mode: 'insensitive' } }, select: { id: true, email: true, full_name: true, students_user_id_rel: { select: { student_code: true } } } }),
+    ]);
+    const byCode = new Map(students.map(s => [s.student_code.toUpperCase(), s]));
+    const byEmail = new Map(users.filter(u => u.email).map(u => [u.email!.trim().toLowerCase(), u]));
+    const seenCode = new Set<string>(), seenEmail = new Set<string>();
+    const rows = sheet.rows.map(r => {
+      const code = r.studentCode.toUpperCase(), email = r.email.toLowerCase();
+      const student = byCode.get(code), user = byEmail.get(email);
+      const issues: string[] = [];
+      if (seenCode.has(code)) issues.push('Trùng MSSV trong file');
+      if (seenEmail.has(email)) issues.push('Trùng email trong file');
+      seenCode.add(code); seenEmail.add(email);
+      if (!r.name.trim() || !r.className.trim()) issues.push('Thiếu họ tên hoặc lớp');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) issues.push('Email không hợp lệ');
+      if (student && student.user_id_relation.email?.toLowerCase() !== email && student.user_id_relation.email) issues.push('MSSV đã tồn tại với email khác');
+      if (student && student.user_id_relation.full_name.normalize('NFKC').trim().toLocaleLowerCase('vi') !== r.name.normalize('NFKC').trim().toLocaleLowerCase('vi')) issues.push('Tên khác tài khoản hiện có');
+      if (student && student.class_id_relation.code.toUpperCase() !== r.className.toUpperCase()) issues.push('Lớp khác dữ liệu hiện có; cần đối chiếu trước khi import');
+      if (user && user.students_user_id_rel && user.students_user_id_rel.student_code.toUpperCase() !== code) issues.push('Email đã gắn với MSSV khác');
+      if (student && user && student.user_id !== user.id) issues.push('Email thuộc tài khoản khác với MSSV');
+      const action = student ? 'EXISTS' : user ? 'LINK' : 'CREATE';
+      return { ...r, studentId: student?.id || null, action, issue: issues.join('; ') || null };
+    });
+    return { examName: sheet.examName, rows, validCount: rows.filter(r => !r.issue).length, createCount: rows.filter(r => !r.issue && r.action === 'CREATE').length, errorCount: rows.filter(r => r.issue).length };
+  }
+
+  async confirmStudentSheet(auth: string, b: any) {
+    const actor = await this.user(auth, ['KT', 'ADM']);
+    const sheet = await parseStudentXlsx(String(b?.base64 || ''));
+    const preview = await this.previewStudentSheet(auth, b);
+    if (preview.errorCount) throw new BadRequestException(`Có ${preview.errorCount} dòng chưa hợp lệ. Sửa file rồi xem trước lại.`);
+    if (b?.campaignId) {
+      const campaign = await this.db.examCampaigns.findUnique({ where: { id: String(b.campaignId) }, select: { name: true } });
+      if (!campaign) throw new BadRequestException('Đợt thi không tồn tại');
+      if (sheet.examName && sheet.examName.normalize('NFKC').trim().toLocaleLowerCase('vi') !== campaign.name.normalize('NFKC').trim().toLocaleLowerCase('vi')) throw new BadRequestException(`Kỳ thi trong Excel (${sheet.examName}) khác đợt đang chọn (${campaign.name})`);
+    }
+    // Demo-only initial password requested by Supervisor. Never store plaintext in DB/audit.
+    const initialHash = await argon2.hash('password');
+    return this.db.$transaction(async tx => {
+      const faculty = await tx.faculties.upsert({ where: { code: 'IMPORT' }, update: {}, create: { code: 'IMPORT', name: 'Khoa tạm cho danh sách import' } });
+      const role = await tx.roles.upsert({ where: { code: 'SV' }, update: {}, create: { code: 'SV', name: 'Sinh viên' } });
+      const classCache = new Map<string, string>();
+      const ids: string[] = []; let created = 0, existing = 0, linked = 0;
+      for (const item of sheet.rows) {
+        const code = item.studentCode.toUpperCase(), email = item.email.toLowerCase();
+        const classCode = item.className.trim();
+        const classKey = classCode.toUpperCase();
+        let classId = classCache.get(classKey);
+        if (!classId) {
+          const cls = await tx.classes.upsert({ where: { code: classCode }, update: {}, create: { code: classCode, name: classCode, faculty_id: faculty.id } });
+          classId = cls.id; classCache.set(classKey, classId);
+        }
+        let student = await tx.students.findUnique({ where: { student_code: code }, include: { user_id_relation: true } });
+        if (student) {
+          const existingEmail = student.user_id_relation.email?.trim().toLowerCase();
+          if (existingEmail && existingEmail !== email) throw new BadRequestException(`MSSV ${code} đã có email khác`);
+          if (student.user_id_relation.full_name.normalize('NFKC').trim().toLocaleLowerCase('vi') !== item.name.normalize('NFKC').trim().toLocaleLowerCase('vi')) throw new BadRequestException(`MSSV ${code} có tên khác`);
+          if (student.class_id !== classId) throw new BadRequestException(`MSSV ${code} thuộc lớp khác file nhập; không tự chuyển lớp`);
+          if (!existingEmail) await tx.users.update({ where: { id: student.user_id }, data: { email, phone: item.phone || null } });
+          ids.push(student.id); existing++;
+          continue;
+        }
+        let user = await tx.users.findFirst({ where: { email: { equals: email, mode: 'insensitive' } }, include: { students_user_id_rel: true } });
+        if (user?.students_user_id_rel) throw new BadRequestException(`Email ${email} đã thuộc một MSSV khác`);
+        if (!user) {
+          user = await tx.users.create({ data: { username: email, email, phone: item.phone || null, full_name: item.name, password_hash: initialHash, status: 'ACTIVE' }, include: { students_user_id_rel: true } });
+          created++;
+        } else {
+          if (user.full_name.normalize('NFKC').trim().toLocaleLowerCase('vi') !== item.name.normalize('NFKC').trim().toLocaleLowerCase('vi')) throw new BadRequestException(`Email ${email} đã thuộc tên khác`);
+          linked++;
+        }
+        if (!user) throw new BadRequestException(`Không thể tạo hoặc tìm tài khoản cho ${email}`);
+        await tx.userRoles.upsert({ where: { user_id_role_id: { user_id: user.id, role_id: role.id } }, update: {}, create: { user_id: user.id, role_id: role.id } });
+        student = await tx.students.create({ data: { student_code: code, user_id: user.id, class_id: classId }, include: { user_id_relation: true } });
+        ids.push(student.id);
+      }
+      await tx.auditLogs.create({ data: { actor_user_id: actor.id, action: 'STUDENT_IMPORT_CONFIRMED', entity_type: 'STUDENT_BATCH', entity_id: String(b?.campaignId || sheet.examName || 'MANUAL'), after_data: { total: sheet.rows.length, created, linked, existing, examName: sheet.examName } } });
+      return { examName: sheet.examName, imported: ids.length, created, linked, existing, studentIds: ids, notice: `Nhập ${ids.length} SV: tạo ${created} tài khoản mới, gắn ${linked} tài khoản có sẵn, giữ ${existing} SV đã có. Mật khẩu của tài khoản mới: password (chỉ dùng bản demo).` };
+    }, { maxWait: 15000, timeout: 120000, isolationLevel: 'Serializable' });
+  }
+  async autoSchedule(auth: string, id: string, b: any) {
+    const u = await this.user(auth, ['KT']);
+    const roomIds: string[] = Array.isArray(b?.roomIds) ? [...new Set<string>(b.roomIds.map((v:unknown)=>String(v)))] : [];
+    const studentIds: string[] = Array.isArray(b?.studentIds) ? [...new Set<string>(b.studentIds.map((v:unknown)=>String(v)))] : [];
+    const selectedProctors: string[] = Array.isArray(b?.proctorIds) ? [...new Set<string>(b.proctorIds.map((v:unknown)=>String(v)))] : [];
+    if (!roomIds.length || roomIds.length > 20 || studentIds.length < roomIds.length || studentIds.length > 2000) throw new BadRequestException('Cần 1–20 phòng, mỗi phòng ít nhất một sinh viên');
+    const cs = await this.db.campaignSubjects.findFirst({ where: { id: String(b.campaignSubjectId || ''), campaign_id: id }, include: { exam_papers_campaign_subject_id_rel: true } });
+    if (!cs) throw new BadRequestException('Môn thi không thuộc đợt thi này');
+    const paperForSession = await this.paperForSubject(cs.id);
+    if (!paperForSession || paperForSession.status !== 'LOCKED') throw new BadRequestException('Môn phải có đề đã khóa');
+    if (paperForSession.campaign_subject_id !== cs.id) throw new BadRequestException('Đề đa môn: chọn môn đại diện (môn gắn đề gốc) khi phân phòng');
+    if (typeof b.startTime !== 'string' || !/([zZ]|[+-]\d{2}:\d{2})$/.test(b.startTime)) throw new BadRequestException('Ngày/giờ phải kèm múi giờ');
+    const start = new Date(b.startTime), minutes = Number(b.minutes);
+    if (!Number.isFinite(start.getTime()) || start.getTime() <= Date.now() || !Number.isInteger(minutes) || minutes < 5 || minutes > 180) throw new BadRequestException('Giờ thi và thời lượng không hợp lệ');
+    const end = new Date(start.getTime() + minutes*60000);
+    return this.db.$transaction(async tx => {
+      const [rooms, students] = await Promise.all([
+        tx.examRooms.findMany({ where: { id: { in: roomIds }, status: 'ACTIVE' } }),
+        tx.students.findMany({ where: { id: { in: studentIds } }, include: { user_id_relation: { select: { full_name: true } } } }),
+      ]);
+      if (rooms.length !== roomIds.length || students.length !== studentIds.length) throw new BadRequestException('Phòng hoặc sinh viên chưa hợp lệ');
+      const orderedRooms = roomIds.map(roomId=>rooms.find((r:any)=>r.id===roomId)!);
+      const capacities = orderedRooms.map(room=>room.capacity || 2000);
+      if (capacities.reduce((a,b)=>a+b,0) < studentIds.length) throw new BadRequestException('Tổng sức chứa phòng không đủ');
+      const orderedStudents = students.sort((a,b)=>a.user_id_relation.full_name.localeCompare(b.user_id_relation.full_name,'vi'));
+      for (const roomId of roomIds) await this.ensureNoConflict(tx,start,end,roomId,undefined,studentIds);
+      let proctors: string[] = selectedProctors;
+      if (b.autoProctors && !proctors.length) {
+        const all = await tx.lecturers.findMany({ where: { user_id_relation: { user_roles_user_id_rel: { some: { role_id_relation: { code: 'GT' } } } } }, orderBy: { lecturer_code: 'asc' } });
+        proctors = all.slice(0, roomIds.length).map(g=>g.id);
+      }
+      if (proctors.length && proctors.length !== roomIds.length) throw new BadRequestException('Phải đủ một giám thị cho mỗi phòng, hoặc để trống');
+      if (proctors.length) {
+        if ((await tx.lecturers.count({ where: { id: { in: proctors }, user_id_relation: { user_roles_user_id_rel: { some: { role_id_relation: { code: 'GT' } } } } } })) !== proctors.length) throw new BadRequestException('Có giám thị không hợp lệ');
+        for (const pid of proctors) await this.ensureNoConflict(tx,start,end,roomIds[0],pid,[]);
+      }
+      const session = await tx.examSessions.create({ data: { campaign_id: id, code: `S${Date.now()}-${randomUUID().slice(0,4)}`, name: 'Phiên thi phân phòng tự động', start_time: start, status: 'READY' } });
+      const sessionSubject = await tx.sessionSubjects.create({ data: { session_id: session.id, campaign_subject_id: cs.id, end_time: end, status: 'READY' } });
+      const distribution: any[] = []; let offset=0;
+      for (let i=0;i<orderedRooms.length;i++) {
+        const remaining = orderedStudents.length-offset;
+        const laterCapacity = capacities.slice(i+1).reduce((sum,c)=>sum+c,0);
+        const minimum = Math.max(1, remaining-laterCapacity);
+        const target = Math.max(minimum,Math.ceil(remaining/(orderedRooms.length-i)));
+        const take = Math.min(capacities[i],target);
+        if (take<1 || remaining-take<orderedRooms.length-i-1) throw new BadRequestException('Không thể phân phòng theo sức chứa');
+        const room=await tx.sessionRooms.create({ data: { session_subject_id: sessionSubject.id, room_id: orderedRooms[i].id, status: 'READY', opened_at:start, released_at:start } });
+        const batch = orderedStudents.slice(offset,offset+take); offset+=take;
+        await tx.examRegistrations.createMany({ data: batch.map(s=>({session_room_id:room.id,student_id:s.id,attendance:'UNKNOWN',status:'REGISTERED'})) });
+        if (proctors[i]) await tx.roomProctors.create({ data: { session_room_id: room.id, lecturer_id: proctors[i], assigned_by: u.id, status:'ACTIVE' } });
+        distribution.push({roomId:room.id, physicalRoom:orderedRooms[i].code, students:batch.length, virtualCode:`${session.code}-${orderedRooms[i].code}`});
+      }
+      if (offset!==orderedStudents.length) throw new BadRequestException('Phân phòng chưa đủ sinh viên');
+      await tx.examCampaigns.update({where:{id},data:{status:'READY'}});
+      return {sessionId:session.id,distribution,registered:orderedStudents.length};
+    }, {isolationLevel:'Serializable'});
+  }
+  async finalizeResult(auth: string, resultId: string) {
+    const actor=await this.user(auth,['KT']);
+    return this.db.$transaction(async tx=>{
+      const result=await tx.examResults.findUnique({where:{id:resultId},include:{attempt_id_relation:{include:{paper_id_relation:true}}}});
+      if (!result) throw new NotFoundException('Kết quả không tồn tại');
+      if (result.finalized_at) throw new BadRequestException('Kết quả đã chốt');
+      if (!['MCQ_GRADED','ESSAY_GRADED'].includes(result.status)) throw new BadRequestException('Phải chấm xong trắc nghiệm và tự luận trước khi chốt');
+      const full=Number(result.mcq_score||0)+Number(result.essay_score||0);
+      const final=Math.round(full*4)/4;
+      // Đề tổng hợp nhiều môn cần chính sách đậu/rớt riêng; không tự giả định ngưỡng.
+      const passed=null;
+      const updated=await tx.examResults.update({where:{id:resultId},data:{final_score:String(final),passed,status:'FINALIZED',finalized_at:new Date(),finalized_by:actor.id}});
+      await tx.resultVersions.create({data:{result_id:resultId,version:1,reason:'INITIAL',mcq_score:String(result.mcq_score||0),essay_score:result.essay_score,
+        final_score:String(final),created_by:actor.id,reason_note:'KT chốt kết quả lần đầu'}});
+      await tx.auditLogs.create({data:{actor_user_id:actor.id,action:'RESULT_FINALIZED',entity_type:'exam_results',entity_id:resultId,after_data:{finalScore:final},created_at:new Date()}});
+      return updated;
+    });
+  }
+
+  async exportResultsXlsx(auth: string) {
+    await this.user(auth,['KT']);
+    const results=await this.results(auth);
+    const { createResultsXlsx } = await import('./results-xlsx.js');
+    const rows=results.map((r:any)=>{
+      const reg=r.attempt_id_relation?.registration_id_relation;
+      const room=reg?.session_room_id_relation;
+      const ss=room?.session_subject_id_relation;
+      return [reg?.student_id_relation?.student_code||'',reg?.student_id_relation?.user_id_relation?.full_name||'',
+        ss?.session_id_relation?.campaign_id_relation?.name||'',r.attempt_id_relation?.paper_id_relation?.title||ss?.campaign_subject_id_relation?.subject_id_relation?.name||'',room?.room_id_relation?.code||'',
+        r.mcq_score==null?'':Number(r.mcq_score),r.essay_score==null?'':Number(r.essay_score),r.final_score==null?'':Number(r.final_score),r.status];
+    });
+    const xlsx=await createResultsXlsx(rows);
+    return {filename:'ket_qua_thi.xlsx',mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',base64:xlsx.toString('base64')};
+  }
+
 }

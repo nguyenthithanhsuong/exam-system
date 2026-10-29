@@ -77,6 +77,7 @@ export const ModelName = {
   ExamSessions: 'ExamSessions',
   SessionSubjects: 'SessionSubjects',
   ExamPapers: 'ExamPapers',
+  ExamPaperSubjects: 'ExamPaperSubjects',
   PaperQuestions: 'PaperQuestions',
   ExamRooms: 'ExamRooms',
   SessionRooms: 'SessionRooms',
@@ -118,6 +119,7 @@ export const UsersScalarFieldEnum = {
   password_hash: 'password_hash',
   full_name: 'full_name',
   email: 'email',
+  phone: 'phone',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -431,6 +433,14 @@ export const ExamPapersScalarFieldEnum = {
 export type ExamPapersScalarFieldEnum = (typeof ExamPapersScalarFieldEnum)[keyof typeof ExamPapersScalarFieldEnum]
 
 
+export const ExamPaperSubjectsScalarFieldEnum = {
+  paper_id: 'paper_id',
+  campaign_subject_id: 'campaign_subject_id'
+} as const
+
+export type ExamPaperSubjectsScalarFieldEnum = (typeof ExamPaperSubjectsScalarFieldEnum)[keyof typeof ExamPaperSubjectsScalarFieldEnum]
+
+
 export const PaperQuestionsScalarFieldEnum = {
   id: 'id',
   paper_id: 'paper_id',
@@ -449,6 +459,7 @@ export const ExamRoomsScalarFieldEnum = {
   name: 'name',
   location: 'location',
   capacity: 'capacity',
+  room_type: 'room_type',
   status: 'status'
 } as const
 

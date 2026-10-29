@@ -1,0 +1,1064 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { routeFor, viewFromPath, homeForRole } from "./route-map";
+import { ResultDetailModal } from "./ResultDetailModal";
+import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "./ExtraPanels";
+import { API, menus, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, Heading, Chip, CampaignDetail, PaperQuestionPicker, DEMO_LOGIN_EMAILS } from "./ExamUI";
+import type { D } from "./ExamUI";
+import { StudentExam } from "./screens/StudentExam";
+import { StudentExams } from "./screens/StudentExams";
+import { GraderWorkspace } from "./screens/GraderWorkspace";
+import { ProctorRooms } from "./screens/ProctorRooms";
+import { AdminAccounts } from "./screens/AdminAccounts";
+import { OfficeResults } from "./screens/OfficeResults";
+import { OfficeSettings } from "./screens/OfficeSettings";
+import { OfficeIncidents } from "./screens/OfficeIncidents";
+import { OfficeGradingAssignments } from "./screens/OfficeGradingAssignments";
+import { OfficeAccounts } from "./screens/OfficeAccounts";
+import { OfficeAssignments } from "./screens/OfficeAssignments";
+import { OfficeCampaigns } from "./screens/OfficeCampaigns";
+import { OfficeRooms } from "./screens/OfficeRooms";
+import { OfficeImport } from "./screens/OfficeImport";
+import { OfficeQuestions } from "./screens/OfficeQuestions";
+import { OfficeDashboard } from "./screens/OfficeDashboard";
+function useExamController() {
+
+  const pathname = usePathname();
+  const [auth, setAuth] = useState<{ token: string; user: D } | null>(null),
+    [login, setLogin] = useState({
+      email: "",
+      password: "Demo12345!",
+    }),
+    [data, setData] = useState<D>({}),
+    [error, setError] = useState(""),
+    [info, setInfo] = useState(""),
+    [busy, setBusy] = useState(false),
+    [subject, setSubject] = useState("");
+  const [question, setQuestion] = useState({ ...initQ }),
+    [importText, setImportText] = useState(""),
+    [importRows, setImportRows] = useState<D[]>([]),
+    [campaignName, setCampaignName] = useState(""),
+    [selectedCampaign, setSelectedCampaign] = useState(""),
+    [selectedQuestions, setSelectedQuestions] = useState<string[]>([]),
+    [selectedStudents, setSelectedStudents] = useState<string[]>([]),
+    [studentsExpanded, setStudentsExpanded] = useState(false),
+    [selectedProctor, setSelectedProctor] = useState(""),
+    [selectedRoom, setSelectedRoom] = useState(""),
+    [minutes, setMinutes] = useState(30),
+    [startTimeVN, setStartTimeVN] = useState(""),
+    [autoStart, setAutoStart] = useState(true),
+    [monitorRoom, setMonitorRoom] = useState(""),
+    [monitor, setMonitor] = useState<D[]>([]),
+    [attemptId, setAttemptId] = useState(""),
+    [exam, setExam] = useState<D | null>(null),
+    [activeQuestion, setActiveQuestion] = useState(0),
+    [saveState, setSaveState] = useState(""),
+    [now, setNow] = useState(0);
+  const [searchQ, setSearchQ] = useState(""),
+    [sortQ, setSortQ] = useState("az"),
+    [filterQ, setFilterQ] = useState("ACTIVE"),
+    [selectedBank, setSelectedBank] = useState<string[]>([]);
+  const [resultCampaignFilter, setResultCampaignFilter] = useState("ALL"),
+    [resultSubjectFilter, setResultSubjectFilter] = useState("ALL"),
+    [resultSearch, setResultSearch] = useState(""),
+    [resultSort, setResultSort] = useState("name-asc");
+  const [subjectModalOpen, setSubjectModalOpen] = useState(false);
+  const [structureOpen, setStructureOpen] = useState(false);
+  const [resultDetailId, setResultDetailId] = useState<string | null>(null);
+  const [questionFormOpen, setQuestionFormOpen] = useState(false),
+    [questionSubjectFilter, setQuestionSubjectFilter] = useState("ALL");
+  const [editingCampaignId, setEditingCampaignId] = useState("");
+  const [newCampaignSubjectIds, setNewCampaignSubjectIds] = useState<string[]>([]);
+  const [selectedCampaignSubjectId, setSelectedCampaignSubjectId] = useState("");
+  const [autoRoomIds, setAutoRoomIds] = useState<string[]>([]);
+  const [autoAssignProctors, setAutoAssignProctors] = useState(false);
+  const [sheetPreview, setSheetPreview] = useState<D[]>([]);
+  const [sheetFileBase64, setSheetFileBase64] = useState("");
+  const [sheetExamName, setSheetExamName] = useState("");
+  const [selectedRuleId, setSelectedRuleId] = useState("");
+  const [compositeMode, setCompositeMode] = useState(false);
+  const [compositeRuleIds, setCompositeRuleIds] = useState<Record<string,string>>({});
+  const [basketOpen, setBasketOpen] = useState(false);
+  const [detail, setDetail] = useState<{
+    campaignId: string;
+    paper: D | null;
+  } | null>(null);
+  const [editingRoomId, setEditingRoomId] = useState(""),
+    [roomForm, setRoomForm] = useState({
+      code: "",
+      name: "",
+      location: "",
+      capacity: "",
+      roomType: "COMPUTER",
+    });
+  const [newSubjectCode, setNewSubjectCode] = useState(""),
+    [newSubjectName, setNewSubjectName] = useState("");
+  const [editingSubject, setEditingSubject] = useState("");
+  const [importValidated, setImportValidated] = useState(false),
+    [importIssues, setImportIssues] = useState<
+      { row: number; issues: string[] }[]
+    >([]),
+    [advancedJson, setAdvancedJson] = useState(false);
+  const seqRef = useRef<Record<string, number>>({});
+  const [essayDrafts, setEssayDrafts] = useState<Record<string, string>>({});
+  const [docErrors, setDocErrors] = useState<
+    { block: number; message: string }[]
+  >([]);
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem('exam_prototype_session');
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (typeof saved?.token === 'string' && Array.isArray(saved?.user?.roles)) setAuth(saved);
+      }
+    } catch { window.sessionStorage.removeItem('exam_prototype_session'); }
+  }, []);
+  const cancelSubjectEdit = () => {
+    setEditingSubject("");
+    setNewSubjectCode("");
+    setNewSubjectName("");
+  };
+  const [chosenRole, setChosenRole] = useState("");
+  // The URL is the single source of truth for role/view. Do not mirror it in
+  // mutable tab state: that caused pushState/usePathname feedback and flicker.
+  const currentRoute = viewFromPath(pathname);
+  const authorizedPath = Boolean(
+    auth && currentRoute && auth.user.roles?.includes(currentRoute.role),
+  );
+  const role =
+    (authorizedPath ? currentRoute?.role : null) ||
+    ((auth?.user.roles || []).includes(chosenRole) ? chosenRole : auth?.user.roles?.[0]) ||
+    "";
+  const tab = authorizedPath && currentRoute ? currentRoute.view : homeForRole(role);
+
+  const goTo = (view: string, targetRole = role, replace = false) => {
+    const href = routeFor(targetRole, view);
+    if (window.location.pathname !== href) {
+      if (replace) window.history.replaceState(null, "", href);
+      else window.history.pushState(null, "", href);
+    }
+  };
+  // Preserve the setTab contract in legacy screens, while routing via URL.
+  const setTab = (view: string) => goTo(view);
+
+  useEffect(() => {
+    if (!auth || !role || authorizedPath) return;
+    const destination = routeFor(role, homeForRole(role));
+    if (pathname !== destination) {
+      window.history.replaceState(null, "", destination);
+    }
+  }, [auth, role, pathname, authorizedPath]);
+  const questionPaneRef = useRef<HTMLElement | null>(null);
+  const api = useCallback(
+    async (path: string, method = "GET", body?: unknown) => {
+      const r = await fetch(`${API}${path}`, {
+        method,
+        headers: {
+          ...(auth ? { Authorization: `Bearer ${auth.token}` } : {}),
+          ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+        },
+        body: body === undefined ? undefined : JSON.stringify(body),
+        cache: "no-store",
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok)
+        throw Error(
+          Array.isArray(j.message)
+            ? j.message.join("; ")
+            : j.message || `HTTP ${r.status}`,
+        );
+      return j;
+    },
+    [auth],
+  );
+  const run = async (f: () => Promise<void>) => {
+    setBusy(true);
+    setError("");
+    setInfo("");
+    try {
+      await f();
+    } catch (e: unknown) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const refresh = useCallback(async () => {
+    if (!auth) return;
+    if (role === "KT") {
+      const [
+        overview,
+        subjects,
+        questions,
+        campaigns,
+        rooms,
+        examRooms,
+        results,
+        students,
+        proctors,
+        rules,
+      ] = await Promise.all(
+        [
+          "/overview",
+          "/subjects",
+          "/questions",
+          "/campaigns",
+          "/rooms",
+          "/exam-rooms",
+          "/results",
+          "/students",
+          "/proctors",
+          "/selection-rules",
+        ].map((x) => api(x)),
+      );
+      setData({
+        overview,
+        subjects,
+        questions,
+        campaigns,
+        rooms,
+        examRooms,
+        results,
+        students,
+        proctors,
+        rules,
+      });
+      setSubject((v) => v || subjects[0]?.id || "");
+      setSelectedProctor((v) => v || proctors[0]?.id || "");
+    } else if (role === "ADM") {
+      setData({});
+    } else if (role === "GT") {
+      setData({ rooms: await api("/rooms") });
+    } else if (role === "GV") {
+      setData({}); // GradingWorkspace fetches only assigned essays.
+    } else {
+      setData({ registrations: await api("/student/exams") });
+    }
+  }, [auth, api, role]);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void refresh().catch((e) => setError(errorMessage(e)));
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [refresh]);
+  useEffect(() => {
+    if (tab !== "questions" || role !== "KT") return;
+    void refresh().catch((e) => setError(errorMessage(e)));
+  }, [tab, role, refresh]);
+  useEffect(() => {
+    const interval = role === "SV" && tab === "exam" || role === "GT"
+      ? 1000
+      : role === "KT" && (tab === "overview" || tab === "assignment")
+        ? 5000
+        : 30000;
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), interval);
+    return () => clearInterval(timer);
+  }, [role, tab]);
+  useEffect(() => {
+    if (role !== "GT" || !monitorRoom) return;
+    let alive = true;
+    const load = async () => {
+      try {
+        const v = await api(`/rooms/${monitorRoom}/monitor`);
+        if (alive) setMonitor(v);
+      } catch (e: unknown) {
+        if (alive) {
+          setError(errorMessage(e));
+          setMonitorRoom("");
+          setMonitor([]);
+          void refresh().catch(() => {});
+        }
+      }
+    };
+    load();
+    const timer = setInterval(load, 2500);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, [role, monitorRoom, api, refresh]);
+  // Preserve the attempt identifier when the student opens /student/exam directly or refreshes.
+  useEffect(() => {
+    if (role !== 'SV' || tab !== 'exam' || attemptId) return;
+    const saved = window.sessionStorage.getItem('exam_prototype_attempt');
+    if (!saved) { goTo('exams'); return; }
+    let alive = true;
+    void api(`/student/attempt/${encodeURIComponent(saved)}`).then(a => {
+      if (alive) { setAttemptId(saved); setExam(a); }
+    }).catch(() => {
+      if (alive) { window.sessionStorage.removeItem('exam_prototype_attempt'); goTo('exams'); }
+    });
+    return () => { alive = false; };
+  }, [role, tab, attemptId, api]);
+  const examStatus = exam?.status;
+  useEffect(() => {
+    if (tab === "exam" && exam?.active)
+      questionPaneRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+  }, [activeQuestion, tab, exam?.active]);
+  useEffect(() => {
+    if (
+      role !== "SV" ||
+      !attemptId ||
+      !["IN_PROGRESS", "WAITING"].includes(examStatus)
+    )
+      return;
+    const t = setInterval(async () => {
+      try {
+        const a = await api(`/student/attempt/${attemptId}`);
+        setExam((old) =>
+          old
+            ? {
+                ...a,
+                questions: a.status==='EXPELLED' ? [] : a.questions.length ? a.questions : old.questions,
+              }
+            : a,
+        );
+      } catch {}
+    }, 1000);
+    return () => clearInterval(t);
+  }, [api, role, attemptId, examStatus]);
+  const signIn = () =>
+    run(async () => {
+      const r = await fetch(`${API}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(login),
+      });
+      const j = await r.json();
+      if (!r.ok) throw Error(j.message || "Login failed");
+      setAuth(j);
+      window.sessionStorage.setItem('exam_prototype_session', JSON.stringify(j));
+      const requested = viewFromPath(window.location.pathname);
+      const landingRole = requested && j.user.roles.includes(requested.role) ? requested.role : j.user.roles[0];
+      setChosenRole(landingRole);
+      goTo(requested && requested.role===landingRole ? requested.view : homeForRole(landingRole), landingRole, true);
+      setExam(null);
+      setAttemptId("");
+      setData({});
+    });
+  const logout = () => {
+    window.sessionStorage.removeItem('exam_prototype_session');
+    window.sessionStorage.removeItem('exam_prototype_attempt');
+    window.history.replaceState(null, '', '/');
+    setChosenRole('');
+    setAuth(null);
+    setData({});
+    setExam(null);
+    setAttemptId("");
+    setMonitorRoom("");
+    setError("");
+  };
+  const setQ = (k: string, v: unknown) =>
+    setQuestion((q) => ({ ...q, [k]: v }));
+  const serializeQ = () => ({
+    subjectId: subject,
+    type: question.type,
+    content: question.content,
+    difficulty: Number(question.difficulty),
+    score: Number(question.score),
+    options: question.type === "ESSAY" ? [] : question.options.map((text, i) => ({
+      key: String.fromCharCode(65 + i),
+      text,
+      correct: question.correct.includes(String.fromCharCode(65 + i)),
+    })),
+  });
+  const saveQuestion = () =>
+    run(async () => {
+      if (question.id)
+        await api(`/questions/${question.id}`, "PATCH", serializeQ());
+      else await api("/questions", "POST", serializeQ());
+      setQuestion({ ...initQ });
+      setInfo("Câu hỏi đã được lưu theo phiên bản.");
+      await refresh();
+    });
+  const editQuestion = (q: D) => {
+    const v = q.question_versions_question_id_rel?.[0] || {};
+    const opts = Array.isArray(v.options_snapshot) ? v.options_snapshot : [];
+    setQuestion({
+      id: q.id,
+      type: q.type,
+      content: v.content || "",
+      difficulty: q.difficulty_level,
+      score: Number(q.default_score),
+      options: Array.from({ length: 4 }, (_, i) => opts[i]?.text || ""),
+      correct: opts.filter((o: D) => o.correct).map((o: D) => o.key),
+    });
+    goTo("questions");
+    setSubject(q.pool_id_relation?.subject_id || subject);
+    setQuestionFormOpen(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const archiveQuestion = (q: D) =>
+    run(async () => {
+      if (
+        !window.confirm(
+          `Lưu trữ câu hỏi này? Câu hỏi đã sử dụng trong đề thi vẫn được giữ lại.`,
+        )
+      )
+        return;
+      await api(`/questions/${q.id}`, "DELETE");
+      setInfo("Đã lưu trữ câu hỏi.");
+      await refresh();
+    });
+  const restoreQuestion = (q: D) =>
+    run(async () => {
+      await api(`/questions/${q.id}/restore`, "POST");
+      setInfo("Đã khôi phục câu hỏi.");
+      await refresh();
+    });
+  const parseDocx = (file: File) =>
+    run(async () => {
+      setImportValidated(false);
+      setImportIssues([]);
+      if (!file.name.toLowerCase().endsWith(".docx"))
+        throw Error("Chỉ hỗ trợ file Word .docx.");
+      if (file.size > 4 * 1024 * 1024)
+        throw Error("Tệp .docx phải nhỏ hơn hoặc bằng 4 MB.");
+      setImportRows([]);
+      setDocErrors([]);
+      const base64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(Error("Không thể đọc tệp Word."));
+        reader.onload = () => {
+          if (typeof reader.result !== "string")
+            return reject(Error("Định dạng dữ liệu tệp không hợp lệ."));
+          const encoded = reader.result.split(",")[1];
+          if (!encoded) return reject(Error("Tệp Word không có dữ liệu."));
+          resolve(encoded);
+        };
+        reader.readAsDataURL(file);
+      });
+      const parsed = await api("/questions/import-docx/preview", "POST", {
+        base64,
+      });
+      const items: Array<D> = Array.isArray(parsed.items) ? parsed.items : [];
+      const issues: Array<{ block: number; message: string }> = Array.isArray(
+        parsed.errors,
+      )
+        ? parsed.errors
+        : [];
+      setImportRows(items);
+      setDocErrors(issues);
+      if (!issues.length && items.length) {
+        const check = await api("/questions/import/preview", "POST", {
+          subjectId: subject,
+          items,
+        });
+        setImportIssues(
+          check.rows
+            .filter((r: D) => !r.valid)
+            .map((r: D) => ({ row: r.row, issues: r.issues })),
+        );
+        setImportValidated(check.errorCount === 0);
+      }
+      setInfo(
+        `Đọc được ${items.length} câu hỏi; ${issues.length} lỗi. Kiểm tra bản xem trước trước khi lưu.`,
+      );
+    });
+  const parseImport = () =>
+    run(async () => {
+      setImportValidated(false);
+      setImportIssues([]);
+      const source = importText.trim();
+      if (!source)
+        throw Error(
+          "JSON đang trống. Hãy chọn tệp có dữ liệu hoặc dán nội dung JSON trước khi kiểm tra.",
+        );
+      let parsed: D | D[];
+      try {
+        parsed = JSON.parse(source);
+      } catch {
+        throw Error(
+          "JSON không hợp lệ hoặc bị thiếu dữ liệu. Hãy kiểm tra tệp/nội dung JSON rồi thử lại.",
+        );
+      }
+      const rows = Array.isArray(parsed) ? parsed : parsed?.items;
+      if (!Array.isArray(rows))
+        throw Error(
+          "JSON phải là một mảng câu hỏi hoặc object có trường items",
+        );
+      if (!rows.length) throw Error("JSON không có câu hỏi nào để kiểm tra");
+      setImportRows(rows);
+      setDocErrors([]);
+      const result = await api("/questions/import/preview", "POST", {
+        subjectId: subject,
+        items: rows,
+      });
+      setImportIssues(
+        result.rows
+          .filter((r: D) => !r.valid)
+          .map((r: D) => ({ row: r.row, issues: r.issues })),
+      );
+      setImportValidated(result.errorCount === 0);
+      setInfo(
+        `Đã kiểm tra ${rows.length} câu hỏi; ${result.errorCount} câu cần sửa.`,
+      );
+    });
+  const updateImportRow = (index: number, update: (row: D) => D) => {
+    setImportRows((rows) =>
+      rows.map((row, i) => (i === index ? update(row) : row)),
+    );
+    setImportValidated(false);
+    setImportIssues([]);
+  };
+  const validateImportRows = () =>
+    run(async () => {
+      if (!importRows.length) throw Error("Chưa có câu hỏi để kiểm tra.");
+      const result = await api("/questions/import/preview", "POST", {
+        subjectId: subject,
+        items: importRows,
+      });
+      setImportIssues(
+        result.rows
+          .filter((r: D) => !r.valid)
+          .map((r: D) => ({ row: r.row, issues: r.issues })),
+      );
+      setImportValidated(result.errorCount === 0);
+      setInfo(
+        `Đã kiểm tra ${importRows.length} câu hỏi; ${result.errorCount} câu cần sửa.`,
+      );
+    });
+  const importSubmit = () =>
+    run(async () => {
+      if (!importValidated || docErrors.length || importIssues.length)
+        throw Error("Cần kiểm tra và xử lý tất cả cảnh báo trước khi xác nhận");
+      const rows = await api("/questions/import", "POST", {
+        subjectId: subject,
+        items: importRows,
+      });
+      const ok = rows.filter((x: D) => x.success).length;
+      setInfo(`Import thành công ${ok}/${rows.length}.`);
+      setImportRows([]);
+      setImportValidated(false);
+      setImportIssues([]);
+      setImportText("");
+      setDocErrors([]);
+      setSelectedBank([]);
+      setSearchQ("");
+      setSortQ("az");
+      setFilterQ("ALL");
+      setQuestionSubjectFilter(subject);
+      await refresh();
+      goTo("questions");
+    });
+  const addSubject = () =>
+    run(async () => {
+      if (editingSubject) {
+        await api(`/subjects/${editingSubject}`, "PATCH", {
+          code: newSubjectCode,
+          name: newSubjectName,
+        });
+        setEditingSubject("");
+        setNewSubjectCode("");
+        setNewSubjectName("");
+        await refresh();
+        setInfo("Đã cập nhật học phần.");
+        return;
+      }
+      const created = await api("/subjects", "POST", {
+        code: newSubjectCode,
+        name: newSubjectName,
+      });
+      setNewSubjectCode("");
+      setNewSubjectName("");
+      await refresh();
+      setSubject(created.id);
+      setInfo("Đã tạo học phần và ngân hàng câu hỏi.");
+    });
+  const deleteSubject = (s: D) =>
+    run(async () => {
+      if (
+        !window.confirm(
+          `Xóa học phần ${s.code} — ${s.name}? Chỉ học phần chưa được dùng trong ngân hàng câu hỏi, cấu trúc kiến thức, quy tắc chọn đề hoặc đợt thi mới được xóa.`,
+        )
+      )
+        return;
+      await api(`/subjects/${s.id}`, "DELETE");
+      if (subject === s.id) {
+        const replacement = (data.subjects || []).find((item: D) => item.id !== s.id);
+        setSubject(replacement?.id || "");
+      }
+      if (questionSubjectFilter === s.id) setQuestionSubjectFilter("ALL");
+      if (editingSubject === s.id) {
+        setEditingSubject("");
+        setNewSubjectCode("");
+        setNewSubjectName("");
+      }
+      await refresh();
+      setInfo("Đã xóa học phần.");
+    });
+  const deleteArchivedQuestions = () =>
+    run(async () => {
+      const ids = selectedBank.filter((id) =>
+        (data.questions || []).some(
+          (q: D) => q.id === id && q.status === "ARCHIVED",
+        ),
+      );
+      if (!ids.length) return;
+      if (
+        !window.confirm(
+          `XÓA VĨNH VIỄN ${ids.length} câu hỏi chưa từng dùng trong đề thi? Hệ thống từ chối xóa những câu đã tham gia đề/bài làm lịch sử. Không thể hoàn tác.`,
+        )
+      )
+        return;
+      const result = await api("/questions/permanent-delete", "POST", { ids });
+      setSelectedBank((old) => old.filter((id) => !ids.includes(id)));
+      await refresh();
+      setInfo(
+        `Đã xóa ${result.deleted} câu hỏi chưa từng được đưa vào đề thi. Hồ sơ thi được giữ nguyên.`,
+      );
+    });
+  const batchBank = (action: "archive" | "restore") =>
+    run(async () => {
+      if (!selectedBank.length) return;
+      if (
+        !confirm(
+          `${action === "archive" ? "Lưu trữ" : "Khôi phục"} ${selectedBank.length} câu hỏi?`,
+        )
+      )
+        return;
+      await api("/questions/batch", "POST", { action, ids: selectedBank });
+      setSelectedBank([]);
+      await refresh();
+      setInfo("Đã cập nhật câu hỏi.");
+    });
+  const filteredBank = (data.questions || [])
+    .filter((q: D) => {
+      const version = q.question_versions_question_id_rel?.[0] || {};
+      const searchable = [
+        version.content,
+        ...(version.options_snapshot || []).map((o: D) => o.text),
+      ]
+        .join(" ")
+        .toLocaleLowerCase("vi");
+      return (
+        (questionSubjectFilter === "ALL" ||
+          q.pool_id_relation?.subject_id === questionSubjectFilter) &&
+        (filterQ === "ALL" || q.status === filterQ) &&
+        searchable.includes(searchQ.toLocaleLowerCase("vi"))
+      );
+    })
+    .sort((a: D, b: D) => {
+      const va = a.question_versions_question_id_rel?.[0]?.content || "",
+        vb = b.question_versions_question_id_rel?.[0]?.content || "";
+      return sortQ === "az"
+        ? va.localeCompare(vb, "vi")
+        : sortQ === "za"
+          ? vb.localeCompare(va, "vi")
+          : sortQ === "hard"
+            ? b.difficulty_level - a.difficulty_level
+            : a.difficulty_level - b.difficulty_level;
+    });
+  const filteredResults = (data.results || [])
+    .filter((r: D) => {
+      const reg = r.attempt_id_relation?.registration_id_relation;
+      const room = reg?.session_room_id_relation;
+      const ss = room?.session_subject_id_relation;
+      const campaign = ss?.session_id_relation?.campaign_id_relation;
+      const course = ss?.campaign_subject_id_relation?.subject_id_relation;
+      const student = reg?.student_id_relation;
+      const name = student?.user_id_relation?.full_name || "";
+      const code = student?.student_code || "";
+      return (
+        (resultCampaignFilter === "ALL" ||
+          campaign?.id === resultCampaignFilter) &&
+        (resultSubjectFilter === "ALL" || course?.id === resultSubjectFilter) &&
+        `${name} ${code}`
+          .toLocaleLowerCase("vi")
+          .includes(resultSearch.trim().toLocaleLowerCase("vi"))
+      );
+    })
+    .sort((a: D, b: D) => {
+      const regA = a.attempt_id_relation?.registration_id_relation;
+      const regB = b.attempt_id_relation?.registration_id_relation;
+      const nameA =
+        regA?.student_id_relation?.user_id_relation?.full_name || "";
+      const nameB =
+        regB?.student_id_relation?.user_id_relation?.full_name || "";
+      const scoreA = Number(a.mcq_score ?? -1),
+        scoreB = Number(b.mcq_score ?? -1);
+      return resultSort === "name-desc"
+        ? nameB.localeCompare(nameA, "vi")
+        : resultSort === "score-desc"
+          ? scoreB - scoreA
+          : resultSort === "score-asc"
+            ? scoreA - scoreB
+            : resultSort === "oldest"
+              ? new Date(a.attempt_id_relation?.generated_at || 0).getTime() -
+                new Date(b.attempt_id_relation?.generated_at || 0).getTime()
+              : resultSort === "newest"
+                ? new Date(b.attempt_id_relation?.generated_at || 0).getTime() -
+                  new Date(a.attempt_id_relation?.generated_at || 0).getTime()
+                : nameA.localeCompare(nameB, "vi");
+    });
+  const buildPaper = (auto = false) => run(async () => {
+    if (!selectedCampaign) throw Error('Chọn đợt thi');
+    const campaign=(data.campaigns||[]).find((c:D)=>c.id===selectedCampaign);
+    const csAll:D[]=campaign?.campaign_subjects_campaign_id_rel||[];
+    const cs=csAll.find((x:D)=>x.id===(selectedCampaignSubjectId||csAll[0]?.id));
+    if (!cs) throw Error('Chọn môn thiết kế đề');
+    const included=compositeMode?csAll:[cs];
+    if (auto && included.some(x=>!compositeRuleIds[x.id] && !(included.length===1&&selectedRuleId))) throw Error('Chọn barem đã ban hành cho tất cả học phần');
+    const paper=await api(`/campaigns/${selectedCampaign}/paper`,'POST',{
+      campaignSubjectIds:included.map(x=>x.id), campaignSubjectId:cs.id,
+      questionIds:auto?[]:selectedQuestions,
+      ruleId:selectedRuleId||undefined,ruleIdsBySubject:compositeMode?compositeRuleIds:{},
+      shuffleQuestions:true,shuffleOptions:true,
+    });
+    setInfo(`Đã lưu đề DRAFT ${paper.paper_questions_paper_id_rel?.length||0} câu (${included.length} môn). Khảo thí phải xem trước rồi khóa trước khi lập phiên.`);
+    setSelectedQuestions([]);setBasketOpen(false);await refresh();
+  });
+  const lockDraftPaper = (campaignId:string, subjectId?:string) => run(async()=>{
+    const p=await api(`/campaigns/${campaignId}/paper${subjectId?`?campaignSubjectId=${encodeURIComponent(subjectId)}`:''}`);
+    if (!p?.id || p.status!=='DRAFT') throw Error('Không có đề DRAFT để khóa');
+    if (!confirm(`Khóa đề ${p.paper_questions_paper_id_rel?.length||0} câu? Sau khóa không được sửa.`))return;
+    await api(`/campaigns/${campaignId}/papers/${p.id}/lock`,'POST');
+    setInfo('Đã khóa đề. Có thể lập phiên thi theo lịch tự động.');await refresh();
+  });
+  const previewStudentXlsx = (file: File) => run(async () => {
+    if (!file.name.toLowerCase().endsWith('.xlsx') || file.size > 5_000_000) throw Error('Chỉ nhận .xlsx tối đa 5MB.');
+    const base64 = await new Promise<string>((resolve,reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(Error('Không đọc được file Excel'));
+      reader.onload = () => resolve(String(reader.result).split(',')[1]||'');
+      reader.readAsDataURL(file);
+    });
+    setSheetFileBase64(""); setSheetPreview([]); setSelectedStudents([]);
+    const result = await api('/students/import-xlsx/preview','POST',{base64});
+    setSheetPreview(result.rows || []);
+    setSheetFileBase64(base64);
+    setSheetExamName(result.examName || "");
+    const validIds: string[] = (result.rows || []).filter((r:D)=>typeof r.studentId === 'string' && !r.issue).map((r:D)=>r.studentId as string);
+    setSelectedStudents([...new Set(validIds)]);
+    setStudentsExpanded(true);
+    setInfo(`Xem trước ${result.rows?.length || 0} sinh viên: ${result.createCount} tài khoản cần tạo, ${result.errorCount} dòng lỗi. Chưa ghi vào DB; bấm Xác nhận import để tạo tài khoản.`);
+  });
+  const confirmStudentXlsx = () => run(async () => {
+    if (!sheetFileBase64 || sheetPreview.some((r:D)=>r.issue)) throw Error('Cần xem trước file hợp lệ trước khi xác nhận.');
+    if (!confirm(`Xác nhận nhập ${sheetPreview.length} sinh viên? Tài khoản chưa có sẽ được tạo với mật khẩu mặc định password (chỉ dùng demo).`)) return;
+    const result = await api('/students/import-xlsx/confirm','POST',{base64:sheetFileBase64,campaignId:selectedCampaign||undefined});
+    setSelectedStudents(result.studentIds || []);
+    setSheetPreview([]); setSheetFileBase64("");
+    setInfo(result.notice);
+    await refresh();
+  });
+  const autoSchedule = () => run(async () => {
+    if (!selectedCampaign || !selectedStudents.length || !autoRoomIds.length) throw Error('Chọn đợt, danh sách SV và phòng vật lý');
+    const campaign=(data.campaigns||[]).find((c:D)=>c.id===selectedCampaign);
+    const cs=campaign?.campaign_subjects_campaign_id_rel?.find((x:D)=>x.id===(selectedCampaignSubjectId||campaign?.campaign_subjects_campaign_id_rel?.[0]?.id));
+    if (!cs) throw Error('Chọn môn để phân phòng');
+    const result = await api(`/campaigns/${selectedCampaign}/auto-schedule`,'POST',{
+      campaignSubjectId:cs.id,roomIds:autoRoomIds,studentIds:selectedStudents,startTime:vietnamDateTimeToIso(startTimeVN),minutes,autoStart:true,autoProctors:autoAssignProctors,
+    });
+    setInfo(`Đã phân ${result.registered} SV vào ${result.distribution.length} phòng: ${result.distribution.map((r:D)=>`${r.virtualCode} (${r.students})`).join('; ')}`);
+    await refresh();
+  });
+  const exportResultsXlsx=()=>run(async()=>{
+    const output=await api('/results/export-xlsx');
+    const bytes=Uint8Array.from(atob(output.base64),(c:string)=>c.charCodeAt(0));
+    const url=URL.createObjectURL(new Blob([bytes],{type:output.mime}));
+    const link=document.createElement('a');link.href=url;link.download=output.filename||'ket-qua-thi.xlsx';link.click();
+    URL.revokeObjectURL(url);setInfo('Đã xuất XLSX kết quả thi.');
+  });
+  const finalizeResult=(id:string)=>run(async()=>{
+    await api(`/results/${id}/finalize`,'POST');await refresh();setInfo('Đã chốt kết quả, tạo version INITIAL.');
+  });
+  const exportResultsCsv = () => {
+    const rows = [['MSSV','Họ tên','Đợt thi','Học phần','Phòng thi','Điểm TN','Điểm TL','Điểm cuối','Trạng thái']];
+    for(const r of filteredResults){ const reg=r.attempt_id_relation?.registration_id_relation;const sr=reg?.session_room_id_relation;const cs=sr?.session_subject_id_relation;
+      rows.push([reg?.student_id_relation?.student_code||'',reg?.student_id_relation?.user_id_relation?.full_name||'',cs?.session_id_relation?.campaign_id_relation?.name||'',cs?.campaign_subject_id_relation?.subject_id_relation?.name||'',sr?.room_id_relation?.code||'',r.mcq_score??'',r.essay_score??'',r.final_score??'',r.status||'']);
+    }
+    const csv='\uFEFF'+rows.map(row=>row.map(value=>`"${String(value).replaceAll('"','""')}"`).join(',')).join('\r\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='ket-qua-thi-doi-soat.csv';a.click();URL.revokeObjectURL(url);
+  };
+  const schedule = () =>
+    run(async () => {
+      if (!selectedCampaign) throw Error("Chọn đợt thi");
+      if (!selectedStudents.length) {
+        setStudentsExpanded(true);
+        throw Error("Phải chọn ít nhất một sinh viên trước khi tạo phiên thi.");
+      }
+      const isoStart = vietnamDateTimeToIso(startTimeVN);
+      if (new Date(isoStart).getTime() <= Date.now()) throw Error('Giờ bắt đầu phải ở tương lai (GMT+7).');
+      const a = await api(`/campaigns/${selectedCampaign}/schedule`, "POST", {
+        startTime: isoStart,
+        campaignSubjectId: selectedCampaignSubjectId || undefined,
+        autoStart:true,
+        studentIds: selectedStudents,
+        proctorId: selectedProctor,
+        roomId: selectedRoom || undefined,
+        minutes,
+      });
+      setInfo(`Đã tạo phiên thi lúc ${displayVietnamDateTime(a.startTime)} (GMT+7), phân ${a.registered} sinh viên. Đề tự mở theo lịch.`);
+      await refresh();
+    });
+  const viewCampaign = (id: string) =>
+    run(async () => {
+      const p = await api(`/campaigns/${id}/paper`);
+      setDetail({ campaignId: id, paper: p?.id ? p : null });
+    });
+  const getExam = (id: string) =>
+    run(async () => {
+      const a = await api(`/student/attempt/${id}`);
+      setAttemptId(id);
+      window.sessionStorage.setItem('exam_prototype_attempt', id);
+      setExam(a);
+      goTo("exam");
+      setActiveQuestion(0);
+    });
+  const enter = (regId: string) =>
+    run(async () => {
+      const a = await api(`/student/enter/${regId}`, "POST");
+      const detail = await api(`/student/attempt/${a.attemptId}`);
+      setAttemptId(a.attemptId);
+      window.sessionStorage.setItem('exam_prototype_attempt', a.attemptId);
+      setExam(detail);
+      goTo("exam");
+      setActiveQuestion(0);
+    });
+  const answer = (q: D, selected: string[], flagged = q.flagged, essay?: string) =>
+    run(async () => {
+      setSaveState("Đang lưu lên server…");
+      const seq = Math.max(seqRef.current[q.id] || 0, q.version || 0) + 1;
+      seqRef.current[q.id] = seq;
+      const result = await api(
+        `/student/attempt/${attemptId}/answers/${q.id}`,
+        "PATCH",
+        { selected, flagged, seq, essay: essay ?? q.essay },
+      );
+      if (result.stale) {
+        setSaveState("Phiên bản cũ đã bỏ qua; đang dùng cập nhật mới hơn");
+        return;
+      }
+      setExam((v: D | null) =>
+        v
+          ? {
+              ...v,
+              questions: v.questions.map((x: D) =>
+                x.id === q.id ? { ...x, selected, flagged, essay: essay ?? q.essay, version: seq } : x,
+              ),
+            }
+          : v,
+      );
+      setSaveState(
+        `Đã lưu trên server · ${new Date().toLocaleTimeString("vi-VN")}`,
+      );
+    });
+  const current = exam?.questions?.[activeQuestion];
+  const remaining = exam
+    ? Math.max(0, Math.floor((new Date(exam.deadline).getTime() - now) / 1000))
+    : 0;
+  
+return { pathname, auth, setAuth, login, setLogin, tab, setTab, data, setData, error, setError, info, setInfo, busy, setBusy, subject, setSubject, question, setQuestion, importText, setImportText, importRows, setImportRows, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, selectedStudents, setSelectedStudents, studentsExpanded, setStudentsExpanded, selectedProctor, setSelectedProctor, selectedRoom, setSelectedRoom, minutes, setMinutes, startTimeVN, setStartTimeVN, autoStart, setAutoStart, monitorRoom, setMonitorRoom, monitor, setMonitor, attemptId, setAttemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, setSaveState, now, setNow, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, subjectModalOpen, setSubjectModalOpen, structureOpen, setStructureOpen, resultDetailId, setResultDetailId, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, autoRoomIds, setAutoRoomIds, autoAssignProctors, setAutoAssignProctors, sheetPreview, setSheetPreview, sheetFileBase64, setSheetFileBase64, sheetExamName, setSheetExamName, selectedRuleId, setSelectedRuleId, compositeMode, setCompositeMode, compositeRuleIds, setCompositeRuleIds, basketOpen, setBasketOpen, detail, setDetail, editingRoomId, setEditingRoomId, roomForm, setRoomForm, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, seqRef, essayDrafts, setEssayDrafts, docErrors, setDocErrors, cancelSubjectEdit, chosenRole, setChosenRole, role, goTo, questionPaneRef, api, run, refresh, examStatus, signIn, logout, setQ, serializeQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank, filteredResults, buildPaper, lockDraftPaper, previewStudentXlsx, confirmStudentXlsx, autoSchedule, exportResultsXlsx, finalizeResult, exportResultsCsv, schedule, viewCampaign, getExam, enter, answer, current, remaining };
+}
+export type ScreenModel = ReturnType<typeof useExamController>;
+
+export default function ExamApp() {
+  const model = useExamController();
+  const { pathname, auth, setAuth, login, setLogin, tab, setTab, data, setData, error, setError, info, setInfo, busy, setBusy, subject, setSubject, question, setQuestion, importText, setImportText, importRows, setImportRows, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, selectedStudents, setSelectedStudents, studentsExpanded, setStudentsExpanded, selectedProctor, setSelectedProctor, selectedRoom, setSelectedRoom, minutes, setMinutes, startTimeVN, setStartTimeVN, autoStart, setAutoStart, monitorRoom, setMonitorRoom, monitor, setMonitor, attemptId, setAttemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, setSaveState, now, setNow, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, subjectModalOpen, setSubjectModalOpen, structureOpen, setStructureOpen, resultDetailId, setResultDetailId, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, autoRoomIds, setAutoRoomIds, autoAssignProctors, setAutoAssignProctors, sheetPreview, setSheetPreview, sheetFileBase64, setSheetFileBase64, sheetExamName, setSheetExamName, selectedRuleId, setSelectedRuleId, compositeMode, setCompositeMode, compositeRuleIds, setCompositeRuleIds, basketOpen, setBasketOpen, detail, setDetail, editingRoomId, setEditingRoomId, roomForm, setRoomForm, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, seqRef, essayDrafts, setEssayDrafts, docErrors, setDocErrors, cancelSubjectEdit, chosenRole, setChosenRole, role, goTo, questionPaneRef, api, run, refresh, examStatus, signIn, logout, setQ, serializeQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank, filteredResults, buildPaper, lockDraftPaper, previewStudentXlsx, confirmStudentXlsx, autoSchedule, exportResultsXlsx, finalizeResult, exportResultsCsv, schedule, viewCampaign, getExam, enter, answer, current, remaining } = model;
+if (!auth)
+    return (
+      <main className="min-h-screen bg-[#F5F7FA] grid lg:grid-cols-2">
+        <div className="hidden lg:flex bg-[#2E3F62] text-white p-14 flex-col justify-between">
+          <div className="text-sm font-bold tracking-[.22em]">EXAM SYSTEM</div>
+          <div>
+            <div className="w-16 h-1 rounded bg-blue-300 mb-7" />
+            <h1 className="text-5xl font-bold leading-tight">
+              Nền tảng tổ chức
+              <br />
+              thi trên máy tính
+            </h1>
+            <p className="text-slate-200 mt-6 max-w-lg leading-8">
+              Quản lý ngân hàng câu hỏi, tổ chức kỳ thi, giám sát tiến độ trực
+              tiếp và tổng hợp kết quả — một hệ thống thống nhất.
+            </p>
+          </div>
+          <p className="text-sm text-slate-300">
+            PROTOTYPE · PHÒNG KHẢO THÍ & ĐẢM BẢO CHẤT LƯỢNG
+          </p>
+        </div>
+        <div className="grid place-items-center p-6">
+          <section className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="bg-blue-700 text-white rounded-xl p-3 font-bold">
+                ES
+              </div>
+              <div>
+                <h2 className="font-bold text-xl">Đăng nhập</h2>
+                <p className="text-xs text-slate-500">
+                  Hệ thống thi trên máy tính · Demo
+                </p>
+              </div>
+            </div>
+            <label htmlFor="demo-account-select" className="text-sm font-semibold">Chọn tài khoản demo</label>
+            <select id="demo-account-select" className={`${I} mt-2 mb-4`} value={DEMO_LOGIN_EMAILS.find(email => email === login.email) || ""} onChange={(e) => setLogin(v => ({ ...v, email: e.target.value }))}>
+              <option value="">-- Chọn email có sẵn hoặc nhập bên dưới --</option>
+              {DEMO_LOGIN_EMAILS.map(email => <option value={email} key={email}>{email}</option>)}
+            </select>
+            <label className="text-sm font-semibold">Email đăng nhập</label>
+            <input type="email" autoComplete="username" placeholder="vidu@example.test"
+              className={`${I} mt-2 mb-5`}
+              value={login.email}
+              onChange={(e) => setLogin((v) => ({ ...v, email: e.target.value }))}
+              onKeyDown={(e) => e.key === "Enter" && signIn()}
+            />
+            <label className="text-sm font-semibold">Mật khẩu</label>
+            <input
+              type="password"
+              className={`${I} mt-2 mb-5`}
+              value={login.password}
+              onChange={(e) =>
+                setLogin((v) => ({ ...v, password: e.target.value }))
+              }
+              onKeyDown={(e) => e.key === "Enter" && signIn()}
+            />
+            <button className={`${B} w-full`} disabled={busy} onClick={signIn}>
+              Đăng nhập vào hệ thống
+            </button>
+            {error && (
+              <p className="bg-red-50 text-red-700 rounded-lg p-3 text-sm mt-4">
+                {error}
+              </p>
+            )}
+            <p className="text-xs text-slate-400 mt-6 leading-5">
+              Môi trường trình diễn nội bộ. Không sử dụng dữ liệu thí sinh thật.
+            </p>
+          </section>
+        </div>
+      </main>
+    );
+  return (
+    <main className="min-h-screen bg-[#F5F7FA] text-[#1F2937] flex">
+      <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-[248px] bg-[#2E3F62] text-white flex-col">
+        <div className="p-6 border-b border-white/10">
+          <div className="text-xl font-bold tracking-wide">
+            EXAM<span className="text-blue-300">SYSTEM</span>
+          </div>
+          <p className="text-[11px] text-slate-300 mt-1">
+            Hệ thống quản lý thi
+          </p>
+        </div>
+        <div className="px-3 pt-7 pb-3 text-[11px] uppercase tracking-widest text-slate-400">
+          Điều hướng
+        </div>
+        <nav className="px-3 space-y-1">
+          {(menus[role] || []).map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => goTo(id)}
+              className={`w-full text-left rounded-xl px-4 py-3 text-sm transition ${tab === id ? "bg-[#4777cf] text-white font-semibold" : "hover:bg-white/10 text-slate-200"}`}
+            >
+              {label}
+            </button>
+          ))}
+          {role === "SV" && exam && (
+            <button
+              onClick={() => goTo("exam")}
+              className={`w-full text-left rounded-xl px-4 py-3 text-sm ${tab === "exam" ? "bg-[#4777cf]" : "hover:bg-white/10"}`}
+            >
+              Bài thi hiện tại
+            </button>
+          )}
+        </nav>
+        <div className="mt-auto p-5 text-xs text-slate-400 border-t border-white/10">
+          University Examination Prototype
+          <br />
+          Version 2.0
+        </div>
+      </aside>
+      <div className="flex-1 lg:ml-[248px] min-w-0">
+        <header className="bg-white border-b border-slate-200 px-5 lg:px-9 py-4 sticky top-0 z-20 flex items-center justify-between gap-4">
+          <div>
+            <p className="text-xs text-slate-500">
+              Trang chủ /{" "}
+              {menus[role]?.find((m) => m[0] === tab)?.[1] || "Bài thi"}
+            </p>
+            <h1 className="text-lg font-bold mt-1">
+              {role === "KT"
+                ? "Hệ thống khảo thí"
+                : role === "GT"
+                  ? "Giám sát phòng thi"
+                  : role === "ADM" ? "Quản trị hệ thống" : role === "GV" ? "Chấm tự luận" : "Không gian làm bài thi"}
+            </h1>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="text-right hidden sm:block">
+              <div className="text-sm font-semibold">{auth.user.full_name}</div>
+              {auth.user.roles?.length>1 && <select className="border text-sm rounded px-2 py-1" value={role} onChange={e=>{setChosenRole(e.target.value);goTo(homeForRole(e.target.value),e.target.value)}}>{auth.user.roles.map((code:string)=><option value={code} key={code}>{code}</option>)}</select>}
+              <div className="text-xs text-slate-500">
+                {role === "KT"
+                  ? "Cán bộ khảo thí"
+                  : role === "GT"
+                    ? "Giám thị"
+                    : "Sinh viên"}
+              </div>
+            </div>
+            <button
+              onClick={logout}
+              className="rounded-xl px-3.5 py-2 border border-slate-200 text-sm hover:bg-slate-50"
+            >
+              Đăng xuất
+            </button>
+          </div>
+        </header>
+        <div className="lg:hidden flex gap-2 overflow-x-auto px-4 py-3">
+          {(menus[role] || []).map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => goTo(id)}
+              className={`whitespace-nowrap px-3 py-2 rounded-lg text-xs ${tab === id ? "bg-blue-700 text-white" : "bg-white border"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="p-4 lg:p-9 max-w-[1450px] mx-auto space-y-5">
+          {error && (
+            <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm p-4 flex justify-between gap-3">
+              {error}
+              <button onClick={() => setError("")}>✕</button>
+            </div>
+          )}
+          {info && (
+            <div className="rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm p-4 flex justify-between gap-3">
+              {info}
+              <button onClick={() => setInfo("")}>✕</button>
+            </div>
+          )}
+          {role === "KT" && (
+            <>
+              {tab === "overview" && <OfficeDashboard model={model} />}
+              {tab === "questions" && <OfficeQuestions model={model} />}
+              {tab === "import" && <OfficeImport model={model} />}
+              {tab === "room-admin" && <OfficeRooms model={model} />}{" "}
+              {tab === "campaigns" && <OfficeCampaigns model={model} />}
+              {tab === "assignment" && <OfficeAssignments model={model} />}
+              {tab === "accounts" && <OfficeAccounts model={model} />}
+              {tab === "grading-admin" && <OfficeGradingAssignments model={model} />}
+              {tab === "incidents" && <OfficeIncidents model={model} />}
+              {tab === "settings" && <OfficeSettings model={model} />}
+              {tab === "results" && <OfficeResults model={model} />}
+            </>
+          )}
+          {resultDetailId && <ResultDetailModal api={api} resultId={resultDetailId} onClose={()=>setResultDetailId(null)}/>}
+          {role === "ADM" && <AdminAccounts model={model} />}
+          {role === "GT" && <ProctorRooms model={model} />}
+          {role === "GV" && <GraderWorkspace model={model} />}
+          {role === "SV" && (
+            <>
+              {tab !== "exam" && <StudentExams model={model} />}
+              {tab === "exam" && exam && <StudentExam model={model} />}
+            </>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+
+}
