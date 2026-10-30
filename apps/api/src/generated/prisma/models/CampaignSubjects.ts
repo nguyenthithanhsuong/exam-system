@@ -229,6 +229,7 @@ export type CampaignSubjectsWhereInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsListRelationFilter
   exam_papers_campaign_subject_id_rel?: Prisma.XOR<Prisma.ExamPapersNullableScalarRelationFilter, Prisma.ExamPapersWhereInput> | null
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsListRelationFilter
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesListRelationFilter
 }
 
 export type CampaignSubjectsOrderByWithRelationInput = {
@@ -243,6 +244,7 @@ export type CampaignSubjectsOrderByWithRelationInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsOrderByRelationAggregateInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersOrderByWithRelationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsOrderByRelationAggregateInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesOrderByRelationAggregateInput
 }
 
 export type CampaignSubjectsWhereUniqueInput = Prisma.AtLeast<{
@@ -261,6 +263,7 @@ export type CampaignSubjectsWhereUniqueInput = Prisma.AtLeast<{
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsListRelationFilter
   exam_papers_campaign_subject_id_rel?: Prisma.XOR<Prisma.ExamPapersNullableScalarRelationFilter, Prisma.ExamPapersWhereInput> | null
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsListRelationFilter
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesListRelationFilter
 }, "id" | "campaign_id_subject_id">
 
 export type CampaignSubjectsOrderByWithAggregationInput = {
@@ -299,6 +302,7 @@ export type CampaignSubjectsCreateInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersCreateNestedOneWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsUncheckedCreateInput = {
@@ -311,6 +315,7 @@ export type CampaignSubjectsUncheckedCreateInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedCreateNestedOneWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsUpdateInput = {
@@ -323,6 +328,7 @@ export type CampaignSubjectsUpdateInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUpdateOneWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsUncheckedUpdateInput = {
@@ -335,6 +341,7 @@ export type CampaignSubjectsUncheckedUpdateInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedUpdateOneWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsCreateManyInput = {
@@ -370,6 +377,11 @@ export type CampaignSubjectsListRelationFilter = {
 
 export type CampaignSubjectsOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CampaignSubjectsNullableScalarRelationFilter = {
+  is?: Prisma.CampaignSubjectsWhereInput | null
+  isNot?: Prisma.CampaignSubjectsWhereInput | null
 }
 
 export type CampaignSubjectsCampaign_idSubject_idCompoundUniqueInput = {
@@ -459,6 +471,22 @@ export type CampaignSubjectsUncheckedUpdateManyWithoutSubject_id_relationNestedI
   deleteMany?: Prisma.CampaignSubjectsScalarWhereInput | Prisma.CampaignSubjectsScalarWhereInput[]
 }
 
+export type CampaignSubjectsCreateNestedOneWithoutSelection_rules_campaign_subject_id_relInput = {
+  create?: Prisma.XOR<Prisma.CampaignSubjectsCreateWithoutSelection_rules_campaign_subject_id_relInput, Prisma.CampaignSubjectsUncheckedCreateWithoutSelection_rules_campaign_subject_id_relInput>
+  connectOrCreate?: Prisma.CampaignSubjectsCreateOrConnectWithoutSelection_rules_campaign_subject_id_relInput
+  connect?: Prisma.CampaignSubjectsWhereUniqueInput
+}
+
+export type CampaignSubjectsUpdateOneWithoutSelection_rules_campaign_subject_id_relNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignSubjectsCreateWithoutSelection_rules_campaign_subject_id_relInput, Prisma.CampaignSubjectsUncheckedCreateWithoutSelection_rules_campaign_subject_id_relInput>
+  connectOrCreate?: Prisma.CampaignSubjectsCreateOrConnectWithoutSelection_rules_campaign_subject_id_relInput
+  upsert?: Prisma.CampaignSubjectsUpsertWithoutSelection_rules_campaign_subject_id_relInput
+  disconnect?: Prisma.CampaignSubjectsWhereInput | boolean
+  delete?: Prisma.CampaignSubjectsWhereInput | boolean
+  connect?: Prisma.CampaignSubjectsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignSubjectsUpdateToOneWithWhereWithoutSelection_rules_campaign_subject_id_relInput, Prisma.CampaignSubjectsUpdateWithoutSelection_rules_campaign_subject_id_relInput>, Prisma.CampaignSubjectsUncheckedUpdateWithoutSelection_rules_campaign_subject_id_relInput>
+}
+
 export type CampaignSubjectsCreateNestedManyWithoutCampaign_id_relationInput = {
   create?: Prisma.XOR<Prisma.CampaignSubjectsCreateWithoutCampaign_id_relationInput, Prisma.CampaignSubjectsUncheckedCreateWithoutCampaign_id_relationInput> | Prisma.CampaignSubjectsCreateWithoutCampaign_id_relationInput[] | Prisma.CampaignSubjectsUncheckedCreateWithoutCampaign_id_relationInput[]
   connectOrCreate?: Prisma.CampaignSubjectsCreateOrConnectWithoutCampaign_id_relationInput | Prisma.CampaignSubjectsCreateOrConnectWithoutCampaign_id_relationInput[]
@@ -507,10 +535,12 @@ export type CampaignSubjectsCreateNestedOneWithoutSession_subjects_campaign_subj
   connect?: Prisma.CampaignSubjectsWhereUniqueInput
 }
 
-export type CampaignSubjectsUpdateOneRequiredWithoutSession_subjects_campaign_subject_id_relNestedInput = {
+export type CampaignSubjectsUpdateOneWithoutSession_subjects_campaign_subject_id_relNestedInput = {
   create?: Prisma.XOR<Prisma.CampaignSubjectsCreateWithoutSession_subjects_campaign_subject_id_relInput, Prisma.CampaignSubjectsUncheckedCreateWithoutSession_subjects_campaign_subject_id_relInput>
   connectOrCreate?: Prisma.CampaignSubjectsCreateOrConnectWithoutSession_subjects_campaign_subject_id_relInput
   upsert?: Prisma.CampaignSubjectsUpsertWithoutSession_subjects_campaign_subject_id_relInput
+  disconnect?: Prisma.CampaignSubjectsWhereInput | boolean
+  delete?: Prisma.CampaignSubjectsWhereInput | boolean
   connect?: Prisma.CampaignSubjectsWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignSubjectsUpdateToOneWithWhereWithoutSession_subjects_campaign_subject_id_relInput, Prisma.CampaignSubjectsUpdateWithoutSession_subjects_campaign_subject_id_relInput>, Prisma.CampaignSubjectsUncheckedUpdateWithoutSession_subjects_campaign_subject_id_relInput>
 }
@@ -552,6 +582,7 @@ export type CampaignSubjectsCreateWithoutSubject_id_relationInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersCreateNestedOneWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsUncheckedCreateWithoutSubject_id_relationInput = {
@@ -563,6 +594,7 @@ export type CampaignSubjectsUncheckedCreateWithoutSubject_id_relationInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedCreateNestedOneWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsCreateOrConnectWithoutSubject_id_relationInput = {
@@ -603,6 +635,70 @@ export type CampaignSubjectsScalarWhereInput = {
   status?: Prisma.StringFilter<"CampaignSubjects"> | string
 }
 
+export type CampaignSubjectsCreateWithoutSelection_rules_campaign_subject_id_relInput = {
+  id?: string
+  pass_score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  has_essay?: boolean
+  status: string
+  campaign_id_relation: Prisma.ExamCampaignsCreateNestedOneWithoutCampaign_subjects_campaign_id_relInput
+  subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutCampaign_subjects_subject_id_relInput
+  session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
+  exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersCreateNestedOneWithoutCampaign_subject_id_relationInput
+  exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
+}
+
+export type CampaignSubjectsUncheckedCreateWithoutSelection_rules_campaign_subject_id_relInput = {
+  id?: string
+  campaign_id: string
+  subject_id: string
+  pass_score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  has_essay?: boolean
+  status: string
+  session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
+  exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedCreateNestedOneWithoutCampaign_subject_id_relationInput
+  exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
+}
+
+export type CampaignSubjectsCreateOrConnectWithoutSelection_rules_campaign_subject_id_relInput = {
+  where: Prisma.CampaignSubjectsWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignSubjectsCreateWithoutSelection_rules_campaign_subject_id_relInput, Prisma.CampaignSubjectsUncheckedCreateWithoutSelection_rules_campaign_subject_id_relInput>
+}
+
+export type CampaignSubjectsUpsertWithoutSelection_rules_campaign_subject_id_relInput = {
+  update: Prisma.XOR<Prisma.CampaignSubjectsUpdateWithoutSelection_rules_campaign_subject_id_relInput, Prisma.CampaignSubjectsUncheckedUpdateWithoutSelection_rules_campaign_subject_id_relInput>
+  create: Prisma.XOR<Prisma.CampaignSubjectsCreateWithoutSelection_rules_campaign_subject_id_relInput, Prisma.CampaignSubjectsUncheckedCreateWithoutSelection_rules_campaign_subject_id_relInput>
+  where?: Prisma.CampaignSubjectsWhereInput
+}
+
+export type CampaignSubjectsUpdateToOneWithWhereWithoutSelection_rules_campaign_subject_id_relInput = {
+  where?: Prisma.CampaignSubjectsWhereInput
+  data: Prisma.XOR<Prisma.CampaignSubjectsUpdateWithoutSelection_rules_campaign_subject_id_relInput, Prisma.CampaignSubjectsUncheckedUpdateWithoutSelection_rules_campaign_subject_id_relInput>
+}
+
+export type CampaignSubjectsUpdateWithoutSelection_rules_campaign_subject_id_relInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  pass_score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  has_essay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id_relation?: Prisma.ExamCampaignsUpdateOneRequiredWithoutCampaign_subjects_campaign_id_relNestedInput
+  subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutCampaign_subjects_subject_id_relNestedInput
+  session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUpdateOneWithoutCampaign_subject_id_relationNestedInput
+  exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
+}
+
+export type CampaignSubjectsUncheckedUpdateWithoutSelection_rules_campaign_subject_id_relInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  pass_score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  has_essay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedUpdateOneWithoutCampaign_subject_id_relationNestedInput
+  exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
+}
+
 export type CampaignSubjectsCreateWithoutCampaign_id_relationInput = {
   id?: string
   pass_score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -612,6 +708,7 @@ export type CampaignSubjectsCreateWithoutCampaign_id_relationInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersCreateNestedOneWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsUncheckedCreateWithoutCampaign_id_relationInput = {
@@ -623,6 +720,7 @@ export type CampaignSubjectsUncheckedCreateWithoutCampaign_id_relationInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedCreateNestedOneWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsCreateOrConnectWithoutCampaign_id_relationInput = {
@@ -660,6 +758,7 @@ export type CampaignSubjectsCreateWithoutSession_subjects_campaign_subject_id_re
   subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutCampaign_subjects_subject_id_relInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersCreateNestedOneWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsUncheckedCreateWithoutSession_subjects_campaign_subject_id_relInput = {
@@ -671,6 +770,7 @@ export type CampaignSubjectsUncheckedCreateWithoutSession_subjects_campaign_subj
   status: string
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedCreateNestedOneWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsCreateOrConnectWithoutSession_subjects_campaign_subject_id_relInput = {
@@ -698,6 +798,7 @@ export type CampaignSubjectsUpdateWithoutSession_subjects_campaign_subject_id_re
   subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutCampaign_subjects_subject_id_relNestedInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUpdateOneWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsUncheckedUpdateWithoutSession_subjects_campaign_subject_id_relInput = {
@@ -709,6 +810,7 @@ export type CampaignSubjectsUncheckedUpdateWithoutSession_subjects_campaign_subj
   status?: Prisma.StringFieldUpdateOperationsInput | string
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedUpdateOneWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsCreateWithoutExam_papers_campaign_subject_id_relInput = {
@@ -720,6 +822,7 @@ export type CampaignSubjectsCreateWithoutExam_papers_campaign_subject_id_relInpu
   subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutCampaign_subjects_subject_id_relInput
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsUncheckedCreateWithoutExam_papers_campaign_subject_id_relInput = {
@@ -731,6 +834,7 @@ export type CampaignSubjectsUncheckedCreateWithoutExam_papers_campaign_subject_i
   status: string
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsCreateOrConnectWithoutExam_papers_campaign_subject_id_relInput = {
@@ -758,6 +862,7 @@ export type CampaignSubjectsUpdateWithoutExam_papers_campaign_subject_id_relInpu
   subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutCampaign_subjects_subject_id_relNestedInput
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsUncheckedUpdateWithoutExam_papers_campaign_subject_id_relInput = {
@@ -769,6 +874,7 @@ export type CampaignSubjectsUncheckedUpdateWithoutExam_papers_campaign_subject_i
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsCreateWithoutExam_paper_subjects_campaign_subject_id_relInput = {
@@ -780,6 +886,7 @@ export type CampaignSubjectsCreateWithoutExam_paper_subjects_campaign_subject_id
   subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutCampaign_subjects_subject_id_relInput
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersCreateNestedOneWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsUncheckedCreateWithoutExam_paper_subjects_campaign_subject_id_relInput = {
@@ -791,6 +898,7 @@ export type CampaignSubjectsUncheckedCreateWithoutExam_paper_subjects_campaign_s
   status: string
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedCreateNestedOneWithoutCampaign_subject_id_relationInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput
 }
 
 export type CampaignSubjectsCreateOrConnectWithoutExam_paper_subjects_campaign_subject_id_relInput = {
@@ -818,6 +926,7 @@ export type CampaignSubjectsUpdateWithoutExam_paper_subjects_campaign_subject_id
   subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutCampaign_subjects_subject_id_relNestedInput
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUpdateOneWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsUncheckedUpdateWithoutExam_paper_subjects_campaign_subject_id_relInput = {
@@ -829,6 +938,7 @@ export type CampaignSubjectsUncheckedUpdateWithoutExam_paper_subjects_campaign_s
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedUpdateOneWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsCreateManySubject_id_relationInput = {
@@ -848,6 +958,7 @@ export type CampaignSubjectsUpdateWithoutSubject_id_relationInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUpdateOneWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsUncheckedUpdateWithoutSubject_id_relationInput = {
@@ -859,6 +970,7 @@ export type CampaignSubjectsUncheckedUpdateWithoutSubject_id_relationInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedUpdateOneWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsUncheckedUpdateManyWithoutSubject_id_relationInput = {
@@ -886,6 +998,7 @@ export type CampaignSubjectsUpdateWithoutCampaign_id_relationInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUpdateOneWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsUncheckedUpdateWithoutCampaign_id_relationInput = {
@@ -897,6 +1010,7 @@ export type CampaignSubjectsUncheckedUpdateWithoutCampaign_id_relationInput = {
   session_subjects_campaign_subject_id_rel?: Prisma.SessionSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
   exam_papers_campaign_subject_id_rel?: Prisma.ExamPapersUncheckedUpdateOneWithoutCampaign_subject_id_relationNestedInput
   exam_paper_subjects_campaign_subject_id_rel?: Prisma.ExamPaperSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
+  selection_rules_campaign_subject_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput
 }
 
 export type CampaignSubjectsUncheckedUpdateManyWithoutCampaign_id_relationInput = {
@@ -915,11 +1029,13 @@ export type CampaignSubjectsUncheckedUpdateManyWithoutCampaign_id_relationInput 
 export type CampaignSubjectsCountOutputType = {
   session_subjects_campaign_subject_id_rel: number
   exam_paper_subjects_campaign_subject_id_rel: number
+  selection_rules_campaign_subject_id_rel: number
 }
 
 export type CampaignSubjectsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   session_subjects_campaign_subject_id_rel?: boolean | CampaignSubjectsCountOutputTypeCountSession_subjects_campaign_subject_id_relArgs
   exam_paper_subjects_campaign_subject_id_rel?: boolean | CampaignSubjectsCountOutputTypeCountExam_paper_subjects_campaign_subject_id_relArgs
+  selection_rules_campaign_subject_id_rel?: boolean | CampaignSubjectsCountOutputTypeCountSelection_rules_campaign_subject_id_relArgs
 }
 
 /**
@@ -946,6 +1062,13 @@ export type CampaignSubjectsCountOutputTypeCountExam_paper_subjects_campaign_sub
   where?: Prisma.ExamPaperSubjectsWhereInput
 }
 
+/**
+ * CampaignSubjectsCountOutputType without action
+ */
+export type CampaignSubjectsCountOutputTypeCountSelection_rules_campaign_subject_id_relArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SelectionRulesWhereInput
+}
+
 
 export type CampaignSubjectsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -959,6 +1082,7 @@ export type CampaignSubjectsSelect<ExtArgs extends runtime.Types.Extensions.Inte
   session_subjects_campaign_subject_id_rel?: boolean | Prisma.CampaignSubjects$session_subjects_campaign_subject_id_relArgs<ExtArgs>
   exam_papers_campaign_subject_id_rel?: boolean | Prisma.CampaignSubjects$exam_papers_campaign_subject_id_relArgs<ExtArgs>
   exam_paper_subjects_campaign_subject_id_rel?: boolean | Prisma.CampaignSubjects$exam_paper_subjects_campaign_subject_id_relArgs<ExtArgs>
+  selection_rules_campaign_subject_id_rel?: boolean | Prisma.CampaignSubjects$selection_rules_campaign_subject_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignSubjectsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaignSubjects"]>
 
@@ -1000,6 +1124,7 @@ export type CampaignSubjectsInclude<ExtArgs extends runtime.Types.Extensions.Int
   session_subjects_campaign_subject_id_rel?: boolean | Prisma.CampaignSubjects$session_subjects_campaign_subject_id_relArgs<ExtArgs>
   exam_papers_campaign_subject_id_rel?: boolean | Prisma.CampaignSubjects$exam_papers_campaign_subject_id_relArgs<ExtArgs>
   exam_paper_subjects_campaign_subject_id_rel?: boolean | Prisma.CampaignSubjects$exam_paper_subjects_campaign_subject_id_relArgs<ExtArgs>
+  selection_rules_campaign_subject_id_rel?: boolean | Prisma.CampaignSubjects$selection_rules_campaign_subject_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignSubjectsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CampaignSubjectsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1019,6 +1144,7 @@ export type $CampaignSubjectsPayload<ExtArgs extends runtime.Types.Extensions.In
     session_subjects_campaign_subject_id_rel: Prisma.$SessionSubjectsPayload<ExtArgs>[]
     exam_papers_campaign_subject_id_rel: Prisma.$ExamPapersPayload<ExtArgs> | null
     exam_paper_subjects_campaign_subject_id_rel: Prisma.$ExamPaperSubjectsPayload<ExtArgs>[]
+    selection_rules_campaign_subject_id_rel: Prisma.$SelectionRulesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1426,6 +1552,7 @@ export interface Prisma__CampaignSubjectsClient<T, Null = never, ExtArgs extends
   session_subjects_campaign_subject_id_rel<T extends Prisma.CampaignSubjects$session_subjects_campaign_subject_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignSubjects$session_subjects_campaign_subject_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionSubjectsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exam_papers_campaign_subject_id_rel<T extends Prisma.CampaignSubjects$exam_papers_campaign_subject_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignSubjects$exam_papers_campaign_subject_id_relArgs<ExtArgs>>): Prisma.Prisma__ExamPapersClient<runtime.Types.Result.GetResult<Prisma.$ExamPapersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   exam_paper_subjects_campaign_subject_id_rel<T extends Prisma.CampaignSubjects$exam_paper_subjects_campaign_subject_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignSubjects$exam_paper_subjects_campaign_subject_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamPaperSubjectsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  selection_rules_campaign_subject_id_rel<T extends Prisma.CampaignSubjects$selection_rules_campaign_subject_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignSubjects$selection_rules_campaign_subject_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SelectionRulesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1926,6 +2053,30 @@ export type CampaignSubjects$exam_paper_subjects_campaign_subject_id_relArgs<Ext
   take?: number
   skip?: number
   distinct?: Prisma.ExamPaperSubjectsScalarFieldEnum | Prisma.ExamPaperSubjectsScalarFieldEnum[]
+}
+
+/**
+ * CampaignSubjects.selection_rules_campaign_subject_id_rel
+ */
+export type CampaignSubjects$selection_rules_campaign_subject_id_relArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SelectionRules
+   */
+  select?: Prisma.SelectionRulesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SelectionRules
+   */
+  omit?: Prisma.SelectionRulesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SelectionRulesInclude<ExtArgs> | null
+  where?: Prisma.SelectionRulesWhereInput
+  orderBy?: Prisma.SelectionRulesOrderByWithRelationInput | Prisma.SelectionRulesOrderByWithRelationInput[]
+  cursor?: Prisma.SelectionRulesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SelectionRulesScalarFieldEnum | Prisma.SelectionRulesScalarFieldEnum[]
 }
 
 /**

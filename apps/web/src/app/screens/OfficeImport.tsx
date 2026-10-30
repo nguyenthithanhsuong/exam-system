@@ -1,4 +1,5 @@
 "use client";
+import { MathText } from "../MathText";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { Heading, Chip, CampaignDetail, PaperQuestionPicker, API, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, menus } from "../ExamUI";
@@ -96,18 +97,13 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                         </div>
                       )}
                       <div className="flex gap-2">
-                        {advancedJson && (
+                        {(importRows.length > 0 || advancedJson) && (
                           <button
-                            className={B}
-                            onClick={
-                              importRows.length
-                                ? validateImportRows
-                                : parseImport
-                            }
+                            className={`${B} !bg-slate-700`}
+                            disabled={busy}
+                            onClick={importRows.length ? validateImportRows : parseImport}
                           >
-                            {importRows.length
-                              ? "Kiểm tra lại"
-                              : "Kiểm tra & xem trước"}
+                            {importRows.length ? "Kiểm tra lại câu hỏi" : "Kiểm tra & xem trước"}
                           </button>
                         )}
                         <button
@@ -126,9 +122,12 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                       </div>
                     </section>
                     <section className={`${C} max-h-[850px] overflow-y-auto`}>
-                      <h3 className="font-bold mb-4">
-                        Xem trước ({importRows.length})
-                      </h3>
+                      <h3 className="font-bold mb-4">Xem trước ({importRows.length})</h3>
+                      {!!importRows.length && !importValidated && (
+                        <p className="rounded-lg bg-amber-50 border border-amber-200 text-amber-800 p-3 text-sm mb-3">
+                          Bạn vừa chỉnh sửa hoặc thay đổi câu hỏi. Nhấn <b>Kiểm tra lại câu hỏi</b> bên trái để xác nhận import; không cần tải lại file Word.
+                        </p>
+                      )}
                       {importValidated && (
                         <p className="bg-emerald-50 text-emerald-800 rounded p-2 text-sm mb-2">
                           Đã kiểm tra hợp lệ. Có thể xác nhận import.
@@ -194,6 +193,7 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                                 }))
                               }
                             />
+                            <div className="mt-2 text-sm bg-slate-50 p-2 rounded"><b>Xem trước:</b> <MathText text={q.content}/></div>
                             <div className="mt-3 space-y-2">
                               {(q.options || []).map((o: D, j: number) => (
                                 <div

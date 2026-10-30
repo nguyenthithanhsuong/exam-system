@@ -28,9 +28,9 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                       </h3>
                       <p className="text-sm text-slate-500">
                         {
-                          r.session_subject_id_relation
-                            ?.campaign_subject_id_relation?.subject_id_relation
-                            ?.name
+                          r.session_subject_id_relation?.paper_id_relation?.title ||
+                          r.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name ||
+                          "Đợt thi"
                         }{" "}
                         ·{" "}
                         {r.exam_registrations_session_room_id_rel?.length || 0}{" "}

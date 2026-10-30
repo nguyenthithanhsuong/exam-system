@@ -21,7 +21,7 @@ export function OfficeDashboard({ model }: { model: ScreenModel }) {
               </section>
               <Heading
                     title="Tổng quan hoạt động"
-                    sub="Thống kê tổng hợp dữ liệu đang lưu trong PostgreSQL"
+                    // sub="Thống kê tổng hợp dữ liệu đang lưu trong PostgreSQL"
                     action={
                       <button className={B} onClick={() => run(refresh)}>
                         Làm mới dữ liệu
@@ -45,7 +45,7 @@ export function OfficeDashboard({ model }: { model: ScreenModel }) {
                     ))}
                   </div>
                   <section className={C}>
-                    <Heading title="Thống kê câu hỏi và tình trạng tổ chức" sub="Số liệu trực tiếp từ PostgreSQL"/>
+                    {/* <Heading title="Thống kê câu hỏi và tình trạng tổ chức" sub="Số liệu trực tiếp từ PostgreSQL"/> */}
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
                     {[["students","Tài khoản sinh viên"],["proctors","Giám thị"],["graders","Giảng viên chấm"],["activeCampaigns","Đợt đang hoạt động"],["pendingEssays","Bài chờ chấm tự luận"]].map(([k,label])=><div className="border rounded-xl p-3" key={k}><p className="text-sm text-slate-500">{label}</p><b className="text-2xl">{data.overview?.[k]??'—'}</b></div>)}
                     </div>

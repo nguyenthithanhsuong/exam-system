@@ -27,6 +27,8 @@ export type AggregateSelectionRules = {
 export type SelectionRulesMinAggregateOutputType = {
   id: string | null
   subject_id: string | null
+  campaign_id: string | null
+  campaign_subject_id: string | null
   name: string | null
   status: $Enums.SelectionRuleStatus | null
   proposed_by: string | null
@@ -36,6 +38,8 @@ export type SelectionRulesMinAggregateOutputType = {
 export type SelectionRulesMaxAggregateOutputType = {
   id: string | null
   subject_id: string | null
+  campaign_id: string | null
+  campaign_subject_id: string | null
   name: string | null
   status: $Enums.SelectionRuleStatus | null
   proposed_by: string | null
@@ -45,6 +49,10 @@ export type SelectionRulesMaxAggregateOutputType = {
 export type SelectionRulesCountAggregateOutputType = {
   id: number
   subject_id: number
+  campaign_id: number
+  campaign_subject_id: number
+  question_type_counts: number
+  subject_allocations: number
   name: number
   status: number
   proposed_by: number
@@ -56,6 +64,8 @@ export type SelectionRulesCountAggregateOutputType = {
 export type SelectionRulesMinAggregateInputType = {
   id?: true
   subject_id?: true
+  campaign_id?: true
+  campaign_subject_id?: true
   name?: true
   status?: true
   proposed_by?: true
@@ -65,6 +75,8 @@ export type SelectionRulesMinAggregateInputType = {
 export type SelectionRulesMaxAggregateInputType = {
   id?: true
   subject_id?: true
+  campaign_id?: true
+  campaign_subject_id?: true
   name?: true
   status?: true
   proposed_by?: true
@@ -74,6 +86,10 @@ export type SelectionRulesMaxAggregateInputType = {
 export type SelectionRulesCountAggregateInputType = {
   id?: true
   subject_id?: true
+  campaign_id?: true
+  campaign_subject_id?: true
+  question_type_counts?: true
+  subject_allocations?: true
   name?: true
   status?: true
   proposed_by?: true
@@ -156,6 +172,10 @@ export type SelectionRulesGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type SelectionRulesGroupByOutputType = {
   id: string
   subject_id: string
+  campaign_id: string | null
+  campaign_subject_id: string | null
+  question_type_counts: runtime.JsonValue | null
+  subject_allocations: runtime.JsonValue | null
   name: string
   status: $Enums.SelectionRuleStatus
   proposed_by: string
@@ -186,11 +206,17 @@ export type SelectionRulesWhereInput = {
   NOT?: Prisma.SelectionRulesWhereInput | Prisma.SelectionRulesWhereInput[]
   id?: Prisma.UuidFilter<"SelectionRules"> | string
   subject_id?: Prisma.UuidFilter<"SelectionRules"> | string
+  campaign_id?: Prisma.UuidNullableFilter<"SelectionRules"> | string | null
+  campaign_subject_id?: Prisma.UuidNullableFilter<"SelectionRules"> | string | null
+  question_type_counts?: Prisma.JsonNullableFilter<"SelectionRules">
+  subject_allocations?: Prisma.JsonNullableFilter<"SelectionRules">
   name?: Prisma.StringFilter<"SelectionRules"> | string
   status?: Prisma.EnumSelectionRuleStatusFilter<"SelectionRules"> | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.UuidFilter<"SelectionRules"> | string
   published_by?: Prisma.UuidNullableFilter<"SelectionRules"> | string | null
   subject_id_relation?: Prisma.XOR<Prisma.SubjectsScalarRelationFilter, Prisma.SubjectsWhereInput>
+  campaign_id_relation?: Prisma.XOR<Prisma.ExamCampaignsNullableScalarRelationFilter, Prisma.ExamCampaignsWhereInput> | null
+  campaign_subject_id_relation?: Prisma.XOR<Prisma.CampaignSubjectsNullableScalarRelationFilter, Prisma.CampaignSubjectsWhereInput> | null
   proposed_by_relation?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   published_by_relation?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.UsersWhereInput> | null
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsListRelationFilter
@@ -200,11 +226,17 @@ export type SelectionRulesWhereInput = {
 export type SelectionRulesOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   subject_id?: Prisma.SortOrder
+  campaign_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  campaign_subject_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  question_type_counts?: Prisma.SortOrderInput | Prisma.SortOrder
+  subject_allocations?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
   proposed_by?: Prisma.SortOrder
   published_by?: Prisma.SortOrderInput | Prisma.SortOrder
   subject_id_relation?: Prisma.SubjectsOrderByWithRelationInput
+  campaign_id_relation?: Prisma.ExamCampaignsOrderByWithRelationInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsOrderByWithRelationInput
   proposed_by_relation?: Prisma.UsersOrderByWithRelationInput
   published_by_relation?: Prisma.UsersOrderByWithRelationInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsOrderByRelationAggregateInput
@@ -217,11 +249,17 @@ export type SelectionRulesWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SelectionRulesWhereInput[]
   NOT?: Prisma.SelectionRulesWhereInput | Prisma.SelectionRulesWhereInput[]
   subject_id?: Prisma.UuidFilter<"SelectionRules"> | string
+  campaign_id?: Prisma.UuidNullableFilter<"SelectionRules"> | string | null
+  campaign_subject_id?: Prisma.UuidNullableFilter<"SelectionRules"> | string | null
+  question_type_counts?: Prisma.JsonNullableFilter<"SelectionRules">
+  subject_allocations?: Prisma.JsonNullableFilter<"SelectionRules">
   name?: Prisma.StringFilter<"SelectionRules"> | string
   status?: Prisma.EnumSelectionRuleStatusFilter<"SelectionRules"> | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.UuidFilter<"SelectionRules"> | string
   published_by?: Prisma.UuidNullableFilter<"SelectionRules"> | string | null
   subject_id_relation?: Prisma.XOR<Prisma.SubjectsScalarRelationFilter, Prisma.SubjectsWhereInput>
+  campaign_id_relation?: Prisma.XOR<Prisma.ExamCampaignsNullableScalarRelationFilter, Prisma.ExamCampaignsWhereInput> | null
+  campaign_subject_id_relation?: Prisma.XOR<Prisma.CampaignSubjectsNullableScalarRelationFilter, Prisma.CampaignSubjectsWhereInput> | null
   proposed_by_relation?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   published_by_relation?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.UsersWhereInput> | null
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsListRelationFilter
@@ -231,6 +269,10 @@ export type SelectionRulesWhereUniqueInput = Prisma.AtLeast<{
 export type SelectionRulesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   subject_id?: Prisma.SortOrder
+  campaign_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  campaign_subject_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  question_type_counts?: Prisma.SortOrderInput | Prisma.SortOrder
+  subject_allocations?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
   proposed_by?: Prisma.SortOrder
@@ -246,6 +288,10 @@ export type SelectionRulesScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SelectionRulesScalarWhereWithAggregatesInput | Prisma.SelectionRulesScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"SelectionRules"> | string
   subject_id?: Prisma.UuidWithAggregatesFilter<"SelectionRules"> | string
+  campaign_id?: Prisma.UuidNullableWithAggregatesFilter<"SelectionRules"> | string | null
+  campaign_subject_id?: Prisma.UuidNullableWithAggregatesFilter<"SelectionRules"> | string | null
+  question_type_counts?: Prisma.JsonNullableWithAggregatesFilter<"SelectionRules">
+  subject_allocations?: Prisma.JsonNullableWithAggregatesFilter<"SelectionRules">
   name?: Prisma.StringWithAggregatesFilter<"SelectionRules"> | string
   status?: Prisma.EnumSelectionRuleStatusWithAggregatesFilter<"SelectionRules"> | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.UuidWithAggregatesFilter<"SelectionRules"> | string
@@ -254,9 +300,13 @@ export type SelectionRulesScalarWhereWithAggregatesInput = {
 
 export type SelectionRulesCreateInput = {
   id?: string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutSelection_rules_subject_id_relInput
+  campaign_id_relation?: Prisma.ExamCampaignsCreateNestedOneWithoutSelection_rules_campaign_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSelection_rules_campaign_subject_id_relInput
   proposed_by_relation: Prisma.UsersCreateNestedOneWithoutSelection_rules_proposed_by_relInput
   published_by_relation?: Prisma.UsersCreateNestedOneWithoutSelection_rules_published_by_relInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsCreateNestedManyWithoutRule_id_relationInput
@@ -266,6 +316,10 @@ export type SelectionRulesCreateInput = {
 export type SelectionRulesUncheckedCreateInput = {
   id?: string
   subject_id: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   proposed_by: string
@@ -276,9 +330,13 @@ export type SelectionRulesUncheckedCreateInput = {
 
 export type SelectionRulesUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutSelection_rules_subject_id_relNestedInput
+  campaign_id_relation?: Prisma.ExamCampaignsUpdateOneWithoutSelection_rules_campaign_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSelection_rules_campaign_subject_id_relNestedInput
   proposed_by_relation?: Prisma.UsersUpdateOneRequiredWithoutSelection_rules_proposed_by_relNestedInput
   published_by_relation?: Prisma.UsersUpdateOneWithoutSelection_rules_published_by_relNestedInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUpdateManyWithoutRule_id_relationNestedInput
@@ -288,6 +346,10 @@ export type SelectionRulesUpdateInput = {
 export type SelectionRulesUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
@@ -299,6 +361,10 @@ export type SelectionRulesUncheckedUpdateInput = {
 export type SelectionRulesCreateManyInput = {
   id?: string
   subject_id: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   proposed_by: string
@@ -307,6 +373,8 @@ export type SelectionRulesCreateManyInput = {
 
 export type SelectionRulesUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
 }
@@ -314,6 +382,10 @@ export type SelectionRulesUpdateManyMutationInput = {
 export type SelectionRulesUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
@@ -333,6 +405,10 @@ export type SelectionRulesOrderByRelationAggregateInput = {
 export type SelectionRulesCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   subject_id?: Prisma.SortOrder
+  campaign_id?: Prisma.SortOrder
+  campaign_subject_id?: Prisma.SortOrder
+  question_type_counts?: Prisma.SortOrder
+  subject_allocations?: Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
   proposed_by?: Prisma.SortOrder
@@ -342,6 +418,8 @@ export type SelectionRulesCountOrderByAggregateInput = {
 export type SelectionRulesMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   subject_id?: Prisma.SortOrder
+  campaign_id?: Prisma.SortOrder
+  campaign_subject_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
   proposed_by?: Prisma.SortOrder
@@ -351,6 +429,8 @@ export type SelectionRulesMaxOrderByAggregateInput = {
 export type SelectionRulesMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   subject_id?: Prisma.SortOrder
+  campaign_id?: Prisma.SortOrder
+  campaign_subject_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
   proposed_by?: Prisma.SortOrder
@@ -511,6 +591,90 @@ export type SelectionRulesUpdateOneRequiredWithoutSelection_rule_items_rule_id_r
   update?: Prisma.XOR<Prisma.XOR<Prisma.SelectionRulesUpdateToOneWithWhereWithoutSelection_rule_items_rule_id_relInput, Prisma.SelectionRulesUpdateWithoutSelection_rule_items_rule_id_relInput>, Prisma.SelectionRulesUncheckedUpdateWithoutSelection_rule_items_rule_id_relInput>
 }
 
+export type SelectionRulesCreateNestedManyWithoutCampaign_id_relationInput = {
+  create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput> | Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput[] | Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput[]
+  connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutCampaign_id_relationInput | Prisma.SelectionRulesCreateOrConnectWithoutCampaign_id_relationInput[]
+  createMany?: Prisma.SelectionRulesCreateManyCampaign_id_relationInputEnvelope
+  connect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+}
+
+export type SelectionRulesUncheckedCreateNestedManyWithoutCampaign_id_relationInput = {
+  create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput> | Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput[] | Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput[]
+  connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutCampaign_id_relationInput | Prisma.SelectionRulesCreateOrConnectWithoutCampaign_id_relationInput[]
+  createMany?: Prisma.SelectionRulesCreateManyCampaign_id_relationInputEnvelope
+  connect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+}
+
+export type SelectionRulesUpdateManyWithoutCampaign_id_relationNestedInput = {
+  create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput> | Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput[] | Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput[]
+  connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutCampaign_id_relationInput | Prisma.SelectionRulesCreateOrConnectWithoutCampaign_id_relationInput[]
+  upsert?: Prisma.SelectionRulesUpsertWithWhereUniqueWithoutCampaign_id_relationInput | Prisma.SelectionRulesUpsertWithWhereUniqueWithoutCampaign_id_relationInput[]
+  createMany?: Prisma.SelectionRulesCreateManyCampaign_id_relationInputEnvelope
+  set?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  disconnect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  delete?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  connect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  update?: Prisma.SelectionRulesUpdateWithWhereUniqueWithoutCampaign_id_relationInput | Prisma.SelectionRulesUpdateWithWhereUniqueWithoutCampaign_id_relationInput[]
+  updateMany?: Prisma.SelectionRulesUpdateManyWithWhereWithoutCampaign_id_relationInput | Prisma.SelectionRulesUpdateManyWithWhereWithoutCampaign_id_relationInput[]
+  deleteMany?: Prisma.SelectionRulesScalarWhereInput | Prisma.SelectionRulesScalarWhereInput[]
+}
+
+export type SelectionRulesUncheckedUpdateManyWithoutCampaign_id_relationNestedInput = {
+  create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput> | Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput[] | Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput[]
+  connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutCampaign_id_relationInput | Prisma.SelectionRulesCreateOrConnectWithoutCampaign_id_relationInput[]
+  upsert?: Prisma.SelectionRulesUpsertWithWhereUniqueWithoutCampaign_id_relationInput | Prisma.SelectionRulesUpsertWithWhereUniqueWithoutCampaign_id_relationInput[]
+  createMany?: Prisma.SelectionRulesCreateManyCampaign_id_relationInputEnvelope
+  set?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  disconnect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  delete?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  connect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  update?: Prisma.SelectionRulesUpdateWithWhereUniqueWithoutCampaign_id_relationInput | Prisma.SelectionRulesUpdateWithWhereUniqueWithoutCampaign_id_relationInput[]
+  updateMany?: Prisma.SelectionRulesUpdateManyWithWhereWithoutCampaign_id_relationInput | Prisma.SelectionRulesUpdateManyWithWhereWithoutCampaign_id_relationInput[]
+  deleteMany?: Prisma.SelectionRulesScalarWhereInput | Prisma.SelectionRulesScalarWhereInput[]
+}
+
+export type SelectionRulesCreateNestedManyWithoutCampaign_subject_id_relationInput = {
+  create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput> | Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput[] | Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput[]
+  connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesCreateOrConnectWithoutCampaign_subject_id_relationInput[]
+  createMany?: Prisma.SelectionRulesCreateManyCampaign_subject_id_relationInputEnvelope
+  connect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+}
+
+export type SelectionRulesUncheckedCreateNestedManyWithoutCampaign_subject_id_relationInput = {
+  create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput> | Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput[] | Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput[]
+  connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesCreateOrConnectWithoutCampaign_subject_id_relationInput[]
+  createMany?: Prisma.SelectionRulesCreateManyCampaign_subject_id_relationInputEnvelope
+  connect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+}
+
+export type SelectionRulesUpdateManyWithoutCampaign_subject_id_relationNestedInput = {
+  create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput> | Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput[] | Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput[]
+  connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesCreateOrConnectWithoutCampaign_subject_id_relationInput[]
+  upsert?: Prisma.SelectionRulesUpsertWithWhereUniqueWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesUpsertWithWhereUniqueWithoutCampaign_subject_id_relationInput[]
+  createMany?: Prisma.SelectionRulesCreateManyCampaign_subject_id_relationInputEnvelope
+  set?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  disconnect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  delete?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  connect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  update?: Prisma.SelectionRulesUpdateWithWhereUniqueWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesUpdateWithWhereUniqueWithoutCampaign_subject_id_relationInput[]
+  updateMany?: Prisma.SelectionRulesUpdateManyWithWhereWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesUpdateManyWithWhereWithoutCampaign_subject_id_relationInput[]
+  deleteMany?: Prisma.SelectionRulesScalarWhereInput | Prisma.SelectionRulesScalarWhereInput[]
+}
+
+export type SelectionRulesUncheckedUpdateManyWithoutCampaign_subject_id_relationNestedInput = {
+  create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput> | Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput[] | Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput[]
+  connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesCreateOrConnectWithoutCampaign_subject_id_relationInput[]
+  upsert?: Prisma.SelectionRulesUpsertWithWhereUniqueWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesUpsertWithWhereUniqueWithoutCampaign_subject_id_relationInput[]
+  createMany?: Prisma.SelectionRulesCreateManyCampaign_subject_id_relationInputEnvelope
+  set?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  disconnect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  delete?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  connect?: Prisma.SelectionRulesWhereUniqueInput | Prisma.SelectionRulesWhereUniqueInput[]
+  update?: Prisma.SelectionRulesUpdateWithWhereUniqueWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesUpdateWithWhereUniqueWithoutCampaign_subject_id_relationInput[]
+  updateMany?: Prisma.SelectionRulesUpdateManyWithWhereWithoutCampaign_subject_id_relationInput | Prisma.SelectionRulesUpdateManyWithWhereWithoutCampaign_subject_id_relationInput[]
+  deleteMany?: Prisma.SelectionRulesScalarWhereInput | Prisma.SelectionRulesScalarWhereInput[]
+}
+
 export type SelectionRulesCreateNestedOneWithoutExam_papers_rule_id_relInput = {
   create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutExam_papers_rule_id_relInput, Prisma.SelectionRulesUncheckedCreateWithoutExam_papers_rule_id_relInput>
   connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutExam_papers_rule_id_relInput
@@ -529,9 +693,13 @@ export type SelectionRulesUpdateOneWithoutExam_papers_rule_id_relNestedInput = {
 
 export type SelectionRulesCreateWithoutProposed_by_relationInput = {
   id?: string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutSelection_rules_subject_id_relInput
+  campaign_id_relation?: Prisma.ExamCampaignsCreateNestedOneWithoutSelection_rules_campaign_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSelection_rules_campaign_subject_id_relInput
   published_by_relation?: Prisma.UsersCreateNestedOneWithoutSelection_rules_published_by_relInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsCreateNestedManyWithoutRule_id_relationInput
   exam_papers_rule_id_rel?: Prisma.ExamPapersCreateNestedManyWithoutRule_id_relationInput
@@ -540,6 +708,10 @@ export type SelectionRulesCreateWithoutProposed_by_relationInput = {
 export type SelectionRulesUncheckedCreateWithoutProposed_by_relationInput = {
   id?: string
   subject_id: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   published_by?: string | null
@@ -559,9 +731,13 @@ export type SelectionRulesCreateManyProposed_by_relationInputEnvelope = {
 
 export type SelectionRulesCreateWithoutPublished_by_relationInput = {
   id?: string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutSelection_rules_subject_id_relInput
+  campaign_id_relation?: Prisma.ExamCampaignsCreateNestedOneWithoutSelection_rules_campaign_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSelection_rules_campaign_subject_id_relInput
   proposed_by_relation: Prisma.UsersCreateNestedOneWithoutSelection_rules_proposed_by_relInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsCreateNestedManyWithoutRule_id_relationInput
   exam_papers_rule_id_rel?: Prisma.ExamPapersCreateNestedManyWithoutRule_id_relationInput
@@ -570,6 +746,10 @@ export type SelectionRulesCreateWithoutPublished_by_relationInput = {
 export type SelectionRulesUncheckedCreateWithoutPublished_by_relationInput = {
   id?: string
   subject_id: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   proposed_by: string
@@ -609,6 +789,10 @@ export type SelectionRulesScalarWhereInput = {
   NOT?: Prisma.SelectionRulesScalarWhereInput | Prisma.SelectionRulesScalarWhereInput[]
   id?: Prisma.UuidFilter<"SelectionRules"> | string
   subject_id?: Prisma.UuidFilter<"SelectionRules"> | string
+  campaign_id?: Prisma.UuidNullableFilter<"SelectionRules"> | string | null
+  campaign_subject_id?: Prisma.UuidNullableFilter<"SelectionRules"> | string | null
+  question_type_counts?: Prisma.JsonNullableFilter<"SelectionRules">
+  subject_allocations?: Prisma.JsonNullableFilter<"SelectionRules">
   name?: Prisma.StringFilter<"SelectionRules"> | string
   status?: Prisma.EnumSelectionRuleStatusFilter<"SelectionRules"> | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.UuidFilter<"SelectionRules"> | string
@@ -633,8 +817,12 @@ export type SelectionRulesUpdateManyWithWhereWithoutPublished_by_relationInput =
 
 export type SelectionRulesCreateWithoutSubject_id_relationInput = {
   id?: string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
+  campaign_id_relation?: Prisma.ExamCampaignsCreateNestedOneWithoutSelection_rules_campaign_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSelection_rules_campaign_subject_id_relInput
   proposed_by_relation: Prisma.UsersCreateNestedOneWithoutSelection_rules_proposed_by_relInput
   published_by_relation?: Prisma.UsersCreateNestedOneWithoutSelection_rules_published_by_relInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsCreateNestedManyWithoutRule_id_relationInput
@@ -643,6 +831,10 @@ export type SelectionRulesCreateWithoutSubject_id_relationInput = {
 
 export type SelectionRulesUncheckedCreateWithoutSubject_id_relationInput = {
   id?: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   proposed_by: string
@@ -679,9 +871,13 @@ export type SelectionRulesUpdateManyWithWhereWithoutSubject_id_relationInput = {
 
 export type SelectionRulesCreateWithoutSelection_rule_items_rule_id_relInput = {
   id?: string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutSelection_rules_subject_id_relInput
+  campaign_id_relation?: Prisma.ExamCampaignsCreateNestedOneWithoutSelection_rules_campaign_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSelection_rules_campaign_subject_id_relInput
   proposed_by_relation: Prisma.UsersCreateNestedOneWithoutSelection_rules_proposed_by_relInput
   published_by_relation?: Prisma.UsersCreateNestedOneWithoutSelection_rules_published_by_relInput
   exam_papers_rule_id_rel?: Prisma.ExamPapersCreateNestedManyWithoutRule_id_relationInput
@@ -690,6 +886,10 @@ export type SelectionRulesCreateWithoutSelection_rule_items_rule_id_relInput = {
 export type SelectionRulesUncheckedCreateWithoutSelection_rule_items_rule_id_relInput = {
   id?: string
   subject_id: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   proposed_by: string
@@ -715,9 +915,13 @@ export type SelectionRulesUpdateToOneWithWhereWithoutSelection_rule_items_rule_i
 
 export type SelectionRulesUpdateWithoutSelection_rule_items_rule_id_relInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutSelection_rules_subject_id_relNestedInput
+  campaign_id_relation?: Prisma.ExamCampaignsUpdateOneWithoutSelection_rules_campaign_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSelection_rules_campaign_subject_id_relNestedInput
   proposed_by_relation?: Prisma.UsersUpdateOneRequiredWithoutSelection_rules_proposed_by_relNestedInput
   published_by_relation?: Prisma.UsersUpdateOneWithoutSelection_rules_published_by_relNestedInput
   exam_papers_rule_id_rel?: Prisma.ExamPapersUpdateManyWithoutRule_id_relationNestedInput
@@ -726,6 +930,10 @@ export type SelectionRulesUpdateWithoutSelection_rule_items_rule_id_relInput = {
 export type SelectionRulesUncheckedUpdateWithoutSelection_rule_items_rule_id_relInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
@@ -733,11 +941,123 @@ export type SelectionRulesUncheckedUpdateWithoutSelection_rule_items_rule_id_rel
   exam_papers_rule_id_rel?: Prisma.ExamPapersUncheckedUpdateManyWithoutRule_id_relationNestedInput
 }
 
-export type SelectionRulesCreateWithoutExam_papers_rule_id_relInput = {
+export type SelectionRulesCreateWithoutCampaign_id_relationInput = {
   id?: string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutSelection_rules_subject_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSelection_rules_campaign_subject_id_relInput
+  proposed_by_relation: Prisma.UsersCreateNestedOneWithoutSelection_rules_proposed_by_relInput
+  published_by_relation?: Prisma.UsersCreateNestedOneWithoutSelection_rules_published_by_relInput
+  selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsCreateNestedManyWithoutRule_id_relationInput
+  exam_papers_rule_id_rel?: Prisma.ExamPapersCreateNestedManyWithoutRule_id_relationInput
+}
+
+export type SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput = {
+  id?: string
+  subject_id: string
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name: string
+  status: $Enums.SelectionRuleStatus
+  proposed_by: string
+  published_by?: string | null
+  selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUncheckedCreateNestedManyWithoutRule_id_relationInput
+  exam_papers_rule_id_rel?: Prisma.ExamPapersUncheckedCreateNestedManyWithoutRule_id_relationInput
+}
+
+export type SelectionRulesCreateOrConnectWithoutCampaign_id_relationInput = {
+  where: Prisma.SelectionRulesWhereUniqueInput
+  create: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput>
+}
+
+export type SelectionRulesCreateManyCampaign_id_relationInputEnvelope = {
+  data: Prisma.SelectionRulesCreateManyCampaign_id_relationInput | Prisma.SelectionRulesCreateManyCampaign_id_relationInput[]
+  skipDuplicates?: boolean
+}
+
+export type SelectionRulesUpsertWithWhereUniqueWithoutCampaign_id_relationInput = {
+  where: Prisma.SelectionRulesWhereUniqueInput
+  update: Prisma.XOR<Prisma.SelectionRulesUpdateWithoutCampaign_id_relationInput, Prisma.SelectionRulesUncheckedUpdateWithoutCampaign_id_relationInput>
+  create: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_id_relationInput>
+}
+
+export type SelectionRulesUpdateWithWhereUniqueWithoutCampaign_id_relationInput = {
+  where: Prisma.SelectionRulesWhereUniqueInput
+  data: Prisma.XOR<Prisma.SelectionRulesUpdateWithoutCampaign_id_relationInput, Prisma.SelectionRulesUncheckedUpdateWithoutCampaign_id_relationInput>
+}
+
+export type SelectionRulesUpdateManyWithWhereWithoutCampaign_id_relationInput = {
+  where: Prisma.SelectionRulesScalarWhereInput
+  data: Prisma.XOR<Prisma.SelectionRulesUpdateManyMutationInput, Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_id_relationInput>
+}
+
+export type SelectionRulesCreateWithoutCampaign_subject_id_relationInput = {
+  id?: string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name: string
+  status: $Enums.SelectionRuleStatus
+  subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutSelection_rules_subject_id_relInput
+  campaign_id_relation?: Prisma.ExamCampaignsCreateNestedOneWithoutSelection_rules_campaign_id_relInput
+  proposed_by_relation: Prisma.UsersCreateNestedOneWithoutSelection_rules_proposed_by_relInput
+  published_by_relation?: Prisma.UsersCreateNestedOneWithoutSelection_rules_published_by_relInput
+  selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsCreateNestedManyWithoutRule_id_relationInput
+  exam_papers_rule_id_rel?: Prisma.ExamPapersCreateNestedManyWithoutRule_id_relationInput
+}
+
+export type SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput = {
+  id?: string
+  subject_id: string
+  campaign_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name: string
+  status: $Enums.SelectionRuleStatus
+  proposed_by: string
+  published_by?: string | null
+  selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUncheckedCreateNestedManyWithoutRule_id_relationInput
+  exam_papers_rule_id_rel?: Prisma.ExamPapersUncheckedCreateNestedManyWithoutRule_id_relationInput
+}
+
+export type SelectionRulesCreateOrConnectWithoutCampaign_subject_id_relationInput = {
+  where: Prisma.SelectionRulesWhereUniqueInput
+  create: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput>
+}
+
+export type SelectionRulesCreateManyCampaign_subject_id_relationInputEnvelope = {
+  data: Prisma.SelectionRulesCreateManyCampaign_subject_id_relationInput | Prisma.SelectionRulesCreateManyCampaign_subject_id_relationInput[]
+  skipDuplicates?: boolean
+}
+
+export type SelectionRulesUpsertWithWhereUniqueWithoutCampaign_subject_id_relationInput = {
+  where: Prisma.SelectionRulesWhereUniqueInput
+  update: Prisma.XOR<Prisma.SelectionRulesUpdateWithoutCampaign_subject_id_relationInput, Prisma.SelectionRulesUncheckedUpdateWithoutCampaign_subject_id_relationInput>
+  create: Prisma.XOR<Prisma.SelectionRulesCreateWithoutCampaign_subject_id_relationInput, Prisma.SelectionRulesUncheckedCreateWithoutCampaign_subject_id_relationInput>
+}
+
+export type SelectionRulesUpdateWithWhereUniqueWithoutCampaign_subject_id_relationInput = {
+  where: Prisma.SelectionRulesWhereUniqueInput
+  data: Prisma.XOR<Prisma.SelectionRulesUpdateWithoutCampaign_subject_id_relationInput, Prisma.SelectionRulesUncheckedUpdateWithoutCampaign_subject_id_relationInput>
+}
+
+export type SelectionRulesUpdateManyWithWhereWithoutCampaign_subject_id_relationInput = {
+  where: Prisma.SelectionRulesScalarWhereInput
+  data: Prisma.XOR<Prisma.SelectionRulesUpdateManyMutationInput, Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_subject_id_relationInput>
+}
+
+export type SelectionRulesCreateWithoutExam_papers_rule_id_relInput = {
+  id?: string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name: string
+  status: $Enums.SelectionRuleStatus
+  subject_id_relation: Prisma.SubjectsCreateNestedOneWithoutSelection_rules_subject_id_relInput
+  campaign_id_relation?: Prisma.ExamCampaignsCreateNestedOneWithoutSelection_rules_campaign_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSelection_rules_campaign_subject_id_relInput
   proposed_by_relation: Prisma.UsersCreateNestedOneWithoutSelection_rules_proposed_by_relInput
   published_by_relation?: Prisma.UsersCreateNestedOneWithoutSelection_rules_published_by_relInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsCreateNestedManyWithoutRule_id_relationInput
@@ -746,6 +1066,10 @@ export type SelectionRulesCreateWithoutExam_papers_rule_id_relInput = {
 export type SelectionRulesUncheckedCreateWithoutExam_papers_rule_id_relInput = {
   id?: string
   subject_id: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   proposed_by: string
@@ -771,9 +1095,13 @@ export type SelectionRulesUpdateToOneWithWhereWithoutExam_papers_rule_id_relInpu
 
 export type SelectionRulesUpdateWithoutExam_papers_rule_id_relInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutSelection_rules_subject_id_relNestedInput
+  campaign_id_relation?: Prisma.ExamCampaignsUpdateOneWithoutSelection_rules_campaign_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSelection_rules_campaign_subject_id_relNestedInput
   proposed_by_relation?: Prisma.UsersUpdateOneRequiredWithoutSelection_rules_proposed_by_relNestedInput
   published_by_relation?: Prisma.UsersUpdateOneWithoutSelection_rules_published_by_relNestedInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUpdateManyWithoutRule_id_relationNestedInput
@@ -782,6 +1110,10 @@ export type SelectionRulesUpdateWithoutExam_papers_rule_id_relInput = {
 export type SelectionRulesUncheckedUpdateWithoutExam_papers_rule_id_relInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
@@ -792,6 +1124,10 @@ export type SelectionRulesUncheckedUpdateWithoutExam_papers_rule_id_relInput = {
 export type SelectionRulesCreateManyProposed_by_relationInput = {
   id?: string
   subject_id: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   published_by?: string | null
@@ -800,6 +1136,10 @@ export type SelectionRulesCreateManyProposed_by_relationInput = {
 export type SelectionRulesCreateManyPublished_by_relationInput = {
   id?: string
   subject_id: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   proposed_by: string
@@ -807,9 +1147,13 @@ export type SelectionRulesCreateManyPublished_by_relationInput = {
 
 export type SelectionRulesUpdateWithoutProposed_by_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutSelection_rules_subject_id_relNestedInput
+  campaign_id_relation?: Prisma.ExamCampaignsUpdateOneWithoutSelection_rules_campaign_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSelection_rules_campaign_subject_id_relNestedInput
   published_by_relation?: Prisma.UsersUpdateOneWithoutSelection_rules_published_by_relNestedInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUpdateManyWithoutRule_id_relationNestedInput
   exam_papers_rule_id_rel?: Prisma.ExamPapersUpdateManyWithoutRule_id_relationNestedInput
@@ -818,6 +1162,10 @@ export type SelectionRulesUpdateWithoutProposed_by_relationInput = {
 export type SelectionRulesUncheckedUpdateWithoutProposed_by_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   published_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -828,6 +1176,10 @@ export type SelectionRulesUncheckedUpdateWithoutProposed_by_relationInput = {
 export type SelectionRulesUncheckedUpdateManyWithoutProposed_by_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   published_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -835,9 +1187,13 @@ export type SelectionRulesUncheckedUpdateManyWithoutProposed_by_relationInput = 
 
 export type SelectionRulesUpdateWithoutPublished_by_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutSelection_rules_subject_id_relNestedInput
+  campaign_id_relation?: Prisma.ExamCampaignsUpdateOneWithoutSelection_rules_campaign_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSelection_rules_campaign_subject_id_relNestedInput
   proposed_by_relation?: Prisma.UsersUpdateOneRequiredWithoutSelection_rules_proposed_by_relNestedInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUpdateManyWithoutRule_id_relationNestedInput
   exam_papers_rule_id_rel?: Prisma.ExamPapersUpdateManyWithoutRule_id_relationNestedInput
@@ -846,6 +1202,10 @@ export type SelectionRulesUpdateWithoutPublished_by_relationInput = {
 export type SelectionRulesUncheckedUpdateWithoutPublished_by_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
@@ -856,6 +1216,10 @@ export type SelectionRulesUncheckedUpdateWithoutPublished_by_relationInput = {
 export type SelectionRulesUncheckedUpdateManyWithoutPublished_by_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
@@ -863,6 +1227,10 @@ export type SelectionRulesUncheckedUpdateManyWithoutPublished_by_relationInput =
 
 export type SelectionRulesCreateManySubject_id_relationInput = {
   id?: string
+  campaign_id?: string | null
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name: string
   status: $Enums.SelectionRuleStatus
   proposed_by: string
@@ -871,8 +1239,12 @@ export type SelectionRulesCreateManySubject_id_relationInput = {
 
 export type SelectionRulesUpdateWithoutSubject_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
+  campaign_id_relation?: Prisma.ExamCampaignsUpdateOneWithoutSelection_rules_campaign_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSelection_rules_campaign_subject_id_relNestedInput
   proposed_by_relation?: Prisma.UsersUpdateOneRequiredWithoutSelection_rules_proposed_by_relNestedInput
   published_by_relation?: Prisma.UsersUpdateOneWithoutSelection_rules_published_by_relNestedInput
   selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUpdateManyWithoutRule_id_relationNestedInput
@@ -881,6 +1253,10 @@ export type SelectionRulesUpdateWithoutSubject_id_relationInput = {
 
 export type SelectionRulesUncheckedUpdateWithoutSubject_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
@@ -891,6 +1267,114 @@ export type SelectionRulesUncheckedUpdateWithoutSubject_id_relationInput = {
 
 export type SelectionRulesUncheckedUpdateManyWithoutSubject_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
+  proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
+  published_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type SelectionRulesCreateManyCampaign_id_relationInput = {
+  id?: string
+  subject_id: string
+  campaign_subject_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name: string
+  status: $Enums.SelectionRuleStatus
+  proposed_by: string
+  published_by?: string | null
+}
+
+export type SelectionRulesUpdateWithoutCampaign_id_relationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
+  subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutSelection_rules_subject_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSelection_rules_campaign_subject_id_relNestedInput
+  proposed_by_relation?: Prisma.UsersUpdateOneRequiredWithoutSelection_rules_proposed_by_relNestedInput
+  published_by_relation?: Prisma.UsersUpdateOneWithoutSelection_rules_published_by_relNestedInput
+  selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUpdateManyWithoutRule_id_relationNestedInput
+  exam_papers_rule_id_rel?: Prisma.ExamPapersUpdateManyWithoutRule_id_relationNestedInput
+}
+
+export type SelectionRulesUncheckedUpdateWithoutCampaign_id_relationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
+  proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
+  published_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUncheckedUpdateManyWithoutRule_id_relationNestedInput
+  exam_papers_rule_id_rel?: Prisma.ExamPapersUncheckedUpdateManyWithoutRule_id_relationNestedInput
+}
+
+export type SelectionRulesUncheckedUpdateManyWithoutCampaign_id_relationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
+  proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
+  published_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type SelectionRulesCreateManyCampaign_subject_id_relationInput = {
+  id?: string
+  subject_id: string
+  campaign_id?: string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name: string
+  status: $Enums.SelectionRuleStatus
+  proposed_by: string
+  published_by?: string | null
+}
+
+export type SelectionRulesUpdateWithoutCampaign_subject_id_relationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
+  subject_id_relation?: Prisma.SubjectsUpdateOneRequiredWithoutSelection_rules_subject_id_relNestedInput
+  campaign_id_relation?: Prisma.ExamCampaignsUpdateOneWithoutSelection_rules_campaign_id_relNestedInput
+  proposed_by_relation?: Prisma.UsersUpdateOneRequiredWithoutSelection_rules_proposed_by_relNestedInput
+  published_by_relation?: Prisma.UsersUpdateOneWithoutSelection_rules_published_by_relNestedInput
+  selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUpdateManyWithoutRule_id_relationNestedInput
+  exam_papers_rule_id_rel?: Prisma.ExamPapersUpdateManyWithoutRule_id_relationNestedInput
+}
+
+export type SelectionRulesUncheckedUpdateWithoutCampaign_subject_id_relationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
+  proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
+  published_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  selection_rule_items_rule_id_rel?: Prisma.SelectionRuleItemsUncheckedUpdateManyWithoutRule_id_relationNestedInput
+  exam_papers_rule_id_rel?: Prisma.ExamPapersUncheckedUpdateManyWithoutRule_id_relationNestedInput
+}
+
+export type SelectionRulesUncheckedUpdateManyWithoutCampaign_subject_id_relationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_type_counts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  subject_allocations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSelectionRuleStatusFieldUpdateOperationsInput | $Enums.SelectionRuleStatus
   proposed_by?: Prisma.StringFieldUpdateOperationsInput | string
@@ -940,11 +1424,17 @@ export type SelectionRulesCountOutputTypeCountExam_papers_rule_id_relArgs<ExtArg
 export type SelectionRulesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   subject_id?: boolean
+  campaign_id?: boolean
+  campaign_subject_id?: boolean
+  question_type_counts?: boolean
+  subject_allocations?: boolean
   name?: boolean
   status?: boolean
   proposed_by?: boolean
   published_by?: boolean
   subject_id_relation?: boolean | Prisma.SubjectsDefaultArgs<ExtArgs>
+  campaign_id_relation?: boolean | Prisma.SelectionRules$campaign_id_relationArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SelectionRules$campaign_subject_id_relationArgs<ExtArgs>
   proposed_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   published_by_relation?: boolean | Prisma.SelectionRules$published_by_relationArgs<ExtArgs>
   selection_rule_items_rule_id_rel?: boolean | Prisma.SelectionRules$selection_rule_items_rule_id_relArgs<ExtArgs>
@@ -955,11 +1445,17 @@ export type SelectionRulesSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type SelectionRulesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   subject_id?: boolean
+  campaign_id?: boolean
+  campaign_subject_id?: boolean
+  question_type_counts?: boolean
+  subject_allocations?: boolean
   name?: boolean
   status?: boolean
   proposed_by?: boolean
   published_by?: boolean
   subject_id_relation?: boolean | Prisma.SubjectsDefaultArgs<ExtArgs>
+  campaign_id_relation?: boolean | Prisma.SelectionRules$campaign_id_relationArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SelectionRules$campaign_subject_id_relationArgs<ExtArgs>
   proposed_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   published_by_relation?: boolean | Prisma.SelectionRules$published_by_relationArgs<ExtArgs>
 }, ExtArgs["result"]["selectionRules"]>
@@ -967,11 +1463,17 @@ export type SelectionRulesSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 export type SelectionRulesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   subject_id?: boolean
+  campaign_id?: boolean
+  campaign_subject_id?: boolean
+  question_type_counts?: boolean
+  subject_allocations?: boolean
   name?: boolean
   status?: boolean
   proposed_by?: boolean
   published_by?: boolean
   subject_id_relation?: boolean | Prisma.SubjectsDefaultArgs<ExtArgs>
+  campaign_id_relation?: boolean | Prisma.SelectionRules$campaign_id_relationArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SelectionRules$campaign_subject_id_relationArgs<ExtArgs>
   proposed_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   published_by_relation?: boolean | Prisma.SelectionRules$published_by_relationArgs<ExtArgs>
 }, ExtArgs["result"]["selectionRules"]>
@@ -979,15 +1481,21 @@ export type SelectionRulesSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type SelectionRulesSelectScalar = {
   id?: boolean
   subject_id?: boolean
+  campaign_id?: boolean
+  campaign_subject_id?: boolean
+  question_type_counts?: boolean
+  subject_allocations?: boolean
   name?: boolean
   status?: boolean
   proposed_by?: boolean
   published_by?: boolean
 }
 
-export type SelectionRulesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subject_id" | "name" | "status" | "proposed_by" | "published_by", ExtArgs["result"]["selectionRules"]>
+export type SelectionRulesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subject_id" | "campaign_id" | "campaign_subject_id" | "question_type_counts" | "subject_allocations" | "name" | "status" | "proposed_by" | "published_by", ExtArgs["result"]["selectionRules"]>
 export type SelectionRulesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subject_id_relation?: boolean | Prisma.SubjectsDefaultArgs<ExtArgs>
+  campaign_id_relation?: boolean | Prisma.SelectionRules$campaign_id_relationArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SelectionRules$campaign_subject_id_relationArgs<ExtArgs>
   proposed_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   published_by_relation?: boolean | Prisma.SelectionRules$published_by_relationArgs<ExtArgs>
   selection_rule_items_rule_id_rel?: boolean | Prisma.SelectionRules$selection_rule_items_rule_id_relArgs<ExtArgs>
@@ -996,11 +1504,15 @@ export type SelectionRulesInclude<ExtArgs extends runtime.Types.Extensions.Inter
 }
 export type SelectionRulesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subject_id_relation?: boolean | Prisma.SubjectsDefaultArgs<ExtArgs>
+  campaign_id_relation?: boolean | Prisma.SelectionRules$campaign_id_relationArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SelectionRules$campaign_subject_id_relationArgs<ExtArgs>
   proposed_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   published_by_relation?: boolean | Prisma.SelectionRules$published_by_relationArgs<ExtArgs>
 }
 export type SelectionRulesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subject_id_relation?: boolean | Prisma.SubjectsDefaultArgs<ExtArgs>
+  campaign_id_relation?: boolean | Prisma.SelectionRules$campaign_id_relationArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SelectionRules$campaign_subject_id_relationArgs<ExtArgs>
   proposed_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   published_by_relation?: boolean | Prisma.SelectionRules$published_by_relationArgs<ExtArgs>
 }
@@ -1009,6 +1521,8 @@ export type $SelectionRulesPayload<ExtArgs extends runtime.Types.Extensions.Inte
   name: "SelectionRules"
   objects: {
     subject_id_relation: Prisma.$SubjectsPayload<ExtArgs>
+    campaign_id_relation: Prisma.$ExamCampaignsPayload<ExtArgs> | null
+    campaign_subject_id_relation: Prisma.$CampaignSubjectsPayload<ExtArgs> | null
     proposed_by_relation: Prisma.$UsersPayload<ExtArgs>
     published_by_relation: Prisma.$UsersPayload<ExtArgs> | null
     selection_rule_items_rule_id_rel: Prisma.$SelectionRuleItemsPayload<ExtArgs>[]
@@ -1017,6 +1531,10 @@ export type $SelectionRulesPayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     subject_id: string
+    campaign_id: string | null
+    campaign_subject_id: string | null
+    question_type_counts: runtime.JsonValue | null
+    subject_allocations: runtime.JsonValue | null
     name: string
     status: $Enums.SelectionRuleStatus
     proposed_by: string
@@ -1416,6 +1934,8 @@ readonly fields: SelectionRulesFieldRefs;
 export interface Prisma__SelectionRulesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   subject_id_relation<T extends Prisma.SubjectsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubjectsDefaultArgs<ExtArgs>>): Prisma.Prisma__SubjectsClient<runtime.Types.Result.GetResult<Prisma.$SubjectsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  campaign_id_relation<T extends Prisma.SelectionRules$campaign_id_relationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SelectionRules$campaign_id_relationArgs<ExtArgs>>): Prisma.Prisma__ExamCampaignsClient<runtime.Types.Result.GetResult<Prisma.$ExamCampaignsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  campaign_subject_id_relation<T extends Prisma.SelectionRules$campaign_subject_id_relationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SelectionRules$campaign_subject_id_relationArgs<ExtArgs>>): Prisma.Prisma__CampaignSubjectsClient<runtime.Types.Result.GetResult<Prisma.$CampaignSubjectsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   proposed_by_relation<T extends Prisma.UsersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   published_by_relation<T extends Prisma.SelectionRules$published_by_relationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SelectionRules$published_by_relationArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   selection_rule_items_rule_id_rel<T extends Prisma.SelectionRules$selection_rule_items_rule_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SelectionRules$selection_rule_items_rule_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SelectionRuleItemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1451,6 +1971,10 @@ export interface Prisma__SelectionRulesClient<T, Null = never, ExtArgs extends r
 export interface SelectionRulesFieldRefs {
   readonly id: Prisma.FieldRef<"SelectionRules", 'String'>
   readonly subject_id: Prisma.FieldRef<"SelectionRules", 'String'>
+  readonly campaign_id: Prisma.FieldRef<"SelectionRules", 'String'>
+  readonly campaign_subject_id: Prisma.FieldRef<"SelectionRules", 'String'>
+  readonly question_type_counts: Prisma.FieldRef<"SelectionRules", 'Json'>
+  readonly subject_allocations: Prisma.FieldRef<"SelectionRules", 'Json'>
   readonly name: Prisma.FieldRef<"SelectionRules", 'String'>
   readonly status: Prisma.FieldRef<"SelectionRules", 'SelectionRuleStatus'>
   readonly proposed_by: Prisma.FieldRef<"SelectionRules", 'String'>
@@ -1853,6 +2377,44 @@ export type SelectionRulesDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many SelectionRules to delete.
    */
   limit?: number
+}
+
+/**
+ * SelectionRules.campaign_id_relation
+ */
+export type SelectionRules$campaign_id_relationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExamCampaigns
+   */
+  select?: Prisma.ExamCampaignsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExamCampaigns
+   */
+  omit?: Prisma.ExamCampaignsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamCampaignsInclude<ExtArgs> | null
+  where?: Prisma.ExamCampaignsWhereInput
+}
+
+/**
+ * SelectionRules.campaign_subject_id_relation
+ */
+export type SelectionRules$campaign_subject_id_relationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CampaignSubjects
+   */
+  select?: Prisma.CampaignSubjectsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CampaignSubjects
+   */
+  omit?: Prisma.CampaignSubjectsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignSubjectsInclude<ExtArgs> | null
+  where?: Prisma.CampaignSubjectsWhereInput
 }
 
 /**

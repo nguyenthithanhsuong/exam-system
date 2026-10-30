@@ -380,16 +380,24 @@ model QuestionImportSources {
 model SelectionRules {
   id String @id @default(uuid()) @db.Uuid
   subject_id String @db.Uuid
+  campaign_id String? @db.Uuid
+  campaign_subject_id String? @db.Uuid
+  question_type_counts Json? @db.JsonB
+  subject_allocations Json? @db.JsonB
   name String
   status SelectionRuleStatus
   proposed_by String @db.Uuid
   published_by String? @db.Uuid
   subject_id_relation Subjects @relation("SelectionRules_subject_id", fields: [subject_id], references: [id], onDelete: Restrict)
+  campaign_id_relation ExamCampaigns? @relation("SelectionRules_campaign_id", fields: [campaign_id], references: [id], onDelete: Restrict)
+  campaign_subject_id_relation CampaignSubjects? @relation("SelectionRules_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Restrict)
   proposed_by_relation Users @relation("SelectionRules_proposed_by", fields: [proposed_by], references: [id], onDelete: Restrict)
   published_by_relation Users? @relation("SelectionRules_published_by", fields: [published_by], references: [id], onDelete: Restrict)
   selection_rule_items_rule_id_rel SelectionRuleItems[] @relation("SelectionRuleItems_rule_id")
   exam_papers_rule_id_rel ExamPapers[] @relation("ExamPapers_rule_id")
   @@index([subject_id])
+  @@index([campaign_id])
+  @@index([campaign_subject_id])
   @@index([proposed_by])
   @@index([published_by])
   @@map("selection_rules")
@@ -423,6 +431,7 @@ model ExamCampaigns {
   closed_at DateTime? @db.Timestamptz(3)
   created_by_relation Users @relation("ExamCampaigns_created_by", fields: [created_by], references: [id], onDelete: Restrict)
   campaign_subjects_campaign_id_rel CampaignSubjects[] @relation("CampaignSubjects_campaign_id")
+  selection_rules_campaign_id_rel SelectionRules[] @relation("SelectionRules_campaign_id")
   exam_sessions_campaign_id_rel ExamSessions[] @relation("ExamSessions_campaign_id")
   @@index([created_by])
   @@map("exam_campaigns")
@@ -440,6 +449,7 @@ model CampaignSubjects {
   session_subjects_campaign_subject_id_rel SessionSubjects[] @relation("SessionSubjects_campaign_subject_id")
   exam_papers_campaign_subject_id_rel ExamPapers? @relation("ExamPapers_campaign_subject_id")
   exam_paper_subjects_campaign_subject_id_rel ExamPaperSubjects[] @relation("ExamPaperSubjects_campaign_subject_id")
+  selection_rules_campaign_subject_id_rel SelectionRules[] @relation("SelectionRules_campaign_subject_id")
   @@unique([campaign_id, subject_id])
   @@index([campaign_id])
   @@index([subject_id])
@@ -463,15 +473,20 @@ model ExamSessions {
 model SessionSubjects {
   id String @id @default(uuid()) @db.Uuid
   session_id String @db.Uuid
-  campaign_subject_id String @db.Uuid
+  // Legacy sessions use campaign_subject_id; newly scheduled sessions reference the full locked paper.
+  campaign_subject_id String? @db.Uuid
+  paper_id String? @db.Uuid
   end_time DateTime @db.Timestamptz(3)
   status String
   session_id_relation ExamSessions @relation("SessionSubjects_session_id", fields: [session_id], references: [id], onDelete: Cascade)
-  campaign_subject_id_relation CampaignSubjects @relation("SessionSubjects_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Cascade)
+  campaign_subject_id_relation CampaignSubjects? @relation("SessionSubjects_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Cascade)
+  paper_id_relation ExamPapers? @relation("SessionSubjects_paper_id", fields: [paper_id], references: [id], onDelete: Restrict)
   session_rooms_session_subject_id_rel SessionRooms[] @relation("SessionRooms_session_subject_id")
   @@unique([session_id, campaign_subject_id])
+  @@unique([session_id, paper_id])
   @@index([session_id])
   @@index([campaign_subject_id])
+  @@index([paper_id])
   @@map("session_subjects")
 }
 
@@ -495,6 +510,7 @@ model ExamPapers {
   paper_questions_paper_id_rel PaperQuestions[] @relation("PaperQuestions_paper_id")
   exam_paper_subjects_paper_id_rel ExamPaperSubjects[] @relation("ExamPaperSubjects_paper_id")
   exam_attempts_paper_id_rel ExamAttempts[] @relation("ExamAttempts_paper_id")
+  session_subjects_paper_id_rel SessionSubjects[] @relation("SessionSubjects_paper_id")
   @@index([rule_id])
   @@index([created_by])
   @@index([locked_by])

@@ -1,10 +1,32 @@
 "use client";
+import { MathText } from "../MathText";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { Heading, Chip, CampaignDetail, PaperQuestionPicker, API, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, menus } from "../ExamUI";
 import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "../ExtraPanels";
 export function StudentExam({ model }: { model: ScreenModel }) {
   const { auth, busy, attemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, seqRef, essayDrafts, setEssayDrafts, role, goTo, questionPaneRef, api, run, answer, current, remaining } = model;
+  // A route can mount before the exam has been restored from the server.
+  // Do not dereference auth/exam until both are present.
+  if (!auth || !exam) {
+    return (
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
+        <h2 className="text-lg font-semibold">Chưa có bài thi để hiển thị</h2>
+        <p className="mt-2 text-sm text-slate-600">
+          {auth ? "Hãy chọn lại bài thi từ danh sách." : "Bạn cần đăng nhập để tiếp tục."}
+        </p>
+        {auth && (
+          <button
+            type="button"
+            className="mt-4 rounded-xl border px-4 py-2 text-sm"
+            onClick={() => goTo("exams")}
+          >
+            Về danh sách kỳ thi
+          </button>
+        )}
+      </section>
+    );
+  }
   return (
                 <>
                   <Heading
@@ -120,7 +142,7 @@ export function StudentExam({ model }: { model: ScreenModel }) {
                           <Chip tone="gray">{current?.score} điểm</Chip>
                         </div>
                         <h3 className="text-xl font-semibold mt-6 mb-6">
-                          {current?.content}
+                          <MathText text={current?.content}/>
                         </h3>
                         <div className="space-y-3">
                           {current?.type === "ESSAY" && <div className="space-y-2"><textarea key={current.id} className={`${I} min-h-48`} placeholder="Nhập câu trả lời tự luận..." value={essayDrafts[current.id] ?? current.essay ?? ""} onChange={e=>setEssayDrafts(old=>({...old,[current.id]:e.target.value}))} onBlur={e=>{if(e.target.value !== (current.essay || '')) void answer(current,[],current.flagged,e.target.value)}}/><p className="text-xs text-slate-500">Tự lưu khi rời ô nội dung. Hãy kiểm tra trạng thái xác nhận lưu từ server trước khi nộp.</p></div>}
@@ -154,7 +176,7 @@ export function StudentExam({ model }: { model: ScreenModel }) {
                               />
                               <span className="min-w-0 flex-1 break-words text-sm leading-relaxed">
                                 <strong className="mr-2">{o.key}.</strong>
-                                {o.text}
+                                <MathText text={o.text}/>
                               </span>
                             </label>
                           ))}

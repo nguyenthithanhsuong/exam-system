@@ -1,4 +1,5 @@
 "use client";
+import { MathText } from "./MathText";
 import { useCallback, useEffect, useRef, useState } from "react";
 export const API =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/prototype";
@@ -173,8 +174,10 @@ export function CampaignDetail({
     d,
     n: rows.filter((r) => r.difficulty === d).length,
   }));
-  const single = rows.filter((r) => r.type === "MCQ_SINGLE").length,
-    multi = rows.filter((r) => r.type === "MCQ_MULTI").length;
+  const single = rows.filter((r) => r.type === "MCQ_SINGLE").length;
+  const multi = rows.filter((r) => r.type === "MCQ_MULTI").length;
+  const essay = rows.filter((r) => r.type === "ESSAY").length;
+  const other = rows.length - single - multi - essay;
   const outdated = rows.filter((r) => r.currentVersion !== r.version).length,
     archived = rows.filter((r) => r.status === "ARCHIVED").length;
   const needle = search.trim().toLocaleLowerCase("vi");
@@ -236,6 +239,8 @@ export function CampaignDetail({
               <div className="mt-2 flex flex-wrap gap-2">
                 <Chip>Single: {single}</Chip>
                 <Chip tone="gray">Multiple: {multi}</Chip>
+                <Chip tone="green">Essay: {essay}</Chip>
+                {other > 0 && <Chip tone="amber">Chưa xác định: {other}</Chip>}
               </div>
             </div>
             <div className="rounded-xl bg-slate-50 border border-slate-100 p-4">
@@ -301,6 +306,7 @@ export function CampaignDetail({
               <option value="ALL">Mọi loại</option>
               <option value="MCQ_SINGLE">Single choice</option>
               <option value="MCQ_MULTI">Multiple choice</option>
+              <option value="ESSAY">Essay</option>
             </select>
           </div>
           <div className="overflow-x-auto">
@@ -326,7 +332,7 @@ export function CampaignDetail({
                   <tr key={r.id} className="border-t align-top">
                     <td className="p-3 font-semibold">{r.no}</td>
                     <td className="p-3 min-w-[320px]">
-                      <p className="font-medium">{r.content}</p>
+                      <p className="font-medium"><MathText text={r.content}/></p>
                       <ul className="mt-2 space-y-1 text-xs">
                         {r.options.map((o: D) => (
                           <li
@@ -337,7 +343,7 @@ export function CampaignDetail({
                                 : "text-slate-500"
                             }
                           >
-                            {o.key}. {o.text}
+                            {o.key}. <MathText text={o.text}/>
                             {o.correct ? " ✓" : ""}
                           </li>
                         ))}
@@ -345,7 +351,7 @@ export function CampaignDetail({
                     </td>
                     <td className="p-3 whitespace-nowrap">
                       <Chip tone="gray">
-                        {r.type === "MCQ_MULTI" ? "Multiple" : "Single"}
+                        {r.type === "MCQ_SINGLE" ? "Single" : r.type === "MCQ_MULTI" ? "Multiple" : r.type === "ESSAY" ? "Essay" : "Chưa xác định"}
                       </Chip>
                     </td>
                     <td className="p-3">{r.difficulty ?? "—"}</td>
@@ -419,6 +425,9 @@ export function PaperQuestionPicker({ questions, subjects, campaignSubjectId, ca
   const [localError, setLocalError] = useState('');
 
   const allowedSubjects = campaignSubjectIds?.length ? campaignSubjectIds : campaignSubjectId ? [campaignSubjectId] : [];
+  const isMultiSubject = (campaignSubjectIds?.length||0)>1;
+  const subjectScopeKey = allowedSubjects.join('|');
+  useEffect(()=>{if(isMultiSubject && subjectId!=='ALL' && !allowedSubjects.includes(subjectId))setSubjectId('ALL');},[subjectScopeKey,isMultiSubject,subjectId]);
   const allowed = questions.filter(q => q.status === 'ACTIVE' && allowedSubjects.includes(q.pool_id_relation?.subject_id ?? ''));
   const selectedSet = new Set(selected);
   const from = scoreFrom.trim() === '' ? null : Number(scoreFrom);
@@ -476,9 +485,9 @@ export function PaperQuestionPicker({ questions, subjects, campaignSubjectId, ca
           <input className={`${I} mt-1`} value={query} onChange={e => setQuery(e.target.value)} placeholder="Nhập từ khóa..." />
         </label>
         <label className="text-xs font-semibold">Môn học
-          <select className={`${I} mt-1`} value={campaignSubjectId || subjectId} disabled={!!campaignSubjectId} onChange={e => setSubjectId(e.target.value)}>
-            <option value="ALL">-- Chọn đợt thi trước --</option>
-            {subjects.filter(s => s.id === campaignSubjectId).map(s => <option key={s.id} value={s.id}>{s.code ? `${s.code} · ` : ''}{s.name}</option>)}
+          <select className={`${I} mt-1`} value={isMultiSubject?subjectId:(campaignSubjectId||'ALL')} disabled={!isMultiSubject} onChange={e => setSubjectId(e.target.value)}>
+            <option value="ALL">{isMultiSubject?'Tất cả môn trong đợt':'-- Chọn đợt thi trước --'}</option>
+            {subjects.filter(s => allowedSubjects.includes(s.id)).map(s => <option key={s.id} value={s.id}>{s.code ? `${s.code} · ` : ''}{s.name}</option>)}
           </select>
         </label>
         <label className="text-xs font-semibold">Độ khó
@@ -508,7 +517,7 @@ export function PaperQuestionPicker({ questions, subjects, campaignSubjectId, ca
         <label className="flex items-center gap-2 text-sm self-end pb-2"><input type="checkbox" checked={onlySelected} onChange={e => setOnlySelected(e.target.checked)} /> Chỉ hiện câu đã chọn</label>
         <button type="button" className="text-blue-700 text-sm font-semibold justify-self-start self-end pb-2" onClick={resetFilters}>Xóa bộ lọc</button>
       </div>
-      {campaignSubjectId ? <p className="text-xs text-blue-700">Chỉ hiển thị câu hỏi thuộc môn của đợt thi đang được chọn ở mục 'Chọn đợt để thiết kế đề'.</p> : <p className="text-sm text-amber-700">Hãy chọn một đợt thi ở cột bên trái để xem các câu hỏi đúng môn.</p>}
+      {allowedSubjects.length ? <p className="text-xs text-blue-700">{isMultiSubject?'Có thể lọc và chọn câu của từng môn trong đề tổng hợp, hoặc chọn tất cả môn.':'Chỉ hiển thị câu hỏi thuộc môn đang chọn trong đợt thi.'}</p> : <p className="text-sm text-amber-700">Hãy chọn một đợt thi ở cột bên trái để xem các câu hỏi đúng môn.</p>}
       {badRange && <p className="text-sm text-rose-700">Khoảng điểm không hợp lệ: điểm phải ≥ 0 và điểm từ không lớn hơn điểm đến.</p>}
       {localError && <p role="alert" className="text-sm text-rose-700">{localError}</p>}
       <div className="flex flex-wrap gap-3 items-center justify-between text-sm">
@@ -542,7 +551,7 @@ export function PaperQuestionPicker({ questions, subjects, campaignSubjectId, ca
                   {savingId === q.id && <span>Đang lưu...</span>}
                   <button className="text-blue-700 font-semibold ml-auto" type="button" onClick={() => setExpanded(old => details ? old.filter(id => id !== q.id) : [...old, q.id])}>{details ? 'Ẩn đáp án' : 'Xem đáp án'}</button>
                 </div>
-                {details && <ul className="text-xs space-y-1 rounded-lg bg-white p-3 border">{(v?.options_snapshot || []).map(o => <li key={o.key} className={o.correct ? 'font-semibold text-emerald-700' : 'text-slate-600'}>{o.key}. {o.text}{o.correct ? ' ✓' : ''}</li>)}{!(v?.options_snapshot?.length) && <li>Không có đáp án trắc nghiệm.</li>}</ul>}
+                {details && <ul className="text-xs space-y-1 rounded-lg bg-white p-3 border">{(v?.options_snapshot || []).map(o => <li key={o.key} className={o.correct ? 'font-semibold text-emerald-700' : 'text-slate-600'}>{o.key}. <MathText text={o.text}/>{o.correct ? ' ✓' : ''}</li>)}{!(v?.options_snapshot?.length) && <li>Không có đáp án trắc nghiệm.</li>}</ul>}
               </div>
             </div>
           </div>;

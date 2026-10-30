@@ -1,0 +1,5 @@
+Xóa toàn bộ Subjects:
+cd apps/api
+'TRUNCATE TABLE public.subjects CASCADE;' | npx prisma db execute --config prisma7.config.ts --stdin
+
+Xóa toàn bộ thí sinh:

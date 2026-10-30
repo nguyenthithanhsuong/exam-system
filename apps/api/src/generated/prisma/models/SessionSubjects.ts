@@ -28,6 +28,7 @@ export type SessionSubjectsMinAggregateOutputType = {
   id: string | null
   session_id: string | null
   campaign_subject_id: string | null
+  paper_id: string | null
   end_time: Date | null
   status: string | null
 }
@@ -36,6 +37,7 @@ export type SessionSubjectsMaxAggregateOutputType = {
   id: string | null
   session_id: string | null
   campaign_subject_id: string | null
+  paper_id: string | null
   end_time: Date | null
   status: string | null
 }
@@ -44,6 +46,7 @@ export type SessionSubjectsCountAggregateOutputType = {
   id: number
   session_id: number
   campaign_subject_id: number
+  paper_id: number
   end_time: number
   status: number
   _all: number
@@ -54,6 +57,7 @@ export type SessionSubjectsMinAggregateInputType = {
   id?: true
   session_id?: true
   campaign_subject_id?: true
+  paper_id?: true
   end_time?: true
   status?: true
 }
@@ -62,6 +66,7 @@ export type SessionSubjectsMaxAggregateInputType = {
   id?: true
   session_id?: true
   campaign_subject_id?: true
+  paper_id?: true
   end_time?: true
   status?: true
 }
@@ -70,6 +75,7 @@ export type SessionSubjectsCountAggregateInputType = {
   id?: true
   session_id?: true
   campaign_subject_id?: true
+  paper_id?: true
   end_time?: true
   status?: true
   _all?: true
@@ -150,7 +156,8 @@ export type SessionSubjectsGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type SessionSubjectsGroupByOutputType = {
   id: string
   session_id: string
-  campaign_subject_id: string
+  campaign_subject_id: string | null
+  paper_id: string | null
   end_time: Date
   status: string
   _count: SessionSubjectsCountAggregateOutputType | null
@@ -179,44 +186,52 @@ export type SessionSubjectsWhereInput = {
   NOT?: Prisma.SessionSubjectsWhereInput | Prisma.SessionSubjectsWhereInput[]
   id?: Prisma.UuidFilter<"SessionSubjects"> | string
   session_id?: Prisma.UuidFilter<"SessionSubjects"> | string
-  campaign_subject_id?: Prisma.UuidFilter<"SessionSubjects"> | string
+  campaign_subject_id?: Prisma.UuidNullableFilter<"SessionSubjects"> | string | null
+  paper_id?: Prisma.UuidNullableFilter<"SessionSubjects"> | string | null
   end_time?: Prisma.DateTimeFilter<"SessionSubjects"> | Date | string
   status?: Prisma.StringFilter<"SessionSubjects"> | string
   session_id_relation?: Prisma.XOR<Prisma.ExamSessionsScalarRelationFilter, Prisma.ExamSessionsWhereInput>
-  campaign_subject_id_relation?: Prisma.XOR<Prisma.CampaignSubjectsScalarRelationFilter, Prisma.CampaignSubjectsWhereInput>
+  campaign_subject_id_relation?: Prisma.XOR<Prisma.CampaignSubjectsNullableScalarRelationFilter, Prisma.CampaignSubjectsWhereInput> | null
+  paper_id_relation?: Prisma.XOR<Prisma.ExamPapersNullableScalarRelationFilter, Prisma.ExamPapersWhereInput> | null
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsListRelationFilter
 }
 
 export type SessionSubjectsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   session_id?: Prisma.SortOrder
-  campaign_subject_id?: Prisma.SortOrder
+  campaign_subject_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  paper_id?: Prisma.SortOrderInput | Prisma.SortOrder
   end_time?: Prisma.SortOrder
   status?: Prisma.SortOrder
   session_id_relation?: Prisma.ExamSessionsOrderByWithRelationInput
   campaign_subject_id_relation?: Prisma.CampaignSubjectsOrderByWithRelationInput
+  paper_id_relation?: Prisma.ExamPapersOrderByWithRelationInput
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsOrderByRelationAggregateInput
 }
 
 export type SessionSubjectsWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   session_id_campaign_subject_id?: Prisma.SessionSubjectsSession_idCampaign_subject_idCompoundUniqueInput
+  session_id_paper_id?: Prisma.SessionSubjectsSession_idPaper_idCompoundUniqueInput
   AND?: Prisma.SessionSubjectsWhereInput | Prisma.SessionSubjectsWhereInput[]
   OR?: Prisma.SessionSubjectsWhereInput[]
   NOT?: Prisma.SessionSubjectsWhereInput | Prisma.SessionSubjectsWhereInput[]
   session_id?: Prisma.UuidFilter<"SessionSubjects"> | string
-  campaign_subject_id?: Prisma.UuidFilter<"SessionSubjects"> | string
+  campaign_subject_id?: Prisma.UuidNullableFilter<"SessionSubjects"> | string | null
+  paper_id?: Prisma.UuidNullableFilter<"SessionSubjects"> | string | null
   end_time?: Prisma.DateTimeFilter<"SessionSubjects"> | Date | string
   status?: Prisma.StringFilter<"SessionSubjects"> | string
   session_id_relation?: Prisma.XOR<Prisma.ExamSessionsScalarRelationFilter, Prisma.ExamSessionsWhereInput>
-  campaign_subject_id_relation?: Prisma.XOR<Prisma.CampaignSubjectsScalarRelationFilter, Prisma.CampaignSubjectsWhereInput>
+  campaign_subject_id_relation?: Prisma.XOR<Prisma.CampaignSubjectsNullableScalarRelationFilter, Prisma.CampaignSubjectsWhereInput> | null
+  paper_id_relation?: Prisma.XOR<Prisma.ExamPapersNullableScalarRelationFilter, Prisma.ExamPapersWhereInput> | null
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsListRelationFilter
-}, "id" | "session_id_campaign_subject_id">
+}, "id" | "session_id_campaign_subject_id" | "session_id_paper_id">
 
 export type SessionSubjectsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   session_id?: Prisma.SortOrder
-  campaign_subject_id?: Prisma.SortOrder
+  campaign_subject_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  paper_id?: Prisma.SortOrderInput | Prisma.SortOrder
   end_time?: Prisma.SortOrder
   status?: Prisma.SortOrder
   _count?: Prisma.SessionSubjectsCountOrderByAggregateInput
@@ -230,7 +245,8 @@ export type SessionSubjectsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SessionSubjectsScalarWhereWithAggregatesInput | Prisma.SessionSubjectsScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"SessionSubjects"> | string
   session_id?: Prisma.UuidWithAggregatesFilter<"SessionSubjects"> | string
-  campaign_subject_id?: Prisma.UuidWithAggregatesFilter<"SessionSubjects"> | string
+  campaign_subject_id?: Prisma.UuidNullableWithAggregatesFilter<"SessionSubjects"> | string | null
+  paper_id?: Prisma.UuidNullableWithAggregatesFilter<"SessionSubjects"> | string | null
   end_time?: Prisma.DateTimeWithAggregatesFilter<"SessionSubjects"> | Date | string
   status?: Prisma.StringWithAggregatesFilter<"SessionSubjects"> | string
 }
@@ -240,14 +256,16 @@ export type SessionSubjectsCreateInput = {
   end_time: Date | string
   status: string
   session_id_relation: Prisma.ExamSessionsCreateNestedOneWithoutSession_subjects_session_id_relInput
-  campaign_subject_id_relation: Prisma.CampaignSubjectsCreateNestedOneWithoutSession_subjects_campaign_subject_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSession_subjects_campaign_subject_id_relInput
+  paper_id_relation?: Prisma.ExamPapersCreateNestedOneWithoutSession_subjects_paper_id_relInput
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsCreateNestedManyWithoutSession_subject_id_relationInput
 }
 
 export type SessionSubjectsUncheckedCreateInput = {
   id?: string
   session_id: string
-  campaign_subject_id: string
+  campaign_subject_id?: string | null
+  paper_id?: string | null
   end_time: Date | string
   status: string
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUncheckedCreateNestedManyWithoutSession_subject_id_relationInput
@@ -258,14 +276,16 @@ export type SessionSubjectsUpdateInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_id_relation?: Prisma.ExamSessionsUpdateOneRequiredWithoutSession_subjects_session_id_relNestedInput
-  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneRequiredWithoutSession_subjects_campaign_subject_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSession_subjects_campaign_subject_id_relNestedInput
+  paper_id_relation?: Prisma.ExamPapersUpdateOneWithoutSession_subjects_paper_id_relNestedInput
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUpdateManyWithoutSession_subject_id_relationNestedInput
 }
 
 export type SessionSubjectsUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   session_id?: Prisma.StringFieldUpdateOperationsInput | string
-  campaign_subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paper_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUncheckedUpdateManyWithoutSession_subject_id_relationNestedInput
@@ -274,7 +294,8 @@ export type SessionSubjectsUncheckedUpdateInput = {
 export type SessionSubjectsCreateManyInput = {
   id?: string
   session_id: string
-  campaign_subject_id: string
+  campaign_subject_id?: string | null
+  paper_id?: string | null
   end_time: Date | string
   status: string
 }
@@ -288,7 +309,8 @@ export type SessionSubjectsUpdateManyMutationInput = {
 export type SessionSubjectsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   session_id?: Prisma.StringFieldUpdateOperationsInput | string
-  campaign_subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paper_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -308,10 +330,16 @@ export type SessionSubjectsSession_idCampaign_subject_idCompoundUniqueInput = {
   campaign_subject_id: string
 }
 
+export type SessionSubjectsSession_idPaper_idCompoundUniqueInput = {
+  session_id: string
+  paper_id: string
+}
+
 export type SessionSubjectsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   session_id?: Prisma.SortOrder
   campaign_subject_id?: Prisma.SortOrder
+  paper_id?: Prisma.SortOrder
   end_time?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
@@ -320,6 +348,7 @@ export type SessionSubjectsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   session_id?: Prisma.SortOrder
   campaign_subject_id?: Prisma.SortOrder
+  paper_id?: Prisma.SortOrder
   end_time?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
@@ -328,6 +357,7 @@ export type SessionSubjectsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   session_id?: Prisma.SortOrder
   campaign_subject_id?: Prisma.SortOrder
+  paper_id?: Prisma.SortOrder
   end_time?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
@@ -421,6 +451,48 @@ export type SessionSubjectsUncheckedUpdateManyWithoutSession_id_relationNestedIn
   deleteMany?: Prisma.SessionSubjectsScalarWhereInput | Prisma.SessionSubjectsScalarWhereInput[]
 }
 
+export type SessionSubjectsCreateNestedManyWithoutPaper_id_relationInput = {
+  create?: Prisma.XOR<Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput, Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput> | Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput[] | Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput[]
+  connectOrCreate?: Prisma.SessionSubjectsCreateOrConnectWithoutPaper_id_relationInput | Prisma.SessionSubjectsCreateOrConnectWithoutPaper_id_relationInput[]
+  createMany?: Prisma.SessionSubjectsCreateManyPaper_id_relationInputEnvelope
+  connect?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+}
+
+export type SessionSubjectsUncheckedCreateNestedManyWithoutPaper_id_relationInput = {
+  create?: Prisma.XOR<Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput, Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput> | Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput[] | Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput[]
+  connectOrCreate?: Prisma.SessionSubjectsCreateOrConnectWithoutPaper_id_relationInput | Prisma.SessionSubjectsCreateOrConnectWithoutPaper_id_relationInput[]
+  createMany?: Prisma.SessionSubjectsCreateManyPaper_id_relationInputEnvelope
+  connect?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+}
+
+export type SessionSubjectsUpdateManyWithoutPaper_id_relationNestedInput = {
+  create?: Prisma.XOR<Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput, Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput> | Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput[] | Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput[]
+  connectOrCreate?: Prisma.SessionSubjectsCreateOrConnectWithoutPaper_id_relationInput | Prisma.SessionSubjectsCreateOrConnectWithoutPaper_id_relationInput[]
+  upsert?: Prisma.SessionSubjectsUpsertWithWhereUniqueWithoutPaper_id_relationInput | Prisma.SessionSubjectsUpsertWithWhereUniqueWithoutPaper_id_relationInput[]
+  createMany?: Prisma.SessionSubjectsCreateManyPaper_id_relationInputEnvelope
+  set?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+  disconnect?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+  delete?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+  connect?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+  update?: Prisma.SessionSubjectsUpdateWithWhereUniqueWithoutPaper_id_relationInput | Prisma.SessionSubjectsUpdateWithWhereUniqueWithoutPaper_id_relationInput[]
+  updateMany?: Prisma.SessionSubjectsUpdateManyWithWhereWithoutPaper_id_relationInput | Prisma.SessionSubjectsUpdateManyWithWhereWithoutPaper_id_relationInput[]
+  deleteMany?: Prisma.SessionSubjectsScalarWhereInput | Prisma.SessionSubjectsScalarWhereInput[]
+}
+
+export type SessionSubjectsUncheckedUpdateManyWithoutPaper_id_relationNestedInput = {
+  create?: Prisma.XOR<Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput, Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput> | Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput[] | Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput[]
+  connectOrCreate?: Prisma.SessionSubjectsCreateOrConnectWithoutPaper_id_relationInput | Prisma.SessionSubjectsCreateOrConnectWithoutPaper_id_relationInput[]
+  upsert?: Prisma.SessionSubjectsUpsertWithWhereUniqueWithoutPaper_id_relationInput | Prisma.SessionSubjectsUpsertWithWhereUniqueWithoutPaper_id_relationInput[]
+  createMany?: Prisma.SessionSubjectsCreateManyPaper_id_relationInputEnvelope
+  set?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+  disconnect?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+  delete?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+  connect?: Prisma.SessionSubjectsWhereUniqueInput | Prisma.SessionSubjectsWhereUniqueInput[]
+  update?: Prisma.SessionSubjectsUpdateWithWhereUniqueWithoutPaper_id_relationInput | Prisma.SessionSubjectsUpdateWithWhereUniqueWithoutPaper_id_relationInput[]
+  updateMany?: Prisma.SessionSubjectsUpdateManyWithWhereWithoutPaper_id_relationInput | Prisma.SessionSubjectsUpdateManyWithWhereWithoutPaper_id_relationInput[]
+  deleteMany?: Prisma.SessionSubjectsScalarWhereInput | Prisma.SessionSubjectsScalarWhereInput[]
+}
+
 export type SessionSubjectsCreateNestedOneWithoutSession_rooms_session_subject_id_relInput = {
   create?: Prisma.XOR<Prisma.SessionSubjectsCreateWithoutSession_rooms_session_subject_id_relInput, Prisma.SessionSubjectsUncheckedCreateWithoutSession_rooms_session_subject_id_relInput>
   connectOrCreate?: Prisma.SessionSubjectsCreateOrConnectWithoutSession_rooms_session_subject_id_relInput
@@ -440,12 +512,14 @@ export type SessionSubjectsCreateWithoutCampaign_subject_id_relationInput = {
   end_time: Date | string
   status: string
   session_id_relation: Prisma.ExamSessionsCreateNestedOneWithoutSession_subjects_session_id_relInput
+  paper_id_relation?: Prisma.ExamPapersCreateNestedOneWithoutSession_subjects_paper_id_relInput
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsCreateNestedManyWithoutSession_subject_id_relationInput
 }
 
 export type SessionSubjectsUncheckedCreateWithoutCampaign_subject_id_relationInput = {
   id?: string
   session_id: string
+  paper_id?: string | null
   end_time: Date | string
   status: string
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUncheckedCreateNestedManyWithoutSession_subject_id_relationInput
@@ -483,7 +557,8 @@ export type SessionSubjectsScalarWhereInput = {
   NOT?: Prisma.SessionSubjectsScalarWhereInput | Prisma.SessionSubjectsScalarWhereInput[]
   id?: Prisma.UuidFilter<"SessionSubjects"> | string
   session_id?: Prisma.UuidFilter<"SessionSubjects"> | string
-  campaign_subject_id?: Prisma.UuidFilter<"SessionSubjects"> | string
+  campaign_subject_id?: Prisma.UuidNullableFilter<"SessionSubjects"> | string | null
+  paper_id?: Prisma.UuidNullableFilter<"SessionSubjects"> | string | null
   end_time?: Prisma.DateTimeFilter<"SessionSubjects"> | Date | string
   status?: Prisma.StringFilter<"SessionSubjects"> | string
 }
@@ -492,13 +567,15 @@ export type SessionSubjectsCreateWithoutSession_id_relationInput = {
   id?: string
   end_time: Date | string
   status: string
-  campaign_subject_id_relation: Prisma.CampaignSubjectsCreateNestedOneWithoutSession_subjects_campaign_subject_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSession_subjects_campaign_subject_id_relInput
+  paper_id_relation?: Prisma.ExamPapersCreateNestedOneWithoutSession_subjects_paper_id_relInput
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsCreateNestedManyWithoutSession_subject_id_relationInput
 }
 
 export type SessionSubjectsUncheckedCreateWithoutSession_id_relationInput = {
   id?: string
-  campaign_subject_id: string
+  campaign_subject_id?: string | null
+  paper_id?: string | null
   end_time: Date | string
   status: string
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUncheckedCreateNestedManyWithoutSession_subject_id_relationInput
@@ -530,18 +607,64 @@ export type SessionSubjectsUpdateManyWithWhereWithoutSession_id_relationInput = 
   data: Prisma.XOR<Prisma.SessionSubjectsUpdateManyMutationInput, Prisma.SessionSubjectsUncheckedUpdateManyWithoutSession_id_relationInput>
 }
 
+export type SessionSubjectsCreateWithoutPaper_id_relationInput = {
+  id?: string
+  end_time: Date | string
+  status: string
+  session_id_relation: Prisma.ExamSessionsCreateNestedOneWithoutSession_subjects_session_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSession_subjects_campaign_subject_id_relInput
+  session_rooms_session_subject_id_rel?: Prisma.SessionRoomsCreateNestedManyWithoutSession_subject_id_relationInput
+}
+
+export type SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput = {
+  id?: string
+  session_id: string
+  campaign_subject_id?: string | null
+  end_time: Date | string
+  status: string
+  session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUncheckedCreateNestedManyWithoutSession_subject_id_relationInput
+}
+
+export type SessionSubjectsCreateOrConnectWithoutPaper_id_relationInput = {
+  where: Prisma.SessionSubjectsWhereUniqueInput
+  create: Prisma.XOR<Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput, Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput>
+}
+
+export type SessionSubjectsCreateManyPaper_id_relationInputEnvelope = {
+  data: Prisma.SessionSubjectsCreateManyPaper_id_relationInput | Prisma.SessionSubjectsCreateManyPaper_id_relationInput[]
+  skipDuplicates?: boolean
+}
+
+export type SessionSubjectsUpsertWithWhereUniqueWithoutPaper_id_relationInput = {
+  where: Prisma.SessionSubjectsWhereUniqueInput
+  update: Prisma.XOR<Prisma.SessionSubjectsUpdateWithoutPaper_id_relationInput, Prisma.SessionSubjectsUncheckedUpdateWithoutPaper_id_relationInput>
+  create: Prisma.XOR<Prisma.SessionSubjectsCreateWithoutPaper_id_relationInput, Prisma.SessionSubjectsUncheckedCreateWithoutPaper_id_relationInput>
+}
+
+export type SessionSubjectsUpdateWithWhereUniqueWithoutPaper_id_relationInput = {
+  where: Prisma.SessionSubjectsWhereUniqueInput
+  data: Prisma.XOR<Prisma.SessionSubjectsUpdateWithoutPaper_id_relationInput, Prisma.SessionSubjectsUncheckedUpdateWithoutPaper_id_relationInput>
+}
+
+export type SessionSubjectsUpdateManyWithWhereWithoutPaper_id_relationInput = {
+  where: Prisma.SessionSubjectsScalarWhereInput
+  data: Prisma.XOR<Prisma.SessionSubjectsUpdateManyMutationInput, Prisma.SessionSubjectsUncheckedUpdateManyWithoutPaper_id_relationInput>
+}
+
 export type SessionSubjectsCreateWithoutSession_rooms_session_subject_id_relInput = {
   id?: string
   end_time: Date | string
   status: string
   session_id_relation: Prisma.ExamSessionsCreateNestedOneWithoutSession_subjects_session_id_relInput
-  campaign_subject_id_relation: Prisma.CampaignSubjectsCreateNestedOneWithoutSession_subjects_campaign_subject_id_relInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsCreateNestedOneWithoutSession_subjects_campaign_subject_id_relInput
+  paper_id_relation?: Prisma.ExamPapersCreateNestedOneWithoutSession_subjects_paper_id_relInput
 }
 
 export type SessionSubjectsUncheckedCreateWithoutSession_rooms_session_subject_id_relInput = {
   id?: string
   session_id: string
-  campaign_subject_id: string
+  campaign_subject_id?: string | null
+  paper_id?: string | null
   end_time: Date | string
   status: string
 }
@@ -567,13 +690,15 @@ export type SessionSubjectsUpdateWithoutSession_rooms_session_subject_id_relInpu
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_id_relation?: Prisma.ExamSessionsUpdateOneRequiredWithoutSession_subjects_session_id_relNestedInput
-  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneRequiredWithoutSession_subjects_campaign_subject_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSession_subjects_campaign_subject_id_relNestedInput
+  paper_id_relation?: Prisma.ExamPapersUpdateOneWithoutSession_subjects_paper_id_relNestedInput
 }
 
 export type SessionSubjectsUncheckedUpdateWithoutSession_rooms_session_subject_id_relInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   session_id?: Prisma.StringFieldUpdateOperationsInput | string
-  campaign_subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paper_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -581,6 +706,7 @@ export type SessionSubjectsUncheckedUpdateWithoutSession_rooms_session_subject_i
 export type SessionSubjectsCreateManyCampaign_subject_id_relationInput = {
   id?: string
   session_id: string
+  paper_id?: string | null
   end_time: Date | string
   status: string
 }
@@ -590,12 +716,14 @@ export type SessionSubjectsUpdateWithoutCampaign_subject_id_relationInput = {
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_id_relation?: Prisma.ExamSessionsUpdateOneRequiredWithoutSession_subjects_session_id_relNestedInput
+  paper_id_relation?: Prisma.ExamPapersUpdateOneWithoutSession_subjects_paper_id_relNestedInput
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUpdateManyWithoutSession_subject_id_relationNestedInput
 }
 
 export type SessionSubjectsUncheckedUpdateWithoutCampaign_subject_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   session_id?: Prisma.StringFieldUpdateOperationsInput | string
+  paper_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUncheckedUpdateManyWithoutSession_subject_id_relationNestedInput
@@ -604,13 +732,15 @@ export type SessionSubjectsUncheckedUpdateWithoutCampaign_subject_id_relationInp
 export type SessionSubjectsUncheckedUpdateManyWithoutCampaign_subject_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   session_id?: Prisma.StringFieldUpdateOperationsInput | string
+  paper_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SessionSubjectsCreateManySession_id_relationInput = {
   id?: string
-  campaign_subject_id: string
+  campaign_subject_id?: string | null
+  paper_id?: string | null
   end_time: Date | string
   status: string
 }
@@ -619,13 +749,15 @@ export type SessionSubjectsUpdateWithoutSession_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneRequiredWithoutSession_subjects_campaign_subject_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSession_subjects_campaign_subject_id_relNestedInput
+  paper_id_relation?: Prisma.ExamPapersUpdateOneWithoutSession_subjects_paper_id_relNestedInput
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUpdateManyWithoutSession_subject_id_relationNestedInput
 }
 
 export type SessionSubjectsUncheckedUpdateWithoutSession_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  campaign_subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paper_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUncheckedUpdateManyWithoutSession_subject_id_relationNestedInput
@@ -633,7 +765,42 @@ export type SessionSubjectsUncheckedUpdateWithoutSession_id_relationInput = {
 
 export type SessionSubjectsUncheckedUpdateManyWithoutSession_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  campaign_subject_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paper_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type SessionSubjectsCreateManyPaper_id_relationInput = {
+  id?: string
+  session_id: string
+  campaign_subject_id?: string | null
+  end_time: Date | string
+  status: string
+}
+
+export type SessionSubjectsUpdateWithoutPaper_id_relationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  session_id_relation?: Prisma.ExamSessionsUpdateOneRequiredWithoutSession_subjects_session_id_relNestedInput
+  campaign_subject_id_relation?: Prisma.CampaignSubjectsUpdateOneWithoutSession_subjects_campaign_subject_id_relNestedInput
+  session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUpdateManyWithoutSession_subject_id_relationNestedInput
+}
+
+export type SessionSubjectsUncheckedUpdateWithoutPaper_id_relationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  session_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  session_rooms_session_subject_id_rel?: Prisma.SessionRoomsUncheckedUpdateManyWithoutSession_subject_id_relationNestedInput
+}
+
+export type SessionSubjectsUncheckedUpdateManyWithoutPaper_id_relationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  session_id?: Prisma.StringFieldUpdateOperationsInput | string
+  campaign_subject_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   end_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -673,10 +840,12 @@ export type SessionSubjectsSelect<ExtArgs extends runtime.Types.Extensions.Inter
   id?: boolean
   session_id?: boolean
   campaign_subject_id?: boolean
+  paper_id?: boolean
   end_time?: boolean
   status?: boolean
   session_id_relation?: boolean | Prisma.ExamSessionsDefaultArgs<ExtArgs>
-  campaign_subject_id_relation?: boolean | Prisma.CampaignSubjectsDefaultArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SessionSubjects$campaign_subject_id_relationArgs<ExtArgs>
+  paper_id_relation?: boolean | Prisma.SessionSubjects$paper_id_relationArgs<ExtArgs>
   session_rooms_session_subject_id_rel?: boolean | Prisma.SessionSubjects$session_rooms_session_subject_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.SessionSubjectsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sessionSubjects"]>
@@ -685,57 +854,67 @@ export type SessionSubjectsSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   session_id?: boolean
   campaign_subject_id?: boolean
+  paper_id?: boolean
   end_time?: boolean
   status?: boolean
   session_id_relation?: boolean | Prisma.ExamSessionsDefaultArgs<ExtArgs>
-  campaign_subject_id_relation?: boolean | Prisma.CampaignSubjectsDefaultArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SessionSubjects$campaign_subject_id_relationArgs<ExtArgs>
+  paper_id_relation?: boolean | Prisma.SessionSubjects$paper_id_relationArgs<ExtArgs>
 }, ExtArgs["result"]["sessionSubjects"]>
 
 export type SessionSubjectsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   session_id?: boolean
   campaign_subject_id?: boolean
+  paper_id?: boolean
   end_time?: boolean
   status?: boolean
   session_id_relation?: boolean | Prisma.ExamSessionsDefaultArgs<ExtArgs>
-  campaign_subject_id_relation?: boolean | Prisma.CampaignSubjectsDefaultArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SessionSubjects$campaign_subject_id_relationArgs<ExtArgs>
+  paper_id_relation?: boolean | Prisma.SessionSubjects$paper_id_relationArgs<ExtArgs>
 }, ExtArgs["result"]["sessionSubjects"]>
 
 export type SessionSubjectsSelectScalar = {
   id?: boolean
   session_id?: boolean
   campaign_subject_id?: boolean
+  paper_id?: boolean
   end_time?: boolean
   status?: boolean
 }
 
-export type SessionSubjectsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "session_id" | "campaign_subject_id" | "end_time" | "status", ExtArgs["result"]["sessionSubjects"]>
+export type SessionSubjectsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "session_id" | "campaign_subject_id" | "paper_id" | "end_time" | "status", ExtArgs["result"]["sessionSubjects"]>
 export type SessionSubjectsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   session_id_relation?: boolean | Prisma.ExamSessionsDefaultArgs<ExtArgs>
-  campaign_subject_id_relation?: boolean | Prisma.CampaignSubjectsDefaultArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SessionSubjects$campaign_subject_id_relationArgs<ExtArgs>
+  paper_id_relation?: boolean | Prisma.SessionSubjects$paper_id_relationArgs<ExtArgs>
   session_rooms_session_subject_id_rel?: boolean | Prisma.SessionSubjects$session_rooms_session_subject_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.SessionSubjectsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SessionSubjectsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   session_id_relation?: boolean | Prisma.ExamSessionsDefaultArgs<ExtArgs>
-  campaign_subject_id_relation?: boolean | Prisma.CampaignSubjectsDefaultArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SessionSubjects$campaign_subject_id_relationArgs<ExtArgs>
+  paper_id_relation?: boolean | Prisma.SessionSubjects$paper_id_relationArgs<ExtArgs>
 }
 export type SessionSubjectsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   session_id_relation?: boolean | Prisma.ExamSessionsDefaultArgs<ExtArgs>
-  campaign_subject_id_relation?: boolean | Prisma.CampaignSubjectsDefaultArgs<ExtArgs>
+  campaign_subject_id_relation?: boolean | Prisma.SessionSubjects$campaign_subject_id_relationArgs<ExtArgs>
+  paper_id_relation?: boolean | Prisma.SessionSubjects$paper_id_relationArgs<ExtArgs>
 }
 
 export type $SessionSubjectsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SessionSubjects"
   objects: {
     session_id_relation: Prisma.$ExamSessionsPayload<ExtArgs>
-    campaign_subject_id_relation: Prisma.$CampaignSubjectsPayload<ExtArgs>
+    campaign_subject_id_relation: Prisma.$CampaignSubjectsPayload<ExtArgs> | null
+    paper_id_relation: Prisma.$ExamPapersPayload<ExtArgs> | null
     session_rooms_session_subject_id_rel: Prisma.$SessionRoomsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     session_id: string
-    campaign_subject_id: string
+    campaign_subject_id: string | null
+    paper_id: string | null
     end_time: Date
     status: string
   }, ExtArgs["result"]["sessionSubjects"]>
@@ -1133,7 +1312,8 @@ readonly fields: SessionSubjectsFieldRefs;
 export interface Prisma__SessionSubjectsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   session_id_relation<T extends Prisma.ExamSessionsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamSessionsDefaultArgs<ExtArgs>>): Prisma.Prisma__ExamSessionsClient<runtime.Types.Result.GetResult<Prisma.$ExamSessionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  campaign_subject_id_relation<T extends Prisma.CampaignSubjectsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CampaignSubjectsDefaultArgs<ExtArgs>>): Prisma.Prisma__CampaignSubjectsClient<runtime.Types.Result.GetResult<Prisma.$CampaignSubjectsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  campaign_subject_id_relation<T extends Prisma.SessionSubjects$campaign_subject_id_relationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SessionSubjects$campaign_subject_id_relationArgs<ExtArgs>>): Prisma.Prisma__CampaignSubjectsClient<runtime.Types.Result.GetResult<Prisma.$CampaignSubjectsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  paper_id_relation<T extends Prisma.SessionSubjects$paper_id_relationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SessionSubjects$paper_id_relationArgs<ExtArgs>>): Prisma.Prisma__ExamPapersClient<runtime.Types.Result.GetResult<Prisma.$ExamPapersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   session_rooms_session_subject_id_rel<T extends Prisma.SessionSubjects$session_rooms_session_subject_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SessionSubjects$session_rooms_session_subject_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionRoomsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1167,6 +1347,7 @@ export interface SessionSubjectsFieldRefs {
   readonly id: Prisma.FieldRef<"SessionSubjects", 'String'>
   readonly session_id: Prisma.FieldRef<"SessionSubjects", 'String'>
   readonly campaign_subject_id: Prisma.FieldRef<"SessionSubjects", 'String'>
+  readonly paper_id: Prisma.FieldRef<"SessionSubjects", 'String'>
   readonly end_time: Prisma.FieldRef<"SessionSubjects", 'DateTime'>
   readonly status: Prisma.FieldRef<"SessionSubjects", 'String'>
 }
@@ -1567,6 +1748,44 @@ export type SessionSubjectsDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many SessionSubjects to delete.
    */
   limit?: number
+}
+
+/**
+ * SessionSubjects.campaign_subject_id_relation
+ */
+export type SessionSubjects$campaign_subject_id_relationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CampaignSubjects
+   */
+  select?: Prisma.CampaignSubjectsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CampaignSubjects
+   */
+  omit?: Prisma.CampaignSubjectsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignSubjectsInclude<ExtArgs> | null
+  where?: Prisma.CampaignSubjectsWhereInput
+}
+
+/**
+ * SessionSubjects.paper_id_relation
+ */
+export type SessionSubjects$paper_id_relationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExamPapers
+   */
+  select?: Prisma.ExamPapersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExamPapers
+   */
+  omit?: Prisma.ExamPapersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamPapersInclude<ExtArgs> | null
+  where?: Prisma.ExamPapersWhereInput
 }
 
 /**

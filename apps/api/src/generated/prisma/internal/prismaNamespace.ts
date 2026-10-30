@@ -3986,6 +3986,10 @@ export type QuestionImportSourcesScalarFieldEnum = (typeof QuestionImportSources
 export const SelectionRulesScalarFieldEnum = {
   id: 'id',
   subject_id: 'subject_id',
+  campaign_id: 'campaign_id',
+  campaign_subject_id: 'campaign_subject_id',
+  question_type_counts: 'question_type_counts',
+  subject_allocations: 'subject_allocations',
   name: 'name',
   status: 'status',
   proposed_by: 'proposed_by',
@@ -4050,6 +4054,7 @@ export const SessionSubjectsScalarFieldEnum = {
   id: 'id',
   session_id: 'session_id',
   campaign_subject_id: 'campaign_subject_id',
+  paper_id: 'paper_id',
   end_time: 'end_time',
   status: 'status'
 } as const

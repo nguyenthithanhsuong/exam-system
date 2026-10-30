@@ -1,10 +1,11 @@
 "use client";
+import { MathText } from "../MathText";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { Heading, Chip, CampaignDetail, PaperQuestionPicker, API, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, menus } from "../ExamUI";
 import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "../ExtraPanels";
 export function OfficeQuestions({ model }: { model: ScreenModel }) {
-  const { setTab, data, busy, subject, setSubject, question, setQuestion, setSelectedQuestions, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, subjectModalOpen, setSubjectModalOpen, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, cancelSubjectEdit, role, run, refresh, setQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank } = model;
+  const { difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, setTab, data, busy, subject, setSubject, question, setQuestion, setSelectedQuestions, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, subjectModalOpen, setSubjectModalOpen, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, cancelSubjectEdit, role, run, refresh, setQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank } = model;
   return (
                 <>
                   <Heading
@@ -117,6 +118,7 @@ export function OfficeQuestions({ model }: { model: ScreenModel }) {
                               onChange={(e) => setQ("content", e.target.value)}
                               placeholder="Nhập nội dung câu hỏi..."
                             />
+                            <div className="rounded-xl border bg-slate-50 mt-2 p-3 text-sm"><b>Xem trước công thức:</b> <MathText text={question.content}/></div>
                           </div>
                           <div className="grid grid-cols-2 gap-3">
                             <label className="text-sm font-semibold">
@@ -223,6 +225,19 @@ export function OfficeQuestions({ model }: { model: ScreenModel }) {
                     </section>
                     <section className={C}>
                       <h3 className="font-bold mb-4">Danh sách câu hỏi</h3>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                        {([
+                          ["Độ khó từ",difficultyFrom,setDifficultyFrom],
+                          ["Đến độ khó",difficultyTo,setDifficultyTo],
+                          ["Điểm từ",scoreFrom,setScoreFrom],
+                          ["Đến điểm",scoreTo,setScoreTo],
+                        ] as const).map(([title,value,setValue])=><label key={title} className="text-xs font-medium text-slate-700">{title}
+                          <select className={`${I} mt-1`} value={value} onChange={e=>setValue(e.target.value)}>
+                            <option value="ALL">Tất cả</option>
+                            {[1,2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}
+                          </select>
+                        </label>)}
+                      </div>
                       <div className="flex flex-wrap gap-2 mb-3">
                         <select
                           aria-label="Lọc theo môn học"
@@ -392,21 +407,10 @@ export function OfficeQuestions({ model }: { model: ScreenModel }) {
                               </span>
                             </div>
                             <p className="font-semibold mb-2">
-                              {
-                                q.question_versions_question_id_rel?.[0]
-                                  ?.content
-                              }
+                              <MathText text={q.question_versions_question_id_rel?.[0]?.content}/>
                             </p>
                             <div className="text-xs text-slate-500">
-                              {(
-                                q.question_versions_question_id_rel?.[0]
-                                  ?.options_snapshot || []
-                              )
-                                .map(
-                                  (o: D) =>
-                                    `${o.key}. ${o.text}${o.correct ? " ✓" : ""}`,
-                                )
-                                .join(" · ")}
+                              {(q.question_versions_question_id_rel?.[0]?.options_snapshot || []).map((o:D)=><span key={o.key} className="mr-3 inline-block">{o.key}. <MathText text={o.text}/>{o.correct?' ✓':''}</span>)}
                             </div>
                             <button
                               className="mt-3 text-sm font-semibold text-blue-700"

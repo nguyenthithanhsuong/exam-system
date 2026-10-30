@@ -14,21 +14,24 @@ export async function parseStudentXlsx(base64: string): Promise<{ examName: stri
   if (!xml) throw new BadRequestException('Không có sheet1 trong file Excel');
   const sharedXml = await zip.file('xl/sharedStrings.xml')?.async('string');
   const parser = new DOMParser();
+  // XLSX permits either a default namespace or explicit prefixes such as <x:row>.
+  // getElementsByTagName('row') does NOT match <x:row>.
+  const spreadsheetNs = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
   const textOf = (node: XmlElement | null | undefined): string => node?.textContent?.trim() || '';
-  const shared = sharedXml ? Array.from(parser.parseFromString(sharedXml,'text/xml').getElementsByTagName('si')).map(si => textOf(si)) : [];
+  const shared = sharedXml ? Array.from(parser.parseFromString(sharedXml,'text/xml').getElementsByTagNameNS(spreadsheetNs, 'si')).map(si => textOf(si)) : [];
   const doc = parser.parseFromString(xml,'text/xml');
-  const rows = Array.from(doc.getElementsByTagName('row'));
+  const rows = Array.from(doc.getElementsByTagNameNS(spreadsheetNs, 'row'));
   if (rows.length > 2005) throw new BadRequestException('File tối đa 2000 sinh viên');
   const parseCells = (r: XmlElement) => {
     const cols: Record<number,string> = {};
-    for (const c of Array.from(r.getElementsByTagName('c'))) {
+    for (const c of Array.from(r.getElementsByTagNameNS(spreadsheetNs, 'c'))) {
       const ref = c.getAttribute('r') || '';
       const letters = /^([A-Z]+)/.exec(ref)?.[1] || '';
       let col = 0; for (const ch of letters) col = col * 26 + ch.charCodeAt(0) - 64;
-      const formula = c.getElementsByTagName('f');
+      const formula = c.getElementsByTagNameNS(spreadsheetNs, 'f');
       if (formula.length) throw new BadRequestException('File chứa công thức; vui lòng copy thành giá trị trước khi import');
-      const raw = textOf(c.getElementsByTagName('v').item(0));
-      const value = c.getAttribute('t') === 's' ? shared[Number(raw)] || '' : c.getAttribute('t') === 'inlineStr' ? textOf(c.getElementsByTagName('is').item(0)) : raw;
+      const raw = textOf(c.getElementsByTagNameNS(spreadsheetNs, 'v').item(0));
+      const value = c.getAttribute('t') === 's' ? shared[Number(raw)] || '' : c.getAttribute('t') === 'inlineStr' ? textOf(c.getElementsByTagNameNS(spreadsheetNs, 'is').item(0)) : raw;
       if (col) cols[col] = value;
     }
     return cols;

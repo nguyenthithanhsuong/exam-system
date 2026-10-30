@@ -200,6 +200,7 @@ export type ExamCampaignsWhereInput = {
   closed_at?: Prisma.DateTimeNullableFilter<"ExamCampaigns"> | Date | string | null
   created_by_relation?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsListRelationFilter
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesListRelationFilter
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsListRelationFilter
 }
 
@@ -213,6 +214,7 @@ export type ExamCampaignsOrderByWithRelationInput = {
   closed_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_by_relation?: Prisma.UsersOrderByWithRelationInput
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsOrderByRelationAggregateInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesOrderByRelationAggregateInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsOrderByRelationAggregateInput
 }
 
@@ -229,6 +231,7 @@ export type ExamCampaignsWhereUniqueInput = Prisma.AtLeast<{
   closed_at?: Prisma.DateTimeNullableFilter<"ExamCampaigns"> | Date | string | null
   created_by_relation?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsListRelationFilter
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesListRelationFilter
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsListRelationFilter
 }, "id" | "code">
 
@@ -267,6 +270,7 @@ export type ExamCampaignsCreateInput = {
   closed_at?: Date | string | null
   created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_campaigns_created_by_relInput
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsCreateNestedManyWithoutCampaign_id_relationInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_id_relationInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsCreateNestedManyWithoutCampaign_id_relationInput
 }
 
@@ -279,6 +283,7 @@ export type ExamCampaignsUncheckedCreateInput = {
   created_at?: Date | string
   closed_at?: Date | string | null
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUncheckedCreateNestedManyWithoutCampaign_id_relationInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_id_relationInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUncheckedCreateNestedManyWithoutCampaign_id_relationInput
 }
 
@@ -291,6 +296,7 @@ export type ExamCampaignsUpdateInput = {
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_campaigns_created_by_relNestedInput
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUpdateManyWithoutCampaign_id_relationNestedInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_id_relationNestedInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUpdateManyWithoutCampaign_id_relationNestedInput
 }
 
@@ -303,6 +309,7 @@ export type ExamCampaignsUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
 }
 
@@ -343,6 +350,11 @@ export type ExamCampaignsListRelationFilter = {
 
 export type ExamCampaignsOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ExamCampaignsNullableScalarRelationFilter = {
+  is?: Prisma.ExamCampaignsWhereInput | null
+  isNot?: Prisma.ExamCampaignsWhereInput | null
 }
 
 export type ExamCampaignsCountOrderByAggregateInput = {
@@ -422,6 +434,22 @@ export type ExamCampaignsUncheckedUpdateManyWithoutCreated_by_relationNestedInpu
   deleteMany?: Prisma.ExamCampaignsScalarWhereInput | Prisma.ExamCampaignsScalarWhereInput[]
 }
 
+export type ExamCampaignsCreateNestedOneWithoutSelection_rules_campaign_id_relInput = {
+  create?: Prisma.XOR<Prisma.ExamCampaignsCreateWithoutSelection_rules_campaign_id_relInput, Prisma.ExamCampaignsUncheckedCreateWithoutSelection_rules_campaign_id_relInput>
+  connectOrCreate?: Prisma.ExamCampaignsCreateOrConnectWithoutSelection_rules_campaign_id_relInput
+  connect?: Prisma.ExamCampaignsWhereUniqueInput
+}
+
+export type ExamCampaignsUpdateOneWithoutSelection_rules_campaign_id_relNestedInput = {
+  create?: Prisma.XOR<Prisma.ExamCampaignsCreateWithoutSelection_rules_campaign_id_relInput, Prisma.ExamCampaignsUncheckedCreateWithoutSelection_rules_campaign_id_relInput>
+  connectOrCreate?: Prisma.ExamCampaignsCreateOrConnectWithoutSelection_rules_campaign_id_relInput
+  upsert?: Prisma.ExamCampaignsUpsertWithoutSelection_rules_campaign_id_relInput
+  disconnect?: Prisma.ExamCampaignsWhereInput | boolean
+  delete?: Prisma.ExamCampaignsWhereInput | boolean
+  connect?: Prisma.ExamCampaignsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ExamCampaignsUpdateToOneWithWhereWithoutSelection_rules_campaign_id_relInput, Prisma.ExamCampaignsUpdateWithoutSelection_rules_campaign_id_relInput>, Prisma.ExamCampaignsUncheckedUpdateWithoutSelection_rules_campaign_id_relInput>
+}
+
 export type EnumCampaignStatusFieldUpdateOperationsInput = {
   set?: $Enums.CampaignStatus
 }
@@ -462,6 +490,7 @@ export type ExamCampaignsCreateWithoutCreated_by_relationInput = {
   created_at?: Date | string
   closed_at?: Date | string | null
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsCreateNestedManyWithoutCampaign_id_relationInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_id_relationInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsCreateNestedManyWithoutCampaign_id_relationInput
 }
 
@@ -473,6 +502,7 @@ export type ExamCampaignsUncheckedCreateWithoutCreated_by_relationInput = {
   created_at?: Date | string
   closed_at?: Date | string | null
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUncheckedCreateNestedManyWithoutCampaign_id_relationInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_id_relationInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUncheckedCreateNestedManyWithoutCampaign_id_relationInput
 }
 
@@ -515,6 +545,70 @@ export type ExamCampaignsScalarWhereInput = {
   closed_at?: Prisma.DateTimeNullableFilter<"ExamCampaigns"> | Date | string | null
 }
 
+export type ExamCampaignsCreateWithoutSelection_rules_campaign_id_relInput = {
+  id?: string
+  code: string
+  name: string
+  status: $Enums.CampaignStatus
+  created_at?: Date | string
+  closed_at?: Date | string | null
+  created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_campaigns_created_by_relInput
+  campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsCreateNestedManyWithoutCampaign_id_relationInput
+  exam_sessions_campaign_id_rel?: Prisma.ExamSessionsCreateNestedManyWithoutCampaign_id_relationInput
+}
+
+export type ExamCampaignsUncheckedCreateWithoutSelection_rules_campaign_id_relInput = {
+  id?: string
+  code: string
+  name: string
+  status: $Enums.CampaignStatus
+  created_by: string
+  created_at?: Date | string
+  closed_at?: Date | string | null
+  campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUncheckedCreateNestedManyWithoutCampaign_id_relationInput
+  exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUncheckedCreateNestedManyWithoutCampaign_id_relationInput
+}
+
+export type ExamCampaignsCreateOrConnectWithoutSelection_rules_campaign_id_relInput = {
+  where: Prisma.ExamCampaignsWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExamCampaignsCreateWithoutSelection_rules_campaign_id_relInput, Prisma.ExamCampaignsUncheckedCreateWithoutSelection_rules_campaign_id_relInput>
+}
+
+export type ExamCampaignsUpsertWithoutSelection_rules_campaign_id_relInput = {
+  update: Prisma.XOR<Prisma.ExamCampaignsUpdateWithoutSelection_rules_campaign_id_relInput, Prisma.ExamCampaignsUncheckedUpdateWithoutSelection_rules_campaign_id_relInput>
+  create: Prisma.XOR<Prisma.ExamCampaignsCreateWithoutSelection_rules_campaign_id_relInput, Prisma.ExamCampaignsUncheckedCreateWithoutSelection_rules_campaign_id_relInput>
+  where?: Prisma.ExamCampaignsWhereInput
+}
+
+export type ExamCampaignsUpdateToOneWithWhereWithoutSelection_rules_campaign_id_relInput = {
+  where?: Prisma.ExamCampaignsWhereInput
+  data: Prisma.XOR<Prisma.ExamCampaignsUpdateWithoutSelection_rules_campaign_id_relInput, Prisma.ExamCampaignsUncheckedUpdateWithoutSelection_rules_campaign_id_relInput>
+}
+
+export type ExamCampaignsUpdateWithoutSelection_rules_campaign_id_relInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCampaignStatusFieldUpdateOperationsInput | $Enums.CampaignStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_campaigns_created_by_relNestedInput
+  campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUpdateManyWithoutCampaign_id_relationNestedInput
+  exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUpdateManyWithoutCampaign_id_relationNestedInput
+}
+
+export type ExamCampaignsUncheckedUpdateWithoutSelection_rules_campaign_id_relInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCampaignStatusFieldUpdateOperationsInput | $Enums.CampaignStatus
+  created_by?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
+  exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
+}
+
 export type ExamCampaignsCreateWithoutCampaign_subjects_campaign_id_relInput = {
   id?: string
   code: string
@@ -523,6 +617,7 @@ export type ExamCampaignsCreateWithoutCampaign_subjects_campaign_id_relInput = {
   created_at?: Date | string
   closed_at?: Date | string | null
   created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_campaigns_created_by_relInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_id_relationInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsCreateNestedManyWithoutCampaign_id_relationInput
 }
 
@@ -534,6 +629,7 @@ export type ExamCampaignsUncheckedCreateWithoutCampaign_subjects_campaign_id_rel
   created_by: string
   created_at?: Date | string
   closed_at?: Date | string | null
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_id_relationInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUncheckedCreateNestedManyWithoutCampaign_id_relationInput
 }
 
@@ -561,6 +657,7 @@ export type ExamCampaignsUpdateWithoutCampaign_subjects_campaign_id_relInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_campaigns_created_by_relNestedInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_id_relationNestedInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUpdateManyWithoutCampaign_id_relationNestedInput
 }
 
@@ -572,6 +669,7 @@ export type ExamCampaignsUncheckedUpdateWithoutCampaign_subjects_campaign_id_rel
   created_by?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
 }
 
@@ -584,6 +682,7 @@ export type ExamCampaignsCreateWithoutExam_sessions_campaign_id_relInput = {
   closed_at?: Date | string | null
   created_by_relation: Prisma.UsersCreateNestedOneWithoutExam_campaigns_created_by_relInput
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsCreateNestedManyWithoutCampaign_id_relationInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesCreateNestedManyWithoutCampaign_id_relationInput
 }
 
 export type ExamCampaignsUncheckedCreateWithoutExam_sessions_campaign_id_relInput = {
@@ -595,6 +694,7 @@ export type ExamCampaignsUncheckedCreateWithoutExam_sessions_campaign_id_relInpu
   created_at?: Date | string
   closed_at?: Date | string | null
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUncheckedCreateNestedManyWithoutCampaign_id_relationInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUncheckedCreateNestedManyWithoutCampaign_id_relationInput
 }
 
 export type ExamCampaignsCreateOrConnectWithoutExam_sessions_campaign_id_relInput = {
@@ -622,6 +722,7 @@ export type ExamCampaignsUpdateWithoutExam_sessions_campaign_id_relInput = {
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_by_relation?: Prisma.UsersUpdateOneRequiredWithoutExam_campaigns_created_by_relNestedInput
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUpdateManyWithoutCampaign_id_relationNestedInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_id_relationNestedInput
 }
 
 export type ExamCampaignsUncheckedUpdateWithoutExam_sessions_campaign_id_relInput = {
@@ -633,6 +734,7 @@ export type ExamCampaignsUncheckedUpdateWithoutExam_sessions_campaign_id_relInpu
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
 }
 
 export type ExamCampaignsCreateManyCreated_by_relationInput = {
@@ -652,6 +754,7 @@ export type ExamCampaignsUpdateWithoutCreated_by_relationInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUpdateManyWithoutCampaign_id_relationNestedInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUpdateManyWithoutCampaign_id_relationNestedInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUpdateManyWithoutCampaign_id_relationNestedInput
 }
 
@@ -663,6 +766,7 @@ export type ExamCampaignsUncheckedUpdateWithoutCreated_by_relationInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   campaign_subjects_campaign_id_rel?: Prisma.CampaignSubjectsUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
+  selection_rules_campaign_id_rel?: Prisma.SelectionRulesUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
   exam_sessions_campaign_id_rel?: Prisma.ExamSessionsUncheckedUpdateManyWithoutCampaign_id_relationNestedInput
 }
 
@@ -682,11 +786,13 @@ export type ExamCampaignsUncheckedUpdateManyWithoutCreated_by_relationInput = {
 
 export type ExamCampaignsCountOutputType = {
   campaign_subjects_campaign_id_rel: number
+  selection_rules_campaign_id_rel: number
   exam_sessions_campaign_id_rel: number
 }
 
 export type ExamCampaignsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   campaign_subjects_campaign_id_rel?: boolean | ExamCampaignsCountOutputTypeCountCampaign_subjects_campaign_id_relArgs
+  selection_rules_campaign_id_rel?: boolean | ExamCampaignsCountOutputTypeCountSelection_rules_campaign_id_relArgs
   exam_sessions_campaign_id_rel?: boolean | ExamCampaignsCountOutputTypeCountExam_sessions_campaign_id_relArgs
 }
 
@@ -710,6 +816,13 @@ export type ExamCampaignsCountOutputTypeCountCampaign_subjects_campaign_id_relAr
 /**
  * ExamCampaignsCountOutputType without action
  */
+export type ExamCampaignsCountOutputTypeCountSelection_rules_campaign_id_relArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SelectionRulesWhereInput
+}
+
+/**
+ * ExamCampaignsCountOutputType without action
+ */
 export type ExamCampaignsCountOutputTypeCountExam_sessions_campaign_id_relArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ExamSessionsWhereInput
 }
@@ -725,6 +838,7 @@ export type ExamCampaignsSelect<ExtArgs extends runtime.Types.Extensions.Interna
   closed_at?: boolean
   created_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   campaign_subjects_campaign_id_rel?: boolean | Prisma.ExamCampaigns$campaign_subjects_campaign_id_relArgs<ExtArgs>
+  selection_rules_campaign_id_rel?: boolean | Prisma.ExamCampaigns$selection_rules_campaign_id_relArgs<ExtArgs>
   exam_sessions_campaign_id_rel?: boolean | Prisma.ExamCampaigns$exam_sessions_campaign_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.ExamCampaignsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["examCampaigns"]>
@@ -765,6 +879,7 @@ export type ExamCampaignsOmit<ExtArgs extends runtime.Types.Extensions.InternalA
 export type ExamCampaignsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   created_by_relation?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
   campaign_subjects_campaign_id_rel?: boolean | Prisma.ExamCampaigns$campaign_subjects_campaign_id_relArgs<ExtArgs>
+  selection_rules_campaign_id_rel?: boolean | Prisma.ExamCampaigns$selection_rules_campaign_id_relArgs<ExtArgs>
   exam_sessions_campaign_id_rel?: boolean | Prisma.ExamCampaigns$exam_sessions_campaign_id_relArgs<ExtArgs>
   _count?: boolean | Prisma.ExamCampaignsCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -780,6 +895,7 @@ export type $ExamCampaignsPayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     created_by_relation: Prisma.$UsersPayload<ExtArgs>
     campaign_subjects_campaign_id_rel: Prisma.$CampaignSubjectsPayload<ExtArgs>[]
+    selection_rules_campaign_id_rel: Prisma.$SelectionRulesPayload<ExtArgs>[]
     exam_sessions_campaign_id_rel: Prisma.$ExamSessionsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1186,6 +1302,7 @@ export interface Prisma__ExamCampaignsClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   created_by_relation<T extends Prisma.UsersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   campaign_subjects_campaign_id_rel<T extends Prisma.ExamCampaigns$campaign_subjects_campaign_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamCampaigns$campaign_subjects_campaign_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CampaignSubjectsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  selection_rules_campaign_id_rel<T extends Prisma.ExamCampaigns$selection_rules_campaign_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamCampaigns$selection_rules_campaign_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SelectionRulesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exam_sessions_campaign_id_rel<T extends Prisma.ExamCampaigns$exam_sessions_campaign_id_relArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExamCampaigns$exam_sessions_campaign_id_relArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamSessionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1645,6 +1762,30 @@ export type ExamCampaigns$campaign_subjects_campaign_id_relArgs<ExtArgs extends 
   take?: number
   skip?: number
   distinct?: Prisma.CampaignSubjectsScalarFieldEnum | Prisma.CampaignSubjectsScalarFieldEnum[]
+}
+
+/**
+ * ExamCampaigns.selection_rules_campaign_id_rel
+ */
+export type ExamCampaigns$selection_rules_campaign_id_relArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SelectionRules
+   */
+  select?: Prisma.SelectionRulesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SelectionRules
+   */
+  omit?: Prisma.SelectionRulesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SelectionRulesInclude<ExtArgs> | null
+  where?: Prisma.SelectionRulesWhereInput
+  orderBy?: Prisma.SelectionRulesOrderByWithRelationInput | Prisma.SelectionRulesOrderByWithRelationInput[]
+  cursor?: Prisma.SelectionRulesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SelectionRulesScalarFieldEnum | Prisma.SelectionRulesScalarFieldEnum[]
 }
 
 /**

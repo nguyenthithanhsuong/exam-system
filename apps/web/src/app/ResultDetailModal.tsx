@@ -1,4 +1,5 @@
 "use client";
+import { MathText } from "./MathText";
 import { useEffect, useState } from "react";
 
 type Obj = Record<string, any>;
@@ -43,9 +44,9 @@ export function ResultDetailModal({api,resultId,onClose}:{api:Fetcher;resultId:s
           <button className={`px-4 py-2 text-sm rounded-lg ${mode==='timeline'?'bg-blue-700 text-white':'border'}`} onClick={()=>setMode('timeline')}>Dòng thời gian ({info.timeline?.length||0})</button></div>
         {mode==='questions'&&<div className="space-y-4">{(info.questions||[]).map((q:Obj)=><article key={q.order} className="border rounded-xl p-4 space-y-3">
           <div className="flex flex-wrap justify-between gap-2"><h3 className="font-semibold">Câu {q.order} (vị trí gốc {q.originalOrder}) — {q.type}</h3><span className="text-sm text-slate-500">{q.score} điểm · {q.flagged?'Đã đánh dấu · ':''}Lưu: {date(q.lastSavedAt)}</span></div>
-          <p className="whitespace-pre-wrap">{q.content}</p>
+          <p className="whitespace-pre-wrap"><MathText text={q.content}/></p>
           {q.type==='ESSAY' ? <div className="bg-slate-50 rounded-lg p-3 text-sm whitespace-pre-wrap"><b>Bài làm tự luận:</b><p>{q.essay||'(Không có câu trả lời)'}</p></div> : <div className="space-y-2">{(q.options||[]).map((o:Obj)=><div key={o.key} className={`flex flex-wrap gap-2 text-sm border rounded-lg px-3 py-2 ${q.selected?.includes(o.key)?'border-blue-400 bg-blue-50':''}`}>
-            <span className="font-semibold min-w-12">{o.displayOrder}. {o.key}</span><span className="flex-1">{o.text}</span>
+            <span className="font-semibold min-w-12">{o.displayOrder}. {o.key}</span><span className="flex-1"><MathText text={o.text}/></span>
             {q.selected?.includes(o.key)&&<span className="text-blue-700 font-bold">SV chọn</span>}{o.correct&&<span className="text-emerald-700 font-bold">Đúng</span>}
           </div>)}<p className="text-xs text-slate-500">Đã chọn: {q.selected?.join(', ')||'Chưa trả lời'} · Phiên bản lưu: {q.answerVersion}, client_seq: {q.clientSeq}</p></div>}
         </article>)}{!info.questions?.length&&<p>Chưa tìm thấy câu hỏi của lượt thi.</p>}</div>}

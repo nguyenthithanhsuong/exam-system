@@ -1,3 +1,4 @@
+import "katex/dist/katex.min.css";
 import type { Metadata } from "next";
 import ExamApp from "./ExamApp";
 import "./globals.css";

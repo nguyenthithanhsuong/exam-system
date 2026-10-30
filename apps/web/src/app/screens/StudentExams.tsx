@@ -24,10 +24,9 @@ export function StudentExams({ model }: { model: ScreenModel }) {
                       <div>
                         <h3 className="font-bold text-lg">
                           {
-                            r.session_room_id_relation
-                              ?.session_subject_id_relation
-                              ?.campaign_subject_id_relation
-                              ?.subject_id_relation?.name
+                            r.session_room_id_relation?.session_subject_id_relation?.paper_id_relation?.title ||
+                            r.session_room_id_relation?.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name ||
+                            "Đợt thi"
                           }
                         </h3>
                         <p className="text-sm text-slate-500 mt-1">

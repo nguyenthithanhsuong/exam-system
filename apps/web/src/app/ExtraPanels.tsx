@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { MathText } from "./MathText";
+import { useEffect, useMemo, useState } from "react";
+import { accountRoles, filterAndSortAccounts, type AccountSortKey } from "./account-list-utils";
 
 type Item = Record<string, any>;
 type Fetcher = (path: string, method?: string, body?: unknown) => Promise<any>;
@@ -8,53 +10,331 @@ const btn = "rounded-lg bg-blue-700 text-white px-4 py-2 text-sm disabled:opacit
 const panel = "bg-white border rounded-2xl p-5 space-y-3";
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
 
-export function RulesPanel({ api, subjects }: { api: Fetcher; subjects: Item[] }) {
-  const [subjectId, setSubjectId] = useState("");
-  const [name, setName] = useState("");
-  const [rules, setRules] = useState<Item[]>([]);
-  const [items, setItems] = useState(Array.from({ length: 5 }, (_, i) => ({ difficulty: i + 1, quantity: 0, score: 1 })));
-  const [status, setStatus] = useState("");
-  const sid = subjectId || subjects[0]?.id || "";
-  const reload = () => { void api("/selection-rules").then(setRules).catch(e => setStatus(message(e))); };
-  useEffect(() => { reload(); }, [api]);
-  const save = async () => {
-    try {
-      const conditions = items.filter(x => x.quantity > 0);
-      if (!conditions.length || !name.trim()) throw Error("Nhập tên và số câu cho ít nhất một mức độ khó.");
-      await api("/selection-rules", "POST", { name, subjectId: sid, items: conditions });
-      setStatus("Đã tạo barem DRAFT. Kiểm tra nguồn câu trước khi ban hành."); setName(""); reload();
-    } catch(e) { setStatus(message(e)); }
+type ExamType = 'MCQ_SINGLE' | 'MCQ_MULTI' | 'ESSAY';
+const questionTypes: {id: ExamType; label: string}[] = [
+  {id:'MCQ_SINGLE',label:'Trắc nghiệm 1 đáp án'},
+  {id:'MCQ_MULTI',label:'Trắc nghiệm nhiều đáp án'},
+  {id:'ESSAY',label:'Tự luận'},
+];
+type QuotaMode = 'PERCENT' | 'COUNT';
+type QuotaValues = Record<ExamType,number>;
+const countTypes = (mode: QuotaMode, values: QuotaValues, total: number): QuotaValues | null => {
+  const entries=questionTypes.map(({id})=>values[id]);
+  if (!Number.isInteger(total) || total<1 || total>100 || entries.some(n=>!Number.isFinite(n)||n<0)) return null;
+  const sum=entries.reduce((a,b)=>a+b,0);
+  if(mode==='COUNT'){
+    if(entries.some(n=>!Number.isInteger(n))||sum!==total)return null;
+    return {...values};
+  }
+  if(entries.some(n=>n>100)||Math.abs(sum-100)>0.000001)return null;
+  const raw=entries.map(v=>v*total/100);
+  const counts=raw.map(Math.floor);
+  const remainder=total-counts.reduce((a,b)=>a+b,0);
+  const order=[0,1,2].sort((a,b)=>(raw[b]-counts[b])-(raw[a]-counts[a])||a-b);
+  for(let i=0;i<remainder;i++)counts[order[i]]++;
+  return {MCQ_SINGLE:counts[0],MCQ_MULTI:counts[1],ESSAY:counts[2]};
+};
+
+type DifficultyMode = 'COUNT' | 'PERCENT';
+const validDifficultyCounts = (mode: DifficultyMode, values: number[], total: number): number[] | null => {
+  if (!Number.isInteger(total) || total < 1 || total > 100 || values.length !== 5 ||
+      values.some(v => !Number.isFinite(v) || v < 0)) return null;
+  if (mode === 'COUNT') {
+    if (values.some(v => !Number.isInteger(v)) || values.reduce((a,b)=>a+b,0) !== total) return null;
+    return [...values];
+  }
+  if (values.some(v => v > 100) || Math.abs(values.reduce((a,b)=>a+b,0)-100) > 0.0001) return null;
+  const raw=values.map(v=>v*total/100);
+  const result=raw.map(Math.floor);
+  const rest=total-result.reduce((a,b)=>a+b,0);
+  const order=values.map((_,i)=>i).sort((a,b)=>(raw[b]-result[b])-(raw[a]-result[a])||a-b);
+  for(let i=0;i<rest;i++) result[order[i]]++;
+  return result;
+};
+
+const evenlySplitSubjects = (units:Item[]):Record<string,number>=>{
+  if(!units.length)return {};
+  const unit=Math.floor(1000/units.length)/10;
+  return Object.fromEntries(units.map((cs,i)=>[cs.id,i===units.length-1?Number((100-unit*(units.length-1)).toFixed(1)):unit]));
+};
+
+const subjectPercentToCounts = (units:Item[], rates:Record<string,number>, total:number):Record<string,number>|null=>{
+  if(!units.length||total<units.length||!Number.isInteger(total))return null;
+  const numbers=units.map(cs=>rates[cs.id]);
+  if(numbers.some(n=>!Number.isFinite(n)||n<=0||n>100)||Math.abs(numbers.reduce((a,b)=>a+b,0)-100)>0.00001)return null;
+  const raw=numbers.map(n=>n*total/100),values=raw.map(Math.floor);
+  const missing=total-values.reduce((a,b)=>a+b,0);
+  const order=units.map((_,i)=>i).sort((a,b)=>(raw[b]-values[b])-(raw[a]-values[a])||a-b);
+  for(const i of order.slice(0,missing))values[i]++;
+  return values.every(v=>v>=1)?Object.fromEntries(units.map((cs,i)=>[cs.id,values[i]])):null;
+};
+
+export function RulesPanel({api, campaigns, onChange}: {api: Fetcher; campaigns: Item[]; onChange?:()=>void}) {
+  const [campaignId,setCampaignId]=useState('');
+  const [campaignSubjectId,setCampaignSubjectId]=useState('');
+  const [shared,setShared]=useState(false);
+  const [subjectPercent,setSubjectPercent]=useState<Record<string,number>>({});
+  const [name,setName]=useState('');
+  const [nameCustomized,setNameCustomized]=useState(false);
+  const [expectedTotal,setExpectedTotal]=useState(50);
+  const [difficultyMode,setDifficultyMode]=useState<DifficultyMode>('COUNT');
+  const [difficultyValues,setDifficultyValues]=useState<number[]>([10,10,10,10,10]);
+  const [typeMode,setTypeMode]=useState<QuotaMode>('PERCENT');
+  const [typeValues,setTypeValues]=useState<QuotaValues>({MCQ_SINGLE:70,MCQ_MULTI:20,ESSAY:10});
+  const [rules,setRules]=useState<Item[]>([]);
+  const [editingId,setEditingId]=useState<string|null>(null);
+  const [notice,setNotice]=useState('');
+  const [busy,setBusy]=useState(false);
+  const selected=campaigns.find(c=>c.id===campaignId);
+  const units:Item[]=selected?.campaign_subjects_campaign_id_rel||[];
+  const multi=units.length>1;
+  const scopeId=multi&&!shared?campaignSubjectId:null;
+  const unit=multi&&!shared?units.find(x=>x.id===scopeId):units[0];
+  const scopeName=selected&&unit?`${String(selected.name||'').trim()}${multi?` / ${shared?'Tất cả môn':String(unit.subject_id_relation?.name||unit.subject_id||'').trim()}`:''}`:'';
+  // The scope is the default; an explicitly edited name takes precedence.
+  const baremName=nameCustomized?name:scopeName;
+  const reload=()=>{void api('/selection-rules').then(setRules).catch(e=>setNotice(message(e)))};
+  useEffect(()=>{reload()},[api]);
+  const scoped=rules.filter(r=>r.campaign_id===campaignId && (multi
+    ?shared?Boolean(r.subject_allocations):r.campaign_subject_id===scopeId&&!r.subject_allocations
+    :r.campaign_subject_id===null));
+  const counts=validDifficultyCounts(difficultyMode,difficultyValues,expectedTotal);
+  const allocated=counts?.reduce((a,b)=>a+b,0)??0;
+  const typeCounts=counts?countTypes(typeMode,typeValues,expectedTotal):null;
+  const percentages=units.map(cs=>subjectPercent[cs.id]??0);
+  const shareCounts=shared&&multi?subjectPercentToCounts(units,subjectPercent,expectedTotal):null;
+  const sharesValid=!shared||Boolean(shareCounts);
+  const canSave=Boolean(baremName.trim()&&unit&&counts&&typeCounts&&sharesValid&&!busy);
+  const setDifficultyUnit=(mode:DifficultyMode)=>{
+    if(mode===difficultyMode)return;
+    if(mode==='PERCENT') setDifficultyValues(counts ? counts.map(n=>100*n/expectedTotal) : [0,0,0,0,0]);
+    else setDifficultyValues(counts||difficultyValues.map(n=>Math.round(n*expectedTotal/100)));
+    setDifficultyMode(mode);
   };
-  return <div className="space-y-5"><div className={panel}>
-    <h2 className="text-xl font-bold">Barem / quy tắc chọn đề theo môn</h2>
-    <p className="text-sm text-slate-600">Mỗi barem thuộc một môn; tổng số câu bằng tổng các dòng. Điểm theo từng mức độ khó là điểm tối đa mỗi câu trong đề.</p>
-    <select className={input} value={sid} onChange={e=>setSubjectId(e.target.value)}>{subjects.map(s=><option value={s.id} key={s.id}>{s.code} — {s.name}</option>)}</select>
-    <input className={input} placeholder="Tên barem (ví dụ: 50% dễ, 20% trung bình, 30% khó)" value={name} onChange={e=>setName(e.target.value)}/>
-    <div className="overflow-auto"><table className="w-full text-sm"><thead><tr><th>Độ khó</th><th>Số câu</th><th>Điểm/câu</th><th>Tỷ lệ câu</th></tr></thead><tbody>{items.map((x,i)=>
-      <tr key={x.difficulty} className="border-t"><td className="p-2">Mức {x.difficulty}</td><td><input aria-label={`Số câu mức ${x.difficulty}`} type="number" min="0" max="100" className={input} value={x.quantity} onChange={e=>setItems(old=>old.map((r,j)=>j===i?{...r,quantity:Number(e.target.value)}:r))}/></td>
-      <td><input aria-label={`Điểm mức ${x.difficulty}`} type="number" min="0.01" step="0.25" className={input} value={x.score} onChange={e=>setItems(old=>old.map((r,j)=>j===i?{...r,score:Number(e.target.value)}:r))}/></td>
-      <td className="p-2 text-center">{items.reduce((sum,t)=>sum+t.quantity,0)?(x.quantity/items.reduce((sum,t)=>sum+t.quantity,0)*100).toFixed(1):"0"}%</td></tr>)}</tbody></table></div>
-    <p className="text-sm font-semibold">Tổng: {items.reduce((sum,x)=>sum+x.quantity,0)} câu, {items.reduce((sum,x)=>sum+x.quantity*x.score,0)} điểm</p>
-    <button className={btn} onClick={save}>Lưu barem DRAFT</button>
-    {status && <p role="status" className="text-sm text-blue-800">{status}</p>}
-  </div><div className={panel}><h3 className="font-bold">Các barem đã tạo</h3>
-    {(rules.filter(r=>r.subject_id===sid)).map(rule=><div key={rule.id} className="border-t py-3 flex items-center gap-4 justify-between">
-      <div><p className="font-semibold">{rule.name} <span className="text-xs text-slate-500">({rule.status})</span></p>
-      <p className="text-xs">{rule.selection_rule_items_rule_id_rel?.map((it:Item)=>`Độ ${it.difficulty_level}: ${it.quantity} câu`).join(' · ')}</p></div>
-      {rule.status==='DRAFT' && <button className={btn} onClick={()=>{void api(`/selection-rules/${rule.id}/publish`,"POST").then(()=>{setStatus('Đã ban hành barem.');reload()}).catch(e=>setStatus(message(e)))}}>Ban hành</button>}
-    </div>)}
-  </div></div>;
+  const setTypeUnit=(mode:QuotaMode)=>{
+    if(mode===typeMode)return;
+    if(mode==='COUNT')setTypeValues(countTypes('PERCENT',typeValues,expectedTotal)||{MCQ_SINGLE:0,MCQ_MULTI:0,ESSAY:0});
+    else if(expectedTotal>0)setTypeValues({MCQ_SINGLE:typeValues.MCQ_SINGLE*100/expectedTotal,
+      MCQ_MULTI:typeValues.MCQ_MULTI*100/expectedTotal, ESSAY:typeValues.ESSAY*100/expectedTotal});
+    setTypeMode(mode);
+  };
+  const clearEdit=()=>{
+    setEditingId(null);setName('');setNameCustomized(false);setExpectedTotal(50);setDifficultyMode('COUNT');
+    setDifficultyValues([10,10,10,10,10]);setTypeMode('PERCENT');
+    setTypeValues({MCQ_SINGLE:70,MCQ_MULTI:20,ESSAY:10});
+  };
+  const startEdit=(rule:Item)=>{
+    const rows:Item[]=rule.selection_rule_items_rule_id_rel||[];
+    if(rows.some(r=>!Number.isInteger(r.difficulty_level)||r.difficulty_level<1||r.difficulty_level>5)||
+       new Set(rows.map(r=>r.difficulty_level)).size!==rows.length||rows.some(r=>r.question_type||r.pool_id||r.knowledge_unit_id)){
+      setNotice('Cấu trúc cũ có điều kiện nâng cao không thể biểu diễn đầy đủ trên form này; chưa chỉnh để tránh mất dữ liệu.');return;
+    }
+    const arr=[1,2,3,4,5].map(d=>Number(rows.find(r=>r.difficulty_level===d)?.quantity||0));
+    const n=arr.reduce((a,b)=>a+b,0);
+    const isShared=Array.isArray(rule.subject_allocations)&&rule.subject_allocations.length>0;
+    const ruleUnits=(campaigns.find(c=>c.id===rule.campaign_id)?.campaign_subjects_campaign_id_rel||[]) as Item[];
+    setShared(isShared);
+    setSubjectPercent(isShared?Object.fromEntries(rule.subject_allocations.map((a:Item)=>[a.campaignSubjectId,Number(a.count)*100/n])):evenlySplitSubjects(ruleUnits));
+    setEditingId(rule.id);setName(String(rule.name||''));setNameCustomized(true);setCampaignId(rule.campaign_id||'');
+    setCampaignSubjectId(rule.campaign_subject_id||'');setExpectedTotal(n);setDifficultyValues(arr);setDifficultyMode('COUNT');
+    setTypeMode('COUNT');setTypeValues(rule.question_type_counts||{MCQ_SINGLE:n,MCQ_MULTI:0,ESSAY:0});
+    setNotice('Đang chỉnh sửa cấu trúc chưa ban hành. Hãy kiểm tra các tỷ lệ, sau đó bấm Lưu thay đổi.');
+  };
+  const save=async()=>{
+    if(!canSave||!counts||!typeCounts)return;
+    setBusy(true);setNotice('');
+    try{
+      const payload={name:baremName.trim(), campaignId,
+        shared:multi&&shared,subjectDistribution:multi&&shared?{mode:'PERCENT',values:subjectPercent}:undefined,
+        campaignSubjectId:multi&&!shared?unit?.id:undefined,
+        expectedTotal, items:counts.map((quantity,i)=>({difficulty:i+1,quantity})).filter(x=>x.quantity>0),
+        typeDistribution:{mode:typeMode,values:typeValues}};
+      if(editingId)await api(`/selection-rules/${editingId}`,'PATCH',payload);
+      else await api('/selection-rules','POST',payload);
+      setNotice(editingId?'Đã lưu thay đổi cấu trúc chưa ban hành. Bạn có thể kiểm tra nguồn và ban hành.':'Đã tạo cấu trúc đề chưa ban hành.');
+      clearEdit();reload();onChange?.();
+    }catch(e){setNotice(message(e));}finally{setBusy(false)}
+  };
+  const applyRemaining=async(rule:Item)=>{
+    if(!window.confirm(`Áp dụng cấu trúc \"${rule.name}\" cho các môn chưa có Barem trong đợt này? Các bản sao chưa được ban hành và có thể sửa riêng.`))return;
+    setBusy(true);setNotice('');try{
+      const result=await api(`/selection-rules/${rule.id}/apply-remaining`,'POST');
+      setNotice(result.notice||`Đã tạo ${result.created?.length||0} cấu trúc chưa ban hành cho các môn còn lại.`);
+      reload();onChange?.();
+    }catch(e){setNotice(message(e));}finally{setBusy(false)}
+  };
+  const remove=async(rule:Item)=>{
+    if(!window.confirm(`Xóa cấu trúc chưa ban hành "${rule.name}"? Thao tác này không thể hoàn tác.`))return;
+    setBusy(true);setNotice('');
+    try{
+      await api(`/selection-rules/${rule.id}`,'DELETE');
+      if(editingId===rule.id)clearEdit();
+      setNotice('Đã xóa cấu trúc chưa ban hành.');reload();onChange?.();
+    }catch(e){setNotice(message(e));}finally{setBusy(false)}
+  };
+  return <div className="space-y-4 border-t pt-4">
+    <p className="text-sm text-slate-700">Cấu trúc đề gắn với <b>đợt thi</b>; đợt nhiều môn có thể dùng một Barem chung theo % hoặc Barem riêng từng môn. Có thể chỉnh sửa và xóa khi <b>chưa ban hành</b>; cấu trúc đã ban hành chỉ được xem.</p>
+    <label className="block text-sm font-semibold">Đợt thi
+      <select disabled={Boolean(editingId)||busy} className={`${input} mt-1`} value={campaignId} onChange={e=>{const id=e.target.value;setCampaignId(id);setCampaignSubjectId('');setShared(false);setSubjectPercent(evenlySplitSubjects((campaigns.find(c=>c.id===id)?.campaign_subjects_campaign_id_rel||[]) as Item[]));setName('');setNameCustomized(false)}}>
+        <option value="">-- Chọn đợt thi đã tạo --</option>{campaigns.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
+      </select>
+    </label>
+    {multi&&<label className="flex items-center gap-3 rounded-xl border p-3 text-sm font-semibold">
+      <input type="checkbox" disabled={Boolean(editingId)||busy} checked={shared}
+        onChange={e=>{setShared(e.target.checked);setName('');setNameCustomized(false);setCampaignSubjectId('');if(e.target.checked)setSubjectPercent(evenlySplitSubjects(units));}}/>
+      <span>Phân hết cho các môn — dùng chung một Barem theo tỷ lệ % số câu</span>
+    </label>}
+    {multi&&shared&&<div className={panel}>
+      <h4 className="font-bold">Phân bổ số câu theo môn trong đợt thi</h4>
+      <p className="text-xs text-slate-500">Tổng 100%. Số câu nguyên được tính theo phần dư lớn nhất; mỗi môn tối thiểu 1 câu. Độ khó và loại câu được kiểm tra trên toàn đề.</p>
+      {units.map(cs=><label key={cs.id} className="grid grid-cols-[minmax(0,1fr)_110px] gap-2 items-center text-sm">
+        <span>{cs.subject_id_relation?.name||cs.subject_id}</span>
+        <span className="flex items-center gap-1"><input type="number" className={input} step="0.1" min="0.1" max="100" value={subjectPercent[cs.id]??0}
+          onChange={e=>setSubjectPercent(old=>({...old,[cs.id]:Number(e.target.value)}))} disabled={busy}/>%</span>
+      </label>)}
+      <p className={`text-sm ${sharesValid?'text-emerald-700':'text-rose-700'}`}>
+        {sharesValid?'Phân bố hợp lệ':'Tổng tỷ lệ phải bằng 100%; mỗi môn cần ít nhất 1 câu.'}
+        {' '}({percentages.reduce((a,b)=>a+b,0).toFixed(1)}%)
+      </p>
+      {shareCounts&&<p className="text-xs text-emerald-700">Quy đổi: {units.map(cs=>`${cs.subject_id_relation?.name||cs.subject_id}: ${shareCounts[cs.id]} câu`).join(' · ')}</p>}
+    </div>}
+    {multi&&!shared&&<label className="block text-sm font-semibold">Môn thuộc đợt
+      <select disabled={Boolean(editingId)||busy} className={`${input} mt-1`} value={campaignSubjectId} onChange={e=>{setCampaignSubjectId(e.target.value);setName('');setNameCustomized(false)}}>
+        <option value="">-- Chọn môn --</option>{units.map(cs=><option value={cs.id} key={cs.id}>{cs.subject_id_relation?.name||cs.subject_id}</option>)}
+      </select>
+    </label>}
+    {unit&&<div className={panel}>
+      <p className="text-sm">Phạm vi: <b>{scopeName}</b></p>
+      {editingId&&<p className="font-semibold text-blue-700 text-sm">Đang chỉnh sửa cấu trúc chưa ban hành</p>}
+      <label htmlFor="selection-rule-name" className="block text-sm font-semibold">Tên Barem</label>
+      <input id="selection-rule-name" className={input} placeholder="Tên Barem (có thể sửa)" value={baremName}
+        onChange={e=>{setName(e.target.value);setNameCustomized(true)}} />
+      <div className="rounded-lg border bg-slate-50 p-3">
+        <label className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold">
+          <span>Tổng số câu dự kiến</span>
+          <input type="number" min="1" max="100" step="1" className={`${input} !w-28`} value={expectedTotal}
+            onChange={e=>setExpectedTotal(Number(e.target.value))} aria-label="Tổng số câu dự kiến" />
+        </label>
+      </div>
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h4 className="font-semibold text-sm">A. Phân bố câu theo độ khó (1–5)</h4>
+          <div className="inline-flex border rounded-lg overflow-hidden" role="group" aria-label="Cách nhập phân bố độ khó">
+            <button type="button" aria-pressed={difficultyMode==='COUNT'} onClick={()=>setDifficultyUnit('COUNT')} className={`px-3 py-1.5 text-xs ${difficultyMode==='COUNT'?'bg-blue-700 text-white':'bg-white'}`}>Theo số câu</button>
+            <button type="button" aria-pressed={difficultyMode==='PERCENT'} onClick={()=>setDifficultyUnit('PERCENT')} className={`px-3 py-1.5 text-xs ${difficultyMode==='PERCENT'?'bg-blue-700 text-white':'bg-white'}`}>Theo %</button>
+          </div>
+        </div>
+        <div className="overflow-x-auto"><table className="w-full min-w-[360px] text-sm"><thead><tr className="text-left border-b"><th className="p-2">Độ khó</th><th className="p-2">Số câu</th><th className="p-2">Tỷ lệ số câu (%)</th></tr></thead>
+          <tbody>{[1,2,3,4,5].map((d,i)=><tr key={d} className="border-t">
+            <td className="p-2">Mức {d}</td>
+            <td className="p-1"><input type="number" min="0" max={expectedTotal} step="1" className={`${input} ${difficultyMode!=='COUNT'?'bg-slate-100':''}`}
+              aria-label={`Số câu mức ${d}`} readOnly={difficultyMode!=='COUNT'} value={difficultyMode==='COUNT'?difficultyValues[i]:(counts?.[i]??'')}
+              onChange={e=>setDifficultyValues(old=>old.map((v,j)=>j===i?Number(e.target.value):v))}/></td>
+            <td className="p-1"><input type="number" min="0" max="100" step="0.1" className={`${input} ${difficultyMode!=='PERCENT'?'bg-slate-100':''}`}
+              aria-label={`Tỷ lệ mức ${d} (%)`} readOnly={difficultyMode!=='PERCENT'} value={difficultyMode==='PERCENT'?difficultyValues[i]:(expectedTotal?(difficultyValues[i]*100/expectedTotal).toFixed(1):'0')}
+              onChange={e=>setDifficultyValues(old=>old.map((v,j)=>j===i?Number(e.target.value):v))}/></td>
+          </tr>)}</tbody></table></div>
+        <p className={`text-sm ${counts?'text-emerald-700':'text-rose-700'}`} role="status">
+          {counts?`Hợp lệ: ${allocated}/${expectedTotal} câu.`:difficultyMode==='COUNT'
+            ?`Tổng số câu theo độ khó phải bằng ${expectedTotal} (hiện ${difficultyValues.reduce((a,b)=>a+b,0)} câu).`
+            :`Tổng phần trăm theo độ khó phải bằng 100% (hiện ${difficultyValues.reduce((a,b)=>a+b,0).toFixed(1)}%).`}
+        </p>
+        {difficultyMode==='PERCENT'&&<p className="text-xs text-slate-500">Tỷ lệ được quy đổi thành số nguyên bằng phương pháp phần dư lớn nhất.</p>}
+      </div>
+      <div className="border-t pt-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="font-semibold text-sm">B. Phân bố theo loại câu hỏi</h4>
+          <div className="inline-flex border rounded-lg overflow-hidden" role="group" aria-label="Đơn vị cấu trúc loại câu">
+            <button type="button" aria-pressed={typeMode==='PERCENT'} className={`px-3 py-1.5 text-sm ${typeMode==='PERCENT'?'bg-blue-700 text-white':'bg-white'}`} onClick={()=>setTypeUnit('PERCENT')}>Theo %</button>
+            <button type="button" aria-pressed={typeMode==='COUNT'} className={`px-3 py-1.5 text-sm ${typeMode==='COUNT'?'bg-blue-700 text-white':'bg-white'}`} onClick={()=>setTypeUnit('COUNT')}>Theo số câu</button>
+          </div>
+        </div>
+        <div className="grid gap-2">{questionTypes.map(({id,label})=><label key={id} className="grid grid-cols-[minmax(0,1fr)_110px] sm:grid-cols-[minmax(0,1fr)_130px_110px] gap-2 items-center text-sm">
+          <span className="min-w-0">{label} <span className="text-xs text-slate-500">({id})</span></span>
+          <input type="number" min="0" max={typeMode==='PERCENT'?100:expectedTotal} step={typeMode==='PERCENT'?'0.1':'1'}
+            aria-label={`${label} theo ${typeMode==='PERCENT'?'phần trăm':'số câu'}`} className={input} value={typeValues[id]}
+            onChange={e=>setTypeValues(old=>({...old,[id]:Number(e.target.value)}))}/>
+          <span className="text-xs text-slate-600 sm:text-right col-span-2 sm:col-span-1">{typeCounts?`${typeCounts[id]} câu (${expectedTotal?(100*typeCounts[id]/expectedTotal).toFixed(1):'0'}%)`:'Chưa hợp lệ'}</span>
+        </label>)}</div>
+        <p className={`text-sm ${typeCounts?'text-emerald-800':'text-rose-700'}`} role="status">{typeCounts
+          ?`Hợp lệ: ${typeCounts.MCQ_SINGLE} MCQ_SINGLE + ${typeCounts.MCQ_MULTI} MCQ_MULTI + ${typeCounts.ESSAY} ESSAY = ${expectedTotal} câu.`
+          :`Tổng phân bố loại câu phải bằng ${typeMode==='PERCENT'?'100%':expectedTotal+' câu'} và độ khó phải hợp lệ.`}</p>
+      </div>
+      <div className="flex flex-wrap gap-2 items-center">
+        <button type="button" className={btn} disabled={!canSave} onClick={()=>void save()}>{busy?'Đang xử lý...':editingId?'Lưu thay đổi':'Tạo cấu trúc chưa ban hành'}</button>
+        {editingId&&<button type="button" className={`${btn} !bg-slate-600`} disabled={busy} onClick={()=>{clearEdit();setNotice('Đã hủy chỉnh sửa.')}}>Hủy chỉnh sửa</button>}
+      </div>
+      <p className="text-xs text-slate-500">Điểm từng câu khi tạo đề sẽ lấy từ điểm gốc của câu hỏi trong ngân hàng. Không còn ghi đè bằng “Điểm/câu” trong cấu trúc.</p>
+    </div>}
+    {!!campaignId&&<div className={panel}><h3 className="font-bold">Cấu trúc đề thuộc phạm vi đã chọn</h3>
+      {scoped.map(rule=><div key={rule.id} className="flex flex-wrap justify-between items-center gap-3 border-t pt-3">
+        <div className="min-w-0"><b>{rule.name}</b> <span className="text-xs">({rule.status==='DRAFT'?'Chưa ban hành':'Đã ban hành'})</span>
+          <p className="text-xs">{rule.selection_rule_items_rule_id_rel?.map((v:Item)=>`Mức ${v.difficulty_level}: ${v.quantity} câu`).join(' • ')}</p>
+          <p className="text-xs">Loại: {rule.question_type_counts?questionTypes.map(({id})=>`${id}: ${rule.question_type_counts[id]||0}`).join(' · '):'Chưa giới hạn (barem cũ)'}</p>
+          {Array.isArray(rule.subject_allocations)&&<p className="text-xs text-blue-700">Barem chung: {rule.subject_allocations.map((a:Item)=>{
+            const cs=units.find(u=>u.id===a.campaignSubjectId);return `${cs?.subject_id_relation?.name||a.campaignSubjectId}: ${a.count} câu`;
+          }).join(' · ')}</p>}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {multi&&!rule.subject_allocations&&<button type="button" className={`${btn} !bg-indigo-700`} disabled={busy}
+            onClick={()=>void applyRemaining(rule)}>Áp dụng Barem cho các môn khác còn trong đợt thi</button>}
+          {rule.status==='DRAFT'&&<>
+          <button type="button" className={`${btn} !bg-slate-700`} disabled={busy} onClick={()=>startEdit(rule)}>Chỉnh sửa</button>
+          <button type="button" className={`${btn} !bg-rose-700`} disabled={busy} onClick={()=>void remove(rule)}>Xóa</button>
+          <button type="button" className={btn} disabled={busy} onClick={()=>{setBusy(true);setNotice('');void api(`/selection-rules/${rule.id}/publish`,'POST')
+            .then(()=>{setNotice('Đã ban hành cấu trúc đề.');reload();onChange?.()}).catch(e=>setNotice(message(e))).finally(()=>setBusy(false))}}>Ban hành</button>
+          </>}
+        </div>
+      </div>)}
+      {!scoped.length&&<p className="text-sm text-slate-500">Chưa có cấu trúc đề trong phạm vi này.</p>}
+    </div>}
+    {notice&&<p role="status" className="text-sm text-blue-800 whitespace-pre-wrap">{notice}</p>}
+  </div>;
 }
 
 export function AccountsPanel({api,isAdmin=false}: {api:Fetcher; isAdmin?:boolean}) {
+  const [searchText,setSearchText]=useState('');
+  const [filterRoles,setFilterRoles]=useState<string[]>([]);
+  const [roleMatch,setRoleMatch]=useState<'ANY'|'ALL'>('ANY');
+  const [filterStatus,setFilterStatus]=useState('ALL');
+  const [sortKey,setSortKey]=useState<AccountSortKey>('NAME_ASC');
+  const [page,setPage]=useState(1);
+  const [pageSize,setPageSize]=useState(20);
+  const resetFilters=()=>{setSearchText('');setFilterRoles([]);setRoleMatch('ANY');setFilterStatus('ALL');setSortKey('NAME_ASC');setPage(1)};
+
   const [accounts,setAccounts]=useState<Item[]>([]);
   const [choices,setChoices]=useState<Record<string,string[]>>({});
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
   const [creating,setCreating]=useState(false);
   const [form,setForm]=useState({email:'',fullName:'',role:'SV',phone:'',studentCode:'',className:'DEMO01'});
+  const [editing,setEditing]=useState<string|null>(null);
+  const [editingForm,setEditingForm]=useState({email:'',fullName:'',phone:''});
+  const saveEdit=async()=>{if(!editing)return;setError('');setNotice('');try{
+    await api(`/accounts/${editing}`,'PATCH',editingForm);
+    setEditing(null);setNotice('Đã cập nhật tài khoản.');reload();
+  }catch(e){setError(message(e));}};
+  const disable=async(a:Item)=>{if(!window.confirm(`Khóa tài khoản ${a.email||a.username}? Tài khoản không thể đăng nhập nhưng lịch sử thi được giữ.`))return;
+    setError('');try{await api(`/accounts/${a.id}`,'DELETE');setNotice('Đã khóa tài khoản, lưu hồ sơ bài thi.');reload()}catch(e){setError(message(e));}};
+  const enable=async(a:Item)=>{setError('');try{await api(`/accounts/${a.id}/enable`,'POST');setNotice('Đã mở lại tài khoản.');reload()}catch(e){setError(message(e));}};
   const reload=()=>{void api('/accounts').then((rows:Item[])=>{setAccounts(rows);setChoices(Object.fromEntries(rows.map(a=>[a.id,(a.user_roles_user_id_rel||[]).map((r:Item)=>r.role_id_relation.code)])))}).catch(e=>setError(message(e)))};
   useEffect(reload,[api]);
+  const roleNames:Record<string,string>={SV:'Sinh viên',GT:'Giám thị',GV:'Giảng viên chấm',QLD:'Quản lý đề',TK:'Trưởng khoa',KT:'Khảo thí',ADM:'Admin'};
+  const availableRoles=Array.from(new Set([...['SV','GT','GV','QLD','TK','KT','ADM'],...accounts.flatMap(accountRoles)])).sort((a,b)=>['SV','GT','GV','QLD','TK','KT','ADM'].indexOf(a)-['SV','GT','GV','QLD','TK','KT','ADM'].indexOf(b));
+  const availableStatuses=Array.from(new Set(accounts.map(a=>String(a.status||'').toUpperCase()).filter(Boolean))).sort();
+  const filteredAccounts=useMemo(()=>filterAndSortAccounts(accounts,{
+    query:searchText,roles:filterRoles,roleMatch,status:filterStatus,sort:sortKey,
+  }),[accounts,searchText,filterRoles,roleMatch,filterStatus,sortKey]);
+  const totalPages=Math.max(1,Math.ceil(filteredAccounts.length/pageSize));
+  const safePage=Math.min(page,totalPages);
+  const visibleAccounts=filteredAccounts.slice((safePage-1)*pageSize,safePage*pageSize);
+  const changeRoleFilter=(code:string,checked:boolean)=>{
+    setPage(1);
+    setFilterRoles(old=>{
+      if(!checked)return old.filter(r=>r!==code);
+      if(code==='__NO_ROLE__')return ['__NO_ROLE__'];
+      return [...old.filter(r=>r!=='__NO_ROLE__'&&r!==code),code];
+    });
+  };
   const ordinary=isAdmin?['SV','GT','GV','QLD','TK','KT','ADM']:['SV','GT','GV','QLD','TK'];
   const createDemo = async () => {
     setError('');setNotice('');setCreating(true);
@@ -86,45 +366,211 @@ export function AccountsPanel({api,isAdmin=false}: {api:Fetcher; isAdmin?:boolea
       </div>
       {error&&<p role="alert" className="text-rose-700 text-sm">{error}</p>}
       {notice&&<p role="status" className="text-emerald-800 text-sm">{notice}</p>}
-      <h3 className="font-semibold">Danh sách tài khoản và phân quyền</h3>
-      <div className="space-y-3">{accounts.map(a=>{const privileged=a.user_roles_user_id_rel?.some((r:Item)=>['KT','ADM'].includes(r.role_id_relation.code));return <div key={a.id} className="border-t pt-3 space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold">Danh sách tài khoản và phân quyền</h3>
+        <span role="status" aria-live="polite" className="text-xs text-slate-600">Hiển thị {filteredAccounts.length}/{accounts.length} tài khoản</span>
+      </div>
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4 space-y-3" aria-label="Tìm kiếm và lọc tài khoản">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <label className="block text-sm font-medium xl:col-span-2">
+            Tìm theo họ tên, email, tên đăng nhập hoặc số điện thoại
+            <input type="search" className={`${input} mt-1`} placeholder="Ví dụ: Nguyễn Văn, giamthia@email.com..." value={searchText}
+              onChange={e=>{setSearchText(e.target.value);setPage(1)}} aria-label="Tìm kiếm tài khoản" />
+          </label>
+          <label className="block text-sm font-medium">Trạng thái
+            <select className={`${input} mt-1`} value={filterStatus} onChange={e=>{setFilterStatus(e.target.value);setPage(1)}}>
+              <option value="ALL">Tất cả trạng thái</option>
+              {availableStatuses.map(status=><option value={status} key={status}>{status==='ACTIVE'?'Đang hoạt động':status==='LOCKED'?'Đã khóa':status}</option>)}
+            </select>
+          </label>
+          <label className="block text-sm font-medium">Sắp xếp
+            <select className={`${input} mt-1`} value={sortKey} onChange={e=>{setSortKey(e.target.value as AccountSortKey);setPage(1)}}>
+              <option value="NAME_ASC">Họ tên A → Z</option>
+              <option value="NAME_DESC">Họ tên Z → A</option>
+              <option value="EMAIL_ASC">Email A → Z</option>
+              <option value="EMAIL_DESC">Email Z → A</option>
+              <option value="ROLE_ASC">Vai trò A → Z</option>
+              <option value="STATUS_ASC">Trạng thái A → Z</option>
+            </select>
+          </label>
+        </div>
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">Lọc theo phân quyền (chọn nhiều vai trò)</legend>
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            {availableRoles.map(code=><label key={code} className="inline-flex items-center gap-1.5 text-sm cursor-pointer">
+              <input type="checkbox" checked={filterRoles.includes(code)} onChange={e=>changeRoleFilter(code,e.target.checked)} />
+              <span>{roleNames[code]||code} <span className="text-slate-500">({code})</span></span>
+            </label>)}
+            <label className="inline-flex items-center gap-1.5 text-sm cursor-pointer">
+              <input type="checkbox" checked={filterRoles.includes('__NO_ROLE__')} onChange={e=>changeRoleFilter('__NO_ROLE__',e.target.checked)} />
+              Chưa phân quyền
+            </label>
+          </div>
+          {filterRoles.length>1&&<label className="inline-flex items-center gap-2 text-xs text-slate-700">
+            Cách kết hợp quyền
+            <select className="rounded border border-slate-200 bg-white p-1.5" value={roleMatch} onChange={e=>{setRoleMatch(e.target.value as 'ANY'|'ALL');setPage(1)}}>
+              <option value="ANY">Có ít nhất một quyền đã chọn</option>
+              <option value="ALL">Có tất cả quyền đã chọn</option>
+            </select>
+          </label>}
+        </fieldset>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs text-slate-600">Có thể kết hợp tìm kiếm, nhiều vai trò và trạng thái cùng lúc.</span>
+          <button type="button" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-100" onClick={resetFilters}>Xóa bộ lọc</button>
+        </div>
+      </div>
+      <div className="space-y-3">{visibleAccounts.map(a=>{const privileged=accountRoles(a).some(code=>['KT','ADM'].includes(code));return <div key={a.id} className="border-t pt-3 space-y-2">
         <b>{a.email||a.username}</b> — {a.full_name} <span className="text-xs">({a.status})</span>
         <div className="flex flex-wrap gap-4">{ordinary.map(code=><label key={code} className="text-xs flex items-center gap-1"><input type="checkbox" disabled={privileged&&!isAdmin} checked={(choices[a.id]||[]).includes(code)} onChange={e=>setChoices(old=>({...old,[a.id]:e.target.checked?[...(old[a.id]||[]),code]:(old[a.id]||[]).filter(x=>x!==code)}))}/>{code}</label>)}</div>
-        {(!privileged||isAdmin)?<button type="button" className={btn} onClick={()=>{setError('');void api(`/accounts/${a.id}/roles`,'PATCH',{roles:choices[a.id]}).then(()=>{setNotice('Đã cập nhật quyền và ghi audit.');reload()}).catch(e=>setError(message(e)))}}>Lưu phân quyền</button>:<span className="text-xs">Tài khoản được bảo vệ — chỉ Admin quản lý</span>}
+        {(!privileged||isAdmin)?<div className="flex flex-wrap gap-2">
+          <button type="button" className={btn} onClick={()=>{setError('');void api(`/accounts/${a.id}/roles`,'PATCH',{roles:choices[a.id]}).then(()=>{setNotice('Đã cập nhật quyền và ghi audit.');reload()}).catch(e=>setError(message(e)))}}>Lưu phân quyền</button>
+          <button type="button" className={`${btn} !bg-slate-600`} onClick={()=>{setEditing(a.id);setEditingForm({email:a.email||'',fullName:a.full_name||'',phone:a.phone||''})}}>Chỉnh sửa</button>
+          <button type="button" className={`${btn} !bg-rose-700`} onClick={()=>void disable(a)} disabled={a.status==='LOCKED'}>Xóa (khóa)</button>
+          {a.status==='LOCKED'&&<button type="button" className={btn} onClick={()=>void enable(a)}>Khôi phục</button>}
+        </div>:<span className="text-xs">Tài khoản KT/ADM được bảo vệ — chỉ Admin quản lý</span>}
+        {editing===a.id&&<div className="border rounded-xl p-3 space-y-2 bg-slate-50">
+          <label className="block text-xs">Email<input type="email" className={input} value={editingForm.email} onChange={e=>setEditingForm(x=>({...x,email:e.target.value}))}/></label>
+          <label className="block text-xs">Họ tên<input className={input} value={editingForm.fullName} onChange={e=>setEditingForm(x=>({...x,fullName:e.target.value}))}/></label>
+          <label className="block text-xs">Số điện thoại<input className={input} value={editingForm.phone} onChange={e=>setEditingForm(x=>({...x,phone:e.target.value}))}/></label>
+          <div className="flex gap-2"><button className={btn} onClick={()=>void saveEdit()}>Lưu chỉnh sửa</button><button className={`${btn} !bg-slate-500`} onClick={()=>setEditing(null)}>Hủy</button></div>
+        </div>}
       </div>})}</div>
+      {filteredAccounts.length===0&&<p role="status" className="rounded-xl border border-dashed border-slate-300 p-5 text-center text-sm text-slate-600">Không tìm thấy tài khoản phù hợp. Hãy thử đổi từ khóa hoặc xóa bộ lọc.</p>}
+      {filteredAccounts.length>0&&<div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-sm">
+        <label className="flex items-center gap-2">Số tài khoản / trang
+          <select className="rounded-lg border border-slate-200 bg-white p-2 text-sm" value={pageSize} onChange={e=>{setPageSize(Number(e.target.value));setPage(1)}}>
+            <option value={10}>10</option><option value={20}>20</option><option value={50}>50</option><option value={100}>100</option>
+          </select>
+        </label>
+        <div className="flex items-center gap-2">
+          <button type="button" className="rounded-lg border px-3 py-1.5 disabled:opacity-40" disabled={safePage<=1} onClick={()=>setPage(safePage-1)}>Trước</button>
+          <span aria-live="polite">Trang {safePage}/{totalPages}</span>
+          <button type="button" className="rounded-lg border px-3 py-1.5 disabled:opacity-40" disabled={safePage>=totalPages} onClick={()=>setPage(safePage+1)}>Sau</button>
+        </div>
+      </div>}
     </div>
   </div>;
 }
 
 export function GradingAdminPanel({api}: {api:Fetcher}) {
-  const [data,setData]=useState<Item>({attempts:[],graders:[]}); const [selected,setSelected]=useState<Record<string,string[]>>({}); const [notice,setNotice]=useState('');
+  const [data,setData]=useState<Item>({attempts:[],graders:[]});
+  const [selected,setSelected]=useState<Record<string,string[]>>({});
+  const [notice,setNotice]=useState('');
+  const [working,setWorking]=useState(false);
+  const [limit,setLimit]=useState('0');
   const reload=()=>{void api('/grading/candidates').then(setData).catch(e=>setNotice(message(e)))};
   useEffect(()=>{reload()},[api]);
-  return <div className={panel}><h2 className="text-xl font-bold">Phân chấm tự luận — Khảo thí</h2>
-    <p className="text-sm text-slate-600">Chọn đúng 2 GV độc lập. Hệ thống chặn người chấm lớp mình và không tiết lộ điểm chấm chéo.</p>
-    {data.attempts?.map((a:Item)=><div className="border-t pt-3 space-y-2" key={a.id}><h3 className="font-semibold">{a.student} {a.assigned?'— Đã phân chấm':'— Chưa phân'}</h3>
-      {!a.assigned && <div className="flex gap-3 flex-wrap items-center">{[0,1].map(i=><select key={i} aria-label={`Giảng viên ${i+1}`} className={`${input} max-w-72`} value={selected[a.id]?.[i]||''} onChange={e=>setSelected(old=>({...old,[a.id]:[0,1].map(j=>j===i?e.target.value:(old[a.id]?.[j]||''))}))}>
-        <option value="">-- GV chấm {i+1} --</option>{data.graders?.map((g:Item)=><option key={g.id} value={g.id}>{g.user_id_relation?.full_name}</option>)}
-      </select>)} <button className={btn} onClick={()=>{void api(`/grading/assign/${a.id}`,'POST',{graderIds:selected[a.id]}).then(()=>{setNotice('Đã phân chấm');reload()}).catch(e=>setNotice(message(e)))}}>Phân chấm</button></div>}
-    </div>)}
-    {!data.attempts?.length && <p className="text-sm text-slate-500">Chưa có bài đã nộp có phần tự luận.</p>}{notice && <p role="status" className="text-sm">{notice}</p>}
+  const pending=(data.attempts||[]).filter((a:Item)=>!a.assigned);
+  const graders=data.graders||[];
+  const recommended=graders.length>=2?Math.ceil(pending.length*2/graders.length):0;
+  const autoAssign=async()=>{
+    if(working||!pending.length)return;
+    if(!confirm(`Tự phân ${pending.length} bài cho hai giảng viên/bài? Các phân công đã có sẽ được giữ nguyên.`))return;
+    setWorking(true);
+    try{
+      const result=await api('/grading/auto-assign','POST',{maxPerGrader:Number(limit)});
+      setNotice(`Đã phân ${result.assignedAttempts} bài, ${result.totalGradingSlots} lượt chấm. Kiểm tra bảng phân công bên dưới.`);
+      reload();
+    }catch(e){setNotice(message(e))}finally{setWorking(false)}
+  };
+  return <div className={panel}>
+    <h2 className="text-xl font-bold">Phân chấm tự luận — Khảo thí</h2>
+    <p className="text-sm text-slate-600">Mỗi bài có đúng <b>hai giảng viên độc lập</b>. Không phân cho giảng viên phụ trách lớp của sinh viên; điểm hai người được giữ kín cho đến khi đối soát.</p>
+    <div className="grid sm:grid-cols-3 gap-3">
+      <div className="p-3 border bg-slate-50 rounded-xl"><div className="text-xs text-slate-500">Bài chưa phân</div><div className="text-2xl font-bold">{pending.length}</div></div>
+      <div className="p-3 border bg-slate-50 rounded-xl"><div className="text-xs text-slate-500">Giảng viên hợp lệ</div><div className="text-2xl font-bold">{graders.length}</div></div>
+      <div className="p-3 border bg-blue-50 rounded-xl"><div className="text-xs text-slate-600">Đề xuất trung bình/GV (bài mới)</div><div className="text-2xl font-bold">≈ {recommended} bài</div></div>
+    </div>
+    <div className="grid md:grid-cols-[1fr_180px_auto] gap-3 items-end rounded-xl border p-3">
+      <div><p className="font-semibold text-sm">Tự động phân chấm</p><p className="text-xs text-slate-500">Cân bằng theo số bài đã được giao và không chấm lớp mình. Đề xuất là giá trị trung bình; thực tế tùy giảng viên đủ điều kiện.</p></div>
+      <label className="text-xs font-medium">Giới hạn tổng số bài / GV (0 = không giới hạn)
+        <input className={`${input} mt-1`} type="number" min="0" step="1" max="10000" value={limit} onChange={e=>setLimit(e.target.value)}/>
+      </label>
+      <button className={btn} disabled={working||!pending.length||graders.length<2||!Number.isInteger(Number(limit))||Number(limit)<0} onClick={()=>void autoAssign()}>{working?'Đang phân...':'Tự phân 2 GV/bài'}</button>
+    </div>
+    <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm text-left"><thead className="bg-slate-50"><tr><th className="p-2">Giảng viên</th><th className="p-2">Đã phân (tổng lượt)</th><th className="p-2">Chưa chốt</th></tr></thead><tbody>{graders.map((g:Item)=><tr className="border-t" key={g.id}><td className="p-2">{g.user_id_relation?.full_name} <span className="text-xs text-slate-500">{g.user_id_relation?.email}</span></td><td className="p-2 font-medium">{g.assignedCount}</td><td className="p-2">{g.pendingCount}</td></tr>)}</tbody></table></div>
+    <div className="space-y-3">
+      {(data.attempts||[]).map((a:Item)=><div className="border-t pt-3 space-y-2" key={a.id}>
+        <div className="flex flex-wrap gap-2 items-center justify-between">
+          <h3 className="font-semibold">{a.student} <span className="text-sm text-slate-500">{a.assigned?'— Đã phân chấm':'— Chưa phân'}</span></h3>
+          {a.review?.status==='NEED_REGRADE' && <span className="rounded-lg border border-red-300 bg-red-50 text-red-800 px-2 py-1 text-sm font-semibold">⚠ Chênh {a.review.gap} điểm &gt; 1 — Lượt {a.review.round+1} cần chấm lại</span>}
+          {a.review?.status==='ACCEPTED' && <span className="rounded-lg bg-emerald-50 text-emerald-700 px-2 py-1 text-sm">✓ Đã đối soát — chênh {a.review.gap} điểm</span>}
+        </div>
+        {a.assigned && <p className="text-xs text-slate-500">{(a.assignments||[]).map((ass:Item)=>`${graders.find((g:Item)=>g.id===ass.graderId)?.user_id_relation?.full_name||ass.graderId}: ${ass.status==='LOCKED'?'Đã chốt':'Chưa chốt'} (lượt ${ass.round})`).join(' · ')}</p>}
+        {!a.assigned && <div className="flex gap-2 flex-wrap items-center">{[0,1].map(i=><select key={i} aria-label={`Giảng viên ${i+1}`} className={`${input} max-w-72`} value={selected[a.id]?.[i]||''} onChange={e=>setSelected(old=>({...old,[a.id]:[0,1].map(j=>j===i?e.target.value:(old[a.id]?.[j]||''))}))}>
+          <option value="">-- GV chấm {i+1} --</option>{graders.filter((g:Item)=>!g.classIds?.includes(a.classId)).map((g:Item)=><option key={g.id} value={g.id}>{g.user_id_relation?.full_name} ({g.assignedCount} bài)</option>)}
+        </select>)}
+        <button className={btn} disabled={working||!selected[a.id]?.[0]||!selected[a.id]?.[1]||selected[a.id]?.[0]===selected[a.id]?.[1]} onClick={()=>{
+          setWorking(true);void api(`/grading/assign/${a.id}`,'POST',{graderIds:selected[a.id]}).then(()=>{setNotice('Đã phân hai giảng viên');reload()}).catch(e=>setNotice(message(e))).finally(()=>setWorking(false))
+        }}>Phân chấm thủ công</button></div>}
+      </div>)}
+    </div>
+    {!data.attempts?.length && <p className="text-sm text-slate-500">Chưa có bài đã nộp có phần tự luận.</p>}
+    {notice && <p role="status" className="rounded-lg bg-blue-50 text-blue-900 p-3 text-sm">{notice}</p>}
   </div>;
 }
 
 export function GradingWorkspace({api}: {api:Fetcher}) {
-  const [rows,setRows]=useState<Item[]>([]); const [values,setValues]=useState<Record<string,{score:string;comment:string}>>({}); const [notice,setNotice]=useState('');
-  const reload=()=>{void api('/grading/mine').then(setRows).catch(e=>setNotice(message(e)))};
+  const [rows,setRows]=useState<Item[]>([]);
+  const [selectedId,setSelectedId]=useState('');
+  const [values,setValues]=useState<Record<string,{score:string;comment:string}>>({});
+  const [notice,setNotice]=useState('');
+  const [working,setWorking]=useState(false);
+  const reload=()=>{void api('/grading/mine').then((all:Item[])=>setRows(all)).catch(e=>setNotice(message(e)))};
   useEffect(()=>{reload()},[api]);
-  return <div className="space-y-4"><h2 className="font-bold text-xl">Chấm tự luận được phân công</h2>
-    <p className="text-sm text-slate-600">Có thể sửa điểm bao nhiêu lần tùy ý trước khi chốt. Sau khi cả hai GV chốt, nếu chênh tổng tự luận &gt; 1 sẽ tạo lượt chấm lại độc lập; nếu ≤ 1 sẽ lấy trung bình và làm tròn theo bước 0,25.</p>
-    {rows.map(a=><div className={panel} key={a.id}><h3 className="font-bold">{a.student} — Lượt {a.round} ({a.status})</h3>
-      {a.questions.map((q:Item)=><div key={q.answerId} className="border-t py-3 space-y-2"><p className="font-semibold">{q.content}</p><p className="whitespace-pre-wrap text-sm border p-3 rounded">{q.response||'(Sinh viên không trả lời)'}</p>
-        <div className="grid sm:grid-cols-[140px_1fr_auto] gap-2 items-end"><label className="text-sm">Điểm (tối đa {q.maxScore})<input className={input} type="number" min="0" max={q.maxScore} step="0.25" value={values[q.answerId]?.score ?? (q.myGrade ?? '')} disabled={a.status==='LOCKED'} onChange={e=>setValues(old=>({...old,[q.answerId]:{score:e.target.value,comment:old[q.answerId]?.comment||''}}))}/></label>
-        <label className="text-sm">Nhận xét<textarea className={input} rows={1} value={values[q.answerId]?.comment??''} disabled={a.status==='LOCKED'} onChange={e=>setValues(old=>({...old,[q.answerId]:{score:old[q.answerId]?.score??String(q.myGrade??''),comment:e.target.value}}))}/></label>
-        <button className={btn} disabled={a.status==='LOCKED'||!q.answerId} onClick={()=>{void api(`/grading/${a.id}/score`,'POST',{answerId:q.answerId,score:Number(values[q.answerId]?.score??q.myGrade),comment:values[q.answerId]?.comment||''}).then(()=>{setNotice('Đã lưu điểm');reload()}).catch(e=>setNotice(message(e)))}}>Lưu điểm</button></div></div>)}
-      {a.status!=='LOCKED'&&<button className={btn} onClick={()=>{if(!confirm('Khóa lượt chấm? Sau khi chốt không được sửa.'))return; void api(`/grading/${a.id}/finish`,'POST').then(x=>{setNotice(`Kết quả: ${x.status}`);reload()}).catch(e=>setNotice(message(e)))}}>Hoàn tất và khóa lượt chấm</button>}
-    </div>)}
-    {!rows.length && <div className={panel}>Chưa có bài được phân công.</div>}{notice&&<p role="status" className="text-sm text-blue-700">{notice}</p>}
+  const active=rows.filter(a=>a.status!=='LOCKED');
+  const selected=active.find(a=>a.id===selectedId) || active[0];
+  const grades:Item[]=selected?.questions||[];
+  const getScore=(q:Item)=>values[`${selected?.id}:${q.answerId}`]?.score??(q.myGrade==null?'':String(q.myGrade));
+  const getComment=(q:Item)=>values[`${selected?.id}:${q.answerId}`]?.comment??'';
+  const completed=grades.length>0&&grades.every(q=>{
+    const score=getScore(q); const n=Number(score);
+    return score!==''&&q.answerId&&Number.isFinite(n)&&n>=0&&n<=Number(q.maxScore)&&Math.abs(n*4-Math.round(n*4))<1e-8;
+  });
+  const total=grades.reduce((sum,q)=>sum+Number(getScore(q)||0),0);
+  const finish=async()=>{
+    if(!selected||!completed||working)return;
+    if(!confirm(`Chốt tổng ${total} điểm cho ${selected.student}? Sau khi chốt, không thể sửa lượt chấm này.`))return;
+    setWorking(true);
+    try {
+      const result=await api(`/grading/${selected.id}/finish`,'POST',{grades:grades.map(q=>({answerId:q.answerId,score:Number(getScore(q)),comment:getComment(q)}))});
+      const explanation=result.status==='NEED_REGRADE'?'⚠ Điểm hai GV chênh quá 1. Hệ thống tạo lượt chấm lại.':
+        result.status==='WAITING_FOR_OTHER_GRADER'?'Đã chốt. Đang chờ giảng viên thứ hai.':
+        result.status==='ACCEPTED'?'✓ Hai lượt chấm đã được đối soát và chấp nhận.':'Đã chốt lượt chấm.';
+      setNotice(explanation);setSelectedId('');reload();
+    }catch(e){setNotice(message(e))}finally{setWorking(false)}
+  };
+  return <div className="space-y-4">
+    <h2 className="font-bold text-xl">Chấm tự luận được phân công</h2>
+    <p className="text-sm text-slate-600">Chọn bài bên trái, chấm các câu bên phải. Điểm chỉ được lưu khi <b>Chốt toàn bộ bài</b>; có thể thay đổi tự do trước khi chốt. GV không thấy điểm của người chấm còn lại.</p>
+    {notice&&<div role="status" className={`rounded-xl p-3 text-sm ${notice.includes('⚠')?'border border-red-300 bg-red-50 text-red-900':'bg-blue-50 text-blue-900'}`}>{notice}</div>}
+    <div className="grid grid-cols-1 lg:grid-cols-[minmax(220px,3fr)_minmax(0,7fr)] gap-4 items-start">
+      <aside className="rounded-2xl border bg-white p-3 min-w-0 space-y-3 lg:sticky lg:top-4">
+        <div className="flex items-center justify-between"><h3 className="font-semibold">Danh sách sinh viên</h3><span className="text-xs text-slate-500">{active.length} cần chấm</span></div>
+        <div className="max-h-[68vh] overflow-y-auto space-y-2">{active.map(a=><button type="button" key={a.id} onClick={()=>setSelectedId(a.id)} className={`w-full text-left border p-3 rounded-xl text-sm ${selected?.id===a.id?'border-blue-500 bg-blue-50':'border-slate-200 hover:bg-slate-50'}`}>
+          <b>{a.student}</b><div className="text-xs text-slate-500 mt-1">Lượt chấm {a.round} · {a.status==='IN_PROGRESS'?'Đang chấm':'Chưa chấm'}</div>
+          {a.round>1&&<span className="text-xs font-semibold text-red-700">⚠ Chấm lại do chênh lệch &gt; 1 điểm</span>}
+        </button>)}</div>
+        {!active.length&&<p className="text-sm text-emerald-700">Không còn bài nào cần chấm. <button className="underline" onClick={reload}>Làm mới</button></p>}
+        <p className="text-xs text-slate-500">Đã chốt: {rows.filter(a=>a.status==='LOCKED').length}. Bài đã chốt tự đóng khỏi danh sách trên.</p>
+      </aside>
+      <main className="rounded-2xl border bg-white p-4 md:p-6 min-w-0 space-y-4">
+        {!selected?<p className="text-slate-500">Chưa có bài tự luận cần chấm.</p>:<>
+          <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-bold text-lg">{selected.student}</h3><p className="text-sm text-slate-500">Lượt {selected.round} · {grades.length} câu tự luận</p></div><div className="font-bold">{total} điểm tạm tính</div></div>
+          {selected.round>1&&<div className="rounded-xl border border-amber-400 bg-amber-50 p-3 text-amber-900 text-sm font-medium">⚠ Đây là lượt chấm lại. Tổng điểm của hai GV ở vòng trước chênh nhau hơn 1. Hãy chấm độc lập toàn bộ câu.</div>}
+          {grades.map((q:Item,index:number)=><div key={q.answerId||index} className="rounded-xl border p-4 space-y-3">
+            <div className="flex justify-between gap-3 text-sm font-semibold"><span>Câu {index+1}</span><span>Tối đa {q.maxScore} điểm</span></div>
+            <div className="font-medium"><MathText text={q.content}/></div>
+            <div className="rounded-lg bg-slate-50 border p-3 text-sm whitespace-pre-wrap break-words"><MathText text={q.response||'(Sinh viên không trả lời)'}/></div>
+            <div className="grid sm:grid-cols-[minmax(125px,170px)_1fr] gap-3 items-end">
+              <label className="text-sm font-semibold">Điểm (bước 0,25)<input className={`${input} mt-1`} type="number" min="0" max={q.maxScore} step="0.25" value={getScore(q)} onChange={e=>setValues(old=>({...old,[`${selected.id}:${q.answerId}`]:{score:e.target.value,comment:getComment(q)}}))}/></label>
+              <label className="text-sm font-semibold">Nhận xét (không bắt buộc)<textarea className={`${input} mt-1`} rows={2} value={getComment(q)} onChange={e=>setValues(old=>({...old,[`${selected.id}:${q.answerId}`]:{score:getScore(q),comment:e.target.value}}))}/></label>
+            </div>
+          </div>)}
+          <div className="flex flex-wrap justify-end items-center gap-3 border-t pt-4"><span className="text-sm text-slate-500">{grades.filter(q=>getScore(q)!=='').length}/{grades.length} câu đã nhập điểm</span><button className={btn} disabled={!completed||working} onClick={()=>void finish()}>{working?'Đang chốt...':'Chốt toàn bộ bài và đóng'}</button></div>
+        </>}
+      </main>
+    </div>
   </div>;
 }
 
@@ -160,11 +606,53 @@ export function RoomEventPanel({api,roomId,students,initialRegistrationId,onSave
 }
 
 export function IncidentDashboard({api}: {api:Fetcher}) {
- const [rows,setRows]=useState<Item[]>([]); const [notice,setNotice]=useState('');
- const load=()=>{void api('/room-events').then(setRows).catch(e=>setNotice(message(e)))};
- useEffect(()=>{load(); const timer=setInterval(load,5000); return()=>clearInterval(timer)},[api]);
- return <div className={panel}><h2 className="font-bold text-xl">Sự cố và báo cáo từ giám thị</h2><p className="text-sm">Cập nhật mỗi 5 giây; quyết định bù giờ hoặc chuyển máy phải theo quy trình phê duyệt riêng.</p>
- {rows.map(e=><div className="border-t py-2 text-sm" key={e.id}><b>{e.type}</b> — {e.detail?.note} <span className="text-slate-400">({new Date(e.created_at).toLocaleString('vi-VN')})</span></div>)}{notice&&<p>{notice}</p>}</div>;
+  const [rows,setRows]=useState<Item[]>([]);
+  const [selectedId,setSelectedId]=useState('');
+  const [note,setNote]=useState('');
+  const [status,setStatus]=useState('REVIEWING');
+  const [notice,setNotice]=useState('');
+  const [saving,setSaving]=useState(false);
+  const load=()=>{void api('/room-events').then(setRows).catch(e=>setNotice(message(e)))};
+  useEffect(()=>{load();const timer=setInterval(load,5000);return()=>clearInterval(timer)},[api]);
+  const selected=rows.find(e=>e.id===selectedId);
+  const open=(event:Item)=>{setSelectedId(event.id);setNote('');setStatus(event.detail?.officeStatus||'REVIEWING')};
+  const save=async()=>{
+    if(!selected||saving||(!note.trim() && status===(selected.detail?.officeStatus||'NEW')))return;
+    setSaving(true);
+    try {await api(`/room-events/${selected.id}/review`,'PATCH',{note,status});setNotice('Đã lưu ghi chú và trạng thái xử lý; báo cáo gốc của giám thị được bảo toàn.');setNote('');load();}
+    catch(e){setNotice(message(e))}finally{setSaving(false)}
+  };
+  return <div className={panel}>
+    <div className="flex flex-wrap justify-between gap-2 items-center"><h2 className="font-bold text-xl">Sự cố và báo cáo từ giám thị</h2><button className={`${btn} !bg-slate-600`} onClick={load}>Làm mới</button></div>
+    <p className="text-sm text-slate-600">Cập nhật mỗi 5 giây. Bấm <b>Xem chi tiết</b> để xem báo cáo đầy đủ, ghi chú và thay đổi trạng thái xử lý. Bù giờ hoặc chuyển máy vẫn phải phê duyệt theo quy trình riêng.</p>
+    <div className="overflow-x-auto"><table className="min-w-[720px] w-full text-sm text-left"><thead className="bg-slate-50"><tr>{['Loại','Thí sinh','Phòng','Nội dung báo cáo','Trạng thái','Thời điểm',''].map(x=><th key={x} className="p-2">{x}</th>)}</tr></thead><tbody>{rows.map(e=><tr className="border-t" key={e.id}>
+      <td className="p-2 font-semibold">{e.type}</td><td className="p-2">{e.registration_id_relation?.student_id_relation?.user_id_relation?.full_name||'—'}</td>
+      <td className="p-2">{e.session_room_id_relation?.room_id_relation?.name||e.session_room_id_relation?.room_id_relation?.code||'—'}</td>
+      <td className="p-2 max-w-[260px] truncate" title={e.detail?.note}>{e.detail?.note||'—'}</td>
+      <td className="p-2"><span className={`rounded px-2 py-1 text-xs ${e.detail?.officeStatus==='RESOLVED'?'bg-emerald-100 text-emerald-800':e.detail?.officeStatus==='REVIEWING'?'bg-amber-100 text-amber-900':'bg-slate-100'}`}>{e.detail?.officeStatus==='RESOLVED'?'Đã xử lý':e.detail?.officeStatus==='REVIEWING'?'Đang xử lý':'Mới'}</span></td>
+      <td className="p-2 whitespace-nowrap">{new Date(e.created_at).toLocaleString('vi-VN')}</td>
+      <td className="p-2"><button type="button" className={`${btn} whitespace-nowrap`} onClick={()=>open(e)}>Xem chi tiết</button></td>
+    </tr>)}</tbody></table></div>
+    {!rows.length&&<p className="text-sm text-slate-500">Chưa có sự cố được ghi nhận.</p>}
+    {notice&&<p role="status" className="rounded-lg bg-blue-50 p-3 text-sm text-blue-900">{notice}</p>}
+    {selected&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-3 md:p-8" onClick={()=>setSelectedId('')} role="presentation">
+      <div role="dialog" aria-modal="true" aria-label="Chi tiết sự cố" className="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-4 md:p-6 space-y-4" onClick={e=>e.stopPropagation()}>
+        <div className="flex items-center justify-between gap-3"><h3 className="text-xl font-bold">Chi tiết sự cố — {selected.type}</h3><button onClick={()=>setSelectedId('')} className="border rounded-lg px-3 py-1" aria-label="Đóng">✕</button></div>
+        <div className="grid sm:grid-cols-2 gap-3 text-sm rounded-xl bg-slate-50 border p-3">
+          <div><span className="text-slate-500">Thí sinh:</span> <b>{selected.registration_id_relation?.student_id_relation?.user_id_relation?.full_name||'—'}</b> ({selected.registration_id_relation?.student_id_relation?.student_code||'—'})</div>
+          <div><span className="text-slate-500">Phòng:</span> {selected.session_room_id_relation?.room_id_relation?.name||selected.session_room_id_relation?.room_id_relation?.code||'—'}</div>
+          <div><span className="text-slate-500">Giám thị:</span> {selected.proctor_id_relation?.user_id_relation?.full_name||'—'}</div>
+          <div><span className="text-slate-500">Báo lúc:</span> {new Date(selected.created_at).toLocaleString('vi-VN')}</div>
+        </div>
+        <div><h4 className="font-semibold">Nội dung gốc của giám thị (chỉ đọc)</h4><div className="border bg-slate-50 rounded-lg p-3 whitespace-pre-wrap break-words text-sm">{selected.detail?.note||'Không có nội dung'}</div></div>
+        <div><h4 className="font-semibold">Lịch sử ghi chú Khảo thí</h4><div className="border rounded-lg p-3 space-y-2 max-h-48 overflow-y-auto">{(selected.detail?.officeNotes||[]).map((n:Item,i:number)=><p className="text-sm border-b last:border-b-0 pb-2" key={i}><b>{n.actorName||'Khảo thí'}</b> <span className="text-slate-500">{n.at?new Date(n.at).toLocaleString('vi-VN'):''}</span><span className="block whitespace-pre-wrap break-words">{n.note}</span></p>)}{!selected.detail?.officeNotes?.length&&<p className="text-sm text-slate-500">Chưa có ghi chú xử lý.</p>}</div></div>
+        <div className="grid sm:grid-cols-[190px_1fr] gap-3 items-start"><label className="font-semibold text-sm">Trạng thái<select className={`${input} mt-1`} value={status} onChange={e=>setStatus(e.target.value)}><option value="NEW">Mới</option><option value="REVIEWING">Đang xử lý</option><option value="RESOLVED">Đã xử lý</option></select></label>
+        <label className="font-semibold text-sm">Ghi chú mới (không sửa báo cáo gốc)<textarea className={`${input} mt-1`} rows={3} maxLength={2000} value={note} onChange={e=>setNote(e.target.value)} placeholder="Bước xử lý, kết luận hoặc thông tin cần bổ sung"/></label></div>
+        <div className="flex flex-wrap justify-end gap-3"><button className={`${btn} !bg-slate-500`} onClick={()=>setSelectedId('')}>Đóng</button><button className={btn} disabled={saving||(!note.trim()&&status===(selected.detail?.officeStatus||'NEW'))} onClick={()=>void save()}>{saving?'Đang lưu...':'Lưu xử lý'}</button></div>
+        <p className="text-xs text-amber-800">Ghi chú ở đây không tự bù giờ, không chuyển máy và không hủy quyết định đình chỉ. Các thao tác đó cần endpoint/quy trình phê duyệt riêng.</p>
+      </div>
+    </div>}
+  </div>;
 }
 
 export function SettingsPanel() {
