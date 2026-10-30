@@ -130,12 +130,12 @@ export function OfficeResults({ model }: { model: ScreenModel }) {
                                 <td className="p-3">
                                   <Chip
                                     tone={
-                                      r.status === "PENDING_ESSAY"
+                                      r.status === "PENDING_ESSAY" || r.status === 'ABSENT'
                                         ? "amber"
-                                        : "green"
+                                        : r.status === 'NO_ANSWER' ? 'gray' : "green"
                                     }
                                   >
-                                    {r.status}
+                                    {r.status === 'ABSENT' ? 'Vắng thi' : r.status === 'NO_ANSWER' ? 'Bỏ trống bài' : r.status === 'PENDING_ESSAY' ? 'Chờ chấm tự luận' : r.status}
                                   </Chip>
                                 </td>
                                 <td className="p-3"><div className="flex flex-col gap-2 min-w-32">
@@ -150,7 +150,7 @@ export function OfficeResults({ model }: { model: ScreenModel }) {
                       </table>
                       {!data.results?.length ? (
                         <div className="text-center text-sm text-slate-500 py-10">
-                          Chưa có bài thi đã nộp.
+                          Chưa có kết quả. Sau thời gian kết thúc, hệ thống sẽ tự ghi nhận cả sinh viên vắng thi.
                         </div>
                       ) : (
                         !filteredResults.length && (

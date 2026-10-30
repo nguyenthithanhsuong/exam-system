@@ -28,7 +28,7 @@ function useExamController() {
   const [auth, setAuth] = useState<{ token: string; user: D } | null>(null),
     [login, setLogin] = useState({
       email: "",
-      password: "Demo12345!",
+      password: "password",
     }),
     [data, setData] = useState<D>({}),
     [error, setError] = useState(""),
@@ -251,7 +251,7 @@ function useExamController() {
     void refresh().catch((e) => setError(errorMessage(e)));
   }, [tab, role, refresh]);
   useEffect(() => {
-    const interval = role === "SV" && tab === "exam" || role === "GT"
+    const interval = role === "SV" && (tab === "exam" || tab === "exams") || role === "GT"
       ? 1000
       : role === "KT" && (tab === "overview" || tab === "assignment")
         ? 5000
@@ -260,6 +260,11 @@ function useExamController() {
     const timer = setInterval(() => setNow(Date.now()), interval);
     return () => clearInterval(timer);
   }, [role, tab]);
+  useEffect(() => {
+    if (role !== 'SV' || tab !== 'exams') return;
+    const timer = setInterval(() => { void refresh().catch(() => {}); }, 15_000);
+    return () => clearInterval(timer);
+  }, [role, tab, refresh]);
   useEffect(() => {
     if (role !== "GT" || !monitorRoom) return;
     let alive = true;
@@ -318,7 +323,7 @@ function useExamController() {
           old
             ? {
                 ...a,
-                questions: a.status==='EXPELLED' ? [] : a.questions.length ? a.questions : old.questions,
+                questions: !a.active ? [] : a.questions,
               }
             : a,
         );

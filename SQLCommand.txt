@@ -3,3 +3,52 @@ cd apps/api
 'TRUNCATE TABLE public.subjects CASCADE;' | npx prisma db execute --config prisma7.config.ts --stdin
 
 Xóa toàn bộ thí sinh:
+cd apps/api
+$sql = @'
+BEGIN;
+
+CREATE TEMP TABLE sv_to_delete AS
+SELECT u.id
+FROM public.users u
+WHERE EXISTS (
+    SELECT 1
+    FROM public.user_roles ur
+    JOIN public.roles r ON r.id = ur.role_id
+    WHERE ur.user_id = u.id
+      AND UPPER(r.code) IN ('SV', 'STUDENT')
+)
+AND NOT EXISTS (
+    SELECT 1
+    FROM public.user_roles ur
+    JOIN public.roles r ON r.id = ur.role_id
+    WHERE ur.user_id = u.id
+      AND UPPER(r.code) NOT IN ('SV', 'STUDENT')
+);
+
+DELETE FROM public.exam_registrations
+WHERE student_id IN (
+    SELECT s.id
+    FROM public.students s
+    JOIN sv_to_delete t ON t.id = s.user_id
+);
+
+DELETE FROM public.students
+WHERE user_id IN (SELECT id FROM sv_to_delete);
+
+DELETE FROM public.auth_sessions
+WHERE user_id IN (SELECT id FROM sv_to_delete);
+
+DELETE FROM public.user_roles
+WHERE user_id IN (SELECT id FROM sv_to_delete);
+
+UPDATE public.audit_logs
+SET actor_user_id = NULL
+WHERE actor_user_id IN (SELECT id FROM sv_to_delete);
+
+DELETE FROM public.users
+WHERE id IN (SELECT id FROM sv_to_delete);
+
+COMMIT;
+'@
+
+$sql | npx prisma db execute --config prisma7.config.ts --stdin

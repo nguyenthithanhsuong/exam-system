@@ -71,6 +71,11 @@ export function StudentExam({ model }: { model: ScreenModel }) {
                       </div>
                     </div>
                   </div>
+                  {exam.active && remaining > 0 && remaining <= 300 && (
+                    <div role="alert" aria-live="polite" className="mt-3 rounded-xl border border-amber-400 bg-amber-50 p-4 text-amber-950 font-semibold">
+                      ⚠ Chỉ còn {Math.ceil(remaining / 60)} phút! Hãy kiểm tra câu trả lời và tình trạng đã lưu. Khi hết giờ, hệ thống tự động nộp bài.
+                    </div>
+                  )}
                   {!exam.active ? (
                     <section className={`${C} py-14 text-center`}>
                       <div className="text-4xl mb-3">
@@ -89,7 +94,7 @@ export function StudentExam({ model }: { model: ScreenModel }) {
                         </p>
                       ) : (
                         <p className="text-sm text-slate-500 mt-2">
-                          Giám thị chưa phát đề hoặc bài đã hết hạn.
+                          Phòng chưa mở hoặc bài thi đã hết hạn.
                         </p>
                       )}
                       {/* <button

@@ -81,7 +81,9 @@ export function stateName(s: string) {
         SUBMITTED: "Đã nộp",
         AUTO_SUBMITTED: "Tự nộp",
         EXPELLED: "Đình chỉ",
-        NOT_JOINED: "Chưa đăng nhập",
+        NOT_JOINED: "Chưa vào thi",
+        ABSENT: "Vắng thi",
+        NO_ANSWER: "Không có câu trả lời",
       } as D
     )[s] || s
   );
@@ -239,7 +241,7 @@ export function CampaignDetail({
               <div className="mt-2 flex flex-wrap gap-2">
                 <Chip>Single: {single}</Chip>
                 <Chip tone="gray">Multiple: {multi}</Chip>
-                <Chip tone="green">Essay: {essay}</Chip>
+                <Chip tone="green">Tự luận: {essay}</Chip>
                 {other > 0 && <Chip tone="amber">Chưa xác định: {other}</Chip>}
               </div>
             </div>
@@ -306,7 +308,7 @@ export function CampaignDetail({
               <option value="ALL">Mọi loại</option>
               <option value="MCQ_SINGLE">Single choice</option>
               <option value="MCQ_MULTI">Multiple choice</option>
-              <option value="ESSAY">Essay</option>
+              <option value="ESSAY">Tự luận</option>
             </select>
           </div>
           <div className="overflow-x-auto">
@@ -351,7 +353,7 @@ export function CampaignDetail({
                     </td>
                     <td className="p-3 whitespace-nowrap">
                       <Chip tone="gray">
-                        {r.type === "MCQ_SINGLE" ? "Single" : r.type === "MCQ_MULTI" ? "Multiple" : r.type === "ESSAY" ? "Essay" : "Chưa xác định"}
+                        {r.type === "MCQ_SINGLE" ? "Single" : r.type === "MCQ_MULTI" ? "Multiple" : r.type === "ESSAY" ? "Tự luận" : "Chưa xác định"}
                       </Chip>
                     </td>
                     <td className="p-3">{r.difficulty ?? "—"}</td>
@@ -570,5 +572,7 @@ export const DEMO_LOGIN_EMAILS = [
   "giamthic@email.com",
   "tuluana@email.com",
   "tuluanb@email.com",
+  "tuluanc@email.com",
+  "tuluand@email.com",
 ] as const;
 

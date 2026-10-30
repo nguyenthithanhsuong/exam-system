@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, Logger, NotFoundException, OnModuleDestroy, OnModuleInit, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from './prisma.service';
 import * as argon2 from 'argon2';
 import * as jwt from 'jsonwebtoken';
@@ -11,8 +11,106 @@ import { orderQuestionsForAttempt, shuffleForAttempt } from './attempt-question-
 
 const TERMINAL = ['SUBMITTED', 'AUTO_SUBMITTED', 'EXPELLED'];
 @Injectable()
-export class PrototypeService {
+export class PrototypeService implements OnModuleInit, OnModuleDestroy {
+  private readonly logger = new Logger(PrototypeService.name);
+  private expiryTimer: ReturnType<typeof setInterval> | undefined;
+  private expiryBusy = false;
   constructor(private readonly db: PrismaService) {}
+
+  onModuleInit() {
+    // Server-owned finalization: works even when students close the browser or never sign in.
+    if (process.env.NODE_ENV === 'test') return;
+    void this.sweepExpiredExams();
+    this.expiryTimer = setInterval(() => { void this.sweepExpiredExams(); }, 5_000);
+    this.expiryTimer.unref?.();
+  }
+  onModuleDestroy() {
+    if (this.expiryTimer) clearInterval(this.expiryTimer);
+  }
+  private async sweepExpiredExams() {
+    if (this.expiryBusy) return;
+    this.expiryBusy = true;
+    try {
+      const now = new Date();
+      const running = await this.db.examAttempts.findMany({
+        where: { deadline_at: { lte: now }, status: { in: ['WAITING', 'IN_PROGRESS', 'PAUSED'] } },
+        select: { id: true }, take: 100,
+      });
+      for (const a of running) {
+        try { await this.finalizeAttempt(a.id, true); }
+        catch (e) { this.logger.error(`Không thể tự nộp attempt ${a.id}`, e instanceof Error ? e.stack : String(e)); }
+      }
+      // Record students who never entered the exam. Results must not depend on browser activity.
+      const absent = await this.db.examRegistrations.findMany({
+        where: { status: 'REGISTERED', exam_attempts_registration_id_rel: { is: null },
+          session_room_id_relation: { session_subject_id_relation: { end_time: { lte: now } } } },
+        select: { id: true, session_room_id_relation: { select: {
+          session_subject_id_relation: { select: { paper_id: true, campaign_subject_id: true, end_time: true } },
+        } } }, take: 100,
+      });
+      for (const reg of absent) {
+        try {
+          const ss = reg.session_room_id_relation.session_subject_id_relation;
+          const legacyPaper = !ss.paper_id && ss.campaign_subject_id ? await this.paperForSubject(ss.campaign_subject_id) : null;
+          const paperId = ss.paper_id ?? (legacyPaper?.status === 'LOCKED' ? legacyPaper.id : undefined);
+          if (!paperId) { this.logger.warn(`Không tìm thấy đề đã khóa cho registration ${reg.id}; chưa thể ghi kết quả vắng thi`); continue; }
+          await this.db.$transaction(async tx => {
+            // Unique registration_id guarantees idempotency across API replicas/worker ticks.
+            const attempt = await tx.examAttempts.create({ data: {
+              registration_id: reg.id, paper_id: paperId, shuffle_seed: 'NO_SHOW',
+              deadline_at: ss.end_time, submitted_at: now, submit_type: 'NO_SHOW', status: 'AUTO_SUBMITTED',
+            } });
+            await tx.examResults.create({ data: {
+              attempt_id: attempt.id, mcq_score: '0', essay_score: '0', final_score: '0', status: 'ABSENT',
+            } });
+            await tx.examRegistrations.update({ where: { id: reg.id }, data: { status: 'ABSENT', attendance: 'ABSENT' } });
+          });
+        } catch (e) {
+          // Another worker may have created the attempt while we were sweeping.
+          if ((e as {code?: string})?.code !== 'P2002')
+            this.logger.error(`Không thể ghi nhận vắng thi ${reg.id}`, e instanceof Error ? e.stack : String(e));
+        }
+      }
+      await this.closeExpiredRooms(now);
+    } catch (e) {
+      this.logger.error('Lỗi quét tự nộp / kết quả vắng thi', e instanceof Error ? e.stack : String(e));
+    } finally { this.expiryBusy = false; }
+  }
+  private async finalizeAttempt(id: string, auto: boolean) {
+    await this.db.$transaction(async tx => {
+      const updated = await tx.examAttempts.updateMany({
+        where: { id, status: { in: ['WAITING', 'IN_PROGRESS', 'PAUSED'] } },
+        data: { status: auto ? 'AUTO_SUBMITTED' : 'SUBMITTED', submit_type: auto ? 'AUTO' : 'MANUAL', submitted_at: new Date() },
+      });
+      if (!updated.count) return;
+      const qs = await tx.attemptQuestions.findMany({ where: { attempt_id: id }, include: {
+        paper_question_id_relation: { include: { question_version_id_relation: true } },
+        attempt_answers_attempt_question_id_rel: { include: { attempt_answer_options_answer_id_rel: true } },
+      } });
+      let mcq = 0;
+      let essayAnswered = false;
+      let anyAnswered = false;
+      for (const q of qs) {
+        const pq = q.paper_question_id_relation;
+        const ans = q.attempt_answers_attempt_question_id_rel;
+        if (pq.section === 'ESSAY') {
+          if (ans?.essay_text?.trim()) { essayAnswered = true; anyAnswered = true; }
+          continue;
+        }
+        const options = pq.question_version_id_relation.options_snapshot as any;
+        const correct = Array.isArray(options) ? options.filter((o: any) => o.correct).map((o: any) => o.key).sort() : [];
+        const selected = (ans?.attempt_answer_options_answer_id_rel || []).map(o => o.option_key).sort();
+        if (selected.length) anyAnswered = true;
+        if (correct.length && JSON.stringify(correct) === JSON.stringify(selected)) mcq += Number(pq.score);
+      }
+      // An entirely empty script is a valid persisted zero-result, not an ungraded essay.
+      const status = !anyAnswered ? 'NO_ANSWER' : essayAnswered ? 'PENDING_ESSAY' : 'MCQ_GRADED';
+      await tx.examResults.upsert({ where: { attempt_id: id }, create: {
+        attempt_id: id, mcq_score: String(mcq), essay_score: essayAnswered ? null : '0',
+        final_score: essayAnswered ? null : String(mcq), status,
+      }, update: {} });
+    });
+  }
   async health() { await this.db.$queryRaw`SELECT 1`; return { status: 'ok', database: 'connected' }; }
   private token() { return process.env.JWT_SECRET || 'local-prototype-only-change-this-secret'; }
   async login(body: any) {
@@ -628,7 +726,7 @@ private questionSignature(item: any): string {
   private async proctor(auth: string, roomId: string) {
     const u = await this.user(auth, ['GT']);
     const l = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
-    if (!l || !(await this.db.roomProctors.findFirst({ where: { lecturer_id: l.id, session_room_id: roomId } }))) throw new ForbiddenException('Not assigned to this room');
+    if (!l || !(await this.db.roomProctors.findFirst({ where: { lecturer_id: l.id, session_room_id: roomId, status: 'ACTIVE' } }))) throw new ForbiddenException('Not assigned to this room');
     return u;
   }
   async examRooms(auth: string) {
@@ -681,28 +779,13 @@ private questionSignature(item: any): string {
     const u = await this.user(auth, ['KT', 'GT']);
     await this.closeExpiredRooms();
     const isOffice = u.roles.includes('KT');
-    const now = new Date();
     const lecturer = isOffice ? null : await this.db.lecturers.findUnique({ where: { user_id: u.id } });
     return this.db.sessionRooms.findMany({
       where: {
         ...(isOffice ? {} : {
-          closed_at: null,
-          status: { not: 'CLOSED' },
-          opened_at: { lte: now },
-          session_subject_id_relation: {
-            end_time: { gt: now },
-            status: { not: 'CLOSED' },
-            session_id_relation: {
-              start_time: { lte: now },
-              status: { not: 'CLOSED' },
-              campaign_id_relation: { status: { not: 'CLOSED' } },
-            },
-            OR: [
-              { paper_id_relation: { status: 'LOCKED' } },
-              { campaign_subject_id_relation: { status: { not: 'CLOSED' } } },
-            ],
-          },
-          room_proctors_session_room_id_rel: { some: { lecturer_id: lecturer?.id || '' } },
+          // Assigned rooms remain visible before the start and after the end.
+          // Mutating proctor actions are still guarded by requireLiveRoom().
+          room_proctors_session_room_id_rel: { some: { lecturer_id: lecturer?.id || '', status: 'ACTIVE' } },
         }),
       },
       include: {
@@ -749,7 +832,10 @@ private questionSignature(item: any): string {
     const u = await this.user(auth, ['KT', 'GT']);
     if (!u.roles.includes('KT')) await this.proctor(auth, id);
     // KT can view only progress/connection-like status, never answers or scores.
-    await this.requireLiveRoom(id);
+    // Monitoring exposes only attendance/progress. Allow it for assigned upcoming rooms
+    // so the proctor sees the roster before the session begins.
+    if (!(await this.db.sessionRooms.findUnique({ where: { id }, select: { id: true } })))
+      throw new NotFoundException('Không tìm thấy phòng được phân công');
     const registrations = await this.db.examRegistrations.findMany({ where: { session_room_id: id }, include: { student_id_relation: { include: { user_id_relation: { select: { full_name: true } } } }, exam_attempts_registration_id_rel: { include: { attempt_questions_attempt_id_rel: { include: { attempt_answers_attempt_question_id_rel: { select: { updated_at: true, id: true, attempt_answer_options_answer_id_rel: { select: { option_key: true } }, essay_text: true } } } } } } } });
     // Return ONLY status / count / last save. Never expose score, answer keys or selected options.
     return registrations.map(r => { const a = r.exam_attempts_registration_id_rel; const qs = a?.attempt_questions_attempt_id_rel || [];
@@ -763,8 +849,9 @@ private questionSignature(item: any): string {
   async studentExams(auth: string) {
     const s = await this.student(auth);
     return this.db.examRegistrations.findMany({
-      where: { student_id: s.id, session_room_id_relation: { closed_at: null, status: { not: 'CLOSED' }, session_subject_id_relation: { session_id_relation: { status: { not: 'CLOSED' }, campaign_id_relation: { status: { not: 'CLOSED' } } }, OR: [ { paper_id_relation: { status: 'LOCKED' } },
-          { campaign_subject_id_relation: { status: { not: 'CLOSED' } } } ] } } },
+      // The student may see their assignment before the start (or after end),
+      // but enter()/attempt()/save() enforce timing on the server.
+      where: { student_id: s.id },
       include: {
         session_room_id_relation: { include: {
           room_id_relation: true,
@@ -828,7 +915,7 @@ private questionSignature(item: any): string {
     const questions = active ? qs.map(q => { const pv = q.paper_question_id_relation.question_version_id_relation; const opts: any[] = Array.isArray(pv.options_snapshot) ? pv.options_snapshot as any[] : []; const order = Array.isArray(q.option_order) ? q.option_order as string[] : opts.map(o => o.key); return { id: q.id, type: pv.question_id_relation.type, content: pv.content, score: Number(q.paper_question_id_relation.score), options: order.map(key => { const o = opts.find(x => x.key === key); return { key, text: o?.text || '' }; }), selected: q.attempt_answers_attempt_question_id_rel?.attempt_answer_options_answer_id_rel.map(o => o.option_key) || [], essay: q.attempt_answers_attempt_question_id_rel?.essay_text || '', flagged: !!q.attempt_answers_attempt_question_id_rel?.is_flagged, version: q.attempt_answers_attempt_question_id_rel?.client_seq || 0 }; }) : [];
     const result = TERMINAL.includes(a.status) ? await this.db.examResults.findUnique({ where: { attempt_id: id } }) : null;
     const mcqTotal = qs.filter(q => q.paper_question_id_relation.section === 'MCQ').reduce((sum, q) => sum + Number(q.paper_question_id_relation.score), 0);
-    const hasEssay=qs.some(q=>q.paper_question_id_relation.section === 'ESSAY');
+    const hasEssay = result?.status === 'PENDING_ESSAY';
     return { id, status: a.status === 'WAITING' && room.released_at && room.released_at <= new Date() ? 'IN_PROGRESS' : a.status, active, deadline: a.deadline_at, serverTime: new Date(), questions,
       result: result ? { mcqScore: hasEssay ? null : result.mcq_score === null ? null : Number(result.mcq_score), mcqTotal: hasEssay?null:mcqTotal,
         finalScore: hasEssay ? null : result.final_score === null ? null : Number(result.final_score), hasEssay } : null };
@@ -863,14 +950,7 @@ private questionSignature(item: any): string {
     if (TERMINAL.includes(a.status)) return this.attempt(auth, id);
     if (!a.registration_id_relation.session_room_id_relation.released_at) throw new ForbiddenException('Not released');
     const auto = new Date() >= a.deadline_at;
-    await this.db.$transaction(async tx => {
-      const updated = await tx.examAttempts.updateMany({ where: { id, status: { in: ['WAITING', 'IN_PROGRESS', 'PAUSED'] } }, data: { status: auto ? 'AUTO_SUBMITTED' : 'SUBMITTED', submit_type: auto ? 'AUTO' : 'MANUAL', submitted_at: new Date() } });
-      if (!updated.count) return;
-      const qs = await tx.attemptQuestions.findMany({ where: { attempt_id: id }, include: { paper_question_id_relation: { include: { question_version_id_relation: { include: { question_id_relation: { select: { type: true } } } } } }, attempt_answers_attempt_question_id_rel: { include: { attempt_answer_options_answer_id_rel: true } } } });
-      let mcq = 0, hasEssay = false;
-      for (const q of qs) { const pq = q.paper_question_id_relation; if (pq.section === 'ESSAY') { hasEssay = true; continue; } const opts = pq.question_version_id_relation.options_snapshot as any; const correct = Array.isArray(opts) ? opts.filter((o:any)=>o.correct).map((o:any)=>o.key).sort() : []; const selected = (q.attempt_answers_attempt_question_id_rel?.attempt_answer_options_answer_id_rel || []).map(o=>o.option_key).sort(); if (correct.length && JSON.stringify(correct) === JSON.stringify(selected)) mcq += Number(pq.score); }
-      await tx.examResults.create({ data: { attempt_id: id, mcq_score: String(mcq), final_score: hasEssay ? null : String(mcq), status: hasEssay ? 'PENDING_ESSAY' : 'MCQ_GRADED' } });
-    });
+    await this.finalizeAttempt(id, auto);
     return this.attempt(auth, id);
   }
   async results(auth: string) {

@@ -19,7 +19,15 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                   </button>
                 }
               />
-              {(data.rooms || []).map((r: D) => (
+              {(data.rooms || []).length === 0 && <section className={`${C} text-sm text-slate-500`}>Bạn chưa được phân công phòng thi nào.</section>}
+              {(data.rooms || []).map((r: D) => {
+                const ss = r.session_subject_id_relation;
+                const startTime = new Date(ss?.session_id_relation?.start_time || 0).getTime();
+                const endTime = new Date(ss?.end_time || 0).getTime();
+                const live = now >= startTime && now < endTime && !r.closed_at && r.status !== 'CLOSED' && ss?.status !== 'CLOSED' && !!r.opened_at && new Date(r.opened_at).getTime() <= now && !!r.released_at && new Date(r.released_at).getTime() <= now;
+                const upcoming = now < startTime;
+                const waiting = !upcoming && now < endTime && !live;
+                return (
                 <section className={`${C} space-y-4`} key={r.id}>
                   <div className="flex justify-between items-center gap-3">
                     <div>
@@ -39,18 +47,15 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                     </div>
                     <Chip
                       tone={
-                        r.released_at ? "green" : r.opened_at ? "amber" : "gray"
+                        upcoming ? "amber" : live ? "green" : "gray"
                       }
                     >
-                      {r.released_at
-                        ? new Date(r.released_at).getTime() > now ? "Đã hẹn giờ tự động" : "Đề đã mở"
-                        : r.opened_at
-                          ? "Phòng đã mở"
-                          : "Chưa mở"}
+                      {upcoming ? 'Sắp diễn ra' : live ? 'Đang thi' : waiting ? 'Chờ mở phòng' : 'Đã kết thúc'}
                     </Chip>
                   </div>
+                  <p className="text-sm text-slate-600">Bắt đầu: {displayVietnamDateTime(ss?.session_id_relation?.start_time)} · Kết thúc: {displayVietnamDateTime(ss?.end_time)}</p>
                   <div className="flex flex-wrap gap-2">
-                    <span className="text-sm text-slate-600 self-center">Đề tự mở theo lịch; giám thị chỉ giám sát và xử lý sự cố.</span>
+                    <span className="text-sm text-slate-600 self-center">Bạn có thể theo dõi danh sách, tiến độ trước và trong giờ thi; chỉ được xử lý sự cố khi phòng đang thi.</span>
                     <button
                       className="rounded-xl border px-4 py-2 text-sm font-semibold"
                       onClick={() => setMonitorRoom(monitorRoom === r.id ? "" : r.id)}
@@ -123,7 +128,7 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                                       )
                                     : "—"}
                                 </td>
-                                <td className="p-3"><button type="button" className="whitespace-nowrap rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100" onClick={() => {setActiveRoomId(r.id);setSelectedStudent(m);}}>Quản lý</button></td>
+                                <td className="p-3"><button type="button" disabled={!live} className="whitespace-nowrap rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100 disabled:opacity-40 disabled:cursor-not-allowed" title={!live ? 'Chỉ xử lý sự cố trong giờ thi' : 'Quản lý thí sinh'} onClick={() => {setActiveRoomId(r.id);setSelectedStudent(m);}}>Quản lý</button></td>
                               </tr>
                             ))}
                           </tbody>
@@ -136,7 +141,7 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                     </div>
                   )}
                 </section>
-              ))}
+              ); })}
               {selectedStudent && activeRoomId && (
                 <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-4" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelectedStudent(null);}}>
                   <section className="w-full max-w-lg max-h-[85vh] overflow-y-auto bg-white rounded-2xl shadow-xl p-6" role="dialog" aria-modal="true" aria-label="Quản lý thí sinh">
