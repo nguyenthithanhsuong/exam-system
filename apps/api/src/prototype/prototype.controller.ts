@@ -68,7 +68,7 @@ export class PrototypeController {
   @Get('room-events') roomEvents(@Headers('authorization') auth: string, @Query('roomId') roomId?: string) { return this.app.roomEvents(auth, roomId); }
   @Post('rooms/:id/events') addRoomEvent(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.addRoomEvent(auth, id, body); }
   @Post('grading/auto-assign') autoAssignGrading(@Headers('authorization') auth: string, @Body() body: any) { return this.app.autoAssignGrading(auth, body); }
-  @Get('grading/candidates') gradingCandidates(@Headers('authorization') auth: string) { return this.app.gradingCandidates(auth); }
+  @Get('grading/candidates') gradingCandidates(@Headers('authorization') auth: string, @Query('campaignId') campaignId?: string) { return this.app.gradingCandidates(auth, campaignId); }
   @Post('grading/assign/:id') assignGrading(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.assignGrading(auth, id, body); }
   @Get('grading/mine') myGrading(@Headers('authorization') auth: string) { return this.app.myGrading(auth); }
   @Post('grading/:id/finish') finishGrading(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.finishGrading(auth, id, body); }

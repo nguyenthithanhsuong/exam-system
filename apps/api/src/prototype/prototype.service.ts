@@ -1419,38 +1419,68 @@ private questionSignature(item: any): string {
     });
   }
   // UC40–47: one submitted essay attempt receives exactly two independent graders per round.
-  async gradingCandidates(auth: string) {
+  // Only one selected campaign may be processed at a time. The relation is
+  // registration -> room -> session subject -> session -> campaign; papers can be multi-subject.
+  async gradingCandidates(auth: string, campaignId?: string) {
     await this.user(auth, ['KT']);
+    const campaigns = await this.db.examCampaigns.findMany({
+      select: { id: true, name: true, code: true, status: true },
+      orderBy: { created_at: 'desc' },
+    });
+    if (!campaignId) return { campaigns, selectedCampaignId: null, attempts: [], graders: [] };
+    if (!campaigns.some(c => c.id === campaignId)) throw new NotFoundException('Không tìm thấy đợt thi đã chọn');
+
+    const scope = { registration_id_relation: {
+      session_room_id_relation: { session_subject_id_relation: {
+        session_id_relation: { campaign_id: campaignId },
+      } },
+    } };
     const [attempts, graders, allAssignments, reviews] = await Promise.all([
       this.db.examAttempts.findMany({
-        where: { status: { in: ['SUBMITTED', 'AUTO_SUBMITTED'] }, paper_id_relation: {
+        where: { ...scope, status: { in: ['SUBMITTED', 'AUTO_SUBMITTED'] }, paper_id_relation: {
           paper_questions_paper_id_rel: { some: { section: 'ESSAY' } },
         } },
         include: {
           registration_id_relation: { include: { student_id_relation: { include: {
             user_id_relation: { select: { full_name: true } },
           } } } },
+          exam_results_attempt_id_rel: { select: { status: true } },
           grading_assignments_attempt_id_rel: true,
         },
       }),
       this.db.lecturers.findMany({ where: { user_id_relation: {
         status: 'ACTIVE', user_roles_user_id_rel: { some: { role_id_relation: { code: 'GV' } } },
       } }, include: { user_id_relation: { select: { full_name: true, email: true } }, lecturer_classes_lecturer_id_rel: true } }),
-      this.db.gradingAssignments.findMany({ select: { grader_id: true, status: true } }),
-      this.db.gradingReviews.findMany({ orderBy: { round: 'desc' } }),
+      this.db.gradingAssignments.findMany({ where: { attempt_id_relation: scope },
+        select: { grader_id: true, status: true, attempt_id_relation: { select: {
+          submit_type: true, registration_id_relation: { select: { status: true, attendance: true } },
+          exam_results_attempt_id_rel: { select: { status: true } },
+        } } } }),
+      this.db.gradingReviews.findMany({ where: { attempt_id_relation: scope }, orderBy: { round: 'desc' } }),
     ]);
     const counts = new Map<string, number>();
     const pending = new Map<string, number>();
     for (const a of allAssignments) {
+      const candidate = a.attempt_id_relation;
+      if (candidate.submit_type === 'NO_SHOW' || candidate.registration_id_relation.attendance === 'ABSENT'
+        || candidate.registration_id_relation.status === 'ABSENT' || candidate.exam_results_attempt_id_rel?.status === 'ABSENT') continue;
       counts.set(a.grader_id, (counts.get(a.grader_id) || 0) + 1);
       if (a.status !== 'LOCKED') pending.set(a.grader_id, (pending.get(a.grader_id) || 0) + 1);
     }
     const lastReview = new Map<string, typeof reviews[number]>();
     for (const r of reviews) if (!lastReview.has(r.attempt_id)) lastReview.set(r.attempt_id, r);
+    // A missing exam and a no-show can have a synthetic AUTO_SUBMITTED attempt.
+    // Exclude both historical and current absent statuses, even if records disagree.
+    const eligibleAttempts = attempts.filter(a => a.submit_type !== 'NO_SHOW'
+      && a.registration_id_relation.attendance !== 'ABSENT'
+      && a.registration_id_relation.status !== 'ABSENT'
+      && a.exam_results_attempt_id_rel?.status !== 'ABSENT');
     return {
-      attempts: attempts.map(a => ({
+      campaigns, selectedCampaignId: campaignId,
+      attempts: eligibleAttempts.map(a => ({
         id: a.id,
         student: a.registration_id_relation.student_id_relation.user_id_relation.full_name,
+        studentCode: a.registration_id_relation.student_id_relation.student_code,
         classId: a.registration_id_relation.student_id_relation.class_id,
         assigned: a.grading_assignments_attempt_id_rel.length > 0,
         assignments: a.grading_assignments_attempt_id_rel.map(g => ({ graderId: g.grader_id, status: g.status, round: g.round })),
@@ -1466,14 +1496,24 @@ private questionSignature(item: any): string {
     };
   }
 
-  private async allocateGradingPairs(tx: any, attemptId: string, graderIds: string[], actorId: string) {
+  private async allocateGradingPairs(tx: any, attemptId: string, graderIds: string[], actorId: string, campaignId: string) {
     if (graderIds.length !== 2 || new Set(graderIds).size !== 2) throw new BadRequestException('Mỗi bài cần đúng 2 GV khác nhau');
     const attempt = await tx.examAttempts.findUnique({ where: { id: attemptId }, include: {
-      registration_id_relation: { include: { student_id_relation: true } },
+      registration_id_relation: { include: { student_id_relation: true,
+        session_room_id_relation: { include: { session_subject_id_relation: {
+          include: { session_id_relation: { select: { campaign_id: true } } },
+        } } },
+      } },
+      exam_results_attempt_id_rel: { select: { status: true } },
       grading_assignments_attempt_id_rel: true,
       attempt_questions_attempt_id_rel: { include: { paper_question_id_relation: true } },
     } });
     if (!attempt || !['SUBMITTED', 'AUTO_SUBMITTED'].includes(attempt.status)) throw new BadRequestException('Bài tự luận phải được nộp trước khi phân chấm');
+    if (attempt.registration_id_relation.session_room_id_relation.session_subject_id_relation.session_id_relation.campaign_id !== campaignId)
+      throw new BadRequestException('Bài không thuộc đợt thi đã chọn');
+    if (attempt.submit_type === 'NO_SHOW' || attempt.registration_id_relation.attendance === 'ABSENT'
+      || attempt.registration_id_relation.status === 'ABSENT' || attempt.exam_results_attempt_id_rel?.status === 'ABSENT')
+      throw new BadRequestException('Sinh viên vắng thi không được phân chấm tự luận');
     if (attempt.grading_assignments_attempt_id_rel.length) throw new BadRequestException('Bài đã được phân chấm');
     const essayQuestions = attempt.attempt_questions_attempt_id_rel.filter((q: any) => q.paper_question_id_relation.section === 'ESSAY');
     if (!essayQuestions.length) throw new BadRequestException('Bài không có câu tự luận');
@@ -1494,35 +1534,61 @@ private questionSignature(item: any): string {
 
   async assignGrading(auth: string, attemptId: string, b: any) {
     const u = await this.user(auth, ['KT']);
+    const campaignId = String(b?.campaignId || '');
+    if (!campaignId) throw new BadRequestException('Phải chọn đợt thi trước khi phân chấm');
     const ids: string[] = Array.isArray(b?.graderIds) ? [...new Set<string>(b.graderIds.map((v: unknown) => String(v)))] : [];
     if (ids.length !== 2) throw new BadRequestException('Cần đúng hai giảng viên khác nhau');
     return this.db.$transaction(async tx => {
-      await this.allocateGradingPairs(tx, attemptId, ids, u.id);
+      await this.allocateGradingPairs(tx, attemptId, ids, u.id, campaignId);
       return { assigned: true, attemptId, graderIds: ids };
     });
   }
 
   async autoAssignGrading(auth: string, b: any) {
     const u = await this.user(auth, ['KT']);
+    const campaignId = String(b?.campaignId || '');
+    if (!campaignId) throw new BadRequestException('Phải chọn một đợt thi trước khi tự phân chấm');
+    if (!(await this.db.examCampaigns.findUnique({ where: { id: campaignId }, select: { id: true } })))
+      throw new NotFoundException('Đợt thi không tồn tại');
     const maximum = Number(b?.maxPerGrader || 0);
     if (!Number.isInteger(maximum) || maximum < 0 || maximum > 10000) throw new BadRequestException('Giới hạn mỗi GV phải là số nguyên từ 0 đến 10000 (0 là không giới hạn)');
     return this.db.$transaction(async tx => {
+      const scope = { registration_id_relation: {
+        session_room_id_relation: { session_subject_id_relation: {
+          session_id_relation: { campaign_id: campaignId },
+        } },
+      } };
       const attempts = await tx.examAttempts.findMany({
-        where: { status: { in: ['SUBMITTED', 'AUTO_SUBMITTED'] },
+        where: { ...scope, status: { in: ['SUBMITTED', 'AUTO_SUBMITTED'] },
           paper_id_relation: { paper_questions_paper_id_rel: { some: { section: 'ESSAY' } } },
           grading_assignments_attempt_id_rel: { none: {} } },
-        include: { registration_id_relation: { include: { student_id_relation: true } } },
+        include: { registration_id_relation: { include: { student_id_relation: true } },
+          exam_results_attempt_id_rel: { select: { status: true } } },
         orderBy: { generated_at: 'asc' },
       });
+      const eligibleAttempts = attempts.filter((a: any) => a.submit_type !== 'NO_SHOW'
+        && a.registration_id_relation.attendance !== 'ABSENT'
+        && a.registration_id_relation.status !== 'ABSENT'
+        && a.exam_results_attempt_id_rel?.status !== 'ABSENT');
       const graders = await tx.lecturers.findMany({ where: { user_id_relation: {
         status: 'ACTIVE', user_roles_user_id_rel: { some: { role_id_relation: { code: 'GV' } } },
       } }, include: { lecturer_classes_lecturer_id_rel: true } });
-      if (attempts.length && graders.length < 2) throw new BadRequestException('Cần tối thiểu 2 GV hoạt động để phân chấm tự luận');
+      if (eligibleAttempts.length && graders.length < 2) throw new BadRequestException('Cần tối thiểu 2 GV hoạt động để phân chấm tự luận');
       const workload = new Map<string, number>(graders.map((g: any) => [g.id, 0]));
-      const existing = await tx.gradingAssignments.groupBy({ by: ['grader_id'], _count: { _all: true } });
-      for (const row of existing) if (workload.has(row.grader_id)) workload.set(row.grader_id, row._count._all);
+      const existing = await tx.gradingAssignments.findMany({ where: { attempt_id_relation: scope }, select: {
+        grader_id: true, attempt_id_relation: { select: {
+          submit_type: true, registration_id_relation: { select: { status: true, attendance: true } },
+          exam_results_attempt_id_rel: { select: { status: true } },
+        } },
+      } });
+      for (const row of existing) {
+        const attempt = row.attempt_id_relation;
+        if (attempt.submit_type === 'NO_SHOW' || attempt.registration_id_relation.attendance === 'ABSENT'
+          || attempt.registration_id_relation.status === 'ABSENT' || attempt.exam_results_attempt_id_rel?.status === 'ABSENT') continue;
+        if (workload.has(row.grader_id)) workload.set(row.grader_id, (workload.get(row.grader_id) || 0) + 1);
+      }
       const plan: { attemptId: string; graderIds: string[] }[] = [];
-      for (const attempt of attempts) {
+      for (const attempt of eligibleAttempts) {
         const classId = attempt.registration_id_relation.student_id_relation.class_id;
         const eligible = graders.filter((g: any) =>
           !g.lecturer_classes_lecturer_id_rel.some((c: any) => c.class_id === classId) &&
@@ -1534,8 +1600,8 @@ private questionSignature(item: any): string {
         plan.push({ attemptId: attempt.id, graderIds: ids });
       }
       // All-or-nothing: if any assignment conflicts, the transaction rolls back.
-      for (const item of plan) await this.allocateGradingPairs(tx, item.attemptId, item.graderIds, u.id);
-      return { assignedAttempts: plan.length, totalGradingSlots: plan.length * 2,
+      for (const item of plan) await this.allocateGradingPairs(tx, item.attemptId, item.graderIds, u.id, campaignId);
+      return { campaignId, assignedAttempts: plan.length, totalGradingSlots: plan.length * 2,
         distribution: graders.map((g: any) => ({ graderId: g.id, name: g.user_id_relation?.full_name || g.lecturer_code, totalAssigned: workload.get(g.id) || 0 })) };
     }, { timeout: 60000 });
   }
