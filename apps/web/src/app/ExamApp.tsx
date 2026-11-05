@@ -109,6 +109,12 @@ function useExamController() {
   const [docErrors, setDocErrors] = useState<
     { block: number; message: string }[]
   >([]);
+  const importRevision = useRef(0), importRequest = useRef(0);
+  const [importBusy, setImportBusy] = useState(false);
+  const [importValidationKey, setImportValidationKey] = useState<string | null>(null);
+  const canImport = importValidated && !!subject && importRows.length > 0 &&
+    !docErrors.length && !importIssues.length &&
+    importValidationKey === JSON.stringify([subject, advancedJson, importRows]);
   useEffect(() => {
     try {
       const raw = window.sessionStorage.getItem('exam_prototype_session');
@@ -135,6 +141,7 @@ function useExamController() {
     ((auth?.user.roles || []).includes(chosenRole) ? chosenRole : auth?.user.roles?.[0]) ||
     "";
   const tab = authorizedPath && currentRoute ? currentRoute.view : homeForRole(role);
+  useEffect(() => () => { importRevision.current++; }, [subject, auth, tab]);
 
   const goTo = (view: string, targetRole = role, replace = false) => {
     const href = routeFor(targetRole, view);
@@ -420,16 +427,66 @@ function useExamController() {
       setInfo("Đã khôi phục câu hỏi.");
       await refresh();
     });
+  const invalidateImport = () => {
+    const revision = ++importRevision.current;
+    setImportValidated(false);
+    setImportValidationKey(null);
+    setImportIssues([]);
+    setInfo("");
+    setError("");
+    return revision;
+  };
+  const runImport = async (work: (revision: number) => Promise<void>) => {
+    const revision = invalidateImport(), request = ++importRequest.current;
+    setImportBusy(true);
+    try { await work(revision); }
+    catch (e: unknown) { if (revision === importRevision.current) setError(errorMessage(e)); }
+    finally { if (request === importRequest.current) setImportBusy(false); }
+  };
+  const changeImportSubject = (value: string) => { invalidateImport(); setSubject(value); };
+  const changeImportSource = (json: boolean) => {
+    invalidateImport();
+    setAdvancedJson(json);
+    setImportRows([]);
+    setDocErrors([]);
+  };
+  const changeImportText = (text: string) => {
+    invalidateImport();
+    setImportText(text);
+    setImportRows([]);
+    setDocErrors([]);
+  };
+  const loadImportJsonFile = (file: File) => runImport(async revision => {
+    setImportRows([]);
+    setDocErrors([]);
+    setImportText("");
+    const text = await file.text();
+    if (revision === importRevision.current) setImportText(text);
+  });
+  const applyImportCheck = (result: D, rows: D[], revision: number, blockErrors: number, jsonSource = advancedJson) => {
+    if (revision !== importRevision.current) return;
+    if (!Array.isArray(result.rows) || result.rows.length !== rows.length ||
+      result.rows.some((r: D, i: number) => r.row !== i + 1 || typeof r.valid !== "boolean" ||
+        !Array.isArray(r.issues) || r.valid !== (r.issues.length === 0)) ||
+      result.errorCount !== result.rows.filter((r: D) => !r.valid).length ||
+      result.validCount !== result.rows.filter((r: D) => r.valid).length) {
+      throw Error("Phản hồi kiểm tra câu hỏi không đầy đủ hoặc không hợp lệ. Chưa thể xác nhận import.");
+    }
+    setImportIssues(result.rows.filter((r: D) => !r.valid).map((r: D) => ({ row: r.row, issues: r.issues })));
+    const valid = result.errorCount === 0 && blockErrors === 0;
+    setImportValidated(valid);
+    setImportValidationKey(valid ? JSON.stringify([subject, jsonSource, rows]) : null);
+    setInfo(`Đã kiểm tra ${rows.length} câu đã đọc; ${result.errorCount} câu cần sửa.${blockErrors ? ` Còn ${blockErrors} lỗi đọc Word; cần sửa file và tải lại trước khi import.` : ""}`);
+  };
   const parseDocx = (file: File) =>
-    run(async () => {
-      setImportValidated(false);
-      setImportIssues([]);
+    runImport(async revision => {
+      setAdvancedJson(false);
+      setImportRows([]);
+      setDocErrors([]);
       if (!file.name.toLowerCase().endsWith(".docx"))
         throw Error("Chỉ hỗ trợ file Word .docx.");
       if (file.size > 4 * 1024 * 1024)
         throw Error("Tệp .docx phải nhỏ hơn hoặc bằng 4 MB.");
-      setImportRows([]);
-      setDocErrors([]);
       const base64 = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(Error("Không thể đọc tệp Word."));
@@ -442,9 +499,13 @@ function useExamController() {
         };
         reader.readAsDataURL(file);
       });
+      if (revision !== importRevision.current) return;
       const parsed = await api("/questions/import-docx/preview", "POST", {
         base64,
       });
+      if (revision !== importRevision.current) return;
+      if (!Array.isArray(parsed.items) || !Array.isArray(parsed.errors))
+        throw Error("Phản hồi đọc Word không hợp lệ. Hãy thử tải lại file.");
       const items: Array<D> = Array.isArray(parsed.items) ? parsed.items : [];
       const issues: Array<{ block: number; message: string }> = Array.isArray(
         parsed.errors,
@@ -458,21 +519,15 @@ function useExamController() {
           subjectId: subject,
           items,
         });
-        setImportIssues(
-          check.rows
-            .filter((r: D) => !r.valid)
-            .map((r: D) => ({ row: r.row, issues: r.issues })),
-        );
-        setImportValidated(check.errorCount === 0);
+        applyImportCheck(check, items, revision, 0, false);
+      } else {
+        setInfo(`Đọc được ${items.length} câu hỏi; ${issues.length} lỗi.${issues.length ? " Cần sửa file Word và tải lại trước khi import." : " Chưa có câu hỏi để import."}`);
       }
-      setInfo(
-        `Đọc được ${items.length} câu hỏi; ${issues.length} lỗi. Kiểm tra bản xem trước trước khi lưu.`,
-      );
     });
   const parseImport = () =>
-    run(async () => {
-      setImportValidated(false);
-      setImportIssues([]);
+    runImport(async revision => {
+      setImportRows([]);
+      setDocErrors([]);
       const source = importText.trim();
       if (!source)
         throw Error(
@@ -498,44 +553,32 @@ function useExamController() {
         subjectId: subject,
         items: rows,
       });
-      setImportIssues(
-        result.rows
-          .filter((r: D) => !r.valid)
-          .map((r: D) => ({ row: r.row, issues: r.issues })),
-      );
-      setImportValidated(result.errorCount === 0);
-      setInfo(
-        `Đã kiểm tra ${rows.length} câu hỏi; ${result.errorCount} câu cần sửa.`,
-      );
+      applyImportCheck(result, rows, revision, 0);
     });
   const updateImportRow = (index: number, update: (row: D) => D) => {
+    invalidateImport();
     setImportRows((rows) =>
       rows.map((row, i) => (i === index ? update(row) : row)),
     );
-    setImportValidated(false);
-    setImportIssues([]);
+  };
+  const removeImportRow = (index: number) => {
+    invalidateImport();
+    setImportRows(rows => rows.filter((_, i) => i !== index));
   };
   const validateImportRows = () =>
-    run(async () => {
+    runImport(async revision => {
       if (!importRows.length) throw Error("Chưa có câu hỏi để kiểm tra.");
       const result = await api("/questions/import/preview", "POST", {
         subjectId: subject,
         items: importRows,
       });
-      setImportIssues(
-        result.rows
-          .filter((r: D) => !r.valid)
-          .map((r: D) => ({ row: r.row, issues: r.issues })),
-      );
-      setImportValidated(result.errorCount === 0);
-      setInfo(
-        `Đã kiểm tra ${importRows.length} câu hỏi; ${result.errorCount} câu cần sửa.`,
-      );
+      applyImportCheck(result, importRows, revision, docErrors.length);
     });
   const importSubmit = () =>
     run(async () => {
-      if (!importValidated || docErrors.length || importIssues.length)
+      if (!canImport || importBusy)
         throw Error("Cần kiểm tra và xử lý tất cả cảnh báo trước khi xác nhận");
+      invalidateImport();
       const rows = await api("/questions/import", "POST", {
         subjectId: subject,
         items: importRows,
@@ -887,7 +930,7 @@ function useExamController() {
     ? Math.max(0, Math.floor((new Date(exam.deadline).getTime() - now) / 1000))
     : 0;
   
-return { difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, pathname, auth, setAuth, login, setLogin, tab, setTab, data, setData, error, setError, info, setInfo, busy, setBusy, subject, setSubject, question, setQuestion, importText, setImportText, importRows, setImportRows, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, selectedStudents, setSelectedStudents, studentsExpanded, setStudentsExpanded, selectedProctor, setSelectedProctor, selectedRoom, setSelectedRoom, minutes, setMinutes, startTimeVN, setStartTimeVN, autoStart, setAutoStart, monitorRoom, setMonitorRoom, monitor, setMonitor, attemptId, setAttemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, setSaveState, now, setNow, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, subjectModalOpen, setSubjectModalOpen, structureOpen, setStructureOpen, resultDetailId, setResultDetailId, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, autoRoomIds, setAutoRoomIds, autoAssignProctors, setAutoAssignProctors, sheetPreview, setSheetPreview, sheetFileBase64, setSheetFileBase64, sheetExamName, setSheetExamName, selectedRuleId, setSelectedRuleId, compositeMode, setCompositeMode, compositeRuleIds, setCompositeRuleIds, basketOpen, setBasketOpen, detail, setDetail, editingRoomId, setEditingRoomId, roomForm, setRoomForm, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, seqRef, essayDrafts, setEssayDrafts, docErrors, setDocErrors, cancelSubjectEdit, chosenRole, setChosenRole, role, goTo, questionPaneRef, api, run, refresh, examStatus, signIn, logout, setQ, serializeQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank, filteredResults, buildPaper, lockDraftPaper, previewStudentXlsx, confirmStudentXlsx, autoSchedule, exportResultsXlsx, finalizeResult, exportResultsCsv, schedule, viewCampaign, getExam, enter, answer, current, remaining };
+return { importBusy, canImport, changeImportSubject, changeImportSource, changeImportText, loadImportJsonFile, removeImportRow, difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, pathname, auth, setAuth, login, setLogin, tab, setTab, data, setData, error, setError, info, setInfo, busy, setBusy, subject, setSubject, question, setQuestion, importText, setImportText, importRows, setImportRows, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, selectedStudents, setSelectedStudents, studentsExpanded, setStudentsExpanded, selectedProctor, setSelectedProctor, selectedRoom, setSelectedRoom, minutes, setMinutes, startTimeVN, setStartTimeVN, autoStart, setAutoStart, monitorRoom, setMonitorRoom, monitor, setMonitor, attemptId, setAttemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, setSaveState, now, setNow, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, subjectModalOpen, setSubjectModalOpen, structureOpen, setStructureOpen, resultDetailId, setResultDetailId, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, autoRoomIds, setAutoRoomIds, autoAssignProctors, setAutoAssignProctors, sheetPreview, setSheetPreview, sheetFileBase64, setSheetFileBase64, sheetExamName, setSheetExamName, selectedRuleId, setSelectedRuleId, compositeMode, setCompositeMode, compositeRuleIds, setCompositeRuleIds, basketOpen, setBasketOpen, detail, setDetail, editingRoomId, setEditingRoomId, roomForm, setRoomForm, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, seqRef, essayDrafts, setEssayDrafts, docErrors, setDocErrors, cancelSubjectEdit, chosenRole, setChosenRole, role, goTo, questionPaneRef, api, run, refresh, examStatus, signIn, logout, setQ, serializeQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank, filteredResults, buildPaper, lockDraftPaper, previewStudentXlsx, confirmStudentXlsx, autoSchedule, exportResultsXlsx, finalizeResult, exportResultsCsv, schedule, viewCampaign, getExam, enter, answer, current, remaining };
 }
 export type ScreenModel = ReturnType<typeof useExamController>;
 

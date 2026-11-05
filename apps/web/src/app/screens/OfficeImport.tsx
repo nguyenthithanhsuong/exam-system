@@ -5,7 +5,7 @@ import type { D } from "../ExamUI";
 import { Heading, Chip, CampaignDetail, PaperQuestionPicker, API, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, menus } from "../ExamUI";
 import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "../ExtraPanels";
 export function OfficeImport({ model }: { model: ScreenModel }) {
-  const { data, busy, subject, setSubject, importText, setImportText, importRows, setImportRows, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, docErrors, setDocErrors, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit } = model;
+  const { data, busy, importBusy, subject, changeImportSubject, importText, changeImportText, importRows, canImport, importIssues, advancedJson, changeImportSource, docErrors, parseDocx, parseImport, updateImportRow, removeImportRow, loadImportJsonFile, validateImportRows, importSubmit } = model;
   return (
                 <>
                   <Heading
@@ -21,7 +21,7 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                         <select
                           className={`${I} mt-2`}
                           value={subject}
-                          onChange={(e) => setSubject(e.target.value)}
+                          onChange={(e) => changeImportSubject(e.target.value)}
                         >
                           {(data.subjects || []).map((x: D) => (
                             <option key={x.id} value={x.id}>
@@ -40,6 +40,7 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                           className="block w-full text-sm"
                           onChange={(e) => {
                             const f = e.target.files?.[0];
+                            e.currentTarget.value = "";
                             if (f) void parseDocx(f);
                           }}
                         />
@@ -57,7 +58,7 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                           type="checkbox"
                           checked={advancedJson}
                           onChange={(e) => {
-                            setAdvancedJson(e.target.checked);
+                            changeImportSource(e.target.checked);
                           }}
                         />{" "}
                         Hoặc nhập JSON (nâng cao)
@@ -67,26 +68,18 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                           <textarea
                             className={`${I} min-h-[220px] font-mono text-xs`}
                             value={importText}
-                            onChange={(e) => {
-                              setImportText(e.target.value);
-                              setImportRows([]);
-                              setImportValidated(false);
-                              setImportIssues([]);
-                            }}
+                            onChange={(e) => changeImportText(e.target.value)}
                             placeholder='[{"type":"MCQ_SINGLE","content":"2+2?","options":[{"key":"A","text":"3","correct":false},{"key":"B","text":"4","correct":true}],"difficulty":1,"score":1}]'
                           />
                           <input
                             type="file"
                             accept=".json,application/json"
                             className="block text-sm w-full"
-                            onChange={async (e) => {
+                            onChange={(e) => {
                               const f = e.target.files?.[0];
+                              e.currentTarget.value = "";
                               if (f) {
-                                setImportRows([]);
-                                setImportValidated(false);
-                                setImportIssues([]);
-                                setDocErrors([]);
-                                setImportText(await f.text());
+                                void loadImportJsonFile(f);
                               }
                             }}
                           />
@@ -100,7 +93,7 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                         {(importRows.length > 0 || advancedJson) && (
                           <button
                             className={`${B} !bg-slate-700`}
-                            disabled={busy}
+                            disabled={busy || importBusy}
                             onClick={importRows.length ? validateImportRows : parseImport}
                           >
                             {importRows.length ? "Kiểm tra lại câu hỏi" : "Kiểm tra & xem trước"}
@@ -108,13 +101,7 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                         )}
                         <button
                           className={B}
-                          disabled={
-                            !importRows.length ||
-                            busy ||
-                            docErrors.length > 0 ||
-                            importIssues.length > 0 ||
-                            !importValidated
-                          }
+                          disabled={busy || importBusy || !canImport}
                           onClick={importSubmit}
                         >
                           Xác nhận import {importRows.length} câu
@@ -123,12 +110,13 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                     </section>
                     <section className={`${C} max-h-[850px] overflow-y-auto`}>
                       <h3 className="font-bold mb-4">Xem trước ({importRows.length})</h3>
-                      {!!importRows.length && !importValidated && (
+                      {importBusy && <p role="status" className="text-sm text-slate-600 mb-3">Đang đọc hoặc kiểm tra dữ liệu…</p>}
+                      {!!importRows.length && !canImport && !docErrors.length && !importBusy && (
                         <p className="rounded-lg bg-amber-50 border border-amber-200 text-amber-800 p-3 text-sm mb-3">
                           Bạn vừa chỉnh sửa hoặc thay đổi câu hỏi. Nhấn <b>Kiểm tra lại câu hỏi</b> bên trái để xác nhận import; không cần tải lại file Word.
                         </p>
                       )}
-                      {importValidated && (
+                      {canImport && !importBusy && (
                         <p className="bg-emerald-50 text-emerald-800 rounded p-2 text-sm mb-2">
                           Đã kiểm tra hợp lệ. Có thể xác nhận import.
                         </p>
@@ -164,13 +152,7 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                               <button
                                 type="button"
                                 className="text-sm text-rose-700 font-semibold"
-                                onClick={() => {
-                                  setImportRows((rows) =>
-                                    rows.filter((_, j) => j !== i),
-                                  );
-                                  setImportValidated(false);
-                                  setImportIssues([]);
-                                }}
+                                onClick={() => removeImportRow(i)}
                               >
                                 Xóa câu
                               </button>
