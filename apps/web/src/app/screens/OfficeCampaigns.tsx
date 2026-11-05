@@ -214,7 +214,7 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                           await refresh();
                         }}
                       />
-                      <button className="fixed bottom-8 right-8 z-30 bg-blue-700 text-white px-5 py-4 rounded-full shadow-xl font-semibold" onClick={()=>setBasketOpen(true)}>🛒 Giỏ câu hỏi ({selectedQuestions.length})</button>
+                      <button className="fixed bottom-8 right-8 z-30 bg-blue-700 text-white px-5 py-4 rounded-full shadow-xl font-semibold" onClick={()=>setBasketOpen(true)}>Giỏ câu hỏi ({selectedQuestions.length})</button>
                       {basketOpen && (
                         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-2 sm:p-4" onClick={()=>setBasketOpen(false)}>
                           <div role="dialog" aria-modal="true" aria-label="Giỏ câu hỏi" className="flex w-full max-w-[1440px] max-h-[94dvh] min-h-0 flex-col overflow-hidden rounded-2xl bg-white shadow-2xl" onClick={e=>e.stopPropagation()}>

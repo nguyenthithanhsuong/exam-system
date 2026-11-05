@@ -51,7 +51,7 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
   } = model;
   const [watchedRoomId, setWatchedRoomId] = useState("");
   const [roomCount, setRoomCount] = useState(3);
-  const [maxPerRoom, setMaxPerRoom] = useState(18);
+  const [maxPerRoom, setMaxPerRoom] = useState(17);
   const [plans, setPlans] = useState<RoomPlan[]>([]);
   const [assignmentMode, setAssignmentMode] = useState<"auto" | "manual">("auto");
   const [endTimeManual, setEndTimeManual] = useState(false);

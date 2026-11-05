@@ -1,0 +1,10 @@
+Automate Đợt Thi:
+1. Xem danh sách đợt thi:
+node scripts/demo-exam-autopilot.mjs --list-campaigns
+Lấy UID xuất ra từ đây, rồi chạy thực tế vào UUID_THUC_TE dưới:
+
+2. Kiểm tra:
+node scripts/demo-exam-autopilot.mjs --campaign-id=UUID_THUC_TE
+
+3. Chạy mô phỏng:
+node scripts/demo-exam-autopilot.mjs --campaign-id=UUID_THUC_TE --apply --confirm=RUN_DEMO_50 --output=demo-exam-run-01.jsonl
