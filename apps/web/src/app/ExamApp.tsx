@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { routeFor, viewFromPath, homeForRole } from "./route-map";
 import { ResultDetailModal } from "./ResultDetailModal";
@@ -64,6 +64,7 @@ function useExamController() {
     [filterQ, setFilterQ] = useState("ACTIVE"),
     [selectedBank, setSelectedBank] = useState<string[]>([]);
   const [resultCampaignFilter, setResultCampaignFilter] = useState("ALL"),
+    [resultRoomFilter, setResultRoomFilter] = useState("ALL"),
     [resultSubjectFilter, setResultSubjectFilter] = useState("ALL"),
     [resultSearch, setResultSearch] = useState(""),
     [resultSort, setResultSort] = useState("name-asc");
@@ -714,6 +715,26 @@ function useExamController() {
             ? b.difficulty_level - a.difficulty_level
             : a.difficulty_level - b.difficulty_level;
     });
+  const { options: resultRoomOptions, missingCount: resultMissingRoomCount } = useMemo(() => {
+    const rooms = new Map<string, { id: string; label: string }>();
+    let missingCount = 0;
+    for (const result of data.results || []) {
+      const room = result.attempt_id_relation?.registration_id_relation?.session_room_id_relation;
+      const ss = room?.session_subject_id_relation, session = ss?.session_id_relation;
+      const campaign = session?.campaign_id_relation;
+      if (resultCampaignFilter !== "ALL" && campaign?.id !== resultCampaignFilter) continue;
+      if (typeof room?.id !== "string" || !room.id.trim()) { missingCount++; continue; }
+      rooms.set(room.id, { id: room.id, label: [room.room_id_relation?.code || "Chưa rõ mã phòng",
+        campaign?.name || campaign?.code || "Chưa rõ đợt",
+        `Phiên ${session?.code || session?.id || "chưa xác định"}`,
+        ss?.campaign_subject_id_relation?.subject_id_relation?.name || ss?.paper_id_relation?.title || "Chưa rõ môn/đề",
+      ].join(" — ") });
+    }
+    return { options: [...rooms.values()].sort((a, b) => a.label.localeCompare(b.label, "vi")), missingCount };
+  }, [data.results, resultCampaignFilter]);
+  const effectiveResultRoomFilter = resultRoomOptions.some(room => room.id === resultRoomFilter) ? resultRoomFilter : "ALL";
+  // Reset only this dependent selection when its campaign/data no longer contains the room.
+  if (resultRoomFilter !== effectiveResultRoomFilter) setResultRoomFilter(effectiveResultRoomFilter);
   const filteredResults = (data.results || [])
     .filter((r: D) => {
       const reg = r.attempt_id_relation?.registration_id_relation;
@@ -728,6 +749,7 @@ function useExamController() {
       return (
         (resultCampaignFilter === "ALL" ||
           campaign?.id === resultCampaignFilter) &&
+        (effectiveResultRoomFilter === "ALL" || room?.id === effectiveResultRoomFilter) &&
         (resultSubjectFilter === "ALL" || course?.id === resultSubjectFilter ||
           paperSubjects.some((link: D) => link.campaign_subject_id_relation?.subject_id === resultSubjectFilter)) &&
         `${name} ${code}`
@@ -930,7 +952,7 @@ function useExamController() {
     ? Math.max(0, Math.floor((new Date(exam.deadline).getTime() - now) / 1000))
     : 0;
   
-return { importBusy, canImport, changeImportSubject, changeImportSource, changeImportText, loadImportJsonFile, removeImportRow, difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, pathname, auth, setAuth, login, setLogin, tab, setTab, data, setData, error, setError, info, setInfo, busy, setBusy, subject, setSubject, question, setQuestion, importText, setImportText, importRows, setImportRows, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, selectedStudents, setSelectedStudents, studentsExpanded, setStudentsExpanded, selectedProctor, setSelectedProctor, selectedRoom, setSelectedRoom, minutes, setMinutes, startTimeVN, setStartTimeVN, autoStart, setAutoStart, monitorRoom, setMonitorRoom, monitor, setMonitor, attemptId, setAttemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, setSaveState, now, setNow, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, subjectModalOpen, setSubjectModalOpen, structureOpen, setStructureOpen, resultDetailId, setResultDetailId, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, autoRoomIds, setAutoRoomIds, autoAssignProctors, setAutoAssignProctors, sheetPreview, setSheetPreview, sheetFileBase64, setSheetFileBase64, sheetExamName, setSheetExamName, selectedRuleId, setSelectedRuleId, compositeMode, setCompositeMode, compositeRuleIds, setCompositeRuleIds, basketOpen, setBasketOpen, detail, setDetail, editingRoomId, setEditingRoomId, roomForm, setRoomForm, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, seqRef, essayDrafts, setEssayDrafts, docErrors, setDocErrors, cancelSubjectEdit, chosenRole, setChosenRole, role, goTo, questionPaneRef, api, run, refresh, examStatus, signIn, logout, setQ, serializeQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank, filteredResults, buildPaper, lockDraftPaper, previewStudentXlsx, confirmStudentXlsx, autoSchedule, exportResultsXlsx, finalizeResult, exportResultsCsv, schedule, viewCampaign, getExam, enter, answer, current, remaining };
+return { resultRoomFilter: effectiveResultRoomFilter, setResultRoomFilter, resultRoomOptions, resultMissingRoomCount, importBusy, canImport, changeImportSubject, changeImportSource, changeImportText, loadImportJsonFile, removeImportRow, difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, pathname, auth, setAuth, login, setLogin, tab, setTab, data, setData, error, setError, info, setInfo, busy, setBusy, subject, setSubject, question, setQuestion, importText, setImportText, importRows, setImportRows, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, selectedStudents, setSelectedStudents, studentsExpanded, setStudentsExpanded, selectedProctor, setSelectedProctor, selectedRoom, setSelectedRoom, minutes, setMinutes, startTimeVN, setStartTimeVN, autoStart, setAutoStart, monitorRoom, setMonitorRoom, monitor, setMonitor, attemptId, setAttemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, setSaveState, now, setNow, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, subjectModalOpen, setSubjectModalOpen, structureOpen, setStructureOpen, resultDetailId, setResultDetailId, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, autoRoomIds, setAutoRoomIds, autoAssignProctors, setAutoAssignProctors, sheetPreview, setSheetPreview, sheetFileBase64, setSheetFileBase64, sheetExamName, setSheetExamName, selectedRuleId, setSelectedRuleId, compositeMode, setCompositeMode, compositeRuleIds, setCompositeRuleIds, basketOpen, setBasketOpen, detail, setDetail, editingRoomId, setEditingRoomId, roomForm, setRoomForm, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, seqRef, essayDrafts, setEssayDrafts, docErrors, setDocErrors, cancelSubjectEdit, chosenRole, setChosenRole, role, goTo, questionPaneRef, api, run, refresh, examStatus, signIn, logout, setQ, serializeQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank, filteredResults, buildPaper, lockDraftPaper, previewStudentXlsx, confirmStudentXlsx, autoSchedule, exportResultsXlsx, finalizeResult, exportResultsCsv, schedule, viewCampaign, getExam, enter, answer, current, remaining };
 }
 export type ScreenModel = ReturnType<typeof useExamController>;
 

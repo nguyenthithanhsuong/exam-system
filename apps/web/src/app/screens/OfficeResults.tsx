@@ -66,24 +66,24 @@ function formatSectionScore(score: unknown, maximumUnits: number | undefined): s
 }
 
 export function OfficeResults({ model }: { model: ScreenModel }) {
-  const { data, busy, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, setResultDetailId, run, refresh, filteredResults, exportResultsXlsx, finalizeResult, exportResultsCsv } = model;
+  const { data, busy, resultCampaignFilter, setResultCampaignFilter, resultRoomFilter, setResultRoomFilter, resultRoomOptions, resultMissingRoomCount, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, setResultDetailId, run, refresh, filteredResults, exportResultsXlsx, finalizeResult, exportResultsCsv } = model;
   const maximumsByPaper = useMemo(() => indexPaperMaximums(data.campaigns), [data.campaigns]);
   return (
                 <>
                   <Heading
                     title="Kết quả thi"
                     sub="Lọc, sắp xếp và đối soát kết quả theo đợt thi, môn học, phòng thi và sinh viên"
-                    action={<div className="flex gap-2"><button className={B} onClick={()=>run(refresh)}>Cập nhật điểm</button><button className={B} disabled={busy} onClick={exportResultsXlsx}>Xuất Excel (.xlsx)</button>
-                      <button className={B} onClick={exportResultsCsv}>Xuất CSV (Excel)</button></div>}
+                    action={<div className="flex flex-wrap gap-2"><button className={B} onClick={()=>run(refresh)}>Cập nhật điểm</button><button className={B} disabled={busy} onClick={exportResultsXlsx}>Xuất XLSX (toàn bộ)</button>
+                      <button className={B} onClick={exportResultsCsv}>Xuất CSV (đã lọc)</button></div>}
                   />
                   <section className={`${C} space-y-4`}>
-                    <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                    <div className="grid min-w-0 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                       <select
                         aria-label="Lọc đợt thi"
                         className={I}
                         value={resultCampaignFilter}
                         onChange={(e) =>
-                          setResultCampaignFilter(e.target.value)
+                          { setResultCampaignFilter(e.target.value); setResultRoomFilter("ALL"); }
                         }
                       >
                         <option value="ALL">Tất cả đợt thi</option>
@@ -92,6 +92,11 @@ export function OfficeResults({ model }: { model: ScreenModel }) {
                             {c.name}
                           </option>
                         ))}
+                      </select>
+                      <select aria-label="Lọc phòng theo phiên" className={`${I} min-w-0`} value={resultRoomFilter}
+                        disabled={!resultRoomOptions.length} onChange={e=>setResultRoomFilter(e.target.value)}>
+                        <option value="ALL">{resultRoomOptions.length ? "Tất cả phòng theo phiên" : "Chưa có phòng trong kết quả đã tải"}</option>
+                        {resultRoomOptions.map(room=><option key={room.id} value={room.id}>{room.label}</option>)}
                       </select>
                       <select
                         aria-label="Lọc môn học"
@@ -127,6 +132,9 @@ export function OfficeResults({ model }: { model: ScreenModel }) {
                         <option value="oldest">Lượt thi: cũ nhất</option>
                       </select>
                     </div>
+                    <p className="text-xs text-slate-500">Phòng được lấy từ kết quả đã tải và giới hạn theo đợt đã chọn. CSV theo bộ lọc; XLSX xuất toàn bộ kết quả.
+                      {resultMissingRoomCount > 0 && ` Có ${resultMissingRoomCount} kết quả thiếu ID phòng theo phiên, vẫn hiển thị khi chọn tất cả phòng.`}
+                    </p>
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead className="bg-slate-50 text-left text-slate-600">
