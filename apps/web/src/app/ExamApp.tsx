@@ -20,7 +20,7 @@ import { OfficeAssignments } from "./screens/OfficeAssignments";
 import { OfficeCampaigns } from "./screens/OfficeCampaigns";
 import { OfficeRooms } from "./screens/OfficeRooms";
 import { OfficeImport } from "./screens/OfficeImport";
-import { OfficeQuestions } from "./screens/OfficeQuestions";
+import { OfficeQuestions, questionScoreBound } from "./screens/OfficeQuestions";
 import { OfficeDashboard } from "./screens/OfficeDashboard";
 function useExamController() {
 
@@ -636,6 +636,9 @@ function useExamController() {
       await refresh();
       setInfo("Đã cập nhật câu hỏi.");
     });
+  const minQuestionScore = questionScoreBound(scoreFrom), maxQuestionScore = questionScoreBound(scoreTo);
+  const validQuestionScoreRange = minQuestionScore !== null && maxQuestionScore !== null &&
+    (minQuestionScore === undefined || maxQuestionScore === undefined || minQuestionScore <= maxQuestionScore);
   const filteredBank = (data.questions || [])
     .filter((q: D) => {
       const version = q.question_versions_question_id_rel?.[0] || {};
@@ -651,8 +654,9 @@ function useExamController() {
         (filterQ === "ALL" || q.status === filterQ) &&
         (difficultyFrom === "ALL" || Number(q.difficulty_level) >= Number(difficultyFrom)) &&
         (difficultyTo === "ALL" || Number(q.difficulty_level) <= Number(difficultyTo)) &&
-        (scoreFrom === "ALL" || Number(q.default_score) >= Number(scoreFrom)) &&
-        (scoreTo === "ALL" || Number(q.default_score) <= Number(scoreTo)) &&
+        validQuestionScoreRange &&
+        (minQuestionScore === undefined || (minQuestionScore !== null && Number(q.default_score) >= minQuestionScore)) &&
+        (maxQuestionScore === undefined || (maxQuestionScore !== null && Number(q.default_score) <= maxQuestionScore)) &&
         searchable.includes(searchQ.toLocaleLowerCase("vi"))
       );
     })

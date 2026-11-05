@@ -4,8 +4,18 @@ import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { Heading, Chip, CampaignDetail, PaperQuestionPicker, API, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, menus } from "../ExamUI";
 import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "../ExtraPanels";
+export function questionScoreBound(value: string): number | null | undefined {
+  const text = value.trim();
+  if (!text || text === "ALL") return undefined;
+  if (!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(text)) return null;
+  const score = Number(text.replace(",", "."));
+  return Number.isFinite(score) ? score : null;
+}
 export function OfficeQuestions({ model }: { model: ScreenModel }) {
   const { difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, setTab, data, busy, subject, setSubject, question, setQuestion, setSelectedQuestions, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, subjectModalOpen, setSubjectModalOpen, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, cancelSubjectEdit, role, run, refresh, setQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank } = model;
+  const minScore = questionScoreBound(scoreFrom), maxScore = questionScoreBound(scoreTo);
+  const invalidScoreRange = minScore === null || maxScore === null ||
+    (minScore !== undefined && maxScore !== undefined && minScore > maxScore);
   return (
                 <>
                   <Heading
@@ -229,15 +239,22 @@ export function OfficeQuestions({ model }: { model: ScreenModel }) {
                         {([
                           ["Độ khó từ",difficultyFrom,setDifficultyFrom],
                           ["Đến độ khó",difficultyTo,setDifficultyTo],
-                          ["Điểm từ",scoreFrom,setScoreFrom],
-                          ["Đến điểm",scoreTo,setScoreTo],
                         ] as const).map(([title,value,setValue])=><label key={title} className="text-xs font-medium text-slate-700">{title}
                           <select className={`${I} mt-1`} value={value} onChange={e=>setValue(e.target.value)}>
                             <option value="ALL">Tất cả</option>
                             {[1,2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}
                           </select>
                         </label>)}
+                        {([
+                          ["Điểm từ",scoreFrom,setScoreFrom],
+                          ["Đến điểm",scoreTo,setScoreTo],
+                        ] as const).map(([title,value,setValue])=><label key={title} className="text-xs font-medium text-slate-700">{title}
+                          <input className={`${I} mt-1`} type="text" inputMode="decimal" aria-label={title}
+                            aria-invalid={invalidScoreRange} aria-describedby={invalidScoreRange ? "question-score-filter-error" : undefined}
+                            placeholder="Tất cả" value={value === "ALL" ? "" : value} onChange={e=>setValue(e.target.value || "ALL")}/>
+                        </label>)}
                       </div>
+                      {invalidScoreRange && <p id="question-score-filter-error" role="alert" className="text-sm text-rose-700 mb-3">Nhập điểm không âm bằng dấu phẩy hoặc dấu chấm; điểm từ không được lớn hơn điểm đến. Chưa hiển thị kết quả khi khoảng điểm không hợp lệ.</p>}
                       <div className="flex flex-wrap gap-2 mb-3">
                         <select
                           aria-label="Lọc theo môn học"
@@ -385,9 +402,7 @@ export function OfficeQuestions({ model }: { model: ScreenModel }) {
                                 }
                               />
                               <Chip>
-                                {q.type === "MCQ_MULTI"
-                                  ? "Multiple choice"
-                                  : "Single choice"}
+                                {q.type === "ESSAY" ? "Tự luận" : q.type === "MCQ_MULTI" ? "Nhiều đáp án" : q.type === "MCQ_SINGLE" ? "Một đáp án" : "Chưa xác định loại"}
                               </Chip>
                               <Chip tone="gray">
                                 Độ khó {q.difficulty_level}
