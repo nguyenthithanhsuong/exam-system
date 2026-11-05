@@ -59,6 +59,25 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
     ].map(normalizeBasketSearch).join(' ');
     return searchable.includes(searchTerm);
   });
+  const basketGroups = new Map<string | null, { subjectId: string | null; name: string; total: number; ids: string[] }>();
+  for (const subject of selectableSubjects) {
+    const metadata = campaignSubjects.find(cs=>cs.subject_id===subject.id)?.subject_id_relation;
+    basketGroups.set(subject.id, { subjectId: subject.id, name: metadata?.name || metadata?.code || 'Môn chưa có tên', total: 0, ids: [] });
+  }
+  const visibleIds = new Set(visibleQuestionIds);
+  for (const id of selectedQuestions) {
+    const subject = questionById.get(id)?.pool_id_relation;
+    const subjectId = typeof subject?.subject_id === 'string' && subject.subject_id.trim() ? subject.subject_id : null;
+    let group = basketGroups.get(subjectId);
+    if (!group) {
+      group = { subjectId, name: subjectId ? subject?.subject_id_relation?.name || subject?.subject_id_relation?.code || 'Môn chưa có tên' : 'Chưa xác định môn', total: 0, ids: [] };
+      basketGroups.set(subjectId, group);
+    }
+    group.total++;
+    if (visibleIds.has(id)) group.ids.push(id);
+  }
+  const visibleBasketGroups = [...basketGroups.values()].filter(group=>group.ids.length);
+  const basketFiltersActive = Boolean(effectiveSubjectFilter || searchTerm);
   return (
                 <>
                   <Heading
@@ -262,9 +281,11 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                                     Xóa bộ lọc
                                   </button>
                                 </div>
-                                <p className="text-xs text-slate-500">Bộ lọc chỉ thay đổi danh sách đang xem, không xóa câu khỏi giỏ hay thay đổi tỷ lệ Barem.</p>
+                                <p className="text-xs text-slate-500">Bộ lọc chỉ thay đổi danh sách đang xem, không xóa câu khỏi giỏ hay thay đổi tỷ lệ Barem. Câu n là vị trí gốc trong giỏ.</p>
                                 <div className="max-h-[48vh] min-h-[160px] overflow-y-auto rounded-xl border px-3 sm:px-4">
-                                  {visibleQuestionIds.map((id:string)=>{
+                                  {visibleBasketGroups.map(group=><section key={group.subjectId ?? 'unknown-subject'} aria-label={`Nhóm câu hỏi: ${group.name}`} className="border-t py-2 first:border-t-0">
+                                    <h5 className="font-semibold text-sm py-2 break-words">{group.name} <span className="font-normal text-slate-500">— {basketFiltersActive ? `Hiển thị ${group.ids.length}/${group.total} câu` : `${group.total} câu`}</span></h5>
+                                    {group.ids.map((id:string)=>{
                                     const q=questionById.get(id);
                                     if(!q)return null;
                                     return <div key={id} className="border-t py-3 first:border-t-0">
@@ -296,6 +317,7 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                                 })()}
                                     </div>;
                                   })}
+                                  </section>)}
                                   {!visibleQuestionIds.length && <p className="py-8 text-center text-sm text-slate-500">{selectedQuestions.length?'Không có câu nào khớp bộ lọc. Hãy thử môn hoặc từ khóa khác.':'Giỏ đang trống — hãy tự chọn theo Barem hoặc thêm câu từ ngân hàng.'}</p>}
                                 </div>
                               </section>
