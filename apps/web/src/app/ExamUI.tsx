@@ -6,25 +6,37 @@ export const API =
 // Prototype API uses heterogeneous JSON payloads; replace with endpoint DTOs as modules stabilize.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type D = Record<string, any>;
-export const menus: Record<string, [string, string][]> = {
+export const menuGroups: Record<string, { label?: string; items: [string, string][] }[]> = {
   KT: [
-    ["overview", "Tổng quan"],
-    ["questions", "Ngân hàng câu hỏi"],
-    ["import", "Import câu hỏi"],
-    ["campaigns", "Đợt thi & bộ đề"],
-    ["room-admin", "Quản lý phòng"],
-    ["assignment", "Phân phòng & phân công"],
-    ["grading-admin", "Phân chấm tự luận"],
-    ["incidents", "Quản lý sự cố"],
-    ["accounts", "Quản lý tài khoản"],
-    ["results", "Kết quả thi"],
-    ["settings", "Cài đặt"],
+    { label: "Tổng quan", items: [["overview", "Tổng quan"]] },
+    { label: "Chuẩn bị đề", items: [
+      ["questions", "Ngân hàng câu hỏi"],
+      ["import", "Import câu hỏi"],
+      ["campaigns", "Đợt thi & bộ đề"],
+    ] },
+    { label: "Tổ chức thi", items: [
+      ["room-admin", "Quản lý phòng"],
+      ["assignment", "Phân phòng & phân công"],
+      ["incidents", "Quản lý sự cố"],
+    ] },
+    { label: "Chấm thi & kết quả", items: [
+      ["grading-admin", "Phân chấm tự luận"],
+      ["results", "Kết quả thi"],
+    ] },
+    { label: "Quản trị", items: [
+      ["accounts", "Quản lý tài khoản"],
+      ["settings", "Cài đặt"],
+    ] },
   ],
-  GT: [["rooms", "Phòng thi được phân công"]],
-  ADM: [["accounts", "Tài khoản và phân quyền"]],
-  SV: [["exams", "Kỳ thi của tôi"]],
-  GV: [["grading", "Chấm tự luận"]],
+  GT: [{ items: [["rooms", "Phòng thi được phân công"]] }],
+  ADM: [{ items: [["accounts", "Tài khoản và phân quyền"]] }],
+  SV: [{ items: [["exams", "Kỳ thi của tôi"]] }],
+  GV: [{ items: [["grading", "Chấm tự luận"]] }],
 };
+// Breadcrumbs and mobile navigation share the desktop groups' IDs, labels and order.
+export const menus: Record<string, [string, string][]> = Object.fromEntries(
+  Object.entries(menuGroups).map(([role, groups]) => [role, groups.flatMap(group => group.items)]),
+);
 export const I =
   "w-full bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 rounded-xl px-3.5 py-2.5 outline-none text-sm";
 export const B =
@@ -157,8 +169,13 @@ export function CampaignDetail({
   const rows: D[] = (paper?.paper_questions_paper_id_rel || []).map((pq: D) => {
     const v = pq.question_version_id_relation || {};
     const q = v.question_id_relation || {};
+    const subject = q.pool_id_relation?.subject_id_relation;
+    const subjectId = typeof subject?.id === "string" && subject.id.trim()
+      && typeof subject.name === "string" && subject.name.trim() ? subject.id : null;
     return {
       id: pq.id,
+      subjectId,
+      subjectName: subjectId ? subject.name : "Chưa xác định môn",
       no: pq.original_sort_no,
       section: pq.section,
       score: Number(pq.score),
@@ -191,6 +208,23 @@ export function CampaignDetail({
         .toLocaleLowerCase("vi")
         .includes(needle),
   );
+  const filtersActive = needle !== "" || diff !== "ALL" || type !== "ALL";
+  const subjectTotals = new Map<string | null, { name: string; count: number }>();
+  for (const row of rows) {
+    const subject = subjectTotals.get(row.subjectId);
+    if (subject) subject.count += 1;
+    else subjectTotals.set(row.subjectId, { name: row.subjectName, count: 1 });
+  }
+  const shownBySubject = new Map<string | null, D[]>();
+  for (const row of shown) {
+    const subjectRows = shownBySubject.get(row.subjectId);
+    if (subjectRows) subjectRows.push(row);
+    else shownBySubject.set(row.subjectId, [row]);
+  }
+  const groups = [...subjectTotals].flatMap(([subjectId, subject]) => {
+    const subjectRows = shownBySubject.get(subjectId);
+    return subjectRows ? [{ subjectId, name: subject.name, total: subject.count, rows: subjectRows }] : [];
+  });
   return (
     <section className={`${C} mt-5 space-y-4`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -316,7 +350,7 @@ export function CampaignDetail({
               <thead className="bg-slate-50 text-left text-slate-600">
                 <tr>
                   {[
-                    "STT",
+                    "Câu trong đề",
                     "Nội dung & đáp án",
                     "Loại",
                     "Độ khó",
@@ -329,8 +363,16 @@ export function CampaignDetail({
                   ))}
                 </tr>
               </thead>
-              <tbody>
-                {shown.map((r) => (
+              {groups.map((group) => (
+                <tbody key={group.subjectId ?? "__unknown_subject__"}>
+                  <tr className="border-t bg-slate-50">
+                    <th scope="rowgroup" colSpan={6} className="p-3 text-left font-semibold text-slate-700">
+                      {group.name} — {filtersActive
+                        ? `Hiển thị ${group.rows.length}/${group.total} câu`
+                        : `${group.total} câu`}
+                    </th>
+                  </tr>
+                {group.rows.map((r) => (
                   <tr key={r.id} className="border-t align-top">
                     <td className="p-3 font-semibold">{r.no}</td>
                     <td className="p-3 min-w-[320px]">
@@ -375,7 +417,8 @@ export function CampaignDetail({
                     </td>
                   </tr>
                 ))}
-              </tbody>
+                </tbody>
+              ))}
             </table>
             {!shown.length && (
               <div className="text-center text-sm text-slate-500 py-8">
