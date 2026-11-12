@@ -62,3 +62,19 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Shared dialog surface and predictable controls across roles. */
+[role="dialog"][aria-modal="true"] { border: 1px solid #dbe3ef; border-radius: 1rem; }
+[role="dialog"] :is(input,select,textarea):focus-visible,
+:where(main,section,nav) :is(button,a):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+@media (max-width: 640px) {
+  [role="dialog"][aria-modal="true"] { max-width: calc(100vw - 1rem); }
+  table { font-size: .875rem; }
+}
+
+/* Neutral controls: avoid browser-native black outlines/borders in role screens.
+   Utilities (e.g. blue/red validation borders) remain free to override. */
+@layer base {
+  :where(*, *::before, *::after) { border-color: #dbe3ef; }
+  :where(button, input, textarea, select, a, [role="dialog"]):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+}

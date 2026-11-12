@@ -1,6 +1,8 @@
 "use client";
+import { questionTypes, type ExamQuestionType } from "./question-types";
 import { MathText } from "./MathText";
 import { incidentHistory } from "./incident-history";
+import { GradingIssueReport } from "./screens/GradingIssueReport";
 import type { D } from "./ExamUI";
 import type { ScreenModel } from "./ExamApp";
 import { useCallback, useEffect, useState } from "react";
@@ -12,12 +14,7 @@ const btn = "rounded-lg bg-blue-700 text-white px-4 py-2 text-sm disabled:opacit
 const panel = "bg-white border rounded-2xl p-5 space-y-3";
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
 
-type ExamType = 'MCQ_SINGLE' | 'MCQ_MULTI' | 'ESSAY';
-const questionTypes: {id: ExamType; label: string}[] = [
-  {id:'MCQ_SINGLE',label:'Trắc nghiệm 1 đáp án'},
-  {id:'MCQ_MULTI',label:'Trắc nghiệm nhiều đáp án'},
-  {id:'ESSAY',label:'Tự luận'},
-];
+type ExamType = ExamQuestionType;
 type QuotaMode = 'PERCENT' | 'COUNT';
 type QuotaValues = Record<ExamType,number>;
 const countTypes = (mode: QuotaMode, values: QuotaValues, total: number): QuotaValues | null => {
@@ -295,6 +292,11 @@ export function RulesPanel({api, campaigns, onChange}: {api: Fetcher; campaigns:
 
 export function AccountsPanel({api,isAdmin=false}: {api:Fetcher; isAdmin?:boolean}) {
   const [accounts,setAccounts]=useState<Item[]>([]);
+  const [accountQuery,setAccountQuery]=useState('');
+  const [accountStatus,setAccountStatus]=useState('ALL');
+  const [accountSort,setAccountSort]=useState('name');
+  const [accountPage,setAccountPage]=useState(0);
+  const [accountPageSize,setAccountPageSize]=useState(10);
   const [choices,setChoices]=useState<Record<string,string[]>>({});
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
@@ -321,6 +323,14 @@ export function AccountsPanel({api,isAdmin=false}: {api:Fetcher; isAdmin?:boolea
       reload();
     } catch(e) { setError(message(e)); } finally { setCreating(false); }
   };
+  const visibleAccounts=accounts.filter(a=>{
+    const text=[a.full_name,a.username,a.email,a.phone,...(a.user_roles_user_id_rel||[]).map((r:Item)=>r.role_id_relation.code)].join(' ').toLocaleLowerCase('vi-VN');
+    return (accountStatus==='ALL'||a.status===accountStatus) && text.includes(accountQuery.trim().toLocaleLowerCase('vi-VN'));
+  }).sort((a,b)=>accountSort==='email'?String(a.email||a.username).localeCompare(String(b.email||b.username),'vi'):
+    accountSort==='status'?String(a.status).localeCompare(String(b.status)):
+    String(a.full_name||'').localeCompare(String(b.full_name||''),'vi'));
+  const accountPages=Math.max(1,Math.ceil(visibleAccounts.length/accountPageSize));
+  const listedAccounts=visibleAccounts.slice(accountPage*accountPageSize,(accountPage+1)*accountPageSize);
   return <div className="space-y-5">
     <div className={panel}>
       <h2 className="text-xl font-bold">{isAdmin?'Quản lý tài khoản — Admin':'Quản lý tài khoản — Khảo thí'}</h2>
@@ -342,23 +352,37 @@ export function AccountsPanel({api,isAdmin=false}: {api:Fetcher; isAdmin?:boolea
       </div>
       {error&&<p role="alert" className="text-rose-700 text-sm">{error}</p>}
       {notice&&<p role="status" className="text-emerald-800 text-sm">{notice}</p>}
-      <h3 className="font-semibold">Danh sách tài khoản và phân quyền</h3>
-      <div className="space-y-3">{accounts.map(a=>{const privileged=a.user_roles_user_id_rel?.some((r:Item)=>['KT','ADM'].includes(r.role_id_relation.code));return <div key={a.id} className="border-t pt-3 space-y-2">
-        <b>{a.email||a.username}</b> — {a.full_name} <span className="text-xs">({a.status})</span>
-        <div className="flex flex-wrap gap-4">{ordinary.map(code=><label key={code} className="text-xs flex items-center gap-1"><input type="checkbox" disabled={privileged&&!isAdmin} checked={(choices[a.id]||[]).includes(code)} onChange={e=>setChoices(old=>({...old,[a.id]:e.target.checked?[...(old[a.id]||[]),code]:(old[a.id]||[]).filter(x=>x!==code)}))}/>{code}</label>)}</div>
-        {(!privileged||isAdmin)?<div className="flex flex-wrap gap-2">
-          <button type="button" className={btn} onClick={()=>{setError('');void api(`/accounts/${a.id}/roles`,'PATCH',{roles:choices[a.id]}).then(()=>{setNotice('Đã cập nhật quyền và ghi audit.');reload()}).catch(e=>setError(message(e)))}}>Lưu phân quyền</button>
-          <button type="button" className={`${btn} !bg-slate-600`} onClick={()=>{setEditing(a.id);setEditingForm({email:a.email||'',fullName:a.full_name||'',phone:a.phone||''})}}>Chỉnh sửa</button>
-          <button type="button" className={`${btn} !bg-rose-700`} onClick={()=>void disable(a)} disabled={a.status==='LOCKED'}>Xóa (khóa)</button>
-          {a.status==='LOCKED'&&<button type="button" className={btn} onClick={()=>void enable(a)}>Khôi phục</button>}
-        </div>:<span className="text-xs">Tài khoản KT/ADM được bảo vệ — chỉ Admin quản lý</span>}
-        {editing===a.id&&<div className="border rounded-xl p-3 space-y-2 bg-slate-50">
-          <label className="block text-xs">Email<input type="email" className={input} value={editingForm.email} onChange={e=>setEditingForm(x=>({...x,email:e.target.value}))}/></label>
-          <label className="block text-xs">Họ tên<input className={input} value={editingForm.fullName} onChange={e=>setEditingForm(x=>({...x,fullName:e.target.value}))}/></label>
-          <label className="block text-xs">Số điện thoại<input className={input} value={editingForm.phone} onChange={e=>setEditingForm(x=>({...x,phone:e.target.value}))}/></label>
-          <div className="flex gap-2"><button className={btn} onClick={()=>void saveEdit()}>Lưu chỉnh sửa</button><button className={`${btn} !bg-slate-500`} onClick={()=>setEditing(null)}>Hủy</button></div>
-        </div>}
-      </div>})}</div>
+      <div className="flex flex-wrap justify-between items-center gap-2"><h3 className="font-semibold">Danh sách tài khoản ({visibleAccounts.length})</h3><button type="button" className={`${btn} !bg-slate-600`} onClick={reload}>Làm mới</button></div>
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+        <input className={`${input} col-span-2`} aria-label="Tìm tài khoản" placeholder="Tên, email, mã vai trò…" value={accountQuery} onChange={e=>{setAccountQuery(e.target.value);setAccountPage(0)}} />
+        <select className={input} aria-label="Lọc trạng thái tài khoản" value={accountStatus} onChange={e=>{setAccountStatus(e.target.value);setAccountPage(0)}}><option value="ALL">Mọi trạng thái</option><option value="ACTIVE">Đang hoạt động</option><option value="LOCKED">Đã khóa</option></select>
+        <select className={input} aria-label="Sắp xếp tài khoản" value={accountSort} onChange={e=>setAccountSort(e.target.value)}><option value="name">Theo tên</option><option value="email">Theo email</option><option value="status">Theo trạng thái</option></select>
+      </div>
+      <div className="overflow-x-auto border rounded-xl"><table className="w-full min-w-[800px] text-sm text-left">
+        <thead className="bg-slate-50"><tr><th className="p-3">Họ và tên / Email</th><th className="p-3">Trạng thái</th><th className="p-3">Vai trò</th><th className="p-3">Thao tác</th></tr></thead>
+        <tbody>{listedAccounts.map(a=>{const privileged=a.user_roles_user_id_rel?.some((r:Item)=>['KT','ADM'].includes(r.role_id_relation.code));return <tr key={a.id} className="border-t align-top">
+          <td className="p-3"><b>{a.full_name||'—'}</b><p className="text-xs text-slate-500 break-all">{a.email||a.username}</p></td>
+          <td className="p-3"><span className={`rounded-lg px-2 py-1 text-xs font-medium ${a.status==='ACTIVE'?'bg-emerald-50 text-emerald-800':'bg-slate-100 text-slate-700'}`}>{a.status}</span></td>
+          <td className="p-3"><div className="flex flex-wrap gap-x-3 gap-y-2">{ordinary.map(code=><label key={code} className="text-xs flex items-center gap-1 whitespace-nowrap"><input type="checkbox" disabled={privileged&&!isAdmin} checked={(choices[a.id]||[]).includes(code)} onChange={e=>setChoices(old=>({...old,[a.id]:e.target.checked?[...(old[a.id]||[]),code]:(old[a.id]||[]).filter(x=>x!==code)}))}/>{code}</label>)}</div></td>
+          <td className="p-3">{(!privileged||isAdmin)?<div className="flex flex-wrap gap-2">
+            <button type="button" className={btn} onClick={()=>{setError('');void api(`/accounts/${a.id}/roles`,'PATCH',{roles:choices[a.id]}).then(()=>{setNotice('Đã cập nhật quyền và ghi audit.');reload()}).catch(e=>setError(message(e)))}}>Lưu quyền</button>
+            <button type="button" className={`${btn} !bg-slate-600`} onClick={()=>{setEditing(editing===a.id?null:a.id);setEditingForm({email:a.email||'',fullName:a.full_name||'',phone:a.phone||''})}}>Sửa</button>
+            <button type="button" className={`${btn} !bg-rose-700`} disabled={a.status==='LOCKED'} onClick={()=>void disable(a)}>Khóa</button>
+            {a.status==='LOCKED'&&<button type="button" className={btn} onClick={()=>void enable(a)}>Mở lại</button>}
+          </div>:<span className="text-xs text-slate-600">Chỉ Admin được thao tác</span>}
+          {editing===a.id&&<div className="mt-3 rounded-lg border p-3 bg-slate-50 space-y-2">
+            <label className="block text-xs">Email<input type="email" className={input} value={editingForm.email} onChange={e=>setEditingForm(x=>({...x,email:e.target.value}))}/></label>
+            <label className="block text-xs">Họ tên<input className={input} value={editingForm.fullName} onChange={e=>setEditingForm(x=>({...x,fullName:e.target.value}))}/></label>
+            <label className="block text-xs">Số điện thoại<input className={input} value={editingForm.phone} onChange={e=>setEditingForm(x=>({...x,phone:e.target.value}))}/></label>
+            <div className="flex gap-2"><button className={btn} onClick={()=>void saveEdit()}>Lưu</button><button className={`${btn} !bg-slate-500`} onClick={()=>setEditing(null)}>Hủy</button></div>
+          </div>}
+          </td></tr>})}</tbody>
+        </table></div>
+      {!listedAccounts.length&&<p className="text-sm text-slate-500">Không có tài khoản phù hợp bộ lọc.</p>}
+      <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
+        <label>Số dòng <select className="border rounded-lg p-1" value={accountPageSize} onChange={e=>{setAccountPageSize(Number(e.target.value));setAccountPage(0)}}>{[10,20,50,100].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+        <div className="flex gap-2 items-center"><button className="border rounded-lg px-3 py-2" disabled={accountPage===0} onClick={()=>setAccountPage(p=>p-1)}>Trước</button><span>Trang {Math.min(accountPage+1,accountPages)}/{accountPages}</span><button className="border rounded-lg px-3 py-2" disabled={accountPage+1>=accountPages} onClick={()=>setAccountPage(p=>p+1)}>Sau</button></div>
+      </div>
     </div>
   </div>;
 }
@@ -582,6 +606,7 @@ export function GradingWorkspace({api}: {api:Fetcher}) {
               <label className="text-sm font-semibold">Nhận xét (không bắt buộc)<textarea className={`${input} mt-1`} rows={2} value={getComment(q)} onChange={e=>setValues(old=>({...old,[`${selected.id}:${q.answerId}`]:{score:getScore(q),comment:e.target.value}}))}/></label>
             </div>
           </div>)}
+          <GradingIssueReport api={api} assignmentId={selected.id}/>
           <div className="flex flex-wrap justify-end items-center gap-3 border-t pt-4"><span className="text-sm text-slate-500">{grades.filter(q=>getScore(q)!=='').length}/{grades.length} câu đã nhập điểm</span><button className={btn} disabled={!completed||working} onClick={()=>void finish()}>{working?'Đang chốt...':'Chốt toàn bộ bài và đóng'}</button></div>
         </>}
       </main>
@@ -595,13 +620,16 @@ export function RoomEventPanel({api,roomId,students,initialRegistrationId,onSave
  const [note,setNote]=useState('');
  const [notice,setNotice]=useState('');
  const [pending,setPending]=useState(false);
+ const [categories,setCategories]=useState<Item[]>([]);
+ const [categoryId,setCategoryId]=useState('');
+ useEffect(()=>{let alive=true;void api('/incident-categories').then((list:Item[])=>{if(alive)setCategories(list.filter(c=>c.status==='ACTIVE'));}).catch(()=>{if(alive)setCategories([])});return()=>{alive=false};},[api]);
  const selectedStudent=students.find(s=>s.registrationId===registrationId);
  const save=async()=>{
    if(!registrationId || !note.trim() || pending)return;
    if(kind==='EXPEL'&&!confirm('Đình chỉ sẽ khóa bài thi của thí sinh. Xác nhận?'))return;
    setPending(true);
    try {
-     await api(`/rooms/${roomId}/events`,'POST',{registrationId,type:kind,note});
+     await api(`/rooms/${roomId}/events`,'POST',{registrationId,type:kind,note, ...(kind==='INCIDENT'&&categoryId?{categoryId}:{})});
      setNotice('Đã lưu sự kiện; Khảo thí có thể xem trong mục Quản lý sự cố.');
      setNote('');
      onSaved?.();
@@ -614,6 +642,9 @@ export function RoomEventPanel({api,roomId,students,initialRegistrationId,onSave
    <label className="block text-sm font-semibold">Hành động
      <select className={`${input} mt-1`} value={kind} onChange={e=>setKind(e.target.value)}><option value="NOTE">Ghi chú</option><option value="INCIDENT">Báo sự cố</option><option value="CHEATING">Nghi ngờ gian lận</option><option value="EXPEL">Đình chỉ làm bài</option></select>
    </label>
+   {kind==='INCIDENT' && <label className="block text-sm font-semibold">Danh mục sự cố do Khảo thí quản lý
+     <select className={`${input} mt-1`} value={categoryId} onChange={e=>setCategoryId(e.target.value)}><option value="">Sự cố khác / Chưa phân loại</option>{categories.map(c=><option key={c.id} value={c.id}>{c.name} ({c.severity})</option>)}</select>
+   </label>}
    <label className="block text-sm font-semibold">Nội dung / lý do<textarea rows={3} className={`${input} mt-1`} value={note} onChange={e=>setNote(e.target.value)} placeholder="Mô tả sự việc và hướng xử lý"/></label>
    <button className={btn} disabled={!registrationId||!note.trim()||pending} onClick={()=>void save()}>{pending?'Đang lưu...':'Xác nhận hành động'}</button>
    {notice&&<p role="status" className="text-sm text-blue-700">{notice}</p>}
@@ -659,6 +690,12 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
   return <div className={panel}>
     <div className="flex flex-wrap justify-between gap-2 items-center"><h2 className="font-bold text-xl">Sự cố và báo cáo từ giám thị</h2><button className={`${btn} !bg-slate-600`} onClick={load}>Làm mới</button></div>
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">{([['Tất cả',counts.total],['Mới',counts.NEW],['Đang xử lý',counts.REVIEWING],['Đã xử lý',counts.RESOLVED]] as const).map(([label,total])=><div key={label} className="rounded-xl bg-slate-50 border p-3"><span className="text-slate-600">{label}</span><b className="block text-xl">{total}</b></div>)}</div>
+    <div className="grid gap-3 sm:grid-cols-3" aria-label="Biểu đồ tỷ lệ xử lý sự cố">
+      {([['Mới', counts.NEW, 'bg-rose-500'],['Đang xử lý', counts.REVIEWING, 'bg-amber-500'],['Đã xử lý', counts.RESOLVED, 'bg-emerald-500']] as const).map(([name,count,color])=><div className="rounded-xl border p-3" key={name}>
+        <div className="flex justify-between text-sm mb-2"><span>{name}</span><b>{counts.total?Math.round(count/counts.total*100):0}%</b></div>
+        <div className="h-2 rounded-full bg-slate-100 overflow-hidden"><div className={`h-full ${color} rounded-full`} style={{width:`${counts.total?count/counts.total*100:0}%`}} /></div>
+      </div>)}
+    </div>
     <div className="grid sm:grid-cols-3 gap-3">
       <label className="text-sm font-semibold">Trạng thái<select className={`${input} mt-1`} value={filterStatus} onChange={e=>setFilterStatus(e.target.value)}><option value="ALL">Tất cả</option><option value="NEW">Mới</option><option value="REVIEWING">Đang xử lý</option><option value="RESOLVED">Đã xử lý</option></select></label>
       <label className="text-sm font-semibold">Loại sự cố<select className={`${input} mt-1`} value={filterType} onChange={e=>setFilterType(e.target.value)}><option value="ALL">Tất cả</option>{['NOTE','INCIDENT','CHEATING','EXPEL'].map(type=><option key={type} value={type}>{type}</option>)}</select></label>
@@ -666,7 +703,7 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
     </div>
     <p className="text-sm text-slate-600">Cập nhật mỗi 5 giây. Bấm <b>Xem chi tiết</b> để xem báo cáo đầy đủ, ghi chú và thay đổi trạng thái xử lý. Bù giờ hoặc chuyển máy vẫn phải phê duyệt theo quy trình riêng.</p>
     <div className="overflow-x-auto"><table className="min-w-[720px] w-full text-sm text-left"><thead className="bg-slate-50"><tr>{['Loại','Thí sinh','Phòng','Nội dung báo cáo','Trạng thái','Thời điểm',''].map(x=><th key={x} className="p-2">{x}</th>)}</tr></thead><tbody>{filteredRows.map(e=><tr className="border-t" key={e.id}>
-      <td className="p-2 font-semibold">{e.type}</td><td className="p-2">{e.registration_id_relation?.student_id_relation?.user_id_relation?.full_name||'—'}</td>
+      <td className="p-2 font-semibold">{e.detail?.category?.name || (e.detail?.source==='GRADING'?'Báo cáo GV chấm':e.type)}</td><td className="p-2">{e.registration_id_relation?.student_id_relation?.user_id_relation?.full_name||'—'}</td>
       <td className="p-2">{e.session_room_id_relation?.room_id_relation?.name||e.session_room_id_relation?.room_id_relation?.code||'—'}</td>
       <td className="p-2 max-w-[260px] truncate" title={e.detail?.note}>{e.detail?.note||'—'}</td>
       <td className="p-2"><span className={`rounded px-2 py-1 text-xs ${e.detail?.officeStatus==='RESOLVED'?'bg-emerald-100 text-emerald-800':e.detail?.officeStatus==='REVIEWING'?'bg-amber-100 text-amber-900':'bg-slate-100'}`}>{e.detail?.officeStatus==='RESOLVED'?'Đã xử lý':e.detail?.officeStatus==='REVIEWING'?'Đang xử lý':'Mới'}</span></td>
@@ -682,7 +719,7 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
         <div className="grid sm:grid-cols-2 gap-3 text-sm rounded-xl bg-slate-50 border p-3">
           <div><span className="text-slate-500">Thí sinh:</span> <b>{selected.registration_id_relation?.student_id_relation?.user_id_relation?.full_name||'—'}</b> ({selected.registration_id_relation?.student_id_relation?.student_code||'—'})</div>
           <div><span className="text-slate-500">Phòng:</span> {selected.session_room_id_relation?.room_id_relation?.name||selected.session_room_id_relation?.room_id_relation?.code||'—'}</div>
-          <div><span className="text-slate-500">Giám thị:</span> {selected.proctor_id_relation?.user_id_relation?.full_name||'—'}</div>
+          <div><span className="text-slate-500">Người báo:</span> {selected.proctor_id_relation?.user_id_relation?.full_name || selected.detail?.actorName || '—'}</div>
           <div><span className="text-slate-500">Báo lúc:</span> {new Date(selected.created_at).toLocaleString('vi-VN')}</div>
         </div>
         <div><h4 className="font-semibold">Nội dung gốc của giám thị (chỉ đọc)</h4><div className="border bg-slate-50 rounded-lg p-3 whitespace-pre-wrap break-words text-sm">{selected.detail?.note||'Không có nội dung'}</div></div>

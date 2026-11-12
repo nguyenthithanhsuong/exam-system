@@ -3,6 +3,8 @@ import JSZip from 'jszip';
 // Minimal valid OOXML workbook, no dependency added. Values are written as inline strings
 // (not formulas) to avoid spreadsheet injection from names or codes.
 const escapeXml = (value: unknown) => String(value ?? '')
+  // These control characters are forbidden in XML 1.0.
+  // oxlint-disable-next-line no-control-regex
   .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&apos;');

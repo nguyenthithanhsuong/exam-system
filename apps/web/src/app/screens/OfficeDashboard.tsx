@@ -1,118 +1,160 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RoomMonitorModal } from "../RoomMonitorModal";
-import { B, C, Heading, isLiveExamRoom } from "../ExamUI";
+import { B, C, Heading, isLiveExamRoom, displayVietnamDateTime } from "../ExamUI";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
+import { questionTypeLabel } from '../question-types';
+
+const compact = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v >= 0
+  ? v.toLocaleString('vi-VN') : '—';
+const palette = ['#2458c7','#0d9488','#f59e0b','#a855f7','#e11d48','#64748b'];
+
+type Slice = { name: string; value: number };
+function Donut({ data, caption }: { data: Slice[]; caption: string }) {
+  const rows = data.filter(x => Number.isFinite(x.value) && x.value > 0);
+  const total = rows.reduce((n,x)=>n+x.value,0);
+  let offset = 0;
+  const stops = rows.map((r,i)=> {
+    const start = offset; offset += 100*r.value/total;
+    return `${palette[i%palette.length]} ${start}% ${offset}%`;
+  });
+  return <div className="flex flex-col sm:flex-row items-center gap-4">
+    <div role="img" aria-label={`${caption}: ${rows.map(r=>`${r.name} ${r.value}`).join(', ')||'Chưa có dữ liệu'}`}
+      className="h-36 w-36 shrink-0 rounded-full border-[1px] border-slate-100 relative"
+      style={{background:total?`conic-gradient(${stops.join(',')})`:'#f1f5f9'}}>
+      <span className="absolute inset-[30px] flex flex-col items-center justify-center rounded-full bg-white text-sm text-slate-500">
+        <b className="text-2xl text-slate-900">{compact(total)}</b>Tổng
+      </span>
+    </div>
+    <div className="space-y-2 text-xs w-full min-w-0">{rows.map((r,i)=><div key={r.name} className="flex items-center gap-2">
+      <span className="h-2.5 w-2.5 rounded-sm shrink-0" style={{backgroundColor:palette[i%palette.length]}} />
+      <span className="flex-1 break-words">{r.name}</span>
+      <b>{compact(r.value)}</b><span className="tabular-nums text-slate-500 w-12 text-right">{(r.value/total*100).toFixed(1)}%</span>
+    </div>)}{!total&&<p className="text-slate-500">Chưa có dữ liệu để vẽ biểu đồ.</p>}</div>
+  </div>;
+}
+function Timeline({ rows }: { rows: Array<{date:string;count:number}> }) {
+  const max = Math.max(1,...rows.map(r=>r.count));
+  const points = rows.map((r,i)=>`${28+i*44},${158-r.count/max*128}`).join(' ');
+  return <div className="w-full min-w-0">
+    <svg viewBox="0 0 630 195" className="w-full" role="img" aria-label={`Số phiên bắt đầu theo ngày: ${rows.map(r=>`${r.date}: ${r.count}`).join(', ')}`}>
+      {[0,1,2,3,4].map(i=><g key={i}><line x1="28" x2="607" y1={158-i*32} y2={158-i*32} stroke="#e2e8f0"/><text x="2" y={162-i*32} fontSize="10" fill="#64748b">{Math.round(max*i/4)}</text></g>)}
+      <polyline fill="none" stroke="#2458c7" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" points={points}/>
+      {rows.map((r,i)=><g key={r.date}><circle cx={28+i*44} cy={158-r.count/max*128} r="3.5" fill="#2458c7"><title>{r.date}: {r.count} phiên</title></circle>
+        {(i%2===0||rows.length<8)&&<text x={28+i*44} y="178" textAnchor="middle" fontSize="9" fill="#64748b">{r.date.slice(5)}</text>}</g>)}
+    </svg>
+    <p className="text-xs text-slate-500">Số phiên thi theo ngày bắt đầu (GMT+7). Không phải số sinh viên hoặc phòng.</p>
+  </div>;
+}
+function beep() {
+  const ctx = new AudioContext();
+  const oscillator = ctx.createOscillator(), gain = ctx.createGain();
+  oscillator.frequency.setValueAtTime(780,ctx.currentTime);
+  oscillator.frequency.setValueAtTime(620,ctx.currentTime+0.17);
+  gain.gain.setValueAtTime(0.04,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.28);
+  oscillator.connect(gain);gain.connect(ctx.destination);
+  oscillator.start();oscillator.stop(ctx.currentTime+0.3);
+  oscillator.onended = () => { void ctx.close(); };
+}
 export function OfficeDashboard({ model }: { model: ScreenModel }) {
-  const { api, now, data, run, refresh, busy, error } = model;
-  const [watchedRoomId, setWatchedRoomId] = useState("");
+  const { api, now, data, setData, run, refresh, busy, error, goTo } = model;
+  const [watchedRoomId,setWatchedRoomId] = useState('');
+  const [soundEnabled,setSoundEnabled] = useState(false);
+  const [syncError,setSyncError] = useState('');
+  const seen = useRef<Set<string>|null>(null);
+  const soundRef = useRef(false);
+  useEffect(()=>{soundRef.current=soundEnabled;},[soundEnabled]);
+  useEffect(()=>{
+    let active=true;
+    const poll = async () => {
+      if (document.hidden) return;
+      try {
+        const [next,roomData] = await Promise.all([api('/overview'),api('/rooms')]);
+        if (!active) return;
+        const ids = new Set<string>((next.urgentIncidents||[]).map((incident:D)=>String(incident.id)));
+        if (seen.current && [...ids].some(id=>!seen.current!.has(id)) && soundRef.current) {
+          try { beep(); } catch { /* Browser may deny audio even after an opt-in. */ }
+        }
+        seen.current=ids;
+        setData(old=>({...old,overview:next,rooms:Array.isArray(roomData)?roomData:old.rooms}));setSyncError('');
+      } catch { if(active) setSyncError('Không thể đồng bộ cảnh báo mới.'); }
+    };
+    void poll();
+    const timer=window.setInterval(()=>{void poll();},15_000);
+    return ()=>{active=false;window.clearInterval(timer);};
+  },[api,setData]);
   const overview = data.overview;
-  const rooms: D[] | undefined = Array.isArray(data.rooms) ? data.rooms : undefined;
-  const initialLoading = !Object.keys(data).length && !error;
-  const unavailableText = initialLoading
-    ? "Đang tải dữ liệu…"
-    : error ? "Không tải được dữ liệu. Hãy thử làm mới." : "Chưa có dữ liệu.";
-  const watchedRoom = rooms?.find(room => room.id === watchedRoomId);
-  const currentRooms = rooms?.filter(room => isLiveExamRoom(room, now)) || [];
-  const liveCampaigns = new Map<string | null, { name: string; rooms: D[] }>();
+  const rooms: D[] | undefined = Array.isArray(data.rooms)?data.rooms:undefined;
+  const currentRooms = rooms?.filter(room=>isLiveExamRoom(room,now)) || [];
+  const watchedRoom = rooms?.find(room=>room.id===watchedRoomId);
+  const urgent: D[] = overview?.urgentIncidents || [];
+  const notAssigned = rooms?.filter(room=>{
+    const ss=room.session_subject_id_relation;
+    const start=Date.parse(ss?.session_id_relation?.start_time||'');
+    return Number.isFinite(start)&&start>=now&&start<now+2*3_600_000&&
+      !(room.room_proctors_session_room_id_rel||[]).some((p:D)=>p.status==='ACTIVE');
+  }) || [];
+  const byType: Slice[] = (overview?.byType||[]).map((x:D)=>({name:questionTypeLabel(String(x.type)),value:Number(x.count)||0}));
+  const paperStatus: Slice[] = (overview?.papersByStatus||[]).map((x:D)=>({name:({DRAFT:'Đang soạn',LOCKED:'Đã khóa',RETIRED:'Ngừng sử dụng'} as Record<string,string>)[x.status]||x.status,value:x.count}));
+  const roomGroups = new Map<string, {name:string;rooms:D[]}>();
   for (const room of currentRooms) {
     const campaign = room.session_subject_id_relation?.session_id_relation?.campaign_id_relation;
-    const id = typeof campaign?.id === "string" && campaign.id.trim() ? campaign.id : null;
-    const group: { name: string; rooms: D[] } = liveCampaigns.get(id) || {
-      name: typeof campaign?.name === "string" && campaign.name.trim()
-        ? campaign.name : id ? "Đợt thi chưa có tên" : "Chưa xác định đợt thi",
-      rooms: [],
-    };
-    group.rooms.push(room);
-    liveCampaigns.set(id, group);
+    const key=String(campaign?.id || 'unknown');
+    if (!roomGroups.has(key)) roomGroups.set(key,{name:campaign?.name||'Chưa xác định kỳ thi',rooms:[]});
+    roomGroups.get(key)!.rooms.push(room);
   }
-  // Missing campaign IDs must not silently undercount the number of live campaigns.
-  const liveCampaignCount = rooms && !liveCampaigns.has(null) ? liveCampaigns.size : undefined;
-  const count = (value: unknown) => typeof value === "number" && Number.isInteger(value) && value >= 0
-    ? value.toLocaleString("vi-VN") : "—";
-  const byType: D[] | undefined = Array.isArray(overview?.byType) ? overview.byType : undefined;
-  const typeNames: Record<string, string> = {
-    MCQ_SINGLE: "Trắc nghiệm một đáp án",
-    MCQ_MULTI: "Trắc nghiệm nhiều đáp án",
-    ESSAY: "Tự luận",
-  };
-
-  return (
-    <div className="space-y-5" aria-busy={initialLoading || busy}>
-      <Heading title="Tổng quan hoạt động" action={
-        <button className={B} disabled={busy || initialLoading} onClick={() => run(refresh)}>
-          {busy ? "Đang làm mới…" : "Làm mới dữ liệu"}
-        </button>
-      } />
-      {initialLoading && <p role="status" className="text-sm text-slate-500">Đang tải dữ liệu tổng quan…</p>}
-      {error && <p role="status" className="text-sm text-amber-700">
-        {Object.keys(data).length
-          ? "Không thể làm mới. Đang hiển thị dữ liệu từ lần tải thành công gần nhất."
-          : "Không tải được dữ liệu tổng quan. Hãy thử làm mới."}
-      </p>}
-      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {[
-          { label: "Tổng đợt thi đã tạo", value: overview?.campaigns },
-          { label: "Tổng hồ sơ sinh viên", value: overview?.students },
-          { label: "Đợt có phòng đang thi", value: liveCampaignCount },
-          { label: "Phòng đang thi", value: rooms ? currentRooms.length : undefined },
-        ].map(({ label, value }) => <section className={C} key={label}>
-          <div className="text-slate-500 text-sm">{label}</div>
-          <div className="text-4xl mt-5 font-bold text-slate-900">{count(value)}</div>
-          <div className="h-1 rounded bg-blue-100 mt-5" />
-        </section>)}
-      </div>
-      <section className="rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-          <h3 className="font-bold text-sm">Đợt và phòng đang thi</h3>
-          <span className="text-xs text-slate-500">Chỉ tải dữ liệu giám sát khi mở</span>
-        </div>
-        {!rooms ? <p className="text-sm text-slate-500">{unavailableText}</p>
-          : !currentRooms.length ? <p className="text-sm text-slate-500">Không có phòng đang thi.</p>
-          : <div className="space-y-3">
-            {liveCampaigns.has(null) && <p className="text-sm text-amber-700">Chưa đủ thông tin để đếm chính xác số đợt có phòng đang thi.</p>}
-            {[...liveCampaigns].map(([id, group]) => <div key={id || "unknown-campaign"}>
-              <h4 className="font-semibold text-sm mb-2 break-words">{group.name}</h4>
-              <div className="flex flex-wrap gap-2">{group.rooms.map(room => <button
-                type="button" key={room.id}
-                className="rounded-lg bg-white border px-3 py-2 text-sm font-semibold text-blue-800 break-words max-w-full"
-                onClick={() => setWatchedRoomId(room.id)}
-              >{room.room_id_relation?.name || room.room_id_relation?.code || "Phòng chưa có tên"} · Theo dõi</button>)}</div>
-            </div>)}
-          </div>}
-      </section>
-      <section className={C}>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
-          {[
-            ["questions", "Câu hỏi đang hoạt động trong ngân hàng"],
-            ["rooms", "Tổng phòng theo phiên"],
-            ["attempts", "Tổng lượt thi đã ghi nhận"],
-            ["proctors", "Giám thị"],
-            ["graders", "Giảng viên chấm"],
-            ["pendingEssays", "Bài chờ chấm tự luận"],
-          ].map(([key, label]) => <div className="border rounded-xl p-3" key={key}>
-            <p className="text-sm text-slate-500">{label}</p>
-            <b className="text-2xl">{count(overview?.[key])}</b>
-          </div>)}
-        </div>
-        <p className="text-xs text-slate-500 mb-5">Phòng theo phiên và lượt thi gồm dữ liệu đã ghi nhận trong toàn hệ thống. Lượt thi không phải số sinh viên duy nhất và có thể gồm lượt được ghi nhận vắng thi.</p>
-        <h3 className="font-semibold mb-2">Số lượng câu hỏi theo loại</h3>
-        {!byType ? <p className="text-sm text-slate-500">{unavailableText}</p>
-          : !byType.length ? <p className="text-sm text-slate-500">
-            {overview?.questions === 0 ? "Chưa có câu hỏi đang hoạt động." : "Chưa có dữ liệu phân bố câu hỏi."}
-          </p> : byType.map(item => {
-            const validCount = typeof item.count === "number" && Number.isInteger(item.count) && item.count >= 0;
-            const total = overview?.questions;
-            return <div className="mb-2" key={item.type}>
-              <div className="flex justify-between text-sm gap-3"><span>{typeNames[item.type] || item.type}</span><b>{count(item.count)}</b></div>
-              {validCount && typeof total === "number" && total > 0 && <div className="h-3 bg-slate-100 rounded overflow-hidden">
-                <div className="h-full bg-blue-600" style={{ width: `${Math.min(100, item.count / total * 100)}%` }} />
-              </div>}
-            </div>;
-          })}
-      </section>
-      {watchedRoom && <RoomMonitorModal api={api} room={watchedRoom} onClose={() => setWatchedRoomId("")} />}
+  return <main className="space-y-5" aria-busy={busy}>
+    <Heading title="Tổng quan" action={<div className="flex flex-wrap gap-2">
+      <button type="button" className={B} disabled={busy} onClick={()=>void run(refresh)}>{busy?'Đang tải…':'Làm mới'}</button>
+      <button type="button" aria-pressed={soundEnabled} className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold" onClick={()=>{if(!soundEnabled) try{beep();}catch{};setSoundEnabled(v=>!v);}}>{soundEnabled?'🔔 Âm thanh: bật':'🔕 Bật cảnh báo âm thanh'}</button>
+    </div>} />
+    {(error||syncError)&&<p role="alert" className="text-sm text-amber-700">{syncError||'Không tải được một phần dữ liệu. Hiển thị dữ liệu đã tải gần nhất.'}</p>}
+    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      {[
+        ['Kỳ thi',overview?.campaigns,'campaigns'],
+        ['Đang diễn ra',overview?.campaignPhases?.live,'monitoring'],
+        ['Sắp diễn ra',overview?.campaignPhases?.upcoming,'campaigns'],
+        ['Phòng đang thi',rooms?currentRooms.length:undefined,'monitoring'],
+        ['Đề đã khóa',paperStatus.find(x=>x.name==='Đã khóa')?.value||0,'papers'],
+        ['Lượt thi',overview?.attempts,'results'],
+        ['Chờ chấm tự luận',overview?.pendingEssays,'grading-admin'],
+        ['Sự cố chưa xử lý (200 gần nhất)',overview?.incidentCounts?.unresolved,'incidents'],
+      ].map(([label,value,route])=><button type="button" key={String(label)} onClick={()=>goTo(String(route))} className={`${C} text-left hover:border-blue-300 focus-visible:ring-2 focus-visible:ring-blue-600`}>
+        <span className="block text-sm text-slate-500">{label}</span>
+        <strong className="block mt-2 text-3xl tracking-tight text-slate-900 tabular-nums">{compact(value)}</strong>
+      </button>)}
     </div>
-  );
+    <section className={`${C} space-y-3`} aria-label="Cảnh báo cần xử lý">
+      <div className="flex flex-wrap justify-between gap-3"><h3 className="font-bold">Cần xử lý</h3><span className="text-xs text-slate-500">Cập nhật cảnh báo mỗi 15 giây khi đang xem · Âm thanh tắt mặc định</span></div>
+      {!urgent.length&&!notAssigned.length?<p className="text-sm text-slate-500">Không có sự cố chưa xử lý trong 200 báo cáo gần nhất hoặc phòng sắp thi trong 2 giờ mà chưa phân giám thị.</p>:<div className="space-y-2">
+        {urgent.map(e=><button type="button" key={e.id} onClick={()=>goTo('incidents')} className="w-full text-left rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-sm text-rose-900">Sự cố {e.type} · Phòng {e.roomCode||'—'} · {e.status==='NEW'?'Mới':'Đang xử lý'} · {displayVietnamDateTime(e.createdAt)}</button>)}
+        {notAssigned.slice(0,6).map(r=><button type="button" key={r.id} onClick={()=>goTo('assignment')} className="w-full text-left rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-900">Phòng {r.room_id_relation?.code||'—'} chưa có giám thị · Bắt đầu {displayVietnamDateTime(r.session_subject_id_relation?.session_id_relation?.start_time)}</button>)}
+      </div>}
+    </section>
+    <div className="grid gap-4 lg:grid-cols-2">
+      <section className={C}><h3 className="font-bold mb-3">Lịch phiên thi · 14 ngày</h3>{Array.isArray(overview?.sessionTimeline)?<Timeline rows={overview.sessionTimeline}/>:<p className="text-sm text-slate-500">Đang tải dữ liệu…</p>}</section>
+      <section className={C}><h3 className="font-bold mb-4">Tình trạng đề thi</h3><Donut caption="Trạng thái đề thi" data={paperStatus}/></section>
+      <section className={C}><h3 className="font-bold mb-4">Câu hỏi theo loại</h3><Donut caption="Ngân hàng câu hỏi" data={byType}/></section>
+      <section className={C}><h3 className="font-bold mb-4">Tình trạng kỳ thi</h3><Donut caption="Trạng thái kỳ thi theo lịch" data={[
+        {name:'Đang diễn ra',value:overview?.campaignPhases?.live||0},
+        {name:'Sắp diễn ra',value:overview?.campaignPhases?.upcoming||0},
+        {name:'Đã kết thúc',value:overview?.campaignPhases?.ended||0},
+        {name:'Chưa có lịch',value:overview?.campaignPhases?.unscheduled||0},
+      ]}/></section>
+    </div>
+    <div className="grid gap-4 xl:grid-cols-2">
+      <section className={`${C} space-y-3`}><div className="flex items-center justify-between gap-3"><h3 className="font-bold">Kỳ thi sắp diễn ra</h3><button className="text-blue-700 font-semibold text-sm" onClick={()=>goTo('campaigns')}>Xem kỳ thi</button></div>
+        {(overview?.upcomingCampaigns||[]).map((c:D)=><div key={c.id} className="border-t pt-2 flex flex-wrap justify-between gap-2 text-sm"><b>{c.name}</b><span className="text-slate-500">{displayVietnamDateTime(c.start)}</span></div>)}
+        {!overview?.upcomingCampaigns?.length&&<p className="text-sm text-slate-500">Chưa có kỳ thi sắp diễn ra.</p>}
+      </section>
+      <section className={`${C} space-y-3`}><div className="flex items-center justify-between gap-3"><h3 className="font-bold">Phòng đang thi</h3><button className="text-blue-700 font-semibold text-sm" onClick={()=>goTo('monitoring')}>Theo dõi phòng</button></div>
+        {[...roomGroups.values()].map(g=><div key={g.name}><p className="text-sm font-semibold mb-1">{g.name}</p><div className="flex flex-wrap gap-2">{g.rooms.map(r=><button className="border rounded-lg px-3 py-2 text-sm text-blue-700" key={r.id} onClick={()=>setWatchedRoomId(r.id)}>{r.room_id_relation?.code||'Phòng'} · Theo dõi</button>)}</div></div>)}
+        {!currentRooms.length&&<p className="text-sm text-slate-500">Không có phòng đang thi.</p>}
+      </section>
+    </div>
+    <p className="text-xs text-slate-500">Dữ liệu từ API thật, không có KPI giả. Thống kê sự cố giới hạn 200 báo cáo gần nhất; biểu đồ thời gian dựa trên 3.000 phiên gần nhất. Trạng thái kỳ thi được suy ra theo lịch phiên, không chỉ theo trạng thái lưu trữ.</p>
+    {watchedRoom&&<RoomMonitorModal api={api} room={watchedRoom} onClose={()=>setWatchedRoomId('')}/>}
+  </main>;
 }

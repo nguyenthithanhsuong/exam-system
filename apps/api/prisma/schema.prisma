@@ -453,6 +453,7 @@ model ExamCampaigns {
   campaign_subjects_campaign_id_rel CampaignSubjects[] @relation("CampaignSubjects_campaign_id")
   selection_rules_campaign_id_rel SelectionRules[] @relation("SelectionRules_campaign_id")
   exam_sessions_campaign_id_rel ExamSessions[] @relation("ExamSessions_campaign_id")
+  exam_papers_campaign_id_rel ExamPapers[] @relation("ExamPapers_campaign_id")
   @@index([created_by])
   @@map("exam_campaigns")
 }
@@ -467,7 +468,6 @@ model CampaignSubjects {
   campaign_id_relation ExamCampaigns @relation("CampaignSubjects_campaign_id", fields: [campaign_id], references: [id], onDelete: Cascade)
   subject_id_relation Subjects @relation("CampaignSubjects_subject_id", fields: [subject_id], references: [id], onDelete: Restrict)
   session_subjects_campaign_subject_id_rel SessionSubjects[] @relation("SessionSubjects_campaign_subject_id")
-  exam_papers_campaign_subject_id_rel ExamPapers? @relation("ExamPapers_campaign_subject_id")
   exam_paper_subjects_campaign_subject_id_rel ExamPaperSubjects[] @relation("ExamPaperSubjects_campaign_subject_id")
   selection_rules_campaign_subject_id_rel SelectionRules[] @relation("SelectionRules_campaign_subject_id")
   @@unique([campaign_id, subject_id])
@@ -512,7 +512,7 @@ model SessionSubjects {
 
 model ExamPapers {
   id String @id @default(uuid()) @db.Uuid
-  campaign_subject_id String @db.Uuid @unique
+  campaign_id String @db.Uuid
   title String
   create_mode PaperCreateMode
   rule_id String? @db.Uuid
@@ -524,7 +524,7 @@ model ExamPapers {
   created_by String @db.Uuid
   locked_by String? @db.Uuid
   locked_at DateTime? @db.Timestamptz(3)
-  campaign_subject_id_relation CampaignSubjects @relation("ExamPapers_campaign_subject_id", fields: [campaign_subject_id], references: [id], onDelete: Cascade)
+  campaign_id_relation ExamCampaigns @relation("ExamPapers_campaign_id", fields: [campaign_id], references: [id], onDelete: Restrict)
   rule_id_relation SelectionRules? @relation("ExamPapers_rule_id", fields: [rule_id], references: [id], onDelete: Restrict)
   created_by_relation Users @relation("ExamPapers_created_by", fields: [created_by], references: [id], onDelete: Restrict)
   locked_by_relation Users? @relation("ExamPapers_locked_by", fields: [locked_by], references: [id], onDelete: Restrict)
@@ -532,6 +532,7 @@ model ExamPapers {
   exam_paper_subjects_paper_id_rel ExamPaperSubjects[] @relation("ExamPaperSubjects_paper_id")
   exam_attempts_paper_id_rel ExamAttempts[] @relation("ExamAttempts_paper_id")
   session_subjects_paper_id_rel SessionSubjects[] @relation("SessionSubjects_paper_id")
+  @@index([campaign_id])
   @@index([rule_id])
   @@index([created_by])
   @@index([locked_by])

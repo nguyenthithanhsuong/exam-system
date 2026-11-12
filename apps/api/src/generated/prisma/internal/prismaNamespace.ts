@@ -4304,7 +4304,7 @@ export type SessionSubjectsScalarFieldEnum = (typeof SessionSubjectsScalarFieldE
 
 export const ExamPapersScalarFieldEnum = {
   id: 'id',
-  campaign_subject_id: 'campaign_subject_id',
+  campaign_id: 'campaign_id',
   title: 'title',
   create_mode: 'create_mode',
   rule_id: 'rule_id',

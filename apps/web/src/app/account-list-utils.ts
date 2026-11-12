@@ -35,7 +35,7 @@ export function filterAndSortAccounts<T extends AccountRow>(accounts: readonly T
       const matches = (role: string) => role === '__NO_ROLE__' ? roles.length === 0 : roles.includes(role);
       if (filters.roleMatch === 'ALL' ? !wantedRoles.every(matches) : !wantedRoles.some(matches)) return false;
     }
-    const haystack = fold([account.full_name, account.email, account.username, account.phone].filter(Boolean).join(' '));
+    const haystack = fold([account.full_name, account.email, account.username, account.phone, ...roles].filter(Boolean).join(' '));
     return terms.every(term => haystack.includes(term));
   });
   return results.sort((left, right) => {

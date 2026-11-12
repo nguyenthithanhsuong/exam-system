@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { sessionBucket, minutesSince } from "../role-workflows";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { Heading, Chip, B, C, displayVietnamDateTime, stateName } from "../ExamUI";
@@ -8,19 +9,31 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
   const { data, monitorRoom, setMonitorRoom, monitor, setMonitor, now, api, run, refresh } = model;
   const [selectedStudent, setSelectedStudent] = useState<D | null>(null);
   const [activeRoomId, setActiveRoomId] = useState("");
+  const [latencyMs, setLatencyMs] = useState<number | null>(null);
+  const [measureError, setMeasureError] = useState('');
+  const todaysRooms = now > 0 ? (data.rooms || []).filter((room: D) => sessionBucket(
+    room.session_subject_id_relation?.session_id_relation?.start_time,
+    room.session_subject_id_relation?.end_time, now) === 'TODAY') : [];
+  const measureLatency = async (roomId: string) => {
+    setMeasureError('');
+    const started = performance.now();
+    try { await api(`/rooms/${roomId}/monitor`); setLatencyMs(Math.round(performance.now() - started)); }
+    catch (e: unknown) { setLatencyMs(null); setMeasureError(e instanceof Error ? e.message : 'Không đo được độ trễ'); }
+  };
   return (
             <>
               <Heading
-                title="Phòng thi được phân công"
-                sub="Theo dõi trạng thái và số câu đã lưu; không hiển thị đáp án hoặc điểm"
+                title="Phòng thi"
+                sub="Các phiên trong ngày, kể cả phiên đã kết thúc. Theo dõi thí sinh theo quyền giám thị."
                 action={
                   <button className={B} onClick={() => run(refresh)}>
                     Làm mới phòng
                   </button>
                 }
               />
-              {(data.rooms || []).length === 0 && <section className={`${C} text-sm text-slate-500`}>Bạn chưa được phân công phòng thi nào.</section>}
-              {(data.rooms || []).map((r: D) => {
+              {now === 0 && <section className={`${C} text-sm text-slate-500`}>Đang đồng bộ thời gian...</section>}
+              {now > 0 && todaysRooms.length === 0 && <section className={`${C} text-sm text-slate-500`}>Không có phiên thi được phân công trong hôm nay.</section>}
+              {todaysRooms.map((r: D) => {
                 const ss = r.session_subject_id_relation;
                 const startTime = new Date(ss?.session_id_relation?.start_time || 0).getTime();
                 const endTime = new Date(ss?.end_time || 0).getTime();
@@ -53,24 +66,35 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                       {upcoming ? 'Sắp diễn ra' : live ? 'Đang thi' : waiting ? 'Chờ mở phòng' : 'Đã kết thúc'}
                     </Chip>
                   </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+                    <div className="rounded-lg bg-slate-50 p-3"><span className="text-slate-500 block">Thí sinh</span><strong>{r.exam_registrations_session_room_id_rel?.length || 0}</strong></div>
+                    <div className="rounded-lg bg-slate-50 p-3"><span className="text-slate-500 block">Thời gian đã trôi</span><strong>{upcoming ? 'Chưa bắt đầu' : `${Math.min(minutesSince(ss?.session_id_relation?.start_time, now) || 0, Math.max(0, Math.ceil((endTime-startTime)/60000)))} phút`}</strong></div>
+                    <div className="rounded-lg bg-slate-50 p-3"><span className="text-slate-500 block">Đã nộp</span><strong>{monitorRoom === r.id ? monitor.filter((m: D) => ['SUBMITTED','AUTO_SUBMITTED','EXPELLED'].includes(m.status)).length : '—'}</strong></div>
+                    <div className="rounded-lg bg-slate-50 p-3"><span className="text-slate-500 block">Độ trễ API</span><strong>{monitorRoom === r.id && latencyMs !== null ? `${latencyMs} ms` : 'Chưa đo'}</strong></div>
+                  </div>
                   <p className="text-sm text-slate-600">Bắt đầu: {displayVietnamDateTime(ss?.session_id_relation?.start_time)} · Kết thúc: {displayVietnamDateTime(ss?.end_time)}</p>
                   <div className="flex flex-wrap gap-2">
-                    <span className="text-sm text-slate-600 self-center">Bạn có thể theo dõi danh sách, tiến độ trước và trong giờ thi; chỉ được xử lý sự cố khi phòng đang thi.</span>
+                    <span className="text-sm text-slate-600 self-center">Chỉ báo sự cố hoặc xử lý thí sinh trong thời gian phòng đang thi.</span>
                     <button
                       className="rounded-xl border px-4 py-2 text-sm font-semibold"
-                      onClick={() => setMonitorRoom(monitorRoom === r.id ? "" : r.id)}
+                      onClick={() => {setLatencyMs(null); setMonitorRoom(monitorRoom === r.id ? "" : r.id);}}
                     >
                       {monitorRoom === r.id ? "Dừng theo dõi" : "Theo dõi thời gian thực"}
                     </button>
                   </div>
                   {monitorRoom === r.id && (
-                    <div className="border-t pt-4">
+                    <div className="border-t border-slate-200 pt-4">
                       <div className="flex items-center justify-between mb-3">
                         <h4 className="font-semibold">Giám sát thí sinh</h4>
                         <div className="flex gap-2 items-center text-xs text-emerald-700">
                           <span className="animate-pulse h-2 w-2 bg-emerald-500 rounded-full" />
                           Tự cập nhật mỗi 2.5 giây
                         </div>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-slate-600">
+                        <button type="button" className="rounded-lg border border-slate-200 bg-white px-3 py-2 font-semibold text-blue-700" onClick={() => void measureLatency(r.id)}>Kiểm tra kết nối API</button>
+                        <span>Độ trễ đo từ trình duyệt đến API, không phải tốc độ Mbps của thí sinh.</span>
+                        {measureError && <span role="alert" className="text-red-700">{measureError}</span>}
                       </div>
                       <div className="overflow-x-auto">
                         <table className="text-sm w-full">
@@ -128,7 +152,7 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                                       )
                                     : "—"}
                                 </td>
-                                <td className="p-3"><button type="button" disabled={!live} className="whitespace-nowrap rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100 disabled:opacity-40 disabled:cursor-not-allowed" title={!live ? 'Chỉ xử lý sự cố trong giờ thi' : 'Quản lý thí sinh'} onClick={() => {setActiveRoomId(r.id);setSelectedStudent(m);}}>Quản lý</button></td>
+                                <td className="p-3"><button type="button" disabled={!live || !r.canManage} className="whitespace-nowrap rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100 disabled:opacity-40 disabled:cursor-not-allowed" title={!r.canManage ? 'Bạn không còn là giám thị đang được phân công' : !live ? 'Chỉ xử lý sự cố trong giờ thi' : 'Quản lý thí sinh'} onClick={() => {setActiveRoomId(r.id);setSelectedStudent(m);}}>Quản lý</button></td>
                               </tr>
                             ))}
                           </tbody>

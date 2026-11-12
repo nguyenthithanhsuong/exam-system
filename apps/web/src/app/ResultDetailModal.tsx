@@ -21,6 +21,15 @@ export function ResultDetailModal({api,resultId,onClose}:{api:Fetcher;resultId:s
     document.addEventListener("keydown",key);
     return ()=>document.removeEventListener("keydown",key);
   },[onClose]);
+  const exportExam = () => {
+    if (!data) return;
+    const exportedAt = new Date().toISOString();
+    const filenameCode = String(data.student?.code || resultId).replace(/[^a-zA-Z0-9_-]/g,'_');
+    const blob = new Blob([JSON.stringify({ exportedAt, resultId, ...data },null,2)],{type:'application/json;charset=utf-8'});
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = href; link.download = `bai-thi-${filenameCode}.json`;
+    document.body.append(link); link.click(); link.remove(); URL.revokeObjectURL(href);
+  };
   const info:Obj=data||{};
   return <div className="fixed inset-0 z-[70] bg-slate-950/60 p-3 sm:p-6 flex items-center justify-center" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
     <section role="dialog" aria-modal="true" aria-labelledby="result-detail-title" className="bg-white rounded-2xl w-full max-w-6xl max-h-[94vh] overflow-y-auto shadow-2xl p-4 sm:p-7 space-y-5">
@@ -41,6 +50,7 @@ export function ResultDetailModal({api,resultId,onClose}:{api:Fetcher;resultId:s
           <span>Tạo đề: <b>{date(info.attempt?.generatedAt)}</b></span><span>Bắt đầu: <b>{date(info.attempt?.startedAt)}</b></span>
           <span>Hạn nộp: <b>{date(info.attempt?.deadlineAt)}</b></span><span>Nộp: <b>{date(info.attempt?.submittedAt)}</b></span>
         </div>
+        <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs text-slate-500">Bản xuất gồm câu hỏi, bài làm, đáp án và lịch sử — chỉ dành cho người có quyền xem kết quả.</p><button type="button" className="rounded-xl bg-blue-700 text-white px-4 py-2 font-semibold text-sm" onClick={exportExam}>Xuất bài thi sinh viên (JSON)</button></div>
         <div className="flex gap-2 border-b pb-3"><button className={`px-4 py-2 text-sm rounded-lg ${mode==='questions'?'bg-blue-700 text-white':'border'}`} onClick={()=>setMode('questions')}>Đề và đáp án ({info.questions?.length||0})</button>
           <button className={`px-4 py-2 text-sm rounded-lg ${mode==='timeline'?'bg-blue-700 text-white':'border'}`} onClick={()=>setMode('timeline')}>Dòng thời gian ({info.timeline?.length||0})</button></div>
         {mode==='questions'&&<div className="space-y-4">{(info.questions||[]).map((q:Obj)=><article key={q.order} className="border rounded-xl p-4 space-y-3">

@@ -1,10 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
 import { RoomMonitorModal } from "../RoomMonitorModal";
-import { isLiveExamRoom } from "../ExamUI";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
-import { Heading, Chip, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime } from "../ExamUI";
+import { Heading, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime } from "../ExamUI";
 
 type RoomPlan = { roomId: string; count: number; proctorId: string };
 
@@ -275,18 +274,6 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
               })}>Xác nhận phân công GT</button>
             </div>)}
         </section>
-        <div className="border-t pt-4">
-          <h3 className="font-bold mb-3">Các phiên đã phân phòng</h3>
-          {(data.rooms || []).map((r: D) => <div className="border-b py-3 text-sm" key={r.id}>
-            <strong>{r.room_id_relation?.name || "—"}</strong> · {r.exam_registrations_session_room_id_rel?.length || 0} SV <Chip tone="gray">{r.status}</Chip>
-            <p className="text-xs text-slate-500 mt-1">{r.session_subject_id_relation?.session_id_relation?.campaign_id_relation?.name || "—"} · {r.session_subject_id_relation?.paper_id_relation?.title || r.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name || "—"}</p>
-            <p className="text-xs text-slate-500">Bắt đầu: {displayVietnamDateTime(r.session_subject_id_relation?.session_id_relation?.start_time)} · Kết thúc: {displayVietnamDateTime(r.session_subject_id_relation?.end_time)}</p>
-            <p className={`text-xs ${r.room_proctors_session_room_id_rel?.some((p:D) => p.status === 'ACTIVE') ? 'text-emerald-700' : 'text-amber-700'}`}>
-              GT: {r.room_proctors_session_room_id_rel?.filter((p:D) => p.status === 'ACTIVE').map((p:D) => p.lecturer_id_relation?.user_id_relation?.full_name || p.lecturer_id).join(' · ') || 'Chưa phân công'}
-            </p>
-            {isLiveExamRoom(r, now) && <button type="button" className="mt-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800" onClick={() => setWatchedRoomId(r.id)}>Giám sát trực tiếp</button>}
-          </div>)}
-        </div>
       </section>
     </div>
     {watchedRoom && <RoomMonitorModal api={api} room={watchedRoom} onClose={() => setWatchedRoomId("")} />}

@@ -1,29 +1,49 @@
 "use client";
+import { useState } from "react";
 import type { ScreenModel } from '../ExamApp';
 import type { D } from '../ExamUI';
 import { Heading, Chip, CampaignDetail, I, B, C } from '../ExamUI';
 
 function paperStatus(c: D): string {
   const subjectItems: D[] = c.campaign_subjects_campaign_id_rel || [];
-  if (subjectItems.some(x => x.exam_papers_campaign_subject_id_rel?.status === 'LOCKED' || x.exam_paper_subjects_campaign_subject_id_rel?.some((link: D) => link.paper_id_relation?.status === 'LOCKED'))) return 'Đề đã khóa';
-  if (subjectItems.some(x => x.exam_papers_campaign_subject_id_rel || x.exam_paper_subjects_campaign_subject_id_rel?.length)) return 'Đề chưa khóa';
+  if (subjectItems.some(x => x.exam_paper_subjects_campaign_subject_id_rel?.some((link: D) => link.paper_id_relation?.status === 'LOCKED'))) return 'Đề đã khóa';
+  if (subjectItems.some(x => x.exam_paper_subjects_campaign_subject_id_rel?.length)) return 'Đề chưa khóa';
   return 'Chưa có đề';
 }
 
 function draftPaperId(campaign: D): string {
   for (const cs of campaign.campaign_subjects_campaign_id_rel || []) {
-    const paper = cs.exam_paper_subjects_campaign_subject_id_rel?.find((link: D) => link.paper_id_relation?.status === 'DRAFT')?.paper_id_relation
-      || cs.exam_papers_campaign_subject_id_rel;
+    const paper = cs.exam_paper_subjects_campaign_subject_id_rel?.find((link: D) => link.paper_id_relation?.status === 'DRAFT')?.paper_id_relation;
     if (paper?.id && paper.status === 'DRAFT') return String(paper.id);
   }
   return '';
 }
 
 export function OfficeExamSessions({ model }: { model: ScreenModel }) {
-  const { data, busy, api, run, refresh, setInfo, campaignName, setCampaignName,
+  const [query,setQuery]=useState('');
+  const [phase,setPhase]=useState('ALL');
+  const [sort,setSort]=useState('NEWEST');
+  const [pageSize,setPageSize]=useState(10);
+  const [page,setPage]=useState(1);
+  const { data, now, busy, api, run, refresh, setInfo, campaignName, setCampaignName,
     editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds,
     selectedCampaign, setSelectedCampaign, setSelectedQuestions,
     setDraftPaperId, setBaremPlans, detail, setDetail, viewCampaign, goTo } = model;
+  const examPhase = (campaign:D):string => {
+    const windows = (campaign.exam_sessions_campaign_id_rel||[]).flatMap((session:D)=>(session.session_subjects_session_id_rel||[]).map((ss:D)=>({start:Date.parse(session.start_time),end:Date.parse(ss.end_time)})));
+    const timestamp = now;
+    if(!windows.length)return 'UNSCHEDULED';
+    if(campaign.status!=='CLOSED'&&windows.some((w:{start:number;end:number})=>w.start<=timestamp&&timestamp<w.end))return 'LIVE';
+    if(campaign.status!=='CLOSED'&&windows.some((w:{start:number})=>w.start>timestamp))return 'UPCOMING';
+    return 'ENDED';
+  };
+  const statuses:Record<string,string>={LIVE:'Đang diễn ra',UPCOMING:'Sắp diễn ra',ENDED:'Đã kết thúc',UNSCHEDULED:'Chưa lên lịch'};
+  const matching: D[] = (data.campaigns||[]).filter((c:D)=>
+    (phase==='ALL'||examPhase(c)===phase)&&`${c.name} ${c.code}`.toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi')))
+    .sort((a:D,b:D)=>sort==='NAME'?String(a.name).localeCompare(String(b.name),'vi'):sort==='OLDEST'?Date.parse(a.created_at)-Date.parse(b.created_at):Date.parse(b.created_at)-Date.parse(a.created_at));
+  const pageCount = Math.max(1,Math.ceil(matching.length/pageSize));
+  const safePage=Math.min(page,pageCount);
+  const visible=matching.slice((safePage-1)*pageSize,safePage*pageSize);
   const save = () => void run(async () => {
     if (editingCampaignId) {
       await api(`/campaigns/${editingCampaignId}`, 'PATCH', { name: campaignName.trim() });
@@ -50,15 +70,22 @@ export function OfficeExamSessions({ model }: { model: ScreenModel }) {
         </div>}
         <button className={`${B} w-full`} disabled={busy || !campaignName.trim() || (!editingCampaignId && !newCampaignSubjectIds.length)} onClick={save}>{editingCampaignId ? 'Lưu thay đổi' : 'Tạo đợt thi'}</button>
         {editingCampaignId && <button className="w-full border rounded-xl px-4 py-2 text-sm" onClick={() => { setEditingCampaignId(''); setCampaignName(''); }}>Hủy sửa</button>}
-        <p className="text-xs text-slate-500">Không dùng “môn đại diện” khi phân phòng. Các phòng trong cùng đợt dùng đề tổng hợp đã khóa.</p>
+
       </section>
       <section className={`${C} space-y-3`}>
-        <h3 className="font-bold">Các đợt thi</h3>
+        <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="font-bold">Các đợt thi ({matching.length}/{(data.campaigns||[]).length})</h3>
+          <span className="text-xs text-slate-500">{(data.campaigns||[]).filter((c:D)=>examPhase(c)==='LIVE').length} đang thi · {(data.campaigns||[]).filter((c:D)=>examPhase(c)==='UPCOMING').length} sắp thi</span></div>
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+          <input type="search" aria-label="Tìm kỳ thi" className={I} placeholder="Tìm kỳ thi, mã..." value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}}/>
+          <select aria-label="Lọc trạng thái kỳ thi" className={I} value={phase} onChange={e=>{setPhase(e.target.value);setPage(1)}}><option value="ALL">Tất cả trạng thái</option>{Object.entries(statuses).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
+          <select aria-label="Sắp xếp kỳ thi" className={I} value={sort} onChange={e=>setSort(e.target.value)}><option value="NEWEST">Mới tạo trước</option><option value="OLDEST">Cũ trước</option><option value="NAME">Tên A–Z</option></select>
+          <select aria-label="Số kỳ thi mỗi trang" className={I} value={pageSize} onChange={e=>{setPageSize(Number(e.target.value));setPage(1)}}><option value={5}>5 / trang</option><option value={10}>10 / trang</option><option value={20}>20 / trang</option><option value={50}>50 / trang</option></select>
+        </div>
         {!(data.campaigns || []).length && <p className="text-sm text-slate-500">Chưa tạo đợt thi nào.</p>}
-        {(data.campaigns || []).map((c: D) => <article key={c.id} className="border-t py-3 space-y-2">
+        {visible.map((c: D) => <article key={c.id} className="border-t py-3 space-y-2">
           <div className="flex flex-wrap justify-between gap-2"><div><h4 className="font-semibold">{c.name}</h4>
             <p className="text-xs text-slate-600">Môn: {(c.campaign_subjects_campaign_id_rel || []).map((cs: D) => cs.subject_id_relation?.name || cs.subject_id).join(' · ')}</p></div>
-            <Chip tone={paperStatus(c) === 'Đề đã khóa' ? 'green' : 'amber'}>{paperStatus(c)}</Chip></div>
+            <div className="flex flex-wrap gap-2 items-center"><Chip tone={examPhase(c)==='LIVE'?'green':examPhase(c)==='UPCOMING'?'blue':'gray'}>{statuses[examPhase(c)]}</Chip><Chip tone={paperStatus(c) === 'Đề đã khóa' ? 'green' : 'amber'}>{paperStatus(c)}</Chip></div></div>
           <div className="flex flex-wrap gap-3 text-sm font-semibold">
             <button className="text-indigo-700" disabled={busy} onClick={() => void viewCampaign(c.id)}>Xem chi tiết</button>
             <button className="text-blue-700" disabled={busy} onClick={() => { setSelectedCampaign(c.id); setSelectedQuestions([]); setDraftPaperId(''); setBaremPlans({}); goTo('papers'); }}>Soạn đề</button>
@@ -79,6 +106,8 @@ export function OfficeExamSessions({ model }: { model: ScreenModel }) {
             }}>Xóa</button>
           </div>
         </article>)}
+        {!visible.length&&<p className="text-sm text-slate-500">Không có kỳ thi phù hợp.</p>}
+        {pageCount>1&&<div className="flex flex-wrap items-center justify-end gap-2 text-sm"><button className="rounded-lg border px-3 py-2" disabled={safePage===1} onClick={()=>setPage(x=>Math.max(1,x-1))}>Trước</button><span>Trang {safePage}/{pageCount}</span><button className="rounded-lg border px-3 py-2" disabled={safePage===pageCount} onClick={()=>setPage(x=>Math.min(pageCount,x+1))}>Sau</button></div>}
       </section>
     </div>
     {detail && <CampaignDetail key={detail.campaignId} campaign={(data.campaigns || []).find((c: D) => c.id === detail.campaignId)} paper={detail.paper} onClose={() => setDetail(null)} />}

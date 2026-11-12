@@ -58,7 +58,7 @@ describe('Cấu trúc đề – phân bố độ khó và loại câu',()=>{
     expect(()=>allocateQuestions(example,need,{MCQ_SINGLE:64,MCQ_MULTI:18,ESSAY:9})).toThrow(/Độ khó 1: cần 70, có 10/);
   });
   it('không ghi đè điểm câu hỏi nếu rule không có điểm/câu',()=>{
-    const noScore=rows.map(({score_each,...rest})=>rest);
+    const noScore=rows.map(({score_each: _score_each,...rest})=>rest);
     expect(allocateQuestions(example,noScore,resolveTypeCounts({mode:'PERCENT',values:quota},50)).scoreById.size).toBe(0);
   });
   it('không gán lại barem cũ một cách tự động',()=>{

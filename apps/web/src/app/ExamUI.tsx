@@ -14,7 +14,7 @@ export const menuGroups: Record<string, { label?: string; items: [string, string
       ["papers", "Đề thi"],
       ["assignment", "Phòng thi"],
     ] },
-    { label: "Live View", subheadings: { monitoring: "Coi thi (gác thi)" }, nested: ["monitoring", "incidents"], items: [
+    { label: "Live View", subheadings: { monitoring: "Coi thi" }, nested: ["monitoring", "incidents"], items: [
       ["monitoring", "Theo phòng thi"],
       ["incidents", "Sự cố"],
       ["grading-admin", "Chấm thi"],
@@ -28,14 +28,11 @@ export const menuGroups: Record<string, { label?: string; items: [string, string
       ["incident-catalog", "Danh mục sự cố"],
       ["help", "Trợ giúp"],
     ] },
-    { label: "Admin", subheadings: { accounts: "Quản trị" }, nested: ["accounts"], items: [
-      ["accounts", "Quản lý tài khoản"],
-    ] },
   ],
-  GT: [{ items: [["rooms", "Phòng thi được phân công"]] }],
+  GT: [{ items: [["rooms", "Phòng thi"], ["history", "Lịch sử coi thi"], ["incidents", "Sự cố"]] }],
   ADM: [{ items: [["accounts", "Tài khoản và phân quyền"]] }],
-  SV: [{ items: [["exams", "Kỳ thi của tôi"]] }],
-  GV: [{ items: [["grading", "Chấm tự luận"]] }],
+  SV: [{ items: [["exams", "Kỳ thi"], ["history", "Lịch sử thi"]] }],
+  GV: [{ items: [["grading", "Chấm tự luận"], ["history", "Lịch sử chấm tự luận"]] }],
 };
 // Breadcrumbs and mobile navigation share the desktop groups' IDs, labels and order.
 export const menus: Record<string, [string, string][]> = Object.fromEntries(
@@ -612,6 +609,7 @@ export function PaperQuestionPicker({ questions, subjects, campaignSubjectId, ca
 }
 
 export const DEMO_LOGIN_EMAILS = [
+  "admin@example.test",
   "khaothi@email.com",
   "giamthia@email.com",
   "giamthib@email.com",

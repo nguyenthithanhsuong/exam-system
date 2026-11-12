@@ -9,12 +9,15 @@ import { StudentExam } from "./screens/StudentExam";
 import { StudentExams } from "./screens/StudentExams";
 import { GraderWorkspace } from "./screens/GraderWorkspace";
 import { ProctorRooms } from "./screens/ProctorRooms";
+import { ProctorHistory } from "./screens/ProctorHistory";
+import { ProctorIncidents } from "./screens/ProctorIncidents";
+import { GraderHistory } from "./screens/GraderHistory";
+import { StudentHistory } from "./screens/StudentHistory";
 import { AdminAccounts } from "./screens/AdminAccounts";
 import { OfficeResults } from "./screens/OfficeResults";
 import { OfficeSettings } from "./screens/OfficeSettings";
 import { OfficeIncidents } from "./screens/OfficeIncidents";
 import { OfficeGradingAssignments } from "./screens/OfficeGradingAssignments";
-import { OfficeAccounts } from "./screens/OfficeAccounts";
 import { OfficeAssignments } from "./screens/OfficeAssignments";
 import { OfficeCampaigns } from "./screens/OfficeCampaigns";
 import { OfficeMonitoring } from "./screens/OfficeMonitoring";
@@ -284,7 +287,12 @@ function useExamController() {
     return () => { window.clearTimeout(initialTick); window.clearInterval(timer); };
   }, [role, tab]);
   useEffect(() => {
-    if (role !== 'SV' || tab !== 'exams') return;
+    if (role !== 'GT' || (tab !== 'rooms' && tab !== 'history')) return;
+    const timer = window.setInterval(() => { void refresh().catch(() => {}); }, 20_000);
+    return () => window.clearInterval(timer);
+  }, [role, tab, refresh]);
+  useEffect(() => {
+    if (role !== 'SV' || (tab !== 'exams' && tab !== 'history')) return;
     const timer = setInterval(() => { void refresh().catch(() => {}); }, 15_000);
     return () => clearInterval(timer);
   }, [role, tab, refresh]);
@@ -799,9 +807,8 @@ function useExamController() {
     if (!selectedCampaign) throw Error('Chọn đợt thi trước khi soạn đề');
     const campaign = (data.campaigns || []).find((c:D) => c.id === selectedCampaign);
     const all: D[] = campaign?.campaign_subjects_campaign_id_rel || [];
-    const anchor = all.find(x => x.id === selectedCampaignSubjectId) || all[0];
-    if (!anchor) throw Error('Chọn môn trong đợt thi');
-    const included: D[] = all.length > 1 ? all : [anchor];
+    if (!all.length) throw Error('Đợt thi chưa có môn học');
+    const included: D[] = all;
     const plans = included.map(cs => ({ campaignSubjectId: String(cs.id),
       baremId: baremPlans[cs.id]?.baremId || '', questionCount: baremPlans[cs.id]?.questionCount }));
     if (plans.some(p => !p.baremId || !(data.barems || []).some((b:D) => b.id === p.baremId && b.status === 'PUBLISHED')
@@ -819,7 +826,7 @@ function useExamController() {
       if (!saveDraft && !window.confirm(`Xác nhận tạo và KHÓA đề ${selectedQuestions.length} câu?\nMục tiêu theo Barem: ${target} câu.${discrepancies.length ? `\nLỆCH SỐ CÂU: ${discrepancies.join(' · ')}` : ''}\nTỷ lệ độ khó và loại câu cũng có thể chênh mục tiêu. Xem báo cáo trong giỏ trước khi đồng ý.\nSau khóa không thể chỉnh sửa.`)) return;
     }
     const requestBody = {
-      campaignSubjectIds: included.map(x => x.id), campaignSubjectId: anchor.id,
+      campaignSubjectIds: included.map(x => x.id),
       baremPlans: plans, questionIds: auto ? [] : selectedQuestions,
       suggestOnly: auto, confirmLock: !auto && !saveDraft && !draftPaperId,
       allowManualDeviation: !auto, shuffleQuestions: true, shuffleOptions: true,
@@ -1230,7 +1237,7 @@ if (!auth)
               {tab === "papers" && <OfficeCampaigns model={model} />}
               {tab === "assignment" && <OfficeAssignments model={model} />}
               {tab === "monitoring" && <OfficeMonitoring model={model} />}
-              {tab === "accounts" && <OfficeAccounts model={model} />}
+              
               {tab === "grading-admin" && <OfficeGradingAssignments model={model} />}
               {tab === "incidents" && <OfficeIncidents model={model} />}
               {tab === "settings" && <OfficeSettings model={model} />}
@@ -1242,11 +1249,15 @@ if (!auth)
           )}
           {resultDetailId && <ResultDetailModal key={resultDetailId} api={api} resultId={resultDetailId} onClose={()=>setResultDetailId(null)}/>}
           {role === "ADM" && <AdminAccounts model={model} />}
-          {role === "GT" && <ProctorRooms model={model} />}
-          {role === "GV" && <GraderWorkspace model={model} />}
+          {role === "GT" && tab === "rooms" && <ProctorRooms model={model} />}
+          {role === "GT" && tab === "history" && <ProctorHistory model={model} />}
+          {role === "GT" && tab === "incidents" && <ProctorIncidents model={model} />}
+          {role === "GV" && tab === "grading" && <GraderWorkspace model={model} />}
+          {role === "GV" && tab === "history" && <GraderHistory model={model} />}
           {role === "SV" && (
             <>
-              {tab !== "exam" && <StudentExams model={model} />}
+              {tab === "exams" && <StudentExams model={model} />}
+              {tab === "history" && <StudentHistory model={model} />}
               {tab === "exam" && exam && <StudentExam model={model} />}
             </>
           )}

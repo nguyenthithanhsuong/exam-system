@@ -1,5 +1,6 @@
 /** Reusable Barem contracts. A template contains percentages only, never a question count. */
-export const BAREM_TYPES = ['MCQ_SINGLE', 'MCQ_MULTI', 'ESSAY'] as const;
+import { QUESTION_TYPE_IDS } from './question-type-registry.js';
+export const BAREM_TYPES = QUESTION_TYPE_IDS;
 export const BAREM_LEVELS = [1, 2, 3, 4, 5] as const;
 export type BaremType = typeof BAREM_TYPES[number];
 export type BaremPercentages = Record<string, number>;

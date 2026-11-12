@@ -14,13 +14,26 @@ const badgeStyle: Record<MonitoringPhase,string> = {
 const errorText = (error: unknown) => error instanceof Error ? error.message : String(error);
 
 export function OfficeMonitoring({ model }: { model: ScreenModel }) {
-  const { api, now } = model;
+  const { api, now, data: modelData } = model;
   const [rooms, setRooms] = useState<MonitoringRoom[]>([]);
   const [campaignId, setCampaignId] = useState('ALL');
   const [phase, setPhase] = useState('ALL');
   const [search, setSearch] = useState('');
+  useEffect(() => {
+    // Read cross-page navigation state after mount, outside the synchronous effect body.
+    const initial = window.setTimeout(() => {
+      const hint = window.sessionStorage.getItem('exam_monitor_filter_room');
+      if (hint) {
+        setSearch(hint);
+        window.sessionStorage.removeItem('exam_monitor_filter_room');
+      }
+    }, 0);
+    return () => window.clearTimeout(initial);
+  }, []);
   const [selectedId, setSelectedId] = useState('');
   const [error, setError] = useState('');
+  const [actionBusy,setActionBusy] = useState('');
+  const [selectedProctor,setSelectedProctor] = useState<Record<string,string>>({});
   const [loading, setLoading] = useState(true);
   const [updated, setUpdated] = useState<Date | null>(null);
   useEffect(() => {
@@ -42,6 +55,20 @@ export function OfficeMonitoring({ model }: { model: ScreenModel }) {
   const scoped = useMemo(() => rooms.filter(r => campaignId === 'ALL' || r.session_subject_id_relation?.session_id_relation?.campaign_id_relation?.id === campaignId), [rooms, campaignId]);
   const summary = useMemo(() => monitoringSummary(scoped, now), [scoped, now]);
   const filtered = useMemo(() => filterMonitoringRooms(scoped, { campaignId:'ALL', phase, search }, now), [scoped, phase, search, now]);
+  const reload=async()=>{ const next=await api('/rooms'); setRooms(Array.isArray(next)?next:[]);setUpdated(new Date()); };
+  const chooseProctor=async(roomId:string,replace:boolean)=>{
+    const lecturerId=selectedProctor[roomId]; if(!lecturerId)return;
+    if(replace&&!window.confirm('Thay giám thị chính? Phân công cũ được lưu trạng thái thay thế.'))return;
+    setActionBusy(roomId);setError('');
+    try {await api(`/rooms/${roomId}/assign-proctor`,'POST',{lecturerId,replace});await reload();}
+    catch(e){setError(errorText(e));} finally {setActionBusy('');}
+  };
+  const removeRoom=async(room:MonitoringRoom)=>{
+    if(!window.confirm(`Xóa phân bổ phòng ${room.room_id_relation?.code || ''} và danh sách SV chưa thi? Thao tác không thể hoàn tác.`))return;
+    setActionBusy(room.id);setError('');
+    try {await api(`/rooms/${room.id}`,'DELETE');await reload();}
+    catch(e){setError(errorText(e));} finally {setActionBusy('');}
+  };
   const selected = rooms.find(r => r.id === selectedId);
   return <div className="space-y-5">
     <Heading title="Theo dõi thi / Quản lý phòng" />
@@ -49,6 +76,12 @@ export function OfficeMonitoring({ model }: { model: ScreenModel }) {
       <div className="flex flex-wrap justify-between gap-3 items-center"><h2 className="font-bold">Tổng quan phòng theo phiên</h2><span className="text-xs text-slate-500">Tự đồng bộ 15 giây/lần khi trang đang hiển thị · {updated ? `Lần tải: ${updated.toLocaleTimeString('vi-VN')}` : 'Chưa tải'}</span></div>
       <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 text-sm">
         {([['Tất cả',summary.total],['Đang thi',summary.live],['Sắp thi',summary.upcoming],['Kết thúc',summary.ended],['Cần kiểm tra',summary.needsAttention],['Chưa phân GT',summary.withoutProctor]] as const).map(([name,value]) => <div key={name} className="rounded-xl border bg-slate-50 p-3"><p className="text-xs text-slate-600">{name}</p><p className="text-2xl font-bold mt-1">{value}</p></div>)}
+      </div>
+      <div className="space-y-2" aria-label="Biểu đồ trạng thái phòng thi">
+        <div className="h-3 bg-slate-100 overflow-hidden rounded-full flex" role="img" aria-label={`Đang thi ${summary.live}, sắp thi ${summary.upcoming}, kết thúc ${summary.ended}, cần kiểm tra ${summary.needsAttention}`}>
+          {([['bg-emerald-500',summary.live],['bg-blue-500',summary.upcoming],['bg-slate-400',summary.ended],['bg-amber-500',summary.needsAttention]] as const).map(([color,count])=><div key={color} className={color} style={{width:`${summary.total?count/summary.total*100:0}%`}} />)}
+        </div>
+        <p className="text-xs text-slate-500">Tỷ lệ trạng thái của {summary.total} phòng trong phạm vi đã chọn.</p>
       </div>
       <div className="grid sm:grid-cols-3 gap-3">
         <label className="text-sm font-semibold">Đợt thi<select className={`${I} mt-1`} value={campaignId} onChange={e => setCampaignId(e.target.value)}><option value="ALL">Tất cả đợt thi</option>{campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
@@ -65,7 +98,16 @@ export function OfficeMonitoring({ model }: { model: ScreenModel }) {
         return <tr className="border-t align-top" key={room.id}><td className="p-3">{campaign?.name || '—'}</td><td className="p-3 font-semibold">{room.room_id_relation?.code || '—'}<p className="font-normal text-xs text-slate-500">{room.room_id_relation?.name || ''}</p></td>
           <td className="p-3">{ss?.paper_id_relation?.title || '—'}</td><td className="p-3 whitespace-nowrap">{displayVietnamDateTime(ss?.session_id_relation?.start_time)}<p className="text-slate-500">{displayVietnamDateTime(ss?.end_time)}</p></td>
           <td className="p-3">{room.exam_registrations_session_room_id_rel?.length ?? '—'}</td><td className="p-3">{proctors || <span className="text-amber-700">Chưa phân công</span>}</td>
-          <td className="p-3"><span className={`rounded-lg px-2 py-1 text-xs font-semibold ${badgeStyle[state]}`}>{labels[state]}</span></td><td className="p-3"><button type="button" className={B} onClick={() => setSelectedId(room.id)}>Danh sách / tiến độ</button></td></tr>;
+          <td className="p-3"><span className={`rounded-lg px-2 py-1 text-xs font-semibold ${badgeStyle[state]}`}>{labels[state]}</span></td>
+          <td className="p-3 space-y-2 min-w-48"><button type="button" className={B} onClick={() => setSelectedId(room.id)}>Danh sách / tiến độ</button>
+            {state==='UPCOMING'&&<div className="space-y-2 text-xs border-t pt-2">
+              <label className="block font-medium">Giám thị chính<select className={`${I} mt-1`} aria-label={`Giám thị phòng ${room.room_id_relation?.code||''}`} value={selectedProctor[room.id]||''} onChange={e=>setSelectedProctor(old=>({...old,[room.id]:e.target.value}))}>
+                <option value="">Chọn người thay / bổ sung</option>{(modelData.proctors||[]).map((p:D)=><option key={p.id} value={p.id}>{p.user_id_relation?.full_name||p.lecturer_code}</option>)}
+              </select></label>
+              <button type="button" disabled={actionBusy===room.id||!selectedProctor[room.id]} className="text-blue-700 font-semibold underline" onClick={()=>void chooseProctor(room.id,Boolean(room.room_proctors_session_room_id_rel?.some(p=>p.status==='ACTIVE')))}>Lưu giám thị</button>
+              <button type="button" disabled={actionBusy===room.id} className="text-rose-700 font-semibold underline ml-2" onClick={()=>void removeRoom(room)}>Xóa phân bổ</button>
+            </div>}
+          </td></tr>;
       })}</tbody></table></div>
       {!loading && !error && !filtered.length && <p className="text-sm text-slate-500 py-3">Không có phòng phù hợp bộ lọc.</p>}
       <p className="text-xs text-slate-500">Số sinh viên là số lượt đăng ký được trả về theo phiên, không phải số thí sinh đang trực tuyến. Tiến độ được tải riêng khi mở chi tiết phòng; không hiển thị nội dung đáp án.</p>

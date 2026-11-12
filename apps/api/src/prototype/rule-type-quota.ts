@@ -1,5 +1,6 @@
 /** Rule engine: difficulty/pool constraints and question-type counts are independent marginals. */
-export const QUESTION_TYPES = ['MCQ_SINGLE', 'MCQ_MULTI', 'ESSAY'] as const;
+import { QUESTION_TYPE_IDS } from './question-type-registry.js';
+export const QUESTION_TYPES = QUESTION_TYPE_IDS;
 export type ExamQuestionType = (typeof QUESTION_TYPES)[number];
 export type TypeCounts = Record<ExamQuestionType, number>;
 

@@ -1,3 +1,10 @@
+> **Cập nhật 12/11/2026 — Đề thi nhiều môn, dashboard và quản trị phòng thi**  
+> Đọc [đặc tả chức năng](docs/FUNCTIONAL_SPEC.md), [hướng dẫn seed + dọn](docs/SEED_AND_CLEANUP.md), [báo cáo kiểm thử](docs/QA_STATUS_2026-11-12.md) trước khi áp migration và UAT. **Không coi bản thay đổi này là đã được nghiệm thu trên DB thật.**
+>
+> **Tương thích DB:** Bắt buộc áp migration `20261112020000_paper_owned_by_campaign` và chạy `npm run db:generate` trước khi chạy backend mới. Cột đề thi `campaign_subject_id` được chuyển sang `campaign_id`, giữ liên kết nhiều môn qua `exam_paper_subjects`.
+>
+> **Kiểm thử kịch bản:** `npm run db:seed:scenarios -- --run-id=demo1112 --offsets=-90,-5,60 --minutes=30` (đặt `ALLOW_EXAM_TEST_SEED=1` trong môi trường test); dọn trước hết bằng `npm run db:cleanup:scenarios -- --run-id=demo1112` (chế độ xem trước).
+
 # Exam System Prototype V3
 
 [![CI](https://github.com/nguyenthithanhsuong/exam-system-prototype/actions/workflows/ci.yml/badge.svg)](https://github.com/nguyenthithanhsuong/exam-system-prototype/actions/workflows/ci.yml)

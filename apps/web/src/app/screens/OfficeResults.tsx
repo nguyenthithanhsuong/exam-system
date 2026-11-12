@@ -43,14 +43,10 @@ function getPaperMaximums(paper: D): SectionMaximums | null {
 function indexPaperMaximums(campaigns: D[] | undefined): Map<string, SectionMaximums | null> {
   const maximums = new Map<string, SectionMaximums | null>();
   if (!Array.isArray(campaigns)) return maximums;
-  for (const campaign of campaigns) {
-    if (!Array.isArray(campaign?.campaign_subjects_campaign_id_rel)) continue;
-    for (const subject of campaign.campaign_subjects_campaign_id_rel) {
-      // Only the anchor relation contains the complete paper; linked subjects contain summaries.
-      const paper = subject?.exam_papers_campaign_subject_id_rel;
-      if (typeof paper?.id !== "string" || !paper.id) continue;
-      maximums.set(paper.id, maximums.has(paper.id) || paper.campaign_subject_id !== subject.id
-        ? null : getPaperMaximums(paper));
+  for (const campaign of campaigns) for (const subject of campaign?.campaign_subjects_campaign_id_rel || []) {
+    for (const link of subject?.exam_paper_subjects_campaign_subject_id_rel || []) {
+      const paper = link?.paper_id_relation;
+      if (typeof paper?.id === 'string' && !maximums.has(paper.id)) maximums.set(paper.id, getPaperMaximums(paper));
     }
   }
   return maximums;

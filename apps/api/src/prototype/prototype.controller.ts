@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, Param, Patch, Post, Query, Req } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, Param, Patch, Post, Query } from '@nestjs/common';
 import { PrototypeService } from './prototype.service';
 @Controller('prototype')
 export class PrototypeController {
@@ -40,10 +40,12 @@ export class PrototypeController {
   @Patch('exam-rooms/:id') updateExamRoom(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.updateExamRoom(auth, id, body); }
   @Delete('exam-rooms/:id') deleteExamRoom(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.deleteExamRoom(auth, id); }
   @Get('rooms') rooms(@Headers('authorization') auth: string) { return this.app.rooms(auth); }
+  @Delete('rooms/:id') deleteScheduledRoom(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.deleteScheduledRoom(auth, id); }
   @Post('rooms/:id/assign-proctor') assignProctor(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.assignProctorToRoom(auth, id, body); }
   @Post('rooms/:id/open') open(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.openRoom(auth, id); }
   @Post('rooms/:id/release') release(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.releaseRoom(auth, id); }
   @Get('rooms/:id/monitor') monitor(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.monitor(auth, id); }
+  @Get('proctor/incidents') proctorIncidents(@Headers('authorization') auth: string) { return this.app.proctorIncidents(auth); }
   @Get('student/exams') studentExams(@Headers('authorization') auth: string) { return this.app.studentExams(auth); }
   @Post('student/enter/:registrationId') enter(@Headers('authorization') auth: string, @Param('registrationId') id: string) { return this.app.enter(auth, id); }
   @Get('student/attempt/:attemptId') attempt(@Headers('authorization') auth: string, @Param('attemptId') id: string) { return this.app.attempt(auth, id); }
@@ -84,6 +86,8 @@ export class PrototypeController {
   @Post('grading/auto-assign') autoAssignGrading(@Headers('authorization') auth: string, @Body() body: any) { return this.app.autoAssignGrading(auth, body); }
   @Get('grading/candidates') gradingCandidates(@Headers('authorization') auth: string, @Query('campaignId') campaignId?: string) { return this.app.gradingCandidates(auth, campaignId); }
   @Post('grading/assign/:id') assignGrading(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.assignGrading(auth, id, body); }
+  @Get('grading/incidents') gradingIncidents(@Headers('authorization') auth: string) { return this.app.gradingIncidents(auth); }
+  @Post('grading/:id/incidents') reportGradingIncident(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.reportGradingIncident(auth, id, body); }
   @Get('grading/mine') myGrading(@Headers('authorization') auth: string) { return this.app.myGrading(auth); }
   @Post('grading/:id/finish') finishGrading(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.finishGrading(auth, id, body); }
   @Post('students/import-xlsx/confirm') confirmStudentSheet(@Headers('authorization') auth: string, @Body() body: any) { return this.app.confirmStudentSheet(auth, body); }

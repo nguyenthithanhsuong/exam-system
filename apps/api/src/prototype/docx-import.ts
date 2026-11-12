@@ -149,7 +149,7 @@ export async function parseQuestionDocx(fileBase64: string): Promise<ImportPrevi
       if (/^<end>$/i.test(text)) {
         if (current.length) blocks.push(current);
         current = [];
-      } else if (/^Câu\s+\d+\s*[.．:)\-]/iu.test(text) && current.length) {
+      } else if (/^Câu\s+\d+\s*[.．:)-]/iu.test(text) && current.length) {
         blocks.push(current);
         current = [normalized];
       } else if (text && !/^<br\s*\/?\s*>$/i.test(text)) current.push(normalized);
@@ -162,7 +162,7 @@ export async function parseQuestionDocx(fileBase64: string): Promise<ImportPrevi
   const items: ParsedQuestion[] = [];
   const seen = new Set<number>();
   blocks.forEach((block, i) => {
-    const header = /^Câu\s+(\d+)\s*[.．:)\-]\s*(.+)$/iu.exec(block[0]?.text || '');
+    const header = /^Câu\s+(\d+)\s*[.．:)-]\s*(.+)$/iu.exec(block[0]?.text || '');
     if (block.some(line => line.unsupported)) { errors.push({ block: i+1, message: 'DOCX có hình/đối tượng nhúng chưa được xử lý. Hãy chuyển sang Word Equation hoặc công thức LaTeX trước khi import.' }); return; }
     if (!header) { errors.push({ block: i + 1, message: 'First line must start with Câu N. Question text' }); return; }
     const number = Number(header[1]);
@@ -184,7 +184,7 @@ export async function parseQuestionDocx(fileBase64: string): Promise<ImportPrevi
       const point = /^(?:Điểm|Diem|Score)\s*[:=]\s*(\d+(?:[.,]\d+)?)$/iu.exec(entry.text);
       if (point) { score = Number(point[1].replace(',', '.')); continue; }
       if (/^(?:Loại|Loai|Type)\s*[:=]\s*(?:Tự luận|Tu luan|ESSAY)$/iu.test(entry.text)) { essay = true; continue; }
-      const match = /^([A-Z])\s*[.．:)\-]\s*(.+)$/iu.exec(entry.text);
+      const match = /^([A-Z])\s*[.．:)-]\s*(.+)$/iu.exec(entry.text);
       if (!match) {
         if (!options.length) { content += '\n' + entry.text; continue; }
         errors.push({ block: i + 1, message: `Unexpected line: ${entry.text.slice(0, 80)}` }); return;

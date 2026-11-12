@@ -18,6 +18,7 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
   const [replacementSearch,setReplacementSearch]=useState('');
   const [basketSubjectFilter, setBasketSubjectFilter] = useState('');
   const [basketSearch, setBasketSearch] = useState('');
+  const [basketTab, setBasketTab] = useState<'questions'|'barem'>('questions');
   const [designCampaignOpen, setDesignCampaignOpen] = useState(true);
   const { data, busy, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions,
     selectedCampaignSubjectId, setSelectedCampaignSubjectId,
@@ -26,7 +27,6 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
   const compositeMode = campaignSubjects.length > 1;
   const savedPaper = campaignSubjects.flatMap(cs => [
     cs.exam_paper_subjects_campaign_subject_id_rel?.[0]?.paper_id_relation,
-    cs.exam_papers_campaign_subject_id_rel,
   ]).find(p => p?.id);
   const existingDraft = savedPaper?.status === 'DRAFT' ? savedPaper : null;
   const selectableSubjects: { id: string; label: string }[] = campaignSubjects
@@ -94,7 +94,7 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                         <option value="">-- Chọn đợt thi --</option>
                         {(data.campaigns || []).map((x: D) => <option key={x.id} value={x.id}>{x.name}</option>)}
                       </select>
-                      {compositeMode && <p className="rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-900">Đợt này có {campaignSubjects.length} môn. Hệ thống soạn <b>một đề tổng hợp đủ tất cả môn</b>, sử dụng lại ở các phòng. Không chọn môn đại diện.</p>}
+
                       {existingDraft && draftPaperId !== existingDraft.id && <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-3">
                         <p className="text-sm font-medium text-amber-900">Đợt này đã có đề nháp. Hãy tiếp tục đề cũ thay vì tạo đề mới.</p>
                         <button type="button" disabled={busy} className={`${B} w-full !bg-amber-700`} onClick={() => resumeDraftPaper(selectedCampaign)}>Tiếp tục soạn đề nháp</button>
@@ -171,10 +171,16 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                               </div>
                             </div>
                             <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-4 sm:px-6">
-                              <BasketBaremComparison questions={data.questions||[]} chosenIds={selectedQuestions}
+                              <div className="flex flex-wrap gap-2 border-b pb-3" role="tablist" aria-label="Kiểm tra đề">
+                                <button type="button" role="tab" aria-selected={basketTab==='questions'} onClick={()=>setBasketTab('questions')}
+                                  className={`rounded-lg px-4 py-2 text-sm font-semibold ${basketTab==='questions'?'bg-blue-700 text-white':'border bg-white text-slate-700'}`}>Câu hỏi đã chọn ({selectedQuestions.length})</button>
+                                <button type="button" role="tab" aria-selected={basketTab==='barem'} onClick={()=>setBasketTab('barem')}
+                                  className={`rounded-lg px-4 py-2 text-sm font-semibold ${basketTab==='barem'?'bg-blue-700 text-white':'border bg-white text-slate-700'}`}>Đối chiếu thực tế với Barem</button>
+                              </div>
+                              {basketTab==='barem'&&<BasketBaremComparison questions={data.questions||[]} chosenIds={selectedQuestions}
                                 campaignSubjects={campaignSubjects} barems={data.barems||[]} baremPlans={Object.fromEntries(campaignSubjects.map(cs => [cs.id, baremPlans[cs.id] || { baremId: '', questionCount: 20 }]))}
-                                compositeMode={compositeMode} selectedCampaignSubjectId={selectedCampaignSubjectId}/>
-                              <section className="space-y-3" aria-label="Danh sách câu đã chọn">
+                                compositeMode={compositeMode} selectedCampaignSubjectId={selectedCampaignSubjectId}/>}
+                              {basketTab==='questions'&&<section className="space-y-3" aria-label="Danh sách câu đã chọn">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <h4 className="font-semibold text-sm sm:text-base">Danh sách câu đã chọn — có thể bỏ hoặc thay từng câu</h4>
                                   <span className="text-sm text-slate-600" aria-live="polite">Hiển thị {visibleQuestionIds.length}/{selectedQuestions.length} câu</span>
@@ -234,7 +240,7 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                                   </section>)}
                                   {!visibleQuestionIds.length && <p className="py-8 text-center text-sm text-slate-500">{selectedQuestions.length?'Không có câu nào khớp bộ lọc. Hãy thử môn hoặc từ khóa khác.':'Giỏ đang trống — hãy tự chọn theo Barem hoặc thêm câu từ ngân hàng.'}</p>}
                                 </div>
-                              </section>
+                              </section>}
                             </div>
                             <div className="shrink-0 space-y-2 border-t bg-white px-4 py-3 sm:px-6">
                               

@@ -2,12 +2,14 @@
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { Heading, B, C, displayVietnamDateTime, stateName } from "../ExamUI";
+import { isStudentHistory } from "../role-workflows";
 export function StudentExams({ model }: { model: ScreenModel }) {
   const { data, run, refresh, enter, now } = model;
+  const upcoming = now > 0 ? (data.registrations || []).filter((r: D) => !isStudentHistory(r, now)) : [];
   return (
                 <>
                   <Heading
-                    title="Kỳ thi của tôi"
+                    title="Kỳ thi"
                     sub="Xem trước lịch và phòng thi; chỉ được vào thi từ giờ bắt đầu đến trước giờ kết thúc."
                     action={
                       <button className={B} onClick={() => run(refresh)}>
@@ -15,10 +17,11 @@ export function StudentExams({ model }: { model: ScreenModel }) {
                       </button>
                     }
                   />
-                  {(data.registrations || []).length === 0 && (
-                    <section className={`${C} text-sm text-slate-500`}>Bạn chưa được phân vào phòng thi nào.</section>
+                  {now === 0 && <section className={`${C} text-sm text-slate-500`}>Đang đồng bộ thời gian...</section>}
+                  {now > 0 && upcoming.length === 0 && (
+                    <section className={`${C} text-sm text-slate-500`}>Không có kỳ thi chưa kết thúc. Xem mục Lịch sử thi để xem các phiên đã xong.</section>
                   )}
-                  {(data.registrations || []).map((r: D) => {
+                  {upcoming.map((r: D) => {
                     const room = r.session_room_id_relation;
                     const ss = room?.session_subject_id_relation;
                     const startTime = new Date(ss?.session_id_relation?.start_time || 0).getTime();

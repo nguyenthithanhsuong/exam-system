@@ -54,7 +54,9 @@
     "test:smoke": "node scripts/smoke-demo.mjs",
     "test:all": "npm test",
     "check:all": "npm run lint && npm run build && npm test",
-    "test:improvements": "node scripts/test-improvements.mjs"
+    "test:improvements": "node scripts/test-improvements.mjs",
+    "db:seed:scenarios": "npm exec --workspace=api -- tsx scripts/seed-scenarios.ts",
+    "db:cleanup:scenarios": "npm exec --workspace=api -- tsx scripts/cleanup-scenarios.ts"
   },
   "devDependencies": {
     "turbo": "^2.11.8"
