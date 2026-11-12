@@ -70,6 +70,7 @@ export type ExamPapersCountAggregateOutputType = {
   title: number
   create_mode: number
   rule_id: number
+  barem_snapshot: number
   shuffle_questions: number
   shuffle_options: number
   total_score: number
@@ -125,6 +126,7 @@ export type ExamPapersCountAggregateInputType = {
   title?: true
   create_mode?: true
   rule_id?: true
+  barem_snapshot?: true
   shuffle_questions?: true
   shuffle_options?: true
   total_score?: true
@@ -227,6 +229,7 @@ export type ExamPapersGroupByOutputType = {
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id: string | null
+  barem_snapshot: runtime.JsonValue | null
   shuffle_questions: boolean
   shuffle_options: boolean
   total_score: runtime.Decimal
@@ -265,6 +268,7 @@ export type ExamPapersWhereInput = {
   title?: Prisma.StringFilter<"ExamPapers"> | string
   create_mode?: Prisma.EnumPaperCreateModeFilter<"ExamPapers"> | $Enums.PaperCreateMode
   rule_id?: Prisma.UuidNullableFilter<"ExamPapers"> | string | null
+  barem_snapshot?: Prisma.JsonNullableFilter<"ExamPapers">
   shuffle_questions?: Prisma.BoolFilter<"ExamPapers"> | boolean
   shuffle_options?: Prisma.BoolFilter<"ExamPapers"> | boolean
   total_score?: Prisma.DecimalFilter<"ExamPapers"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -288,6 +292,7 @@ export type ExamPapersOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   create_mode?: Prisma.SortOrder
   rule_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  barem_snapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   shuffle_questions?: Prisma.SortOrder
   shuffle_options?: Prisma.SortOrder
   total_score?: Prisma.SortOrder
@@ -314,6 +319,7 @@ export type ExamPapersWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"ExamPapers"> | string
   create_mode?: Prisma.EnumPaperCreateModeFilter<"ExamPapers"> | $Enums.PaperCreateMode
   rule_id?: Prisma.UuidNullableFilter<"ExamPapers"> | string | null
+  barem_snapshot?: Prisma.JsonNullableFilter<"ExamPapers">
   shuffle_questions?: Prisma.BoolFilter<"ExamPapers"> | boolean
   shuffle_options?: Prisma.BoolFilter<"ExamPapers"> | boolean
   total_score?: Prisma.DecimalFilter<"ExamPapers"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -337,6 +343,7 @@ export type ExamPapersOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   create_mode?: Prisma.SortOrder
   rule_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  barem_snapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   shuffle_questions?: Prisma.SortOrder
   shuffle_options?: Prisma.SortOrder
   total_score?: Prisma.SortOrder
@@ -360,6 +367,7 @@ export type ExamPapersScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"ExamPapers"> | string
   create_mode?: Prisma.EnumPaperCreateModeWithAggregatesFilter<"ExamPapers"> | $Enums.PaperCreateMode
   rule_id?: Prisma.UuidNullableWithAggregatesFilter<"ExamPapers"> | string | null
+  barem_snapshot?: Prisma.JsonNullableWithAggregatesFilter<"ExamPapers">
   shuffle_questions?: Prisma.BoolWithAggregatesFilter<"ExamPapers"> | boolean
   shuffle_options?: Prisma.BoolWithAggregatesFilter<"ExamPapers"> | boolean
   total_score?: Prisma.DecimalWithAggregatesFilter<"ExamPapers"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -373,6 +381,7 @@ export type ExamPapersCreateInput = {
   id?: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -394,6 +403,7 @@ export type ExamPapersUncheckedCreateInput = {
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -411,6 +421,7 @@ export type ExamPapersUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -432,6 +443,7 @@ export type ExamPapersUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -451,6 +463,7 @@ export type ExamPapersCreateManyInput = {
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -464,6 +477,7 @@ export type ExamPapersUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -477,6 +491,7 @@ export type ExamPapersUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -507,6 +522,7 @@ export type ExamPapersCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   create_mode?: Prisma.SortOrder
   rule_id?: Prisma.SortOrder
+  barem_snapshot?: Prisma.SortOrder
   shuffle_questions?: Prisma.SortOrder
   shuffle_options?: Prisma.SortOrder
   total_score?: Prisma.SortOrder
@@ -787,6 +803,7 @@ export type ExamPapersCreateWithoutCreated_by_relationInput = {
   id?: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -807,6 +824,7 @@ export type ExamPapersUncheckedCreateWithoutCreated_by_relationInput = {
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -833,6 +851,7 @@ export type ExamPapersCreateWithoutLocked_by_relationInput = {
   id?: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -853,6 +872,7 @@ export type ExamPapersUncheckedCreateWithoutLocked_by_relationInput = {
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -900,6 +920,7 @@ export type ExamPapersScalarWhereInput = {
   title?: Prisma.StringFilter<"ExamPapers"> | string
   create_mode?: Prisma.EnumPaperCreateModeFilter<"ExamPapers"> | $Enums.PaperCreateMode
   rule_id?: Prisma.UuidNullableFilter<"ExamPapers"> | string | null
+  barem_snapshot?: Prisma.JsonNullableFilter<"ExamPapers">
   shuffle_questions?: Prisma.BoolFilter<"ExamPapers"> | boolean
   shuffle_options?: Prisma.BoolFilter<"ExamPapers"> | boolean
   total_score?: Prisma.DecimalFilter<"ExamPapers"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -929,6 +950,7 @@ export type ExamPapersCreateWithoutRule_id_relationInput = {
   id?: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -948,6 +970,7 @@ export type ExamPapersUncheckedCreateWithoutRule_id_relationInput = {
   campaign_subject_id: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -991,6 +1014,7 @@ export type ExamPapersCreateWithoutCampaign_subject_id_relationInput = {
   id?: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1010,6 +1034,7 @@ export type ExamPapersUncheckedCreateWithoutCampaign_subject_id_relationInput = 
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1043,6 +1068,7 @@ export type ExamPapersUpdateWithoutCampaign_subject_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1062,6 +1088,7 @@ export type ExamPapersUncheckedUpdateWithoutCampaign_subject_id_relationInput = 
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1079,6 +1106,7 @@ export type ExamPapersCreateWithoutSession_subjects_paper_id_relInput = {
   id?: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1099,6 +1127,7 @@ export type ExamPapersUncheckedCreateWithoutSession_subjects_paper_id_relInput =
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1131,6 +1160,7 @@ export type ExamPapersUpdateWithoutSession_subjects_paper_id_relInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1151,6 +1181,7 @@ export type ExamPapersUncheckedUpdateWithoutSession_subjects_paper_id_relInput =
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1167,6 +1198,7 @@ export type ExamPapersCreateWithoutExam_paper_subjects_paper_id_relInput = {
   id?: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1187,6 +1219,7 @@ export type ExamPapersUncheckedCreateWithoutExam_paper_subjects_paper_id_relInpu
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1219,6 +1252,7 @@ export type ExamPapersUpdateWithoutExam_paper_subjects_paper_id_relInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1239,6 +1273,7 @@ export type ExamPapersUncheckedUpdateWithoutExam_paper_subjects_paper_id_relInpu
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1255,6 +1290,7 @@ export type ExamPapersCreateWithoutPaper_questions_paper_id_relInput = {
   id?: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1275,6 +1311,7 @@ export type ExamPapersUncheckedCreateWithoutPaper_questions_paper_id_relInput = 
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1307,6 +1344,7 @@ export type ExamPapersUpdateWithoutPaper_questions_paper_id_relInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1327,6 +1365,7 @@ export type ExamPapersUncheckedUpdateWithoutPaper_questions_paper_id_relInput = 
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1343,6 +1382,7 @@ export type ExamPapersCreateWithoutExam_attempts_paper_id_relInput = {
   id?: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1363,6 +1403,7 @@ export type ExamPapersUncheckedCreateWithoutExam_attempts_paper_id_relInput = {
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1395,6 +1436,7 @@ export type ExamPapersUpdateWithoutExam_attempts_paper_id_relInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1415,6 +1457,7 @@ export type ExamPapersUncheckedUpdateWithoutExam_attempts_paper_id_relInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1433,6 +1476,7 @@ export type ExamPapersCreateManyCreated_by_relationInput = {
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1447,6 +1491,7 @@ export type ExamPapersCreateManyLocked_by_relationInput = {
   title: string
   create_mode: $Enums.PaperCreateMode
   rule_id?: string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1459,6 +1504,7 @@ export type ExamPapersUpdateWithoutCreated_by_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1479,6 +1525,7 @@ export type ExamPapersUncheckedUpdateWithoutCreated_by_relationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1497,6 +1544,7 @@ export type ExamPapersUncheckedUpdateManyWithoutCreated_by_relationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1509,6 +1557,7 @@ export type ExamPapersUpdateWithoutLocked_by_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1529,6 +1578,7 @@ export type ExamPapersUncheckedUpdateWithoutLocked_by_relationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1547,6 +1597,7 @@ export type ExamPapersUncheckedUpdateManyWithoutLocked_by_relationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
   rule_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1560,6 +1611,7 @@ export type ExamPapersCreateManyRule_id_relationInput = {
   campaign_subject_id: string
   title: string
   create_mode: $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1573,6 +1625,7 @@ export type ExamPapersUpdateWithoutRule_id_relationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1592,6 +1645,7 @@ export type ExamPapersUncheckedUpdateWithoutRule_id_relationInput = {
   campaign_subject_id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1610,6 +1664,7 @@ export type ExamPapersUncheckedUpdateManyWithoutRule_id_relationInput = {
   campaign_subject_id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   create_mode?: Prisma.EnumPaperCreateModeFieldUpdateOperationsInput | $Enums.PaperCreateMode
+  barem_snapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   shuffle_questions?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shuffle_options?: Prisma.BoolFieldUpdateOperationsInput | boolean
   total_score?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1683,6 +1738,7 @@ export type ExamPapersSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   title?: boolean
   create_mode?: boolean
   rule_id?: boolean
+  barem_snapshot?: boolean
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score?: boolean
@@ -1707,6 +1763,7 @@ export type ExamPapersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   title?: boolean
   create_mode?: boolean
   rule_id?: boolean
+  barem_snapshot?: boolean
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score?: boolean
@@ -1726,6 +1783,7 @@ export type ExamPapersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   title?: boolean
   create_mode?: boolean
   rule_id?: boolean
+  barem_snapshot?: boolean
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score?: boolean
@@ -1745,6 +1803,7 @@ export type ExamPapersSelectScalar = {
   title?: boolean
   create_mode?: boolean
   rule_id?: boolean
+  barem_snapshot?: boolean
   shuffle_questions?: boolean
   shuffle_options?: boolean
   total_score?: boolean
@@ -1754,7 +1813,7 @@ export type ExamPapersSelectScalar = {
   locked_at?: boolean
 }
 
-export type ExamPapersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "campaign_subject_id" | "title" | "create_mode" | "rule_id" | "shuffle_questions" | "shuffle_options" | "total_score" | "status" | "created_by" | "locked_by" | "locked_at", ExtArgs["result"]["examPapers"]>
+export type ExamPapersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "campaign_subject_id" | "title" | "create_mode" | "rule_id" | "barem_snapshot" | "shuffle_questions" | "shuffle_options" | "total_score" | "status" | "created_by" | "locked_by" | "locked_at", ExtArgs["result"]["examPapers"]>
 export type ExamPapersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   campaign_subject_id_relation?: boolean | Prisma.CampaignSubjectsDefaultArgs<ExtArgs>
   rule_id_relation?: boolean | Prisma.ExamPapers$rule_id_relationArgs<ExtArgs>
@@ -1797,6 +1856,7 @@ export type $ExamPapersPayload<ExtArgs extends runtime.Types.Extensions.Internal
     title: string
     create_mode: $Enums.PaperCreateMode
     rule_id: string | null
+    barem_snapshot: runtime.JsonValue | null
     shuffle_questions: boolean
     shuffle_options: boolean
     total_score: runtime.Decimal
@@ -2240,6 +2300,7 @@ export interface ExamPapersFieldRefs {
   readonly title: Prisma.FieldRef<"ExamPapers", 'String'>
   readonly create_mode: Prisma.FieldRef<"ExamPapers", 'PaperCreateMode'>
   readonly rule_id: Prisma.FieldRef<"ExamPapers", 'String'>
+  readonly barem_snapshot: Prisma.FieldRef<"ExamPapers", 'Json'>
   readonly shuffle_questions: Prisma.FieldRef<"ExamPapers", 'Boolean'>
   readonly shuffle_options: Prisma.FieldRef<"ExamPapers", 'Boolean'>
   readonly total_score: Prisma.FieldRef<"ExamPapers", 'Decimal'>

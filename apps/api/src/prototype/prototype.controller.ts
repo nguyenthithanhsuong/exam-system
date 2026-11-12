@@ -30,6 +30,7 @@ export class PrototypeController {
   @Patch('campaigns/:id') updateCampaign(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.updateCampaign(auth, id, body); }
   @Delete('campaigns/:id') deleteCampaign(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.deleteCampaign(auth, id); }
   @Post('campaigns/:id/paper') buildPaper(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.buildPaper(auth, id, body); }
+  @Patch('campaigns/:id/papers/:paperId') updateDraftPaper(@Headers('authorization') auth: string, @Param('id') id: string, @Param('paperId') paperId: string, @Body() body: any) { return this.app.buildPaper(auth, id, { ...body, draftPaperId: paperId, confirmLock: false }); }
   @Delete('campaigns/:id/papers/:paperId') deleteUnconfirmedPaper(@Headers('authorization') auth: string, @Param('id') id: string, @Param('paperId') paperId: string) { return this.app.deleteUnconfirmedPaper(auth,id,paperId); }
   @Post('campaigns/:id/papers/:paperId/lock') lockPaper(@Headers('authorization') auth: string, @Param('id') id: string, @Param('paperId') paperId: string) { return this.app.lockPaper(auth,id,paperId); }
   @Post('campaigns/:id/schedule') schedule(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.schedule(auth, id, body); }
@@ -39,6 +40,7 @@ export class PrototypeController {
   @Patch('exam-rooms/:id') updateExamRoom(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.updateExamRoom(auth, id, body); }
   @Delete('exam-rooms/:id') deleteExamRoom(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.deleteExamRoom(auth, id); }
   @Get('rooms') rooms(@Headers('authorization') auth: string) { return this.app.rooms(auth); }
+  @Post('rooms/:id/assign-proctor') assignProctor(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.assignProctorToRoom(auth, id, body); }
   @Post('rooms/:id/open') open(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.openRoom(auth, id); }
   @Post('rooms/:id/release') release(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.releaseRoom(auth, id); }
   @Get('rooms/:id/monitor') monitor(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.monitor(auth, id); }
@@ -50,12 +52,24 @@ export class PrototypeController {
   @Get('results') results(@Headers('authorization') auth: string) { return this.app.results(auth); }
   @Get('results/:id/detail') resultDetail(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.resultDetail(auth,id); }
 
+  @Get('barems') barems(@Headers('authorization') auth: string) { return this.app.barems(auth); }
+  @Post('barems') createBarem(@Headers('authorization') auth: string, @Body() body: any) { return this.app.createBarem(auth, body); }
+  @Patch('barems/:id') updateBarem(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.updateBarem(auth, id, body); }
+  @Post('barems/:id/publish') publishBarem(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.publishBarem(auth, id); }
+  @Delete('barems/:id') deleteBarem(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.deleteBarem(auth, id); }
+
   @Get('selection-rules') selectionRules(@Headers('authorization') auth: string, @Query('subjectId') subjectId?: string) { return this.app.selectionRules(auth, subjectId); }
   @Post('selection-rules') createSelectionRule(@Headers('authorization') auth: string, @Body() body: any) { return this.app.createSelectionRule(auth, body); }
   @Patch('selection-rules/:id') updateSelectionRule(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.updateSelectionRule(auth, id, body); }
   @Delete('selection-rules/:id') deleteSelectionRule(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.deleteSelectionRule(auth, id); }
   @Post('selection-rules/:id/apply-remaining') applyRuleRemaining(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.applySelectionRuleToRemaining(auth,id); }
   @Post('selection-rules/:id/publish') publishSelectionRule(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.publishSelectionRule(auth, id); }
+  @Get('incident-categories') incidentCategories(@Headers('authorization') auth: string) { return this.app.incidentCategories(auth); }
+  @Post('incident-categories') createIncidentCategory(@Headers('authorization') auth: string, @Body() body: any) { return this.app.createIncidentCategory(auth, body); }
+  @Patch('incident-categories/:id') updateIncidentCategory(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.updateIncidentCategory(auth, id, body); }
+  @Get('regrading/cases') regradingCases(@Headers('authorization') auth: string) { return this.app.regradingCases(auth); }
+  @Post('regrading/cases') createRegradingCase(@Headers('authorization') auth: string, @Body() body: any) { return this.app.createRegradingCase(auth, body); }
+  @Patch('regrading/cases/:id/resolve') resolveRegradingCase(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.resolveRegradingCase(auth, id, body); }
   @Get('accounts') accounts(@Headers('authorization') auth: string) { return this.app.accounts(auth); }
   @Post('accounts/demo') createDemoAccount(@Headers('authorization') auth: string, @Body() body: any) { return this.app.createDemoAccount(auth, body); }
   @Patch('accounts/:id') updateAccount(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.updateAccount(auth,id,body); }

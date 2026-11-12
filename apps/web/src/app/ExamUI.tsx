@@ -1,31 +1,35 @@
 "use client";
 import { MathText } from "./MathText";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 export const API =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/prototype";
 // Prototype API uses heterogeneous JSON payloads; replace with endpoint DTOs as modules stabilize.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type D = Record<string, any>;
-export const menuGroups: Record<string, { label?: string; items: [string, string][] }[]> = {
+export const menuGroups: Record<string, { label?: string; items: [string, string][]; subheadings?: Record<string,string>; nested?: string[] }[]> = {
   KT: [
-    { label: "Tổng quan", items: [["overview", "Tổng quan"]] },
-    { label: "Chuẩn bị đề", items: [
-      ["questions", "Ngân hàng câu hỏi"],
-      ["import", "Import câu hỏi"],
-      ["campaigns", "Đợt thi & bộ đề"],
+    { label: "Dashboard", items: [
+      ["overview", "Tổng quan"],
+      ["campaigns", "Kỳ thi"],
+      ["papers", "Đề thi"],
+      ["assignment", "Phòng thi"],
     ] },
-    { label: "Tổ chức thi", items: [
-      ["room-admin", "Quản lý phòng"],
-      ["assignment", "Phân phòng & phân công"],
-      ["incidents", "Quản lý sự cố"],
-    ] },
-    { label: "Chấm thi & kết quả", items: [
-      ["grading-admin", "Phân chấm tự luận"],
+    { label: "Live View", subheadings: { monitoring: "Coi thi (gác thi)" }, nested: ["monitoring", "incidents"], items: [
+      ["monitoring", "Theo phòng thi"],
+      ["incidents", "Sự cố"],
+      ["grading-admin", "Chấm thi"],
+      ["regrading", "Chấm phúc khảo"],
       ["results", "Kết quả thi"],
     ] },
-    { label: "Quản trị", items: [
+    { label: "Library", subheadings: { questions: "Thư viện" }, nested: ["questions", "barems", "room-admin", "incident-catalog", "help"], items: [
+      ["questions", "Ngân hàng câu hỏi"],
+      ["barems", "Cấu trúc đề thi"],
+      ["room-admin", "Phòng thi (vật lý)"],
+      ["incident-catalog", "Danh mục sự cố"],
+      ["help", "Trợ giúp"],
+    ] },
+    { label: "Admin", subheadings: { accounts: "Quản trị" }, nested: ["accounts"], items: [
       ["accounts", "Quản lý tài khoản"],
-      ["settings", "Cài đặt"],
     ] },
   ],
   GT: [{ items: [["rooms", "Phòng thi được phân công"]] }],
@@ -38,11 +42,11 @@ export const menus: Record<string, [string, string][]> = Object.fromEntries(
   Object.entries(menuGroups).map(([role, groups]) => [role, groups.flatMap(group => group.items)]),
 );
 export const I =
-  "w-full bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 rounded-xl px-3.5 py-2.5 outline-none text-sm";
+  "w-full bg-white border border-slate-200/90 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 rounded-xl px-3.5 py-2.5 outline-none text-sm shadow-sm";
 export const B =
-  "px-4 py-2.5 bg-[#1E4DB7] hover:bg-blue-800 text-white rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed";
+  "px-4 py-2.5 bg-[#2558C8] hover:bg-[#1E4DB7] text-white rounded-xl text-sm font-semibold shadow-sm disabled:opacity-40 disabled:cursor-not-allowed";
 export const C =
-  "bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_2px_12px_rgba(31,41,55,.035)]";
+  "bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 lg:p-6 shadow-[0_8px_28px_rgba(15,23,42,.05)]";
 // datetime-local represents Vietnam wall time, independent of the browser's timezone.
 export function vietnamDateTimeToIso(value: string): string {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) throw Error('Chọn ngày và giờ bắt đầu (GMT+7).');
@@ -471,8 +475,7 @@ export function PaperQuestionPicker({ questions, subjects, campaignSubjectId, ca
 
   const allowedSubjects = campaignSubjectIds?.length ? campaignSubjectIds : campaignSubjectId ? [campaignSubjectId] : [];
   const isMultiSubject = (campaignSubjectIds?.length||0)>1;
-  const subjectScopeKey = allowedSubjects.join('|');
-  useEffect(()=>{if(isMultiSubject && subjectId!=='ALL' && !allowedSubjects.includes(subjectId))setSubjectId('ALL');},[subjectScopeKey,isMultiSubject,subjectId]);
+  const effectiveSubjectId = isMultiSubject && subjectId !== 'ALL' && !allowedSubjects.includes(subjectId) ? 'ALL' : subjectId;
   const allowed = questions.filter(q => q.status === 'ACTIVE' && allowedSubjects.includes(q.pool_id_relation?.subject_id ?? ''));
   const selectedSet = new Set(selected);
   const from = scoreFrom.trim() === '' ? null : Number(scoreFrom);
@@ -483,7 +486,7 @@ export function PaperQuestionPicker({ questions, subjects, campaignSubjectId, ca
     const v = q.question_versions_question_id_rel?.[0];
     const text = [v?.content || '', ...(v?.options_snapshot || []).map(o => o.text)].join(' ').toLocaleLowerCase('vi');
     const score = Number(q.default_score);
-    return (subjectId === 'ALL' || q.pool_id_relation?.subject_id === subjectId)
+    return (effectiveSubjectId === 'ALL' || q.pool_id_relation?.subject_id === effectiveSubjectId)
       && (difficulty === 'ALL' || String(q.difficulty_level) === difficulty)
       && (type === 'ALL' || q.type === type)
       && (from === null || score >= from)
@@ -530,7 +533,7 @@ export function PaperQuestionPicker({ questions, subjects, campaignSubjectId, ca
           <input className={`${I} mt-1`} value={query} onChange={e => setQuery(e.target.value)} placeholder="Nhập từ khóa..." />
         </label>
         <label className="text-xs font-semibold">Môn học
-          <select className={`${I} mt-1`} value={isMultiSubject?subjectId:(campaignSubjectId||'ALL')} disabled={!isMultiSubject} onChange={e => setSubjectId(e.target.value)}>
+          <select className={`${I} mt-1`} value={isMultiSubject?effectiveSubjectId:(campaignSubjectId||'ALL')} disabled={!isMultiSubject} onChange={e => setSubjectId(e.target.value)}>
             <option value="ALL">{isMultiSubject?'Tất cả môn trong đợt':'-- Chọn đợt thi trước --'}</option>
             {subjects.filter(s => allowedSubjects.includes(s.id)).map(s => <option key={s.id} value={s.id}>{s.code ? `${s.code} · ` : ''}{s.name}</option>)}
           </select>

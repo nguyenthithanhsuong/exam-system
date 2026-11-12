@@ -1,9 +1,12 @@
 "use client";
 import { MathText } from "./MathText";
-import { useEffect, useState } from "react";
+import { incidentHistory } from "./incident-history";
+import type { D } from "./ExamUI";
+import type { ScreenModel } from "./ExamApp";
+import { useCallback, useEffect, useState } from "react";
 
-type Item = Record<string, any>;
-type Fetcher = (path: string, method?: string, body?: unknown) => Promise<any>;
+type Item = D;
+type Fetcher = (path: string, method?: string, body?: unknown) => ReturnType<ScreenModel["api"]>;
 const input = "w-full border border-slate-200 rounded-lg p-2 bg-white text-sm";
 const btn = "rounded-lg bg-blue-700 text-white px-4 py-2 text-sm disabled:opacity-40";
 const panel = "bg-white border rounded-2xl p-5 space-y-3";
@@ -93,7 +96,7 @@ export function RulesPanel({api, campaigns, onChange}: {api: Fetcher; campaigns:
   // The scope is the default; an explicitly edited name takes precedence.
   const baremName=nameCustomized?name:scopeName;
   const reload=()=>{void api('/selection-rules').then(setRules).catch(e=>setNotice(message(e)))};
-  useEffect(()=>{reload()},[api]);
+  useEffect(()=>{void api('/selection-rules').then(setRules).catch(e=>setNotice(message(e)))},[api]);
   const scoped=rules.filter(r=>r.campaign_id===campaignId && (multi
     ?shared?Boolean(r.subject_allocations):r.campaign_subject_id===scopeId&&!r.subject_allocations
     :r.campaign_subject_id===null));
@@ -370,7 +373,7 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
   const [selected,setSelected]=useState<Record<string,string[]>>({});
   const [notice,setNotice]=useState('');
   const [working,setWorking]=useState(false);
-  const [loading,setLoading]=useState(false);
+  const [loading,setLoading]=useState(true);
   const [limit,setLimit]=useState('0');
   const [showStudents,setShowStudents]=useState(true);
   const [expanded,setExpanded]=useState<Record<string,boolean>>({});
@@ -379,19 +382,23 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
   const [sort,setSort]=useState('NAME_ASC');
   const [page,setPage]=useState(1);
   const [pageSize,setPageSize]=useState(20);
-  const fetchCandidates=async(id:string,signal?:{cancelled:boolean})=>{
+  const fetchCandidates=useCallback(async(id:string,signal?:{cancelled:boolean})=>{
     const url=`/grading/candidates${id?`?campaignId=${encodeURIComponent(id)}`:''}`;
     const result=await api(url);
     if(!signal?.cancelled)setData(result);
-  };
+  },[api]);
   const reload=()=>{void fetchCandidates(campaignId).catch(e=>setNotice(message(e)))};
   useEffect(()=>{
     const signal={cancelled:false};
-    setLoading(true);
-    setData(old=>({...old,attempts:[],graders:[]}));
-    void fetchCandidates(campaignId,signal).catch(e=>{if(!signal.cancelled)setNotice(message(e))}).finally(()=>{if(!signal.cancelled)setLoading(false)});
-    return()=>{signal.cancelled=true};
-  },[api,campaignId]);
+    const timer=window.setTimeout(()=>{
+      setLoading(true);
+      setData(old=>({...old,attempts:[],graders:[]}));
+      void fetchCandidates(campaignId,signal)
+        .catch(e=>{if(!signal.cancelled)setNotice(message(e))})
+        .finally(()=>{if(!signal.cancelled)setLoading(false)});
+    },0);
+    return()=>{signal.cancelled=true;window.clearTimeout(timer)};
+  },[fetchCandidates,campaignId]);
   const attempts:Item[]=data.attempts||[];
   const pending=attempts.filter(a=>!a.assigned);
   const graders:Item[]=data.graders||[];
@@ -426,7 +433,7 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
     <p className="text-sm text-slate-600">Chọn <b>một đợt thi</b> để phân chấm. Sinh viên vắng thi không được đưa vào danh sách. Mỗi bài cần <b>hai giảng viên độc lập</b>, không chấm lớp mình.</p>
     <label className="block text-sm font-semibold">Đợt thi cần phân chấm
       <select aria-label="Chọn đợt thi phân chấm" className={`${input} mt-2`} disabled={working} value={campaignId} onChange={e=>{
-        setCampaignId(e.target.value);setSelected({});setExpanded({});setPage(1);setQuery('');setStatusFilter('ALL');setNotice('');
+        setLoading(true);setData(old=>({...old,attempts:[],graders:[]}));setCampaignId(e.target.value);setSelected({});setExpanded({});setPage(1);setQuery('');setStatusFilter('ALL');setNotice('');
       }}>
         <option value="">-- Chọn một đợt thi --</option>
         {(data.campaigns||[]).map((c:Item)=><option key={c.id} value={c.id}>{c.name} ({c.code})</option>)}
@@ -510,7 +517,7 @@ export function GradingWorkspace({api}: {api:Fetcher}) {
   const [studentSearch,setStudentSearch]=useState('');
   const [roundFilter,setRoundFilter]=useState('ALL');
   const reload=()=>{void api('/grading/mine').then((all:Item[])=>setRows(all)).catch(e=>setNotice(message(e)))};
-  useEffect(()=>{reload()},[api]);
+  useEffect(()=>{void api('/grading/mine').then((all:Item[])=>setRows(all)).catch(e=>setNotice(message(e)))},[api]);
   const active=rows.filter(a=>a.status!=='LOCKED');
   const visibleActive=active.filter(a=>{
     if(studentSearch.trim() && !gradingText(a.student).includes(gradingText(studentSearch.trim())))return false;
@@ -616,13 +623,32 @@ export function RoomEventPanel({api,roomId,students,initialRegistrationId,onSave
 export function IncidentDashboard({api}: {api:Fetcher}) {
   const [rows,setRows]=useState<Item[]>([]);
   const [selectedId,setSelectedId]=useState('');
+  const [filterStatus,setFilterStatus]=useState('ALL');
+  const [filterType,setFilterType]=useState('ALL');
+  const [filterText,setFilterText]=useState('');
   const [note,setNote]=useState('');
   const [status,setStatus]=useState('REVIEWING');
   const [notice,setNotice]=useState('');
   const [saving,setSaving]=useState(false);
-  const load=()=>{void api('/room-events').then(setRows).catch(e=>setNotice(message(e)))};
-  useEffect(()=>{load();const timer=setInterval(load,5000);return()=>clearInterval(timer)},[api]);
+  const load=useCallback(()=>{void api('/room-events').then(setRows).catch(e=>setNotice(message(e)))},[api]);
+  useEffect(()=>{
+    const initial=window.setTimeout(load,0);
+    const timer=window.setInterval(load,5000);
+    return()=>{window.clearTimeout(initial);window.clearInterval(timer)};
+  },[load]);
   const selected=rows.find(e=>e.id===selectedId);
+  const filteredRows=rows.filter(e=>{
+    if(filterStatus!=='ALL' && (e.detail?.officeStatus || 'NEW')!==filterStatus)return false;
+    if(filterType!=='ALL' && e.type!==filterType)return false;
+    const target=[e.type,e.detail?.note,e.registration_id_relation?.student_id_relation?.student_code,
+      e.registration_id_relation?.student_id_relation?.user_id_relation?.full_name,
+      e.session_room_id_relation?.room_id_relation?.code,e.session_room_id_relation?.room_id_relation?.name].filter(Boolean).join(' ').toLocaleLowerCase('vi-VN');
+    return target.includes(filterText.trim().toLocaleLowerCase('vi-VN'));
+  });
+  const counts={ total:rows.length, NEW:rows.filter(e=>(e.detail?.officeStatus||'NEW')==='NEW').length,
+    REVIEWING:rows.filter(e=>e.detail?.officeStatus==='REVIEWING').length,
+    RESOLVED:rows.filter(e=>e.detail?.officeStatus==='RESOLVED').length };
+
   const open=(event:Item)=>{setSelectedId(event.id);setNote('');setStatus(event.detail?.officeStatus||'REVIEWING')};
   const save=async()=>{
     if(!selected||saving||(!note.trim() && status===(selected.detail?.officeStatus||'NEW')))return;
@@ -632,8 +658,14 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
   };
   return <div className={panel}>
     <div className="flex flex-wrap justify-between gap-2 items-center"><h2 className="font-bold text-xl">Sự cố và báo cáo từ giám thị</h2><button className={`${btn} !bg-slate-600`} onClick={load}>Làm mới</button></div>
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">{([['Tất cả',counts.total],['Mới',counts.NEW],['Đang xử lý',counts.REVIEWING],['Đã xử lý',counts.RESOLVED]] as const).map(([label,total])=><div key={label} className="rounded-xl bg-slate-50 border p-3"><span className="text-slate-600">{label}</span><b className="block text-xl">{total}</b></div>)}</div>
+    <div className="grid sm:grid-cols-3 gap-3">
+      <label className="text-sm font-semibold">Trạng thái<select className={`${input} mt-1`} value={filterStatus} onChange={e=>setFilterStatus(e.target.value)}><option value="ALL">Tất cả</option><option value="NEW">Mới</option><option value="REVIEWING">Đang xử lý</option><option value="RESOLVED">Đã xử lý</option></select></label>
+      <label className="text-sm font-semibold">Loại sự cố<select className={`${input} mt-1`} value={filterType} onChange={e=>setFilterType(e.target.value)}><option value="ALL">Tất cả</option>{['NOTE','INCIDENT','CHEATING','EXPEL'].map(type=><option key={type} value={type}>{type}</option>)}</select></label>
+      <label className="text-sm font-semibold">Tìm thí sinh / phòng<input className={`${input} mt-1`} value={filterText} onChange={e=>setFilterText(e.target.value)} placeholder="Mã SV, tên, phòng, nội dung..." /></label>
+    </div>
     <p className="text-sm text-slate-600">Cập nhật mỗi 5 giây. Bấm <b>Xem chi tiết</b> để xem báo cáo đầy đủ, ghi chú và thay đổi trạng thái xử lý. Bù giờ hoặc chuyển máy vẫn phải phê duyệt theo quy trình riêng.</p>
-    <div className="overflow-x-auto"><table className="min-w-[720px] w-full text-sm text-left"><thead className="bg-slate-50"><tr>{['Loại','Thí sinh','Phòng','Nội dung báo cáo','Trạng thái','Thời điểm',''].map(x=><th key={x} className="p-2">{x}</th>)}</tr></thead><tbody>{rows.map(e=><tr className="border-t" key={e.id}>
+    <div className="overflow-x-auto"><table className="min-w-[720px] w-full text-sm text-left"><thead className="bg-slate-50"><tr>{['Loại','Thí sinh','Phòng','Nội dung báo cáo','Trạng thái','Thời điểm',''].map(x=><th key={x} className="p-2">{x}</th>)}</tr></thead><tbody>{filteredRows.map(e=><tr className="border-t" key={e.id}>
       <td className="p-2 font-semibold">{e.type}</td><td className="p-2">{e.registration_id_relation?.student_id_relation?.user_id_relation?.full_name||'—'}</td>
       <td className="p-2">{e.session_room_id_relation?.room_id_relation?.name||e.session_room_id_relation?.room_id_relation?.code||'—'}</td>
       <td className="p-2 max-w-[260px] truncate" title={e.detail?.note}>{e.detail?.note||'—'}</td>
@@ -642,6 +674,7 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
       <td className="p-2"><button type="button" className={`${btn} whitespace-nowrap`} onClick={()=>open(e)}>Xem chi tiết</button></td>
     </tr>)}</tbody></table></div>
     {!rows.length&&<p className="text-sm text-slate-500">Chưa có sự cố được ghi nhận.</p>}
+    {rows.length>0 && !filteredRows.length && <p className="text-sm text-slate-500">Không có sự cố phù hợp bộ lọc.</p>}
     {notice&&<p role="status" className="rounded-lg bg-blue-50 p-3 text-sm text-blue-900">{notice}</p>}
     {selected&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-3 md:p-8" onClick={()=>setSelectedId('')} role="presentation">
       <div role="dialog" aria-modal="true" aria-label="Chi tiết sự cố" className="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-4 md:p-6 space-y-4" onClick={e=>e.stopPropagation()}>
@@ -653,7 +686,14 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
           <div><span className="text-slate-500">Báo lúc:</span> {new Date(selected.created_at).toLocaleString('vi-VN')}</div>
         </div>
         <div><h4 className="font-semibold">Nội dung gốc của giám thị (chỉ đọc)</h4><div className="border bg-slate-50 rounded-lg p-3 whitespace-pre-wrap break-words text-sm">{selected.detail?.note||'Không có nội dung'}</div></div>
-        <div><h4 className="font-semibold">Lịch sử ghi chú Khảo thí</h4><div className="border rounded-lg p-3 space-y-2 max-h-48 overflow-y-auto">{(selected.detail?.officeNotes||[]).map((n:Item,i:number)=><p className="text-sm border-b last:border-b-0 pb-2" key={i}><b>{n.actorName||'Khảo thí'}</b> <span className="text-slate-500">{n.at?new Date(n.at).toLocaleString('vi-VN'):''}</span><span className="block whitespace-pre-wrap break-words">{n.note}</span></p>)}{!selected.detail?.officeNotes?.length&&<p className="text-sm text-slate-500">Chưa có ghi chú xử lý.</p>}</div></div>
+        <div><h4 className="font-semibold">Nhật ký xử lý (không sửa/xóa lịch sử)</h4><div className="border rounded-lg p-3 space-y-2 max-h-52 overflow-y-auto">
+          {incidentHistory(selected.detail).map((entry,i)=><div className="text-sm border-b last:border-b-0 pb-2" key={i}>
+              <b>{entry.actorName||'Khảo thí'}</b> <span className="text-slate-500">{entry.at?new Date(entry.at).toLocaleString('vi-VN'):''}</span>
+              {entry.toStatus && <span className="block text-xs text-blue-700">{entry.fromStatus==='RESOLVED'?'Đã xử lý':entry.fromStatus==='REVIEWING'?'Đang xử lý':'Mới'} → {entry.toStatus==='RESOLVED'?'Đã xử lý':entry.toStatus==='REVIEWING'?'Đang xử lý':'Mới'}</span>}
+              {entry.note && <p className="whitespace-pre-wrap break-words">{entry.note}</p>}
+            </div>)}
+          {!selected.detail?.officeHistory?.length&&!selected.detail?.officeNotes?.length&&<p className="text-sm text-slate-500">Chưa có lần xử lý nào.</p>}
+        </div><p className="text-xs text-slate-500">Các sự cố cũ chỉ có ghi chú sẽ hiển thị ghi chú lịch sử; nhật ký đổi trạng thái bắt đầu từ bản cập nhật này.</p></div>
         <div className="grid sm:grid-cols-[190px_1fr] gap-3 items-start"><label className="font-semibold text-sm">Trạng thái<select className={`${input} mt-1`} value={status} onChange={e=>setStatus(e.target.value)}><option value="NEW">Mới</option><option value="REVIEWING">Đang xử lý</option><option value="RESOLVED">Đã xử lý</option></select></label>
         <label className="font-semibold text-sm">Ghi chú mới (không sửa báo cáo gốc)<textarea className={`${input} mt-1`} rows={3} maxLength={2000} value={note} onChange={e=>setNote(e.target.value)} placeholder="Bước xử lý, kết luận hoặc thông tin cần bổ sung"/></label></div>
         <div className="flex flex-wrap justify-end gap-3"><button className={`${btn} !bg-slate-500`} onClick={()=>setSelectedId('')}>Đóng</button><button className={btn} disabled={saving||(!note.trim()&&status===(selected.detail?.officeStatus||'NEW'))} onClick={()=>void save()}>{saving?'Đang lưu...':'Lưu xử lý'}</button></div>

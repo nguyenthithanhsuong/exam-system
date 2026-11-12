@@ -416,6 +416,7 @@ export const ModelName = {
   Questions: 'Questions',
   QuestionVersions: 'QuestionVersions',
   QuestionImportSources: 'QuestionImportSources',
+  BaremTemplates: 'BaremTemplates',
   SelectionRules: 'SelectionRules',
   SelectionRuleItems: 'SelectionRuleItems',
   ExamCampaigns: 'ExamCampaigns',
@@ -435,6 +436,8 @@ export const ModelName = {
   AttemptAnswerOptions: 'AttemptAnswerOptions',
   AttemptEvents: 'AttemptEvents',
   RoomEvents: 'RoomEvents',
+  IncidentCategories: 'IncidentCategories',
+  RegradingCases: 'RegradingCases',
   TimeAdjustmentRequests: 'TimeAdjustmentRequests',
   GradingAssignments: 'GradingAssignments',
   EssayGrades: 'EssayGrades',
@@ -456,7 +459,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "roles" | "userRoles" | "authSessions" | "auditLogs" | "files" | "importJobs" | "importJobItems" | "faculties" | "classes" | "students" | "lecturers" | "lecturerClasses" | "subjects" | "knowledgeUnits" | "questionPools" | "questions" | "questionVersions" | "questionImportSources" | "selectionRules" | "selectionRuleItems" | "examCampaigns" | "campaignSubjects" | "examSessions" | "sessionSubjects" | "examPapers" | "examPaperSubjects" | "paperQuestions" | "examRooms" | "sessionRooms" | "roomProctors" | "examRegistrations" | "examAttempts" | "attemptQuestions" | "attemptAnswers" | "attemptAnswerOptions" | "attemptEvents" | "roomEvents" | "timeAdjustmentRequests" | "gradingAssignments" | "essayGrades" | "gradingReviews" | "examResults" | "resultVersions"
+    modelProps: "users" | "roles" | "userRoles" | "authSessions" | "auditLogs" | "files" | "importJobs" | "importJobItems" | "faculties" | "classes" | "students" | "lecturers" | "lecturerClasses" | "subjects" | "knowledgeUnits" | "questionPools" | "questions" | "questionVersions" | "questionImportSources" | "baremTemplates" | "selectionRules" | "selectionRuleItems" | "examCampaigns" | "campaignSubjects" | "examSessions" | "sessionSubjects" | "examPapers" | "examPaperSubjects" | "paperQuestions" | "examRooms" | "sessionRooms" | "roomProctors" | "examRegistrations" | "examAttempts" | "attemptQuestions" | "attemptAnswers" | "attemptAnswerOptions" | "attemptEvents" | "roomEvents" | "incidentCategories" | "regradingCases" | "timeAdjustmentRequests" | "gradingAssignments" | "essayGrades" | "gradingReviews" | "examResults" | "resultVersions"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1866,6 +1869,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BaremTemplates: {
+      payload: Prisma.$BaremTemplatesPayload<ExtArgs>
+      fields: Prisma.BaremTemplatesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BaremTemplatesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BaremTemplatesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload>
+        }
+        findFirst: {
+          args: Prisma.BaremTemplatesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BaremTemplatesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload>
+        }
+        findMany: {
+          args: Prisma.BaremTemplatesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload>[]
+        }
+        create: {
+          args: Prisma.BaremTemplatesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload>
+        }
+        createMany: {
+          args: Prisma.BaremTemplatesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BaremTemplatesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload>[]
+        }
+        delete: {
+          args: Prisma.BaremTemplatesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload>
+        }
+        update: {
+          args: Prisma.BaremTemplatesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload>
+        }
+        deleteMany: {
+          args: Prisma.BaremTemplatesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BaremTemplatesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BaremTemplatesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload>[]
+        }
+        upsert: {
+          args: Prisma.BaremTemplatesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BaremTemplatesPayload>
+        }
+        aggregate: {
+          args: Prisma.BaremTemplatesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBaremTemplates>
+        }
+        groupBy: {
+          args: Prisma.BaremTemplatesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BaremTemplatesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BaremTemplatesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BaremTemplatesCountAggregateOutputType> | number
+        }
+      }
+    }
     SelectionRules: {
       payload: Prisma.$SelectionRulesPayload<ExtArgs>
       fields: Prisma.SelectionRulesFieldRefs
@@ -3272,6 +3349,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    IncidentCategories: {
+      payload: Prisma.$IncidentCategoriesPayload<ExtArgs>
+      fields: Prisma.IncidentCategoriesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IncidentCategoriesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IncidentCategoriesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload>
+        }
+        findFirst: {
+          args: Prisma.IncidentCategoriesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IncidentCategoriesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload>
+        }
+        findMany: {
+          args: Prisma.IncidentCategoriesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload>[]
+        }
+        create: {
+          args: Prisma.IncidentCategoriesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload>
+        }
+        createMany: {
+          args: Prisma.IncidentCategoriesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.IncidentCategoriesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload>[]
+        }
+        delete: {
+          args: Prisma.IncidentCategoriesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload>
+        }
+        update: {
+          args: Prisma.IncidentCategoriesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload>
+        }
+        deleteMany: {
+          args: Prisma.IncidentCategoriesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IncidentCategoriesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.IncidentCategoriesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload>[]
+        }
+        upsert: {
+          args: Prisma.IncidentCategoriesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncidentCategoriesPayload>
+        }
+        aggregate: {
+          args: Prisma.IncidentCategoriesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIncidentCategories>
+        }
+        groupBy: {
+          args: Prisma.IncidentCategoriesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentCategoriesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IncidentCategoriesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncidentCategoriesCountAggregateOutputType> | number
+        }
+      }
+    }
+    RegradingCases: {
+      payload: Prisma.$RegradingCasesPayload<ExtArgs>
+      fields: Prisma.RegradingCasesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RegradingCasesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RegradingCasesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload>
+        }
+        findFirst: {
+          args: Prisma.RegradingCasesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RegradingCasesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload>
+        }
+        findMany: {
+          args: Prisma.RegradingCasesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload>[]
+        }
+        create: {
+          args: Prisma.RegradingCasesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload>
+        }
+        createMany: {
+          args: Prisma.RegradingCasesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RegradingCasesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload>[]
+        }
+        delete: {
+          args: Prisma.RegradingCasesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload>
+        }
+        update: {
+          args: Prisma.RegradingCasesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload>
+        }
+        deleteMany: {
+          args: Prisma.RegradingCasesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RegradingCasesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RegradingCasesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload>[]
+        }
+        upsert: {
+          args: Prisma.RegradingCasesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RegradingCasesPayload>
+        }
+        aggregate: {
+          args: Prisma.RegradingCasesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRegradingCases>
+        }
+        groupBy: {
+          args: Prisma.RegradingCasesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RegradingCasesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RegradingCasesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RegradingCasesCountAggregateOutputType> | number
+        }
+      }
+    }
     TimeAdjustmentRequests: {
       payload: Prisma.$TimeAdjustmentRequestsPayload<ExtArgs>
       fields: Prisma.TimeAdjustmentRequestsFieldRefs
@@ -3983,6 +4208,21 @@ export const QuestionImportSourcesScalarFieldEnum = {
 export type QuestionImportSourcesScalarFieldEnum = (typeof QuestionImportSourcesScalarFieldEnum)[keyof typeof QuestionImportSourcesScalarFieldEnum]
 
 
+export const BaremTemplatesScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  difficulty_percentages: 'difficulty_percentages',
+  type_percentages: 'type_percentages',
+  status: 'status',
+  created_by: 'created_by',
+  published_by: 'published_by',
+  created_at: 'created_at',
+  published_at: 'published_at'
+} as const
+
+export type BaremTemplatesScalarFieldEnum = (typeof BaremTemplatesScalarFieldEnum)[keyof typeof BaremTemplatesScalarFieldEnum]
+
+
 export const SelectionRulesScalarFieldEnum = {
   id: 'id',
   subject_id: 'subject_id',
@@ -4068,6 +4308,7 @@ export const ExamPapersScalarFieldEnum = {
   title: 'title',
   create_mode: 'create_mode',
   rule_id: 'rule_id',
+  barem_snapshot: 'barem_snapshot',
   shuffle_questions: 'shuffle_questions',
   shuffle_options: 'shuffle_options',
   total_score: 'total_score',
@@ -4221,6 +4462,41 @@ export const RoomEventsScalarFieldEnum = {
 } as const
 
 export type RoomEventsScalarFieldEnum = (typeof RoomEventsScalarFieldEnum)[keyof typeof RoomEventsScalarFieldEnum]
+
+
+export const IncidentCategoriesScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  severity: 'severity',
+  requires_minutes_approval: 'requires_minutes_approval',
+  default_note: 'default_note',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type IncidentCategoriesScalarFieldEnum = (typeof IncidentCategoriesScalarFieldEnum)[keyof typeof IncidentCategoriesScalarFieldEnum]
+
+
+export const RegradingCasesScalarFieldEnum = {
+  id: 'id',
+  result_id: 'result_id',
+  request_note: 'request_note',
+  requested_essay_score: 'requested_essay_score',
+  requested_final_score: 'requested_final_score',
+  status: 'status',
+  resolution_note: 'resolution_note',
+  resolved_essay_score: 'resolved_essay_score',
+  resolved_final_score: 'resolved_final_score',
+  created_by: 'created_by',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  resolved_by: 'resolved_by',
+  resolved_at: 'resolved_at'
+} as const
+
+export type RegradingCasesScalarFieldEnum = (typeof RegradingCasesScalarFieldEnum)[keyof typeof RegradingCasesScalarFieldEnum]
 
 
 export const TimeAdjustmentRequestsScalarFieldEnum = {
@@ -4796,6 +5072,7 @@ export type GlobalOmitConfig = {
   questions?: Prisma.QuestionsOmit
   questionVersions?: Prisma.QuestionVersionsOmit
   questionImportSources?: Prisma.QuestionImportSourcesOmit
+  baremTemplates?: Prisma.BaremTemplatesOmit
   selectionRules?: Prisma.SelectionRulesOmit
   selectionRuleItems?: Prisma.SelectionRuleItemsOmit
   examCampaigns?: Prisma.ExamCampaignsOmit
@@ -4815,6 +5092,8 @@ export type GlobalOmitConfig = {
   attemptAnswerOptions?: Prisma.AttemptAnswerOptionsOmit
   attemptEvents?: Prisma.AttemptEventsOmit
   roomEvents?: Prisma.RoomEventsOmit
+  incidentCategories?: Prisma.IncidentCategoriesOmit
+  regradingCases?: Prisma.RegradingCasesOmit
   timeAdjustmentRequests?: Prisma.TimeAdjustmentRequestsOmit
   gradingAssignments?: Prisma.GradingAssignmentsOmit
   essayGrades?: Prisma.EssayGradesOmit

@@ -1,9 +1,11 @@
 "use client";
 import { MathText } from "./MathText";
 import { useEffect, useState } from "react";
+import type { D } from "./ExamUI";
+import type { ScreenModel } from "./ExamApp";
 
-type Obj = Record<string, any>;
-type Fetcher = (path: string, method?: string, body?: unknown) => Promise<any>;
+type Obj = D;
+type Fetcher = (path: string, method?: string, body?: unknown) => ReturnType<ScreenModel["api"]>;
 const date = (v: unknown) => v ? new Date(String(v)).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour12: false }) : "—";
 export function ResultDetailModal({api,resultId,onClose}:{api:Fetcher;resultId:string;onClose:()=>void}) {
   const [data,setData] = useState<Obj|null>(null);
@@ -11,8 +13,7 @@ export function ResultDetailModal({api,resultId,onClose}:{api:Fetcher;resultId:s
   const [mode,setMode] = useState<"questions"|"timeline">("questions");
   useEffect(()=>{
     let live=true;
-    setData(null);setError("");
-    void api(`/results/${encodeURIComponent(resultId)}/detail`).then(d=>{if(live)setData(d)}).catch(e=>{if(live)setError(e instanceof Error?e.message:String(e))});
+    void api(`/results/${encodeURIComponent(resultId)}/detail`).then(d=>{if(live){setData(d);setError("");}}).catch(e=>{if(live)setError(e instanceof Error?e.message:String(e))});
     return ()=>{live=false};
   },[api,resultId]);
   useEffect(()=>{

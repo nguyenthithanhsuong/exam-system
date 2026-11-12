@@ -2,8 +2,7 @@
 import { MathText } from "../MathText";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
-import { Heading, Chip, CampaignDetail, PaperQuestionPicker, API, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, menus } from "../ExamUI";
-import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "../ExtraPanels";
+import { Heading, Chip, I, B, C, initQ } from "../ExamUI";
 export function questionScoreBound(value: string): number | null | undefined {
   const text = value.trim();
   if (!text || text === "ALL") return undefined;
@@ -12,7 +11,7 @@ export function questionScoreBound(value: string): number | null | undefined {
   return Number.isFinite(score) ? score : null;
 }
 export function OfficeQuestions({ model }: { model: ScreenModel }) {
-  const { difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, setTab, data, busy, subject, setSubject, question, setQuestion, setSelectedQuestions, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, subjectModalOpen, setSubjectModalOpen, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, cancelSubjectEdit, role, run, refresh, setQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank } = model;
+  const { difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, setTab, data, busy, subject, setSubject, question, setQuestion, setSelectedQuestions, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, subjectModalOpen, setSubjectModalOpen, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, cancelSubjectEdit, run, refresh, setQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank } = model;
   const minScore = questionScoreBound(scoreFrom), maxScore = questionScoreBound(scoreTo);
   const invalidScoreRange = minScore === null || maxScore === null ||
     (minScore !== undefined && maxScore !== undefined && minScore > maxScore);

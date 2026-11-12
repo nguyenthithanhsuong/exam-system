@@ -2,8 +2,7 @@
 import { useMemo } from "react";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
-import { Heading, Chip, CampaignDetail, PaperQuestionPicker, API, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, menus } from "../ExamUI";
-import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "../ExtraPanels";
+import { Heading, Chip, I, B, C, formatScore } from "../ExamUI";
 
 const SCORE_SCALE = 10_000; // PaperQuestions.score is Decimal(12, 4).
 type SectionMaximums = { mcqUnits: number; essayUnits: number; totalUnits: number };
@@ -72,7 +71,6 @@ export function OfficeResults({ model }: { model: ScreenModel }) {
                 <>
                   <Heading
                     title="Kết quả thi"
-                    sub="Lọc, sắp xếp và đối soát kết quả theo đợt thi, môn học, phòng thi và sinh viên"
                     action={<div className="flex flex-wrap gap-2"><button className={B} onClick={()=>run(refresh)}>Cập nhật điểm</button><button className={B} disabled={busy} onClick={exportResultsXlsx}>Xuất XLSX (toàn bộ)</button>
                       <button className={B} onClick={exportResultsCsv}>Xuất CSV (đã lọc)</button></div>}
                   />

@@ -573,10 +573,6 @@ export type SelectionRulesUncheckedUpdateManyWithoutSubject_id_relationNestedInp
   deleteMany?: Prisma.SelectionRulesScalarWhereInput | Prisma.SelectionRulesScalarWhereInput[]
 }
 
-export type EnumSelectionRuleStatusFieldUpdateOperationsInput = {
-  set?: $Enums.SelectionRuleStatus
-}
-
 export type SelectionRulesCreateNestedOneWithoutSelection_rule_items_rule_id_relInput = {
   create?: Prisma.XOR<Prisma.SelectionRulesCreateWithoutSelection_rule_items_rule_id_relInput, Prisma.SelectionRulesUncheckedCreateWithoutSelection_rule_items_rule_id_relInput>
   connectOrCreate?: Prisma.SelectionRulesCreateOrConnectWithoutSelection_rule_items_rule_id_relInput

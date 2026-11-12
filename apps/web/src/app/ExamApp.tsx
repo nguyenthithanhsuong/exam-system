@@ -3,8 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { routeFor, viewFromPath, homeForRole } from "./route-map";
 import { ResultDetailModal } from "./ResultDetailModal";
-import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "./ExtraPanels";
-import { API, menuGroups, menus, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, Heading, Chip, CampaignDetail, PaperQuestionPicker, DEMO_LOGIN_EMAILS } from "./ExamUI";
+import { API, menuGroups, menus, I, B, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, DEMO_LOGIN_EMAILS } from "./ExamUI";
 import type { D } from "./ExamUI";
 import { StudentExam } from "./screens/StudentExam";
 import { StudentExams } from "./screens/StudentExams";
@@ -18,10 +17,16 @@ import { OfficeGradingAssignments } from "./screens/OfficeGradingAssignments";
 import { OfficeAccounts } from "./screens/OfficeAccounts";
 import { OfficeAssignments } from "./screens/OfficeAssignments";
 import { OfficeCampaigns } from "./screens/OfficeCampaigns";
+import { OfficeMonitoring } from "./screens/OfficeMonitoring";
+import { OfficeExamSessions } from "./screens/OfficeExamSessions";
+import { OfficeBarems } from "./screens/OfficeBarems";
 import { OfficeRooms } from "./screens/OfficeRooms";
 import { OfficeImport } from "./screens/OfficeImport";
 import { OfficeQuestions, questionScoreBound } from "./screens/OfficeQuestions";
 import { OfficeDashboard } from "./screens/OfficeDashboard";
+import { OfficeHelp } from "./screens/OfficeHelp";
+import { OfficeIncidentCatalog } from "./screens/OfficeIncidentCatalog";
+import { OfficeRegrading } from "./screens/OfficeRegrading";
 function useExamController() {
 
   const pathname = usePathname();
@@ -82,9 +87,10 @@ function useExamController() {
   const [sheetFileBase64, setSheetFileBase64] = useState("");
   const [sheetExamName, setSheetExamName] = useState("");
   const [selectedRuleId, setSelectedRuleId] = useState("");
-  const [compositeMode, setCompositeMode] = useState(false);
   const [compositeRuleIds, setCompositeRuleIds] = useState<Record<string,string>>({});
+  const [baremPlans, setBaremPlans] = useState<Record<string, { baremId: string; questionCount: number }>>({});
   const [basketOpen, setBasketOpen] = useState(false);
+  const [draftPaperId, setDraftPaperId] = useState('');
   const [detail, setDetail] = useState<{
     campaignId: string;
     paper: D | null;
@@ -117,13 +123,16 @@ function useExamController() {
     !docErrors.length && !importIssues.length &&
     importValidationKey === JSON.stringify([subject, advancedJson, importRows]);
   useEffect(() => {
-    try {
-      const raw = window.sessionStorage.getItem('exam_prototype_session');
-      if (raw) {
-        const saved = JSON.parse(raw);
-        if (typeof saved?.token === 'string' && Array.isArray(saved?.user?.roles)) setAuth(saved);
-      }
-    } catch { window.sessionStorage.removeItem('exam_prototype_session'); }
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = window.sessionStorage.getItem('exam_prototype_session');
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (typeof saved?.token === 'string' && Array.isArray(saved?.user?.roles)) setAuth(saved);
+        }
+      } catch { window.sessionStorage.removeItem('exam_prototype_session'); }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
   const cancelSubjectEdit = () => {
     setEditingSubject("");
@@ -144,13 +153,13 @@ function useExamController() {
   const tab = authorizedPath && currentRoute ? currentRoute.view : homeForRole(role);
   useEffect(() => () => { importRevision.current++; }, [subject, auth, tab]);
 
-  const goTo = (view: string, targetRole = role, replace = false) => {
+  const goTo = useCallback((view: string, targetRole = role, replace = false) => {
     const href = routeFor(targetRole, view);
     if (window.location.pathname !== href) {
       if (replace) window.history.replaceState(null, "", href);
       else window.history.pushState(null, "", href);
     }
-  };
+  }, [role]);
   // Preserve the setTab contract in legacy screens, while routing via URL.
   const setTab = (view: string) => goTo(view);
 
@@ -210,6 +219,7 @@ function useExamController() {
         students,
         proctors,
         rules,
+        barems,
       ] = await Promise.all(
         [
           "/overview",
@@ -222,6 +232,7 @@ function useExamController() {
           "/students",
           "/proctors",
           "/selection-rules",
+          "/barems",
         ].map((x) => api(x)),
       );
       setData({
@@ -235,6 +246,7 @@ function useExamController() {
         students,
         proctors,
         rules,
+        barems,
       });
       setSubject((v) => v || subjects[0]?.id || "");
       setSelectedProctor((v) => v || proctors[0]?.id || "");
@@ -256,17 +268,20 @@ function useExamController() {
   }, [refresh]);
   useEffect(() => {
     if (tab !== "questions" || role !== "KT") return;
-    void refresh().catch((e) => setError(errorMessage(e)));
+    const timer = window.setTimeout(() => {
+      void refresh().catch((e) => setError(errorMessage(e)));
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [tab, role, refresh]);
   useEffect(() => {
     const interval = role === "SV" && (tab === "exam" || tab === "exams") || role === "GT"
       ? 1000
-      : role === "KT" && (tab === "overview" || tab === "assignment")
+      : role === "KT" && (tab === "overview" || tab === "assignment" || tab === "monitoring")
         ? 5000
         : 30000;
-    setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), interval);
-    return () => clearInterval(timer);
+    const initialTick = window.setTimeout(() => setNow(Date.now()), 0);
+    const timer = window.setInterval(() => setNow(Date.now()), interval);
+    return () => { window.clearTimeout(initialTick); window.clearInterval(timer); };
   }, [role, tab]);
   useEffect(() => {
     if (role !== 'SV' || tab !== 'exams') return;
@@ -308,7 +323,7 @@ function useExamController() {
       if (alive) { window.sessionStorage.removeItem('exam_prototype_attempt'); goTo('exams'); }
     });
     return () => { alive = false; };
-  }, [role, tab, attemptId, api]);
+  }, [role, tab, attemptId, api, goTo]);
   const examStatus = exam?.status;
   useEffect(() => {
     if (tab === "exam" && exam?.active)
@@ -780,35 +795,69 @@ function useExamController() {
                   new Date(a.attempt_id_relation?.generated_at || 0).getTime()
                 : nameA.localeCompare(nameB, "vi");
     });
-  const buildPaper = (auto = false, sharedRuleId?: string) => run(async () => {
-    if (!selectedCampaign) throw Error('Chọn đợt thi');
-    const campaign=(data.campaigns||[]).find((c:D)=>c.id===selectedCampaign);
-    const csAll:D[]=campaign?.campaign_subjects_campaign_id_rel||[];
-    const cs=csAll.find((x:D)=>x.id===(selectedCampaignSubjectId||csAll[0]?.id));
-    if (!cs) throw Error('Chọn môn thiết kế đề');
-    const included=compositeMode?csAll:[cs];
-    if (auto && !sharedRuleId && included.some(x=>!compositeRuleIds[x.id] && !(included.length===1&&selectedRuleId)))
-      throw Error('Chọn Barem đã ban hành cho tất cả môn trong đề');
-    if (!auto && selectedQuestions.length===0) throw Error('Giỏ câu hỏi đang trống');
-    if (!auto && !window.confirm(`Xác nhận tạo và KHÓA đề gồm ${selectedQuestions.length} câu?\nSau khi khóa sẽ không thể sửa hay xóa đề. Tỷ lệ thực tế có thể khác Barem.`)) return;
-    const paper=await api(`/campaigns/${selectedCampaign}/paper`,'POST',{
-      campaignSubjectIds:included.map(x=>x.id), campaignSubjectId:cs.id,
-      questionIds:auto?[]:selectedQuestions,
-      sharedRuleId:sharedRuleId||undefined,ruleId:sharedRuleId?undefined:selectedRuleId||undefined,
-      ruleIdsBySubject:sharedRuleId?{}:compositeMode?compositeRuleIds:{},
-      suggestOnly:auto,
-      confirmLock:!auto, allowManualDeviation:!auto,
-      shuffleQuestions:true,shuffleOptions:true,
-    });
-    if(auto){
-      const ids:string[]=Array.isArray(paper?.questionIds)?paper.questionIds:[];
-      if(!ids.length)throw Error('Barem không chọn được câu hỏi nào');
-      setSelectedQuestions(ids);setBasketOpen(true);
-      setInfo(`Đã chọn ${ids.length} câu cho ${included.length} môn vào giỏ. Hãy xem barem, chỉnh sửa rồi xác nhận khóa trong giỏ.`);
-    }else{
-      setInfo(`Đã xác nhận và khóa đề ${selectedQuestions.length} câu (${included.length} môn). Không thể sửa sau khi khóa.`);
-      setSelectedQuestions([]);setBasketOpen(false);await refresh();
+  const buildPaper = (auto = false, saveDraft = false) => run(async () => {
+    if (!selectedCampaign) throw Error('Chọn đợt thi trước khi soạn đề');
+    const campaign = (data.campaigns || []).find((c:D) => c.id === selectedCampaign);
+    const all: D[] = campaign?.campaign_subjects_campaign_id_rel || [];
+    const anchor = all.find(x => x.id === selectedCampaignSubjectId) || all[0];
+    if (!anchor) throw Error('Chọn môn trong đợt thi');
+    const included: D[] = all.length > 1 ? all : [anchor];
+    const plans = included.map(cs => ({ campaignSubjectId: String(cs.id),
+      baremId: baremPlans[cs.id]?.baremId || '', questionCount: baremPlans[cs.id]?.questionCount }));
+    if (plans.some(p => !p.baremId || !(data.barems || []).some((b:D) => b.id === p.baremId && b.status === 'PUBLISHED')
+      || !Number.isInteger(p.questionCount) || p.questionCount < 1 || p.questionCount > 200))
+      throw Error('Nhập số câu nguyên 1–200 và chọn Barem đã ban hành cho từng môn');
+    const target = plans.reduce((sum, plan) => sum + plan.questionCount, 0);
+    if (target > 200) throw Error('Đề không được vượt quá 200 câu');
+    if (!auto) {
+      if (!selectedQuestions.length) throw Error('Giỏ câu hỏi đang trống');
+      const discrepancies = plans.map(p => {
+        const cs = included.find(x => x.id === p.campaignSubjectId);
+        const actual = selectedQuestions.filter(id => (data.questions || []).find((q:D) => q.id === id)?.pool_id_relation?.subject_id === cs?.subject_id).length;
+        return actual !== p.questionCount ? `${cs?.subject_id_relation?.name || 'Môn'}: ${actual}/${p.questionCount} câu` : '';
+      }).filter(Boolean);
+      if (!saveDraft && !window.confirm(`Xác nhận tạo và KHÓA đề ${selectedQuestions.length} câu?\nMục tiêu theo Barem: ${target} câu.${discrepancies.length ? `\nLỆCH SỐ CÂU: ${discrepancies.join(' · ')}` : ''}\nTỷ lệ độ khó và loại câu cũng có thể chênh mục tiêu. Xem báo cáo trong giỏ trước khi đồng ý.\nSau khóa không thể chỉnh sửa.`)) return;
     }
+    const requestBody = {
+      campaignSubjectIds: included.map(x => x.id), campaignSubjectId: anchor.id,
+      baremPlans: plans, questionIds: auto ? [] : selectedQuestions,
+      suggestOnly: auto, confirmLock: !auto && !saveDraft && !draftPaperId,
+      allowManualDeviation: !auto, shuffleQuestions: true, shuffleOptions: true,
+    };
+    const result = !auto && draftPaperId
+      ? await api(`/campaigns/${selectedCampaign}/papers/${draftPaperId}`, 'PATCH', requestBody)
+      : await api(`/campaigns/${selectedCampaign}/paper`, 'POST', requestBody);
+    if (auto) {
+      const ids: string[] = Array.isArray(result?.questionIds) ? result.questionIds : [];
+      if (!ids.length) throw Error('Không tìm được câu hỏi cho cấu trúc đã chọn');
+      setSelectedQuestions(ids); setBasketOpen(true);
+      setInfo(`Đã gợi ý ${ids.length} câu cho ${included.length} môn vào giỏ. Chưa tạo hoặc khóa đề; có thể bỏ, thay câu, rồi xác nhận.`);
+    } else if (saveDraft) {
+      setDraftPaperId(String(result.id));
+      setInfo(`Đã lưu đề NHÁP ${selectedQuestions.length} câu (${included.length} môn). Bạn có thể sửa giỏ rồi lưu tiếp, hoặc khóa khi hoàn tất.`);
+      setBasketOpen(false); await refresh();
+    } else {
+      if (draftPaperId) await api(`/campaigns/${selectedCampaign}/papers/${draftPaperId}/lock`, 'POST');
+      setDraftPaperId('');
+      setInfo(`Đã khóa đề tổng hợp ${selectedQuestions.length} câu (${included.length} môn). Đề có thể sử dụng tại nhiều phòng trong đợt thi.`);
+      setSelectedQuestions([]); setBasketOpen(false); await refresh();
+    }
+  });
+  const resumeDraftPaper = (campaignId: string) => run(async () => {
+    const paper = await api(`/campaigns/${campaignId}/paper`);
+    if (!paper?.id || paper.status !== 'DRAFT') throw Error('Đợt này không có đề nháp để tiếp tục');
+    const ids: string[] = (paper.paper_questions_paper_id_rel || []).map((entry:D) =>
+      String(entry.question_version_id_relation?.question_id || '')).filter(Boolean);
+    if (!ids.length) throw Error('Đề nháp không có danh sách câu hỏi để tiếp tục');
+    const plans = Array.isArray(paper.barem_snapshot) ? paper.barem_snapshot : [];
+    setSelectedCampaign(campaignId);
+    setDraftPaperId(String(paper.id));
+    setSelectedQuestions(ids);
+    setBaremPlans(Object.fromEntries(plans.map((plan:D) => [String(plan.campaignSubjectId), {
+      baremId: String(plan.baremId), questionCount: Number(plan.questionCount),
+    }])));
+    setBasketOpen(true);
+    setInfo('Đã khôi phục đề nháp. Chỉnh sửa giỏ câu hỏi hoặc Barem rồi bấm Lưu nháp / Khóa đề.');
   });
   const lockDraftPaper = (campaignId:string, subjectId?:string) => run(async()=>{
     const p=await api(`/campaigns/${campaignId}/paper${subjectId?`?campaignSubjectId=${encodeURIComponent(subjectId)}`:''}`);
@@ -952,13 +1001,13 @@ function useExamController() {
     ? Math.max(0, Math.floor((new Date(exam.deadline).getTime() - now) / 1000))
     : 0;
   
-return { resultRoomFilter: effectiveResultRoomFilter, setResultRoomFilter, resultRoomOptions, resultMissingRoomCount, importBusy, canImport, changeImportSubject, changeImportSource, changeImportText, loadImportJsonFile, removeImportRow, difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, pathname, auth, setAuth, login, setLogin, tab, setTab, data, setData, error, setError, info, setInfo, busy, setBusy, subject, setSubject, question, setQuestion, importText, setImportText, importRows, setImportRows, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, selectedStudents, setSelectedStudents, studentsExpanded, setStudentsExpanded, selectedProctor, setSelectedProctor, selectedRoom, setSelectedRoom, minutes, setMinutes, startTimeVN, setStartTimeVN, autoStart, setAutoStart, monitorRoom, setMonitorRoom, monitor, setMonitor, attemptId, setAttemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, setSaveState, now, setNow, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, subjectModalOpen, setSubjectModalOpen, structureOpen, setStructureOpen, resultDetailId, setResultDetailId, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, autoRoomIds, setAutoRoomIds, autoAssignProctors, setAutoAssignProctors, sheetPreview, setSheetPreview, sheetFileBase64, setSheetFileBase64, sheetExamName, setSheetExamName, selectedRuleId, setSelectedRuleId, compositeMode, setCompositeMode, compositeRuleIds, setCompositeRuleIds, basketOpen, setBasketOpen, detail, setDetail, editingRoomId, setEditingRoomId, roomForm, setRoomForm, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, seqRef, essayDrafts, setEssayDrafts, docErrors, setDocErrors, cancelSubjectEdit, chosenRole, setChosenRole, role, goTo, questionPaneRef, api, run, refresh, examStatus, signIn, logout, setQ, serializeQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank, filteredResults, buildPaper, lockDraftPaper, previewStudentXlsx, confirmStudentXlsx, autoSchedule, exportResultsXlsx, finalizeResult, exportResultsCsv, schedule, viewCampaign, getExam, enter, answer, current, remaining };
+return { resultRoomFilter: effectiveResultRoomFilter, setResultRoomFilter, resultRoomOptions, resultMissingRoomCount, importBusy, canImport, changeImportSubject, changeImportSource, changeImportText, loadImportJsonFile, removeImportRow, difficultyFrom, setDifficultyFrom, difficultyTo, setDifficultyTo, scoreFrom, setScoreFrom, scoreTo, setScoreTo, pathname, auth, setAuth, login, setLogin, tab, setTab, data, setData, error, setError, info, setInfo, busy, setBusy, subject, setSubject, question, setQuestion, importText, setImportText, importRows, setImportRows, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, selectedStudents, setSelectedStudents, studentsExpanded, setStudentsExpanded, selectedProctor, setSelectedProctor, selectedRoom, setSelectedRoom, minutes, setMinutes, startTimeVN, setStartTimeVN, autoStart, setAutoStart, monitorRoom, setMonitorRoom, monitor, setMonitor, attemptId, setAttemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, setSaveState, now, setNow, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, subjectModalOpen, setSubjectModalOpen, structureOpen, setStructureOpen, resultDetailId, setResultDetailId, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, autoRoomIds, setAutoRoomIds, autoAssignProctors, setAutoAssignProctors, sheetPreview, setSheetPreview, sheetFileBase64, setSheetFileBase64, sheetExamName, setSheetExamName, selectedRuleId, setSelectedRuleId, compositeRuleIds, setCompositeRuleIds, baremPlans, setBaremPlans, basketOpen, setBasketOpen, draftPaperId, setDraftPaperId, detail, setDetail, editingRoomId, setEditingRoomId, roomForm, setRoomForm, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, seqRef, essayDrafts, setEssayDrafts, docErrors, setDocErrors, cancelSubjectEdit, chosenRole, setChosenRole, role, goTo, questionPaneRef, api, run, refresh, examStatus, signIn, logout, setQ, serializeQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank, filteredResults, buildPaper, resumeDraftPaper, lockDraftPaper, previewStudentXlsx, confirmStudentXlsx, autoSchedule, exportResultsXlsx, finalizeResult, exportResultsCsv, schedule, viewCampaign, getExam, enter, answer, current, remaining };
 }
 export type ScreenModel = ReturnType<typeof useExamController>;
 
 export default function ExamApp() {
   const model = useExamController();
-  const { pathname, auth, setAuth, login, setLogin, tab, setTab, data, setData, error, setError, info, setInfo, busy, setBusy, subject, setSubject, question, setQuestion, importText, setImportText, importRows, setImportRows, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, selectedStudents, setSelectedStudents, studentsExpanded, setStudentsExpanded, selectedProctor, setSelectedProctor, selectedRoom, setSelectedRoom, minutes, setMinutes, startTimeVN, setStartTimeVN, autoStart, setAutoStart, monitorRoom, setMonitorRoom, monitor, setMonitor, attemptId, setAttemptId, exam, setExam, activeQuestion, setActiveQuestion, saveState, setSaveState, now, setNow, searchQ, setSearchQ, sortQ, setSortQ, filterQ, setFilterQ, selectedBank, setSelectedBank, resultCampaignFilter, setResultCampaignFilter, resultSubjectFilter, setResultSubjectFilter, resultSearch, setResultSearch, resultSort, setResultSort, subjectModalOpen, setSubjectModalOpen, structureOpen, setStructureOpen, resultDetailId, setResultDetailId, questionFormOpen, setQuestionFormOpen, questionSubjectFilter, setQuestionSubjectFilter, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, autoRoomIds, setAutoRoomIds, autoAssignProctors, setAutoAssignProctors, sheetPreview, setSheetPreview, sheetFileBase64, setSheetFileBase64, sheetExamName, setSheetExamName, selectedRuleId, setSelectedRuleId, compositeMode, setCompositeMode, compositeRuleIds, setCompositeRuleIds, basketOpen, setBasketOpen, detail, setDetail, editingRoomId, setEditingRoomId, roomForm, setRoomForm, newSubjectCode, setNewSubjectCode, newSubjectName, setNewSubjectName, editingSubject, setEditingSubject, importValidated, setImportValidated, importIssues, setImportIssues, advancedJson, setAdvancedJson, seqRef, essayDrafts, setEssayDrafts, docErrors, setDocErrors, cancelSubjectEdit, chosenRole, setChosenRole, role, goTo, questionPaneRef, api, run, refresh, examStatus, signIn, logout, setQ, serializeQ, saveQuestion, editQuestion, archiveQuestion, restoreQuestion, parseDocx, parseImport, updateImportRow, validateImportRows, importSubmit, addSubject, deleteSubject, deleteArchivedQuestions, batchBank, filteredBank, filteredResults, buildPaper, lockDraftPaper, previewStudentXlsx, confirmStudentXlsx, autoSchedule, exportResultsXlsx, finalizeResult, exportResultsCsv, schedule, viewCampaign, getExam, enter, answer, current, remaining } = model;
+  const { auth, login, setLogin, tab, error, setError, info, setInfo, busy, exam, resultDetailId, setResultDetailId, role, goTo, api, signIn, logout, setChosenRole } = model;
   const desktopNavigationRef = useRef<HTMLElement>(null);
   const mobileNavigationRef = useRef<HTMLDivElement>(null);
   const hasCurrentExam = role === "SV" && Boolean(exam);
@@ -1077,14 +1126,16 @@ if (!auth)
             <div key={group.label || index} role="group" aria-label={group.label} className="space-y-1">
               {group.label && <h2 className="px-4 pt-2 pb-1 text-[11px] uppercase tracking-widest text-slate-400">{group.label}</h2>}
               {group.items.map(([id, label]) => (
+                <div key={id}>
+                  {group.subheadings?.[id] && <div className="px-4 pt-3 pb-1 text-xs font-semibold text-slate-200">{group.subheadings[id]}</div>}
                 <button
-                  key={id}
                   aria-current={tab === id ? "page" : undefined}
                   onClick={() => goTo(id)}
-                  className={`w-full text-left rounded-xl px-4 py-3 text-sm transition ${tab === id ? "bg-[#4777cf] text-white font-semibold" : "hover:bg-white/10 text-slate-200"}`}
+                  className={`w-full text-left rounded-xl py-3 text-sm transition ${group.nested?.includes(id) ? "pl-7 pr-3" : "px-4"} ${tab === id ? "bg-[#4777cf] text-white font-semibold" : "hover:bg-white/10 text-slate-200"}`}
                 >
                   {label}
                 </button>
+                </div>
               ))}
             </div>
           ))}
@@ -1128,7 +1179,11 @@ if (!auth)
                   ? "Cán bộ khảo thí"
                   : role === "GT"
                     ? "Giám thị"
-                    : "Sinh viên"}
+                    : role === "GV"
+                      ? "Giảng viên chấm"
+                      : role === "ADM"
+                        ? "Quản trị hệ thống"
+                        : "Sinh viên"}
               </div>
             </div>
             <button
@@ -1151,7 +1206,7 @@ if (!auth)
             </button>
           ))}
         </div>
-        <div className="p-4 lg:p-9 max-w-[1450px] mx-auto space-y-5">
+        <div className="mx-auto w-full max-w-[1720px] space-y-5 px-4 py-4 sm:px-5 lg:px-8 lg:py-6 2xl:px-10">
           {error && (
             <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm p-4 flex justify-between gap-3">
               {error}
@@ -1170,16 +1225,22 @@ if (!auth)
               {tab === "questions" && <OfficeQuestions model={model} />}
               {tab === "import" && <OfficeImport model={model} />}
               {tab === "room-admin" && <OfficeRooms model={model} />}{" "}
-              {tab === "campaigns" && <OfficeCampaigns model={model} />}
+              {tab === "campaigns" && <OfficeExamSessions model={model} />}
+              {tab === "barems" && <OfficeBarems model={model} />}
+              {tab === "papers" && <OfficeCampaigns model={model} />}
               {tab === "assignment" && <OfficeAssignments model={model} />}
+              {tab === "monitoring" && <OfficeMonitoring model={model} />}
               {tab === "accounts" && <OfficeAccounts model={model} />}
               {tab === "grading-admin" && <OfficeGradingAssignments model={model} />}
               {tab === "incidents" && <OfficeIncidents model={model} />}
               {tab === "settings" && <OfficeSettings model={model} />}
               {tab === "results" && <OfficeResults model={model} />}
+              {tab === "regrading" && <OfficeRegrading model={model} />}
+              {tab === "incident-catalog" && <OfficeIncidentCatalog model={model} />}
+              {tab === "help" && <OfficeHelp />}
             </>
           )}
-          {resultDetailId && <ResultDetailModal api={api} resultId={resultDetailId} onClose={()=>setResultDetailId(null)}/>}
+          {resultDetailId && <ResultDetailModal key={resultDetailId} api={api} resultId={resultDetailId} onClose={()=>setResultDetailId(null)}/>}
           {role === "ADM" && <AdminAccounts model={model} />}
           {role === "GT" && <ProctorRooms model={model} />}
           {role === "GV" && <GraderWorkspace model={model} />}

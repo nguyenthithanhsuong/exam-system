@@ -135,6 +135,11 @@ export type QuestionVersions = Prisma.QuestionVersionsModel
  */
 export type QuestionImportSources = Prisma.QuestionImportSourcesModel
 /**
+ * Model BaremTemplates
+ * 
+ */
+export type BaremTemplates = Prisma.BaremTemplatesModel
+/**
  * Model SelectionRules
  * 
  */
@@ -229,6 +234,16 @@ export type AttemptEvents = Prisma.AttemptEventsModel
  * 
  */
 export type RoomEvents = Prisma.RoomEventsModel
+/**
+ * Model IncidentCategories
+ * 
+ */
+export type IncidentCategories = Prisma.IncidentCategoriesModel
+/**
+ * Model RegradingCases
+ * 
+ */
+export type RegradingCases = Prisma.RegradingCasesModel
 /**
  * Model TimeAdjustmentRequests
  * 

@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { D } from "./ExamUI";
+import type { ScreenModel } from "./ExamApp";
 import { Chip, displayVietnamDateTime, stateName } from "./ExamUI";
 
-type Fetcher = (path: string, method?: string, body?: unknown) => Promise<any>;
+type Fetcher = (path: string, method?: string, body?: unknown) => ReturnType<ScreenModel["api"]>;
 export function RoomMonitorModal({ api, room, onClose }: { api: Fetcher; room: D; onClose: () => void }) {
   const [students, setStudents] = useState<D[]>([]);
   const [error, setError] = useState("");
@@ -33,7 +34,7 @@ export function RoomMonitorModal({ api, room, onClose }: { api: Fetcher; room: D
     <section role="dialog" aria-modal="true" aria-label="Giám sát phòng thi" className="w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-5 sm:p-7 shadow-2xl">
       <div className="flex flex-wrap justify-between items-start gap-3 border-b pb-4 mb-4">
         <div><h2 className="font-bold text-xl">Giám sát phòng: {room.room_id_relation?.name || room.room_id_relation?.code}</h2>
-          <p className="text-sm text-slate-500">{room.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name || '—'} · Kết thúc {displayVietnamDateTime(room.session_subject_id_relation?.end_time)} (GMT+7)</p>
+          <p className="text-sm text-slate-500">{room.session_subject_id_relation?.paper_id_relation?.title || room.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name || '—'} · Kết thúc {displayVietnamDateTime(room.session_subject_id_relation?.end_time)} (GMT+7)</p>
           <p className="text-xs text-slate-500 mt-1">Cập nhật 2,5 giây/lần chỉ khi modal mở · {updatedAt ? `Lần cập nhật: ${updatedAt.toLocaleTimeString('vi-VN')}` : 'Chưa tải dữ liệu'}</p>
         </div>
         <button type="button" className="rounded-xl border px-4 py-2 text-sm font-semibold" onClick={onClose}>Đóng</button>

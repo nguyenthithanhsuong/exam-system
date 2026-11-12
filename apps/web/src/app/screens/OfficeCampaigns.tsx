@@ -4,20 +4,7 @@ import { MathText } from "../MathText";
 import { BasketBaremComparison } from "../BasketBaremComparison";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
-import { Heading, Chip, CampaignDetail, PaperQuestionPicker, API, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, menus } from "../ExamUI";
-import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "../ExtraPanels";
-function draftPapers(campaign:D):D[]{
-  const found=new Map<string,D>();
-  for(const cs of (campaign.campaign_subjects_campaign_id_rel||[])){
-    const direct=cs.exam_papers_campaign_subject_id_rel;
-    if(direct?.id && direct.status==='DRAFT')found.set(direct.id,direct);
-    for(const link of cs.exam_paper_subjects_campaign_subject_id_rel||[]){
-      const paper=link.paper_id_relation;
-      if(paper?.id && paper.status==='DRAFT')found.set(paper.id,paper);
-    }
-  }
-  return [...found.values()];
-}
+import { Heading, PaperQuestionPicker, I, B, C } from "../ExamUI";
 const normalizeBasketSearch = (value: unknown) =>
   String(value ?? '')
     .normalize('NFD')
@@ -27,15 +14,21 @@ const normalizeBasketSearch = (value: unknown) =>
     .toLocaleLowerCase('vi');
 
 export function OfficeCampaigns({ model }: { model: ScreenModel }) {
-  const [sharedRuleId,setSharedRuleId]=useState('');
   const [replacingId,setReplacingId]=useState('');
   const [replacementSearch,setReplacementSearch]=useState('');
   const [basketSubjectFilter, setBasketSubjectFilter] = useState('');
   const [basketSearch, setBasketSearch] = useState('');
-  const [createCampaignOpen, setCreateCampaignOpen] = useState(true);
   const [designCampaignOpen, setDesignCampaignOpen] = useState(true);
-  const { data, setInfo, busy, setSubject, campaignName, setCampaignName, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions, structureOpen, setStructureOpen, editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds, selectedCampaignSubjectId, setSelectedCampaignSubjectId, selectedRuleId, setSelectedRuleId, compositeMode, setCompositeMode, compositeRuleIds, setCompositeRuleIds, basketOpen, setBasketOpen, detail, setDetail, role, api, run, refresh, buildPaper, viewCampaign } = model;
+  const { data, busy, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions,
+    selectedCampaignSubjectId, setSelectedCampaignSubjectId,
+    setInfo, baremPlans, setBaremPlans, basketOpen, setBasketOpen, draftPaperId, setDraftPaperId, resumeDraftPaper, api, refresh, buildPaper } = model;
   const campaignSubjects: D[] = data.campaigns?.find((c:D)=>c.id===selectedCampaign)?.campaign_subjects_campaign_id_rel || [];
+  const compositeMode = campaignSubjects.length > 1;
+  const savedPaper = campaignSubjects.flatMap(cs => [
+    cs.exam_paper_subjects_campaign_subject_id_rel?.[0]?.paper_id_relation,
+    cs.exam_papers_campaign_subject_id_rel,
+  ]).find(p => p?.id);
+  const existingDraft = savedPaper?.status === 'DRAFT' ? savedPaper : null;
   const selectableSubjects: { id: string; label: string }[] = campaignSubjects
     .filter((cs:D)=>Boolean(cs.subject_id))
     .filter((cs:D,index:number,items:D[])=>items.findIndex(item=>item.subject_id===cs.subject_id)===index)
@@ -80,80 +73,9 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
   const basketFiltersActive = Boolean(effectiveSubjectFilter || searchTerm);
   return (
                 <>
-                  <Heading
-                    title="Đợt thi & bộ đề"
-                    sub="Tạo đợt, chọn tập câu hỏi gốc cố định rồi khóa đề"
-                  />
-                  <section className={`${C} space-y-3`}>
-                    <button type="button" className="w-full flex items-center justify-between text-left" aria-expanded={structureOpen} onClick={()=>setStructureOpen(v=>!v)}>
-                      <div><h3 className="font-bold text-lg">Cấu trúc đề</h3><p className="text-sm text-slate-500">Tạo cấu trúc riêng cho từng đợt; đợt có nhiều môn mới cấu hình theo từng môn thuộc đợt.</p></div>
-                      <span className="text-lg">{structureOpen?'−':'+'}</span>
-                    </button>
-                    {structureOpen && <RulesPanel api={api} campaigns={data.campaigns||[]} onChange={()=>{void refresh()}}/>} 
-                  </section>
+                  <Heading title="Đề thi / Soạn đề" />
                   <div className="grid lg:grid-cols-[360px_1fr] gap-5">
                     <section className={`${C} space-y-4`}>
-                      <div className="space-y-3 border-b border-slate-200 pb-4">
-                        <button type="button" className="flex w-full items-center justify-between gap-3 rounded-lg text-left font-bold hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500" aria-expanded={createCampaignOpen} aria-controls="create-campaign-panel" onClick={() => setCreateCampaignOpen(open => !open)}>
-                          <span>{editingCampaignId ? "Sửa đợt thi" : "Tạo đợt thi"}</span>
-                          <span aria-hidden="true" className="text-lg font-normal">{createCampaignOpen ? "−" : "+"}</span>
-                        </button>
-                        {createCampaignOpen && <div id="create-campaign-panel" className="space-y-3">
-                      <input
-                        className={I}
-                        placeholder="Ví dụ: Kiểm tra giữa kỳ Toán cơ bản"
-                        value={campaignName}
-                        onChange={(e) => setCampaignName(e.target.value)}
-                      />
-                      <div className="border rounded-xl p-3 max-h-40 overflow-auto space-y-2">
-                        <p className="text-sm font-semibold">Học phần trong đợt (chọn nhiều)</p>
-                        {(data.subjects || []).map((x:D)=><label className="flex items-center gap-2 text-sm" key={x.id}><input type="checkbox" disabled={!!editingCampaignId} checked={newCampaignSubjectIds.includes(x.id)} onChange={e=>setNewCampaignSubjectIds(old=>e.target.checked?[...old,x.id]:old.filter(id=>id!==x.id))}/>{x.code} — {x.name}</label>)}
-                      </div>
-                      <button
-                        className={`${B} w-full`}
-                        disabled={busy || !campaignName.trim() || (!editingCampaignId && !newCampaignSubjectIds.length)}
-                        onClick={() =>
-                          run(async () => {
-                            if (editingCampaignId) {
-                              await api(
-                                `/campaigns/${editingCampaignId}`,
-                                "PATCH",
-                                { name: campaignName },
-                              );
-                              setInfo("Đã cập nhật đợt thi.");
-                            } else {
-                              const c = await api("/campaigns", "POST", {
-                                name: campaignName,
-                                subjectIds: newCampaignSubjectIds,
-                              });
-                              setSelectedCampaign(c.id);
-                              setSelectedCampaignSubjectId("");
-                              setNewCampaignSubjectIds([]);
-                              setSelectedQuestions([]);
-                              setInfo("Đợt thi đã được tạo.");
-                            }
-                            setCampaignName("");
-                            setEditingCampaignId("");
-                            setDesignCampaignOpen(true);
-                            await refresh();
-                          })
-                        }
-                      >
-                        {editingCampaignId ? "Lưu thay đổi" : "Tạo đợt thi"}
-                      </button>
-                      {editingCampaignId && (
-                        <button
-                          className="w-full border rounded-xl px-4 py-2"
-                          onClick={() => {
-                            setEditingCampaignId("");
-                            setCampaignName("");
-                          }}
-                        >
-                          Hủy sửa
-                        </button>
-                      )}
-                        </div>}
-                      </div>
                       <div className="space-y-3">
                         <button type="button" className="flex w-full items-center justify-between gap-3 rounded-lg text-left font-bold hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500" aria-expanded={designCampaignOpen} aria-controls="design-campaign-panel" onClick={() => setDesignCampaignOpen(open => !open)}>
                           <span>Chọn đợt để thiết kế đề</span>
@@ -165,54 +87,48 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                         value={selectedCampaign}
                         onChange={(e) => {
                           setSelectedCampaign(e.target.value);
-                          setSelectedCampaignSubjectId(""); setSelectedRuleId("");setSharedRuleId(""); setBasketSubjectFilter(""); setBasketSearch("");
-                          setSelectedQuestions([]);
+                          setSelectedCampaignSubjectId(''); setBaremPlans({}); setDraftPaperId('');
+                          setBasketSubjectFilter(''); setBasketSearch(''); setSelectedQuestions([]);
                         }}
                       >
                         <option value="">-- Chọn đợt thi --</option>
-                        {(data.campaigns || []).map((x: D) => (
-                          <option key={x.id} value={x.id}>
-                            {x.name}
-                          </option>
-                        ))}
+                        {(data.campaigns || []).map((x: D) => <option key={x.id} value={x.id}>{x.name}</option>)}
                       </select>
-                      <label className="flex gap-2 items-center text-sm rounded-lg border p-3">
-                        <input type="checkbox" checked={compositeMode} onChange={e=>{setCompositeMode(e.target.checked);setSelectedQuestions([]);setSharedRuleId('');setBasketSubjectFilter('');setBasketSearch('')}}/>
-                        <span>Đề tổng hợp nhiều môn (một đề chứa câu của các môn trong cùng đợt). Khi phân phòng, chọn môn đại diện của đề.</span>
-                      </label>
-                      {compositeMode && <div className="rounded-xl border p-3 space-y-2">
-                        <h4 className="font-semibold">Barem chung cho đề đa môn</h4>
-                        <select className={I} value={sharedRuleId} onChange={e=>setSharedRuleId(e.target.value)}>
-                          <option value="">-- Không dùng Barem chung (dùng riêng từng môn) --</option>
-                          {(data.rules||[]).filter((r:D)=>r.status==='PUBLISHED'&&r.campaign_id===selectedCampaign&&Array.isArray(r.subject_allocations)).map((r:D)=><option key={r.id} value={r.id}>{r.name}</option>)}
-                        </select>
-                        <p className="text-xs text-slate-500">Barem chung chia số câu theo tỷ lệ % các môn. Nếu chọn, barem riêng bên dưới sẽ không được sử dụng.</p>
-                        {!sharedRuleId&&<h4 className="font-semibold">Barem riêng theo từng môn</h4>}
-                        {!sharedRuleId&&(data.campaigns?.find((c:D)=>c.id===selectedCampaign)?.campaign_subjects_campaign_id_rel||[]).map((item:D)=><label key={item.id} className="text-xs block">{item.subject_id_relation?.name}
-                          <select className={`${I} mt-1`} value={compositeRuleIds[item.id]||''} onChange={e=>setCompositeRuleIds(old=>({...old,[item.id]:e.target.value}))}>
-                            <option value="">-- Chưa chọn barem --</option>
-                            {(data.rules||[]).filter((r:D)=>r.status==='PUBLISHED'&&r.campaign_id===selectedCampaign&&r.campaign_subject_id===item.id).map((r:D)=><option key={r.id} value={r.id}>{r.name}</option>)}
-                          </select></label>)}
+                      {compositeMode && <p className="rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-900">Đợt này có {campaignSubjects.length} môn. Hệ thống soạn <b>một đề tổng hợp đủ tất cả môn</b>, sử dụng lại ở các phòng. Không chọn môn đại diện.</p>}
+                      {existingDraft && draftPaperId !== existingDraft.id && <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-3">
+                        <p className="text-sm font-medium text-amber-900">Đợt này đã có đề nháp. Hãy tiếp tục đề cũ thay vì tạo đề mới.</p>
+                        <button type="button" disabled={busy} className={`${B} w-full !bg-amber-700`} onClick={() => resumeDraftPaper(selectedCampaign)}>Tiếp tục soạn đề nháp</button>
                       </div>}
-                      <h3 className="font-bold">{compositeMode?'Môn đại diện khi lập lịch (đề vẫn gồm tất cả môn)':'Môn thiết kế đề'}</h3>
-                      <select className={I} value={selectedCampaignSubjectId || data.campaigns?.find((x:D)=>x.id===selectedCampaign)?.campaign_subjects_campaign_id_rel?.[0]?.id || ""}
-                        onChange={e=>{setSelectedCampaignSubjectId(e.target.value);setSelectedQuestions([]);setSelectedRuleId("")}}>
-                        {(data.campaigns?.find((x:D)=>x.id===selectedCampaign)?.campaign_subjects_campaign_id_rel || []).map((x:D)=><option key={x.id} value={x.id}>{x.subject_id_relation?.name || x.subject_id}{x.exam_papers_campaign_subject_id_rel?` (${x.exam_papers_campaign_subject_id_rel.status==='LOCKED'?'Đã khóa đề':'Đề chưa khóa'})`:''}</option>)}
-                      </select>
-                      <label className="font-bold text-sm">Barem đã ban hành (chọn để tạo đề tự động)</label>
-                      <select className={I} value={selectedRuleId} onChange={e=>setSelectedRuleId(e.target.value)}><option value="">-- Tạo đề thủ công không áp barem --</option>
-                        {(data.rules||[]).filter((r:D)=>r.status==='PUBLISHED'&&r.campaign_id===selectedCampaign&&r.campaign_subject_id===((data.campaigns?.find((x:D)=>x.id===selectedCampaign)?.campaign_subjects_campaign_id_rel||[]).length>1?(selectedCampaignSubjectId||data.campaigns?.find((x:D)=>x.id===selectedCampaign)?.campaign_subjects_campaign_id_rel?.[0]?.id):null)).map((r:D)=><option value={r.id} key={r.id}>{r.name}</option>)}
-                      </select>
-                      <p className="text-xs text-slate-500">
-                        Chọn các câu trong ngân hàng. Hệ thống vẫn hoán vị thứ
-                        tự riêng cho mỗi SV khi đăng nhập.
-                      </p>
-                      <button className={`${B} w-full !bg-emerald-700`}
-                        disabled={busy||!selectedCampaign||(!compositeMode&&!selectedRuleId)|| (compositeMode&&!sharedRuleId&&(data.campaigns?.find((c:D)=>c.id===selectedCampaign)?.campaign_subjects_campaign_id_rel||[]).some((cs:D)=>!compositeRuleIds[cs.id]))}
-                        onClick={()=>buildPaper(true,compositeMode?sharedRuleId||undefined:undefined)}>
-                        {selectedQuestions.length?'Tự chọn lại ngẫu nhiên → thay giỏ hiện tại':'Tự chọn câu ngẫu nhiên theo Barem → đưa vào giỏ'}
+                      {savedPaper?.status === 'LOCKED' && <p className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-900">Đợt này đã có đề đã khóa. Có thể sử dụng đề tại nhiều phòng; không thể thay đổi câu hỏi.</p>}
+                      {selectedCampaign && <div className="space-y-3 rounded-xl border bg-slate-50 p-3">
+                        <h4 className="font-semibold text-sm">Cấu hình số câu và Barem theo từng môn</h4>
+                        
+                        {(compositeMode ? campaignSubjects : campaignSubjects.filter(cs => cs.id === (selectedCampaignSubjectId || campaignSubjects[0]?.id))).map(cs => <div key={cs.id} className="space-y-2 rounded-lg border bg-white p-3">
+                          <p className="font-semibold text-sm">{cs.subject_id_relation?.name || cs.subject_id}</p>
+                          <label className="block text-xs font-semibold">Số câu của môn
+                            <input className={`${I} mt-1`} type="number" min="1" max="200" step="1" aria-label={`Số câu môn ${cs.subject_id_relation?.name || cs.subject_id}`}
+                              value={baremPlans[cs.id]?.questionCount ?? 20}
+                              onChange={e => setBaremPlans(old => ({ ...old, [cs.id]: { baremId: old[cs.id]?.baremId || '', questionCount: e.target.value === '' ? NaN : Number(e.target.value) } }))} />
+                          </label>
+                          <label className="block text-xs font-semibold">Barem áp dụng
+                            <select className={`${I} mt-1`} value={baremPlans[cs.id]?.baremId || ''}
+                              onChange={e => setBaremPlans(old => ({ ...old, [cs.id]: { baremId: e.target.value, questionCount: old[cs.id]?.questionCount ?? 20 } }))}>
+                              <option value="">-- Chọn cấu trúc đã ban hành --</option>
+                              {(data.barems || []).filter((b:D) => b.status === 'PUBLISHED').map((b:D) => <option key={b.id} value={b.id}>{b.name}</option>)}
+                            </select>
+                          </label>
+                        </div>)}
+                        {!(data.barems || []).some((b:D) => b.status === 'PUBLISHED') && <p className="text-xs text-amber-800">Chưa có Barem đã ban hành. Hãy tạo trong mục Cấu trúc ra đề trước.</p>}
+                        <p className="text-xs text-slate-600">Tổng dự kiến: <b>{(compositeMode ? campaignSubjects : campaignSubjects.filter(cs => cs.id === (selectedCampaignSubjectId || campaignSubjects[0]?.id))).reduce((sum, cs) => sum + (baremPlans[cs.id]?.questionCount ?? 20), 0)}</b> câu.</p>
+                      </div>}
+                      <p className="text-xs text-slate-600">Chọn câu thủ công trong ngân hàng ở bên phải, hoặc gợi ý tự động để đưa vào giỏ. Chưa khóa đề ở bước này.</p>
+                      <button type="button" className={`${B} w-full !bg-emerald-700`}
+                        disabled={busy || !selectedCampaign || Boolean(savedPaper && draftPaperId !== savedPaper.id) || !(compositeMode ? campaignSubjects : campaignSubjects.filter(cs => cs.id === (selectedCampaignSubjectId || campaignSubjects[0]?.id))).every(cs => {
+                          const p = baremPlans[cs.id]; return p?.baremId && Number.isInteger(p.questionCount) && p.questionCount > 0 && p.questionCount <= 200;
+                        })}
+                        onClick={() => buildPaper(true)}>
+                        {selectedQuestions.length ? 'Gợi ý lại → thay giỏ hiện tại' : 'Gợi ý câu ngẫu nhiên theo Barem → đưa vào giỏ'}
                       </button>
-                      <p className="text-xs text-slate-600">Tự chọn sẽ đưa câu của tất cả môn trong Barem chung vào giỏ, <b>chưa tạo hoặc khóa đề</b>. Bạn có thể bỏ câu và chọn câu khác trong danh sách.</p>
                       <button type="button" className={`${B} w-full !bg-slate-700`} disabled={!selectedQuestions.length} onClick={()=>setBasketOpen(true)}>
                         Xem giỏ và xác nhận đề ({selectedQuestions.length} câu)
                       </button>
@@ -223,11 +139,11 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                       <PaperQuestionPicker
                         questions={data.questions || []}
                         subjects={data.subjects || []}
-                        campaignSubjectId={(data.campaigns?.find((c: D) => c.id === selectedCampaign)?.campaign_subjects_campaign_id_rel||[]).find((cs:D)=>cs.id===(selectedCampaignSubjectId||data.campaigns?.find((c:D)=>c.id===selectedCampaign)?.campaign_subjects_campaign_id_rel?.[0]?.id))?.subject_id || null}
-                        campaignSubjectIds={compositeMode?(data.campaigns?.find((c:D)=>c.id===selectedCampaign)?.campaign_subjects_campaign_id_rel||[]).map((x:D)=>x.subject_id):undefined}
+                        campaignSubjectId={(campaignSubjects.find(cs => cs.id === selectedCampaignSubjectId) || campaignSubjects[0])?.subject_id || null}
+                        campaignSubjectIds={compositeMode ? campaignSubjects.map(x => x.subject_id) : undefined}
                         selected={selectedQuestions}
                         onSelectionChange={setSelectedQuestions}
-                        disabled={busy || !selectedCampaign || !!(data.campaigns?.find((c:D)=>c.id===selectedCampaign)?.campaign_subjects_campaign_id_rel||[]).find((cs:D)=>cs.id===(selectedCampaignSubjectId||data.campaigns?.find((c:D)=>c.id===selectedCampaign)?.campaign_subjects_campaign_id_rel?.[0]?.id))?.exam_papers_campaign_subject_id_rel}
+                        disabled={busy || !selectedCampaign || Boolean(savedPaper && draftPaperId !== savedPaper.id)}
                         onDifficultyChange={async (id, difficulty) => {
                           await api(`/questions/${id}/difficulty`, 'PATCH', { difficulty });
                           await refresh();
@@ -256,9 +172,7 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                             </div>
                             <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-4 sm:px-6">
                               <BasketBaremComparison questions={data.questions||[]} chosenIds={selectedQuestions}
-                                campaignSubjects={campaignSubjects}
-                                rules={data.rules||[]} sharedRuleId={compositeMode?sharedRuleId:''}
-                                selectedRuleId={selectedRuleId} compositeRuleIds={compositeRuleIds}
+                                campaignSubjects={campaignSubjects} barems={data.barems||[]} baremPlans={Object.fromEntries(campaignSubjects.map(cs => [cs.id, baremPlans[cs.id] || { baremId: '', questionCount: 20 }]))}
                                 compositeMode={compositeMode} selectedCampaignSubjectId={selectedCampaignSubjectId}/>
                               <section className="space-y-3" aria-label="Danh sách câu đã chọn">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -281,7 +195,7 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                                     Xóa bộ lọc
                                   </button>
                                 </div>
-                                <p className="text-xs text-slate-500">Bộ lọc chỉ thay đổi danh sách đang xem, không xóa câu khỏi giỏ hay thay đổi tỷ lệ Barem. Câu n là vị trí gốc trong giỏ.</p>
+                                
                                 <div className="max-h-[48vh] min-h-[160px] overflow-y-auto rounded-xl border px-3 sm:px-4">
                                   {visibleBasketGroups.map(group=><section key={group.subjectId ?? 'unknown-subject'} aria-label={`Nhóm câu hỏi: ${group.name}`} className="border-t py-2 first:border-t-0">
                                     <h5 className="font-semibold text-sm py-2 break-words">{group.name} <span className="font-normal text-slate-500">— {basketFiltersActive ? `Hiển thị ${group.ids.length}/${group.total} câu` : `${group.total} câu`}</span></h5>
@@ -323,114 +237,23 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                               </section>
                             </div>
                             <div className="shrink-0 space-y-2 border-t bg-white px-4 py-3 sm:px-6">
-                              <p className="text-xs text-amber-800">Sau khi xác nhận, đề được khóa và không thể chỉnh sửa. Các bộ lọc không ảnh hưởng đến số câu đưa vào đề.</p>
-                              <button type="button" className={`${B} w-full !bg-emerald-700`} disabled={busy||!selectedQuestions.length}
-                                onClick={()=>buildPaper(false,compositeMode?sharedRuleId||undefined:undefined)}>
-                                Xác nhận tạo đề và khóa ({selectedQuestions.length} câu)
-                              </button>
+                              
+                              <div className="grid gap-2 sm:grid-cols-2">
+                                <button type="button" className={`${B} w-full !bg-slate-700`} disabled={busy||!selectedQuestions.length||Boolean(savedPaper && draftPaperId!==savedPaper.id)}
+                                  onClick={()=>buildPaper(false, true)}>
+                                  {draftPaperId ? 'Lưu thay đổi đề nháp' : 'Lưu đề nháp'}
+                                </button>
+                                <button type="button" className={`${B} w-full !bg-emerald-700`} disabled={busy||!selectedQuestions.length||Boolean(savedPaper && draftPaperId!==savedPaper.id)}
+                                  onClick={()=>buildPaper(false, false)}>
+                                  Xác nhận khóa đề ({selectedQuestions.length} câu)
+                                </button>
+                              </div>
                             </div>
                           </div>
                         </div>
                       )}
-                      <div className="mt-5 border-t pt-4">
-                        <h3 className="font-bold mb-3">Các đợt đã tạo</h3>
-                        {(data.campaigns || []).map((c: D) => (
-                          <div
-                            key={c.id}
-                            className="flex justify-between items-center py-2 gap-3 border-b"
-                          >
-                            <div>
-                              <p className="text-sm font-semibold">{c.name}</p>
-                              <p className="text-xs text-slate-500">
-                                {
-                                  c.campaign_subjects_campaign_id_rel?.[0]
-                                    ?.subject_id_relation?.name
-                                }
-                              </p>
-                            </div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <button
-                                className="text-sm text-indigo-700 font-semibold"
-                                disabled={busy}
-                                onClick={() => viewCampaign(c.id)}
-                              >
-                                Xem chi tiết
-                              </button>
-                              <button
-                                className="text-sm text-blue-700 font-semibold"
-                                onClick={() => {
-                                  setEditingCampaignId(c.id);
-                                  setCreateCampaignOpen(true);
-                                  setCampaignName(c.name);
-                                  setSubject(
-                                    c.campaign_subjects_campaign_id_rel?.[0]
-                                      ?.subject_id || "",
-                                  );
-                                  setSelectedCampaign(c.id);
-                                }}
-                              >
-                                Sửa
-                              </button>
-                              {draftPapers(c).map((paper:D)=><button key={paper.id}
-                                className="text-sm text-amber-700 font-semibold" disabled={busy}
-                                onClick={()=>{
-                                  if(!confirm(`Xóa đề CHƯA KHÓA “${paper.title||'Đề thi'}” để có thể chọn lại câu? Không thể hoàn tác.`))return;
-                                  run(async()=>{await api(`/campaigns/${c.id}/papers/${paper.id}`,'DELETE');
-                                    setSelectedQuestions([]);await refresh();setInfo('Đã xóa đề chưa khóa. Bạn có thể chọn lại câu và tạo đề mới.');});
-                                }}>Xóa đề chưa khóa</button>)}
-                              <button
-                                className="text-sm text-rose-700 font-semibold"
-                                onClick={() => {
-                                  if (
-                                    confirm(
-                                      "Xóa đợt thi này? Chỉ đợt chưa có bộ đề hoặc phiên thi mới xóa được.",
-                                    )
-                                  )
-                                    run(async () => {
-                                      await api(`/campaigns/${c.id}`, "DELETE");
-                                      if (selectedCampaign === c.id)
-                                        setSelectedCampaign("");
-                                      if (editingCampaignId === c.id) {
-                                        setEditingCampaignId("");
-                                        setCampaignName("");
-                                      }
-                                      await refresh();
-                                      setInfo("Đã xóa đợt thi.");
-                                    });
-                                }}
-                              >
-                                Xóa
-                              </button>
-                            </div>
-                            <Chip
-                              tone={
-                                c.campaign_subjects_campaign_id_rel?.[0]
-                                  ?.exam_papers_campaign_subject_id_rel
-                                  ? "green"
-                                  : "amber"
-                              }
-                            >
-                              {c.campaign_subjects_campaign_id_rel?.some((x:D)=>x.exam_papers_campaign_subject_id_rel?.status==='LOCKED'||x.exam_paper_subjects_campaign_subject_id_rel?.some((l:D)=>l.paper_id_relation?.status==='LOCKED'))
-                                ? 'Đề đã khóa'
-                                : c.campaign_subjects_campaign_id_rel?.some((x:D)=>x.exam_papers_campaign_subject_id_rel || x.exam_paper_subjects_campaign_subject_id_rel?.length)
-                                  ? 'Đề chưa khóa'
-                                  : 'Chưa có đề'}
-                            </Chip>
-                          </div>
-                        ))}
-                      </div>
                     </section>
                   </div>
-                  {detail && (
-                    <CampaignDetail
-                      key={detail.campaignId}
-                      campaign={(data.campaigns || []).find(
-                        (c: D) => c.id === detail.campaignId,
-                      )}
-                      paper={detail.paper}
-                      onClose={() => setDetail(null)}
-                    />
-                  )}
                 </>
               );
 }

@@ -2,8 +2,8 @@
 import { useState } from "react";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
-import { Heading, Chip, CampaignDetail, PaperQuestionPicker, API, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime, initQ, errorMessage, formatScore, stateName, menus } from "../ExamUI";
-import { RulesPanel, AccountsPanel, GradingAdminPanel, GradingWorkspace, RoomEventPanel, IncidentDashboard, SettingsPanel } from "../ExtraPanels";
+import { Heading, Chip, B, C, displayVietnamDateTime, stateName } from "../ExamUI";
+import { RoomEventPanel } from "../ExtraPanels";
 export function ProctorRooms({ model }: { model: ScreenModel }) {
   const { data, monitorRoom, setMonitorRoom, monitor, setMonitor, now, api, run, refresh } = model;
   const [selectedStudent, setSelectedStudent] = useState<D | null>(null);

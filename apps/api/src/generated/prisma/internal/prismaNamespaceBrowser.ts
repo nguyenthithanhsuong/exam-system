@@ -70,6 +70,7 @@ export const ModelName = {
   Questions: 'Questions',
   QuestionVersions: 'QuestionVersions',
   QuestionImportSources: 'QuestionImportSources',
+  BaremTemplates: 'BaremTemplates',
   SelectionRules: 'SelectionRules',
   SelectionRuleItems: 'SelectionRuleItems',
   ExamCampaigns: 'ExamCampaigns',
@@ -89,6 +90,8 @@ export const ModelName = {
   AttemptAnswerOptions: 'AttemptAnswerOptions',
   AttemptEvents: 'AttemptEvents',
   RoomEvents: 'RoomEvents',
+  IncidentCategories: 'IncidentCategories',
+  RegradingCases: 'RegradingCases',
   TimeAdjustmentRequests: 'TimeAdjustmentRequests',
   GradingAssignments: 'GradingAssignments',
   EssayGrades: 'EssayGrades',
@@ -341,6 +344,21 @@ export const QuestionImportSourcesScalarFieldEnum = {
 export type QuestionImportSourcesScalarFieldEnum = (typeof QuestionImportSourcesScalarFieldEnum)[keyof typeof QuestionImportSourcesScalarFieldEnum]
 
 
+export const BaremTemplatesScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  difficulty_percentages: 'difficulty_percentages',
+  type_percentages: 'type_percentages',
+  status: 'status',
+  created_by: 'created_by',
+  published_by: 'published_by',
+  created_at: 'created_at',
+  published_at: 'published_at'
+} as const
+
+export type BaremTemplatesScalarFieldEnum = (typeof BaremTemplatesScalarFieldEnum)[keyof typeof BaremTemplatesScalarFieldEnum]
+
+
 export const SelectionRulesScalarFieldEnum = {
   id: 'id',
   subject_id: 'subject_id',
@@ -426,6 +444,7 @@ export const ExamPapersScalarFieldEnum = {
   title: 'title',
   create_mode: 'create_mode',
   rule_id: 'rule_id',
+  barem_snapshot: 'barem_snapshot',
   shuffle_questions: 'shuffle_questions',
   shuffle_options: 'shuffle_options',
   total_score: 'total_score',
@@ -579,6 +598,41 @@ export const RoomEventsScalarFieldEnum = {
 } as const
 
 export type RoomEventsScalarFieldEnum = (typeof RoomEventsScalarFieldEnum)[keyof typeof RoomEventsScalarFieldEnum]
+
+
+export const IncidentCategoriesScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  severity: 'severity',
+  requires_minutes_approval: 'requires_minutes_approval',
+  default_note: 'default_note',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type IncidentCategoriesScalarFieldEnum = (typeof IncidentCategoriesScalarFieldEnum)[keyof typeof IncidentCategoriesScalarFieldEnum]
+
+
+export const RegradingCasesScalarFieldEnum = {
+  id: 'id',
+  result_id: 'result_id',
+  request_note: 'request_note',
+  requested_essay_score: 'requested_essay_score',
+  requested_final_score: 'requested_final_score',
+  status: 'status',
+  resolution_note: 'resolution_note',
+  resolved_essay_score: 'resolved_essay_score',
+  resolved_final_score: 'resolved_final_score',
+  created_by: 'created_by',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  resolved_by: 'resolved_by',
+  resolved_at: 'resolved_at'
+} as const
+
+export type RegradingCasesScalarFieldEnum = (typeof RegradingCasesScalarFieldEnum)[keyof typeof RegradingCasesScalarFieldEnum]
 
 
 export const TimeAdjustmentRequestsScalarFieldEnum = {

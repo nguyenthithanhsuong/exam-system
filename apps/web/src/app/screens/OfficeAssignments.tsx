@@ -53,7 +53,7 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
   const [roomCount, setRoomCount] = useState(3);
   const [maxPerRoom, setMaxPerRoom] = useState(17);
   const [plans, setPlans] = useState<RoomPlan[]>([]);
-  const [assignmentMode, setAssignmentMode] = useState<"auto" | "manual">("auto");
+  const [proctorChoices, setProctorChoices] = useState<Record<string, string>>({});
   const [endTimeManual, setEndTimeManual] = useState(false);
   const [endTimeValue, setEndTimeValue] = useState("");
   const [newRoomVisible, setNewRoomVisible] = useState(false);
@@ -62,33 +62,25 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
 
   const usableRooms: D[] = (data.examRooms || []).filter((r: D) => r.status === "ACTIVE" && Number(r.capacity) > 0);
   const proctors: D[] = data.proctors || [];
-  const studentById = new Map<string, D>((data.students || []).map((s: D) => [String(s.id), s]));
+  const studentById = useMemo(() => new Map<string, D>((data.students || []).map((s: D) => [String(s.id), s])), [data.students]);
   const sortedStudents = useMemo(() => [...new Set(selectedStudents)].sort((left, right) => {
     const a = studentById.get(left), b = studentById.get(right);
     return String(a?.user_id_relation?.full_name || a?.student_code || "").localeCompare(
       String(b?.user_id_relation?.full_name || b?.student_code || ""), "vi");
-  }), [selectedStudents, data.students]);
+  }), [selectedStudents, studentById]);
   const suggestedEnd = vietnamEnd(startTimeVN, minutes);
   const endTimeVN = endTimeManual ? endTimeValue : suggestedEnd;
-  const perRoomStudents = useMemo(() => {
-    let offset = 0;
-    return plans.map(p => {
-      const ids = sortedStudents.slice(offset, offset + (Number.isInteger(p.count) && p.count > 0 ? p.count : 0));
-      offset += ids.length;
-      return ids;
-    });
-  }, [plans, sortedStudents]);
+  const perRoomStudents = useMemo(() => plans.reduce<{ cursor: number; groups: string[][] }>((acc, plan) => {
+    const count = Number.isInteger(plan.count) && plan.count > 0 ? plan.count : 0;
+    const ids = sortedStudents.slice(acc.cursor, acc.cursor + count);
+    return { cursor: acc.cursor + ids.length, groups: [...acc.groups, ids] };
+  }, { cursor: 0, groups: [] }).groups, [plans, sortedStudents]);
   const allocated = plans.reduce((sum, p) => sum + (Number.isInteger(p.count) ? p.count : 0), 0);
   const uniqueRooms = new Set(plans.map(p => p.roomId)).size === plans.length;
   const validCapacities = plans.every(p => {
     const r = usableRooms.find(room => room.id === p.roomId);
     return !!r && Number.isInteger(p.count) && p.count > 0 && p.count <= Number(r.capacity);
   });
-  const proctorIds = plans.map(p => p.proctorId);
-  const validProctors = assignmentMode === "auto"
-    ? proctors.length >= plans.length
-    : (proctorIds.every(Boolean) && new Set(proctorIds).size === proctorIds.length &&
-      proctorIds.every(id => proctors.some(p => p.id === id)));
   const hasValidTimes = Boolean(startTimeVN && endTimeVN && safeVietnamTimestamp(endTimeVN) > safeVietnamTimestamp(startTimeVN) &&
     safeVietnamTimestamp(endTimeVN) - safeVietnamTimestamp(startTimeVN) === minutes * 60000);
   const validationIssues = [
@@ -99,13 +91,9 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
     !uniqueRooms && "Có phòng vật lý bị chọn trùng.",
     !validCapacities && "Sĩ số một hoặc nhiều phòng vượt sức chứa hoặc phòng không hợp lệ.",
     !hasValidTimes && "Giờ kết thúc phải bằng giờ bắt đầu + thời lượng làm bài.",
-    hasValidTimes && safeVietnamTimestamp(startTimeVN) <= Date.now() && "Giờ bắt đầu phải nằm trong tương lai.",
-    assignmentMode === "auto" && proctors.length < plans.length &&
-      `Cần ${plans.length} GT, hệ thống chỉ tìm thấy ${proctors.length} GT đang hoạt động có hồ sơ giảng viên.`,
-    assignmentMode === "manual" && !validProctors &&
-      "Hãy chọn một GT hợp lệ, khác nhau cho từng phòng.",
+    hasValidTimes && now > 0 && safeVietnamTimestamp(startTimeVN) <= now && "Giờ bắt đầu phải nằm trong tương lai.",
   ].filter((issue): issue is string => typeof issue === "string");
-  const canCommit = validationIssues.length === 0 && !busy;
+  const canCommit = now > 0 && validationIssues.length === 0 && !busy;
   const watchedRoom = (data.rooms || []).find((r: D) => r.id === watchedRoomId);
 
   // The plan is a preview only: changing selection cannot silently commit a stale allocation.
@@ -132,23 +120,20 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
     setInfo("Đã tạo phòng vật lý mới. Nhấn Tự chia để cập nhật phương án.");
   });
   const commit = () => run(async () => {
-    if (!canCommit) throw Error("Chưa chia đủ sinh viên, trùng phòng/giám thị hoặc ngày giờ không hợp lệ.");
-    if (!window.confirm(`Xác nhận tạo phiên ${plans.length} phòng với ${allocated} sinh viên? Sau khi mở phòng sẽ không được thay danh sách.`)) return;
-    const roomPlans = plans.map((p, index) => ({
-      roomId: p.roomId, studentIds: perRoomStudents[index],
-      ...(assignmentMode === "manual" ? { proctorId: p.proctorId } : {}),
-    }));
+    if (!canCommit) throw Error("Chưa chia đủ sinh viên, trùng phòng hoặc ngày giờ không hợp lệ.");
+    if (!window.confirm(`Xác nhận lưu ${plans.length} phòng với ${allocated} sinh viên? Giám thị sẽ được phân công trong bước riêng trước giờ thi.`)) return;
+    const roomPlans = plans.map((p, index) => ({ roomId: p.roomId, studentIds: perRoomStudents[index] }));
     const result = await api(`/campaigns/${selectedCampaign}/auto-schedule`, "POST", {
       startTime: vietnamDateTimeToIso(startTimeVN),
       endTime: vietnamDateTimeToIso(endTimeVN), minutes,
-      studentIds: sortedStudents, roomPlans, autoProctors: assignmentMode === "auto",
+      studentIds: sortedStudents, roomPlans, deferProctors: true,
     });
-    setInfo(`Đã tạo phiên và phân công GT cho ${result.registered} SV: ${result.distribution.map((d: D) => `${d.physicalRoom}: ${d.students} SV — GT ${d.proctorName || d.proctorId || "?"}`).join(" · ")}. Đề tự mở đúng giờ.`);
+    setInfo(`Đã phân ${result.registered} SV vào ${result.distribution.length} phòng. Chưa phân công GT — hãy hoàn thành bước 5 trước giờ thi.`);
     setPlans([]); setSelectedViewRoom(null); await refresh();
   });
 
   return <>
-    <Heading title="Phân phòng & phân công" sub="Chia sinh viên theo nhiều phòng, chỉnh sĩ số từng phòng rồi mới phân công giám thị" />
+    <Heading title="Phân phòng & phân công" />
     <div className="grid xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.85fr)] gap-5">
       <div className="min-w-0 space-y-5">
         <section className={`${C} space-y-4`}>
@@ -243,30 +228,13 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
           </div>}
         </section>
         {plans.length > 0 && <section className={`${C} space-y-3`}>
-          <h3 className="font-bold text-lg">4. Phân công giám thị — sau khi chia phòng</h3>
-          <div className="flex flex-wrap gap-4 text-sm">
-            <label className="flex gap-2 items-center"><input type="radio" checked={assignmentMode === "auto"} onChange={() => setAssignmentMode("auto")} />Tự gán GT</label>
-            <label className="flex gap-2 items-center"><input type="radio" checked={assignmentMode === "manual"} onChange={() => setAssignmentMode("manual")} />Gán GT thủ công</label>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm space-y-2">
-            <p>Giám thị hợp lệ: <b>{proctors.length}</b> · Phòng cần phân: <b>{plans.length}</b></p>
-            {proctors.length > 0 ? <p className="text-xs text-slate-600">{proctors.map(gt =>
-              `${gt.user_id_relation?.full_name || gt.lecturer_code} (${gt.user_id_relation?.email || gt.lecturer_code})`).join(" · ")}</p> :
-              <p className="text-xs text-rose-700">Chưa có GT khả dụng. Vào Khảo thí → Quản lý tài khoản để tạo/kiểm tra GT. Tài khoản phải ACTIVE, có vai trò GT và hồ sơ giảng viên.</p>}
-            {assignmentMode === "auto" && <p className="text-xs text-slate-500">Hệ thống sẽ tự tìm GT chưa trùng lịch và gán mỗi phòng một người khi bạn xác nhận. Danh sách trên là GT đủ điều kiện, không phải lịch rảnh đã xác minh.</p>}
-          </div>
-          {assignmentMode === "manual" && plans.map((p, i) => <label key={i} className="block text-xs font-semibold">Giám thị phòng {i + 1}
-            <select className={`${I} mt-1`} value={p.proctorId} onChange={e => setPlans(old => old.map((v, j) => j === i ? { ...v, proctorId: e.target.value } : v))}>
-              <option value="">-- Chọn giám thị --</option>
-              {proctors.map(gt => <option key={gt.id} value={gt.id} disabled={plans.some((other, j) => j !== i && other.proctorId === gt.id)}>{gt.user_id_relation?.full_name || gt.lecturer_code} — {gt.user_id_relation?.email || gt.lecturer_code}</option>)}
-            </select>
-          </label>)}
+          <h3 className="font-bold text-lg">4. Xác nhận phân phòng</h3>
+          <p className="text-sm text-slate-600">Phương án hiện chỉ ở dạng xem trước. Lưu phòng và danh sách SV trước; phân công giám thị trong bước riêng sau khi tạo phiên thi.</p>
           {validationIssues.length > 0 && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 space-y-1">
-            <strong>Chưa thể xác nhận vì:</strong>
-            {validationIssues.map((reason, i) => <p key={i}>• {reason}</p>)}
+            <strong>Chưa thể xác nhận vì:</strong>{validationIssues.map((reason, i) => <p key={i}>• {reason}</p>)}
           </div>}
-          <button type="button" className={`${B} w-full`} disabled={!canCommit} onClick={commit}>Xác nhận tạo phiên thi và phân công giám thị</button>
-          <p className="text-xs text-slate-500">Lịch trùng sẽ được API kiểm tra lại khi tạo phiên. Không có sinh viên hay giám thị nào được phân công chỉ bằng thao tác xem trước.</p>
+          <button type="button" className={`${B} w-full`} disabled={!canCommit} onClick={commit}>Lưu phiên thi và danh sách phòng ({plans.length} phòng)</button>
+          <p className="text-xs text-amber-800">Phiên thi mở theo lịch. Phải hoàn thành phân công GT cho các phòng trước giờ bắt đầu.</p>
         </section>}
       </div>
       <section className={`${C} min-w-0 space-y-4`}>
@@ -286,12 +254,36 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
             </label>)}
           </div>
         </>}
+        <section className="border-t pt-4 space-y-3">
+          <h3 className="font-bold">5. Phân công giám thị (sau khi lưu phòng)</h3>
+          <p className="text-xs text-slate-600">Chỉ phòng chưa có GT và chưa đến giờ thi mới phân công được. Hệ thống kiểm tra tài khoản GT hợp lệ và lịch trùng trước khi lưu.</p>
+          {(data.rooms || []).filter((r: D) => !r.room_proctors_session_room_id_rel?.some((p: D) => p.status === 'ACTIVE') && r.status !== 'CLOSED'
+            && new Date(r.session_subject_id_relation?.session_id_relation?.start_time || 0).getTime() > now)
+            .map((r: D) => <div key={r.id} className="rounded-xl border p-3 space-y-2">
+              <p className="text-sm font-semibold">{r.room_id_relation?.code || r.room_id_relation?.name} · {r.session_subject_id_relation?.session_id_relation?.campaign_id_relation?.name}</p>
+              <p className="text-xs text-slate-600">{displayVietnamDateTime(r.session_subject_id_relation?.session_id_relation?.start_time)}</p>
+              <label className="block text-xs font-semibold">Chọn giám thị
+                <select className={`${I} mt-1`} value={proctorChoices[r.id] || ''} onChange={e => setProctorChoices(old => ({ ...old, [r.id]: e.target.value }))}>
+                  <option value="">-- Chọn GT --</option>
+                  {proctors.map(gt => <option key={gt.id} value={gt.id}>{gt.user_id_relation?.full_name || gt.lecturer_code}</option>)}
+                </select>
+              </label>
+              <button type="button" className={B} disabled={busy || !proctorChoices[r.id]} onClick={() => void run(async () => {
+                await api(`/rooms/${r.id}/assign-proctor`, 'POST', { lecturerId: proctorChoices[r.id] });
+                setProctorChoices(old => ({ ...old, [r.id]: '' }));
+                await refresh(); setInfo('Đã phân công giám thị cho phòng thi.');
+              })}>Xác nhận phân công GT</button>
+            </div>)}
+        </section>
         <div className="border-t pt-4">
           <h3 className="font-bold mb-3">Các phiên đã phân phòng</h3>
           {(data.rooms || []).map((r: D) => <div className="border-b py-3 text-sm" key={r.id}>
             <strong>{r.room_id_relation?.name || "—"}</strong> · {r.exam_registrations_session_room_id_rel?.length || 0} SV <Chip tone="gray">{r.status}</Chip>
             <p className="text-xs text-slate-500 mt-1">{r.session_subject_id_relation?.session_id_relation?.campaign_id_relation?.name || "—"} · {r.session_subject_id_relation?.paper_id_relation?.title || r.session_subject_id_relation?.campaign_subject_id_relation?.subject_id_relation?.name || "—"}</p>
             <p className="text-xs text-slate-500">Bắt đầu: {displayVietnamDateTime(r.session_subject_id_relation?.session_id_relation?.start_time)} · Kết thúc: {displayVietnamDateTime(r.session_subject_id_relation?.end_time)}</p>
+            <p className={`text-xs ${r.room_proctors_session_room_id_rel?.some((p:D) => p.status === 'ACTIVE') ? 'text-emerald-700' : 'text-amber-700'}`}>
+              GT: {r.room_proctors_session_room_id_rel?.filter((p:D) => p.status === 'ACTIVE').map((p:D) => p.lecturer_id_relation?.user_id_relation?.full_name || p.lecturer_id).join(' · ') || 'Chưa phân công'}
+            </p>
             {isLiveExamRoom(r, now) && <button type="button" className="mt-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800" onClick={() => setWatchedRoomId(r.id)}>Giám sát trực tiếp</button>}
           </div>)}
         </div>
