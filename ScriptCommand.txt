@@ -24,6 +24,7 @@ Xóa sau khi testing seed xong:
 node scripts/demo-exam-lab.mjs --cleanup --run-id=lab1311
 
 5. Xóa:
-node scripts/demo-exam-lab.mjs --cleanup --run-id=lab1311 --apply --confirm=DELETE_LAB1311
-Nếu lệnh trên không hoạt động:
-node scripts/demo-exam-lab.mjs --cleanup --run-id=lab1311 --apply --confirm=DELETE_LAB
+node scripts/demo-exam-lab.mjs --cleanup --run-id=lab1311 --apply --confirm=DELETE_LAB1311 --purge-attempts
+
+6. Kiểm tra:
+node scripts/demo-exam-lab.mjs --list-campaigns
