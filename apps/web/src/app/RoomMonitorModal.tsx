@@ -3,10 +3,14 @@ import { useEffect, useState } from "react";
 import type { D } from "./ExamUI";
 import type { ScreenModel } from "./ExamApp";
 import { Chip, displayVietnamDateTime, stateName } from "./ExamUI";
+import { IncidentEvidence } from "./IncidentEvidence";
 
 type Fetcher = (path: string, method?: string, body?: unknown) => ReturnType<ScreenModel["api"]>;
-export function RoomMonitorModal({ api, room, onClose }: { api: Fetcher; room: D; onClose: () => void }) {
+export function RoomMonitorModal({ api, room, onClose, initialView = 'students' }: { api: Fetcher; room: D; onClose: () => void; initialView?: 'students' | 'incidents' }) {
+  const [view, setView] = useState<'students' | 'incidents'>(initialView);
   const [students, setStudents] = useState<D[]>([]);
+  const [incidents, setIncidents] = useState<D[]>([]);
+  const [incidentError, setIncidentError] = useState('');
   const [error, setError] = useState("");
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const [loading, setLoading] = useState(true);
@@ -26,7 +30,19 @@ export function RoomMonitorModal({ api, room, onClose }: { api: Fetcher; room: D
     return () => { alive = false; window.clearInterval(timer); };
   }, [api, room.id]);
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    let alive=true;
+    const loadEvents=async()=>{
+      try {
+        const next=await api(`/room-events?roomId=${encodeURIComponent(room.id)}`);
+        if(alive){setIncidents(Array.isArray(next)?next:[]);setIncidentError('');}
+      } catch(e){if(alive)setIncidentError(e instanceof Error?e.message:'Không tải được sự cố phòng thi');}
+    };
+    void loadEvents();
+    const timer=window.setInterval(()=>{if(!document.hidden)void loadEvents()},15000);
+    return ()=>{alive=false;window.clearInterval(timer)};
+  },[api,room.id]);
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('[aria-label="Minh chứng sự cố"]')) onClose(); };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, [onClose]);
@@ -39,6 +55,11 @@ export function RoomMonitorModal({ api, room, onClose }: { api: Fetcher; room: D
         </div>
         <button type="button" className="rounded-xl border px-4 py-2 text-sm font-semibold" onClick={onClose}>Đóng</button>
       </div>
+      <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Theo dõi phòng thi">
+        <button type="button" role="tab" aria-selected={view==='students'} className={`rounded-xl px-4 py-2 text-sm font-semibold ${view==='students'?'bg-blue-700 text-white':'border border-slate-200 text-slate-700'}`} onClick={()=>setView('students')}>Tiến độ thí sinh</button>
+        <button type="button" role="tab" aria-selected={view==='incidents'} className={`rounded-xl px-4 py-2 text-sm font-semibold ${view==='incidents'?'bg-blue-700 text-white':'border border-slate-200 text-slate-700'}`} onClick={()=>setView('incidents')}>Sự cố ({incidents.length})</button>
+      </div>
+      {view==='students' && <div role="tabpanel" className="space-y-3">
       {loading && <p className="p-5 text-sm text-slate-500">Đang tải trạng thái thí sinh...</p>}
       {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">{error}</p>}
       <div className="overflow-x-auto">
@@ -49,7 +70,24 @@ export function RoomMonitorModal({ api, room, onClose }: { api: Fetcher; room: D
         </table>
         {!loading && !students.length && !error && <p className="text-center p-6 text-sm text-slate-500">Phòng chưa có sinh viên được đăng ký.</p>}
       </div>
-      <p className="mt-4 text-xs text-slate-500">Khảo thí chỉ theo dõi trạng thái và số câu đã trả lời; không thể xem nội dung câu trả lời qua luồng giám sát.</p>
+      </div>}
+      {view==='incidents' && <section role="tabpanel" className="space-y-3" aria-label="Sự cố của phòng thi">
+        <h3 className="text-base font-bold">Sự cố phòng thi ({incidents.length})</h3>
+        {incidentError && <p role="alert" className="text-sm text-rose-700">{incidentError}</p>}
+        {!incidents.length && !incidentError && <p className="text-sm text-slate-500">Chưa có sự cố ghi nhận.</p>}
+        <div className="max-h-72 space-y-2 overflow-y-auto">
+          {incidents.map(item=>{
+            const detail=(item.detail&&typeof item.detail==='object'&&!Array.isArray(item.detail))?item.detail:{};
+            const attachment=detail.attachment;
+            const status=detail.status==='RESOLVED'?'Đã xử lý':detail.status==='REVIEWING'?'Đang xử lý':'Mới';
+            return <div key={item.id} className="rounded-xl border border-slate-200 p-3 text-sm space-y-1">
+              <div className="flex flex-wrap justify-between gap-2"><strong>{item.type||'Sự cố'} · {status}</strong><time className="text-slate-500">{displayVietnamDateTime(item.created_at)}</time></div>
+              <p className="whitespace-pre-wrap">{String(detail.note||detail.description||detail.reason||detail.message||'—')}</p>
+              {attachment?.fileId && <IncidentEvidence api={api} kind={detail.source==='GRADING'?'grading':'proctor'} eventId={item.id} filename={String(attachment.filename||'Minh chứng')}/>}
+            </div>;
+          })}
+        </div>
+      </section>}
     </section>
   </div>;
 }

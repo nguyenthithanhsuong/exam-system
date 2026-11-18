@@ -1,4 +1,5 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 import { useState } from "react";
 import { sessionBucket, minutesSince } from "../role-workflows";
 import type { ScreenModel } from "../ExamApp";
@@ -9,25 +10,15 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
   const { data, monitorRoom, setMonitorRoom, monitor, setMonitor, now, api, run, refresh } = model;
   const [selectedStudent, setSelectedStudent] = useState<D | null>(null);
   const [activeRoomId, setActiveRoomId] = useState("");
-  const [latencyMs, setLatencyMs] = useState<number | null>(null);
-  const [measureError, setMeasureError] = useState('');
   const todaysRooms = now > 0 ? (data.rooms || []).filter((room: D) => sessionBucket(
     room.session_subject_id_relation?.session_id_relation?.start_time,
     room.session_subject_id_relation?.end_time, now) === 'TODAY') : [];
-  const measureLatency = async (roomId: string) => {
-    setMeasureError('');
-    const started = performance.now();
-    try { await api(`/rooms/${roomId}/monitor`); setLatencyMs(Math.round(performance.now() - started)); }
-    catch (e: unknown) { setLatencyMs(null); setMeasureError(e instanceof Error ? e.message : 'Không đo được độ trễ'); }
-  };
   return (
             <>
               <Heading
                 title="Phòng thi"
                 action={
-                  <button className={B} onClick={() => run(refresh)}>
-                    Làm mới phòng
-                  </button>
+                  <RefreshAction onClick={() => void run(refresh)} />
                 }
               />
               {now === 0 && <section className={`${C} text-sm text-slate-500`}>Đang đồng bộ thời gian...</section>}
@@ -69,14 +60,14 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                     <div className="rounded-lg bg-slate-50 p-3"><span className="text-slate-500 block">Thí sinh</span><strong>{r.exam_registrations_session_room_id_rel?.length || 0}</strong></div>
                     <div className="rounded-lg bg-slate-50 p-3"><span className="text-slate-500 block">Thời gian đã trôi</span><strong>{upcoming ? 'Chưa bắt đầu' : `${Math.min(minutesSince(ss?.session_id_relation?.start_time, now) || 0, Math.max(0, Math.ceil((endTime-startTime)/60000)))} phút`}</strong></div>
                     <div className="rounded-lg bg-slate-50 p-3"><span className="text-slate-500 block">Đã nộp</span><strong>{monitorRoom === r.id ? monitor.filter((m: D) => ['SUBMITTED','AUTO_SUBMITTED','EXPELLED'].includes(m.status)).length : '—'}</strong></div>
-                    <div className="rounded-lg bg-slate-50 p-3"><span className="text-slate-500 block">Độ trễ API</span><strong>{monitorRoom === r.id && latencyMs !== null ? `${latencyMs} ms` : 'Chưa đo'}</strong></div>
+                    <div className="rounded-lg bg-slate-50 p-3"><span className="text-slate-500 block">Trạng thái phòng</span><strong>{live ? 'Đang thi' : upcoming ? 'Sắp thi' : waiting ? 'Chờ mở' : 'Đã kết thúc'}</strong></div>
                   </div>
                   <p className="text-sm text-slate-600">Bắt đầu: {displayVietnamDateTime(ss?.session_id_relation?.start_time)} · Kết thúc: {displayVietnamDateTime(ss?.end_time)}</p>
                   <div className="flex flex-wrap gap-2">
-                    <span className="text-sm text-slate-600 self-center">Chỉ báo sự cố hoặc xử lý thí sinh trong thời gian phòng đang thi.</span>
+                    
                     <button
                       className="rounded-xl border px-4 py-2 text-sm font-semibold"
-                      onClick={() => {setLatencyMs(null); setMonitorRoom(monitorRoom === r.id ? "" : r.id);}}
+                      onClick={() => setMonitorRoom(monitorRoom === r.id ? "" : r.id)}
                     >
                       {monitorRoom === r.id ? "Dừng theo dõi" : "Theo dõi thời gian thực"}
                     </button>
@@ -89,11 +80,6 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                           <span className="animate-pulse h-2 w-2 bg-emerald-500 rounded-full" />
                           Tự cập nhật mỗi 2.5 giây
                         </div>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-slate-600">
-                        <button type="button" className="rounded-lg border border-slate-200 bg-white px-3 py-2 font-semibold text-blue-700" onClick={() => void measureLatency(r.id)}>Kiểm tra kết nối API</button>
-                        <span>Độ trễ đo từ trình duyệt đến API, không phải tốc độ Mbps của thí sinh.</span>
-                        {measureError && <span role="alert" className="text-red-700">{measureError}</span>}
                       </div>
                       <div className="overflow-x-auto">
                         <table className="text-sm w-full">

@@ -1,4 +1,5 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 import { useCallback, useEffect, useState } from 'react';
 import type { ScreenModel } from '../ExamApp';
 import { C, displayVietnamDateTime, type D } from '../ExamUI';
@@ -35,7 +36,7 @@ export function GraderHistory({ model }: { model: ScreenModel }) {
   };
   return <div className="space-y-4">
     <div className="flex flex-wrap gap-2 justify-between items-center"><h2 className="text-xl font-bold">Lịch sử chấm tự luận</h2>
-      <button type="button" className="rounded-lg border border-slate-200 px-3 py-2 text-sm" onClick={() => { load(); loadReports(); }}>Làm mới</button></div>
+      <RefreshAction onClick={() => { load(); loadReports(); }} /></div>
     <section className={`${C} space-y-3`}><label className="text-sm font-semibold">Tìm theo mã phách, kỳ thi, phiên thi
       <input type="search" className="mt-1 w-full rounded-lg border border-slate-200 p-2.5" value={query} onChange={e => setQuery(e.target.value)} placeholder="Nhập mã phách, kỳ thi..." /></label>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}

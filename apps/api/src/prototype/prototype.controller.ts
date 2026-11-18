@@ -84,6 +84,7 @@ export class PrototypeController {
   @Get('room-events') roomEvents(@Headers('authorization') auth: string, @Query('roomId') roomId?: string) { return this.app.roomEvents(auth, roomId); }
   @Post('rooms/:id/events') addRoomEvent(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.addRoomEvent(auth, id, body); }
   @Post('grading/auto-assign') autoAssignGrading(@Headers('authorization') auth: string, @Body() body: any) { return this.app.autoAssignGrading(auth, body); }
+  @Get('grading/attempts/:id/detail') gradingAttemptDetail(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.gradingAttemptDetail(auth, id); }
   @Get('grading/candidates') gradingCandidates(@Headers('authorization') auth: string, @Query('campaignId') campaignId?: string) { return this.app.gradingCandidates(auth, campaignId); }
   @Post('grading/assign/:id') assignGrading(@Headers('authorization') auth: string, @Param('id') id: string, @Body() body: any) { return this.app.assignGrading(auth, id, body); }
   @Get('room-events/:id/attachment') proctorIncidentAttachment(@Headers('authorization') auth: string, @Param('id') id: string) { return this.app.proctorIncidentAttachment(auth, id); }

@@ -1,4 +1,6 @@
 "use client";
+import { RefreshAction } from "./RefreshAction";
+import { GradingAuditModal } from "./GradingAudit";
 import { questionTypes, type ExamQuestionType } from "./question-types";
 import { MathText } from "./MathText";
 import { incidentHistory } from "./incident-history";
@@ -352,7 +354,7 @@ export function AccountsPanel({api,isAdmin=false}: {api:Fetcher; isAdmin?:boolea
       </div>
       {error&&<p role="alert" className="text-rose-700 text-sm">{error}</p>}
       {notice&&<p role="status" className="text-emerald-800 text-sm">{notice}</p>}
-      <div className="flex flex-wrap justify-between items-center gap-2"><h3 className="font-semibold">Danh sách tài khoản ({visibleAccounts.length})</h3><button type="button" className={`${btn} !bg-slate-600`} onClick={reload}>Làm mới</button></div>
+      <div className="flex flex-wrap justify-between items-center gap-2"><h3 className="font-semibold">Danh sách tài khoản ({visibleAccounts.length})</h3><RefreshAction onClick={reload}/></div>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         <input className={`${input} col-span-2`} aria-label="Tìm tài khoản" placeholder="Tên, email, mã vai trò…" value={accountQuery} onChange={e=>{setAccountQuery(e.target.value);setAccountPage(0)}} />
         <select className={input} aria-label="Lọc trạng thái tài khoản" value={accountStatus} onChange={e=>{setAccountStatus(e.target.value);setAccountPage(0)}}><option value="ALL">Mọi trạng thái</option><option value="ACTIVE">Đang hoạt động</option><option value="LOCKED">Đã khóa</option></select>
@@ -400,6 +402,7 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
   const [loading,setLoading]=useState(true);
   const [limit,setLimit]=useState('0');
   const [showStudents,setShowStudents]=useState(true);
+  const [auditAttemptId,setAuditAttemptId]=useState('');
   const [expanded,setExpanded]=useState<Record<string,boolean>>({});
   const [query,setQuery]=useState('');
   const [statusFilter,setStatusFilter]=useState('ALL');
@@ -453,8 +456,14 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
     }catch(e){setNotice(message(e))}finally{setWorking(false)}
   };
   return <div className={panel}>
-    <h2 className="text-xl font-bold">Phân chấm tự luận — Khảo thí</h2>
-        <label className="block text-sm font-semibold">Đợt thi cần phân chấm
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h2 className="text-xl font-bold tracking-tight text-slate-900">Phân chấm tự luận</h2>
+      <RefreshAction loading={loading} disabled={working} onClick={() => {
+        setLoading(true);
+        void fetchCandidates(campaignId).catch(e => setNotice(message(e))).finally(() => setLoading(false));
+      }}/>
+    </div>
+    <label className="block text-sm font-semibold">Đợt thi cần phân chấm
       <select aria-label="Chọn đợt thi phân chấm" className={`${input} mt-2`} disabled={working} value={campaignId} onChange={e=>{
         setLoading(true);setData(old=>({...old,attempts:[],graders:[]}));setCampaignId(e.target.value);setSelected({});setExpanded({});setPage(1);setQuery('');setStatusFilter('ALL');setNotice('');
       }}>
@@ -462,22 +471,22 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
         {(data.campaigns||[]).map((c:Item)=><option key={c.id} value={c.id}>{c.name} ({c.code})</option>)}
       </select>
     </label>
-    {!campaignId&&<p className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900">Hãy chọn đợt thi để xem danh sách sinh viên và phân giảng viên chấm. Không tự động lấy bài từ tất cả đợt thi.</p>}
+
     {campaignId&&<>
       <div className="grid sm:grid-cols-3 gap-3">
-        <div className="p-3 border bg-slate-50 rounded-xl"><div className="text-xs text-slate-500">Bài chưa phân trong đợt</div><div className="text-2xl font-bold">{loading?'…':pending.length}</div></div>
-        <div className="p-3 border bg-slate-50 rounded-xl"><div className="text-xs text-slate-500">Giảng viên hợp lệ</div><div className="text-2xl font-bold">{loading?'…':graders.length}</div></div>
-        <div className="p-3 border bg-blue-50 rounded-xl"><div className="text-xs text-slate-600">Đề xuất lượt chấm/GV trong đợt</div><div className="text-2xl font-bold">≈ {loading?'…':recommended}</div></div>
+        <MetricTile label="Bài chưa phân" value={loading?'…':pending.length}/>
+        <MetricTile label="Giảng viên hợp lệ" value={loading?'…':graders.length}/>
+        <MetricTile label="Lượt chấm/GV dự kiến" value={loading?'…':recommended}/>
       </div>
-      <div className="grid md:grid-cols-[1fr_180px_auto] gap-3 items-end rounded-xl border p-3">
+      <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/50 p-4 sm:grid-cols-[minmax(0,1fr)_200px_auto] sm:items-end">
         <h3 className="font-semibold text-sm">Tự động phân chấm</h3>
         <label className="text-xs font-medium">Giới hạn lượt chấm/GV trong đợt (0 = không giới hạn)
           <input className={`${input} mt-1`} type="number" min="0" step="1" max="10000" value={limit} onChange={e=>setLimit(e.target.value)}/>
         </label>
         <button className={btn} disabled={working||loading||!pending.length||graders.length<2||!Number.isInteger(Number(limit))||Number(limit)<0} onClick={()=>void autoAssign()}>{working?'Đang phân...':'Tự phân 2 GV/bài'}</button>
       </div>
-      <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm text-left"><thead className="bg-slate-50"><tr><th className="p-2">Giảng viên</th><th className="p-2">Đã phân trong đợt</th><th className="p-2">Chưa chốt</th></tr></thead><tbody>{graders.map((g:Item)=><tr className="border-t" key={g.id}><td className="p-2">{g.user_id_relation?.full_name} <span className="text-xs text-slate-500">{g.user_id_relation?.email}</span></td><td className="p-2 font-medium">{g.assignedCount}</td><td className="p-2">{g.pendingCount}</td></tr>)}</tbody></table></div>
-      <section className="rounded-xl border p-3 space-y-3">
+      <div className="overflow-x-auto rounded-xl border border-slate-200"><table className="w-full text-sm text-left"><thead className="bg-slate-50"><tr><th className="p-2">Giảng viên</th><th className="p-2">Đã phân trong đợt</th><th className="p-2">Chưa chốt</th></tr></thead><tbody>{graders.map((g:Item)=><tr className="border-t" key={g.id}><td className="p-2">{g.user_id_relation?.full_name} <span className="text-xs text-slate-500">{g.user_id_relation?.email}</span></td><td className="p-2 font-medium">{g.assignedCount}</td><td className="p-2">{g.pendingCount}</td></tr>)}</tbody></table></div>
+      <section className="space-y-3 rounded-xl border border-slate-200 p-3 sm:p-4">
         <button type="button" className="flex w-full justify-between items-center gap-3 text-left" aria-expanded={showStudents} onClick={()=>setShowStudents(v=>!v)}>
           <span className="font-bold">Danh sách sinh viên / bài tự luận <span className="text-sm font-normal text-slate-500">({attempts.length} bài hợp lệ)</span></span>
           <span className="text-sm text-blue-700 font-semibold">{showStudents?'Thu gọn ▲':'Mở rộng ▼'}</span>
@@ -495,7 +504,7 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
               <option value={10}>10 / trang</option><option value={20}>20 / trang</option><option value={50}>50 / trang</option><option value={100}>100 / trang</option>
             </select>
           </div>
-          <div className="text-xs text-slate-500">Hiển thị {visible.length} / {filtered.length} bài khớp bộ lọc. Đã loại sinh viên vắng thi từ API.</div>
+          <div className="text-xs text-slate-500">{visible.length} / {filtered.length} bài</div>
           <div className="space-y-2">
             {visible.map((a:Item)=>{
               const isOpen=!!expanded[a.id];
@@ -510,6 +519,7 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
                 </button>
                 {isOpen&&<div className="border-t p-3 space-y-2">
                   {a.review?.status==='ACCEPTED'&&<p className="text-xs text-emerald-700">✓ Đã đối soát — chênh {a.review.gap} điểm</p>}
+                  {a.assigned && <button type="button" className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700" onClick={()=>setAuditAttemptId(a.id)}>Xem chi tiết chấm từng câu / lượt</button>}
                   {a.assigned&&<p className="text-xs text-slate-600">{(a.assignments||[]).map((ass:Item)=>`${graders.find((g:Item)=>g.id===ass.graderId)?.user_id_relation?.full_name||ass.graderId}: ${ass.status==='LOCKED'?'Đã chốt':'Chưa chốt'} (lượt ${ass.round})`).join(' · ')}</p>}
                   {!a.assigned&&<div className="flex gap-2 flex-wrap items-center">{[0,1].map(i=><select key={i} aria-label={`Giảng viên ${i+1}`} className={`${input} max-w-72`} value={selected[a.id]?.[i]||''} onChange={e=>setSelected(old=>({...old,[a.id]:[0,1].map(j=>j===i?e.target.value:(old[a.id]?.[j]||''))}))}>
                     <option value="">-- GV chấm {i+1} --</option>{graders.filter((g:Item)=>!g.classIds?.includes(a.classId)).map((g:Item)=><option key={g.id} value={g.id}>{g.user_id_relation?.full_name} ({g.assignedCount} lượt trong đợt)</option>)}
@@ -527,6 +537,7 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
       </section>
     </>}
     {notice&&<p role="status" className="rounded-lg bg-blue-50 text-blue-900 p-3 text-sm">{notice}</p>}
+    {auditAttemptId && <GradingAuditModal key={auditAttemptId} api={api} attemptId={auditAttemptId} onClose={()=>setAuditAttemptId('')} />}
   </div>;
 }
 
@@ -587,7 +598,7 @@ export function GradingWorkspace({api}: {api:Fetcher}) {
             {a.round>1&&<span className="text-xs font-semibold text-red-700">⚠ Chấm lại do chênh lệch &gt; 1 điểm</span>}
           </button>)}</div>
           {!visibleActive.length&&<p className="text-sm text-slate-500">Không có sinh viên phù hợp bộ lọc.</p>}
-          {!active.length&&<p className="text-sm text-emerald-700">Không còn bài nào cần chấm. <button className="underline" onClick={reload}>Làm mới</button></p>}
+          {!active.length&&<p className="text-sm text-emerald-700">Không còn bài nào cần chấm. <RefreshAction onClick={reload}/></p>}
           <p className="text-xs text-slate-500">Đã chốt: {rows.filter(a=>a.status==='LOCKED').length}. Bài đã chốt tự đóng khỏi danh sách trên.</p>
         </>}
       </aside>
@@ -699,7 +710,7 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
     catch(e){setNotice(message(e))}finally{setSaving(false)}
   };
   return <div className="space-y-5">
-    <div className="flex flex-wrap justify-between gap-2 items-center"><h2 className="font-bold text-xl">Sự cố</h2><button className={`${btn} !bg-slate-600`} onClick={load}>Làm mới</button></div>
+    <div className="flex flex-wrap justify-between gap-2 items-center"><h2 className="font-bold text-xl">Sự cố</h2><RefreshAction onClick={load}/></div>
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{([['Tất cả',counts.total,'ALL'],['Mới',counts.NEW,'NEW'],['Đang xử lý',counts.REVIEWING,'REVIEWING'],['Đã xử lý',counts.RESOLVED,'RESOLVED']] as const).map(([label,total,key])=><MetricTile key={key} label={label} value={total} selected={filterStatus===key} onClick={()=>setFilterStatus(key)}/>)}</div>
     <section className={`${C} space-y-4`}>
       <h3 className="text-base font-bold text-slate-900">Tỷ lệ xử lý</h3>

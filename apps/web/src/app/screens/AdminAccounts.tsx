@@ -1,4 +1,5 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
@@ -152,13 +153,10 @@ export function AdminAccounts({ model }: { model: ScreenModel }) {
     <section className={`${card} flex flex-wrap items-center justify-between gap-3`}>
       <div>
         <h2 className="text-xl font-bold text-slate-900">Quản lý tài khoản</h2>
-        <p className="mt-1 text-sm text-slate-500">Tài khoản và phân quyền truy cập</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={secondary} disabled={loading || working}
-          onClick={() => { setLoading(true); setError(""); void load().catch(e => setError(message(e))).finally(() => setLoading(false)); }}>
-          Làm mới
-        </button>
+        <RefreshAction disabled={working} loading={loading}
+          onClick={() => { setLoading(true); setError(""); void load().catch(e => setError(message(e))).finally(() => setLoading(false)); }}/>
         <details ref={createMenu} className="relative">
           <summary className={`${primary} flex cursor-pointer list-none items-center gap-2 marker:hidden [&::-webkit-details-marker]:hidden`}>
             <span aria-hidden="true">+</span> Tạo tài khoản <span aria-hidden="true">⌄</span>

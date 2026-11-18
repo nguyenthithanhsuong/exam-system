@@ -24,7 +24,10 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
   const [basketSubjectFilter, setBasketSubjectFilter] = useState('');
   const [basketSearch, setBasketSearch] = useState('');
   const [basketTab, setBasketTab] = useState<'questions'|'barem'>('questions');
-  const [designCampaignOpen, setDesignCampaignOpen] = useState(true);
+  const [designCampaignPreference, setDesignCampaignPreference] = useState<boolean | null>(null);
+  const designCampaignOpen = designCampaignPreference ?? Boolean(model.selectedCampaign);
+  const [paperQuery, setPaperQuery] = useState('');
+  const [paperStatus, setPaperStatus] = useState('ALL');
   const [autosaveStatus,setAutosaveStatus]=useState('');
   const autoSavedSignature=useRef('');
   const { data, busy, now, auth, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions,
@@ -38,6 +41,13 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
     (cs.exam_paper_subjects_campaign_subject_id_rel||[]).some((link:D)=>link.paper_id_relation?.id===draftPaperId && link.paper_id_relation?.status==='DRAFT')));
   const campaignSelectValue = eligibleCampaigns.some(c=>c.id===selectedCampaign)||isExistingDraftEditing ? selectedCampaign : '';
   const allPapers = (data.campaigns||[]).flatMap((campaign:D)=>campaignPapers(campaign).map(paper=>({campaign,paper})));
+  const paperTerm = normalizeBasketSearch(paperQuery.trim());
+  const visiblePapers = allPapers.filter(({campaign,paper}) =>
+    (paperStatus === 'ALL' || paper.status === paperStatus) &&
+    (!paperTerm || normalizeBasketSearch([paper.title,campaign.name,campaign.code,
+      ...(campaign.campaign_subjects_campaign_id_rel || []).map((cs:D)=>cs.subject_id_relation?.name)].join(' ')).includes(paperTerm))
+  ).sort((a,b)=>String(a.campaign.name||'').localeCompare(String(b.campaign.name||''),'vi') ||
+    String(a.paper.title||'').localeCompare(String(b.paper.title||''),'vi'));
   const savedPaper = campaignSubjects.flatMap(cs => [
     cs.exam_paper_subjects_campaign_subject_id_rel?.[0]?.paper_id_relation,
   ]).find(p => p?.id);
@@ -131,14 +141,16 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
   return (
                 <>
                   <Heading title="Đề thi / Soạn đề" action={<RefreshAction disabled={busy} onClick={()=>void run(refresh)}/>} />
-                  <div className="grid lg:grid-cols-[minmax(320px,410px)_minmax(0,1fr)] gap-5">
-                    <section className={`${C} space-y-4`}>
+                  <section className={`${C} space-y-4`} aria-label="Soạn đề thi">
+                    <button type="button" className="flex w-full items-center justify-between gap-3 rounded-xl px-1 py-1 text-left font-semibold text-slate-900 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" aria-expanded={designCampaignOpen} aria-controls="design-campaign-panel" onClick={() => setDesignCampaignPreference(!designCampaignOpen)}>
+                      <span>Soạn đề thi {draftPaperId ? '· Đang chỉnh sửa nháp' : ''}</span>
+                      <span className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-blue-700">{designCampaignOpen ? 'Thu gọn −' : 'Mở soạn đề +'}</span>
+                    </button>
+                    {designCampaignOpen && <div id="design-campaign-panel" className="grid gap-5 border-t border-slate-100 pt-4 lg:grid-cols-[minmax(320px,410px)_minmax(0,1fr)]">
+                    <section className="min-w-0 space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
                       <div className="space-y-3">
-                        <button type="button" className="flex w-full items-center justify-between gap-3 rounded-lg text-left font-bold hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500" aria-expanded={designCampaignOpen} aria-controls="design-campaign-panel" onClick={() => setDesignCampaignOpen(open => !open)}>
-                          <span>Chọn đợt để thiết kế đề</span>
-                          <span aria-hidden="true" className="text-lg font-normal">{designCampaignOpen ? "−" : "+"}</span>
-                        </button>
-                        {designCampaignOpen && <div id="design-campaign-panel" className="space-y-3">
+                        <h3 className="text-sm font-bold text-slate-800">Chọn kỳ thi</h3>
+                        <div className="space-y-3">
                       <select
                         className={I}
                         value={campaignSelectValue}
@@ -196,10 +208,10 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                       <button type="button" className={`${B} w-full !bg-slate-700`} disabled={!selectedQuestions.length} onClick={()=>setBasketOpen(true)}>
                         Xem giỏ và xác nhận đề ({selectedQuestions.length} câu)
                       </button>
-                        </div>}
+                        </div>
                       </div>
                     </section>
-                    <section className={C}>
+                    <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                       <PaperQuestionPicker
                         questions={data.questions || []}
                         subjects={data.subjects || []}
@@ -323,16 +335,26 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                         </div>
                       )}
                     </section>
-                  </div>
-                  <section className={`${C} mt-5 space-y-3`} aria-label="Danh sách đề thi">
-                    <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="font-bold">Danh sách đề thi ({allPapers.length})</h3><span className="text-sm text-slate-500">Nháp · Đã khóa</span></div>
-                    {!allPapers.length && <p className="text-sm text-slate-500">Chưa có đề được lưu.</p>}
-                    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{allPapers.map(({campaign,paper})=><div key={paper.id} className="rounded-xl border border-slate-200 p-3 space-y-2">
+                  </div>}
+                  </section>
+                  <section className={`${C} space-y-4`} aria-label="Danh sách đề thi">
+                    <h3 className="font-bold">Danh sách đề thi ({visiblePapers.length}/{allPapers.length})</h3>
+                    <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_180px]">
+                      <input type="search" className={I} aria-label="Tìm đề thi" value={paperQuery} onChange={e=>setPaperQuery(e.target.value)} placeholder="Tên đề, kỳ thi, mã kỳ thi, môn học..."/>
+                      <select className={I} aria-label="Lọc trạng thái đề thi" value={paperStatus} onChange={e=>setPaperStatus(e.target.value)}>
+                        <option value="ALL">Tất cả trạng thái</option>
+                        <option value="DRAFT">Đang soạn</option>
+                        <option value="LOCKED">Đã khóa</option>
+                        <option value="RETIRED">Ngừng sử dụng</option>
+                      </select>
+                    </div>
+                    {!visiblePapers.length && <p className="text-sm text-slate-500">{allPapers.length ? 'Không có đề thi khớp bộ lọc.' : 'Chưa có đề được lưu.'}</p>}
+                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{visiblePapers.map(({campaign,paper})=><div key={paper.id} className="rounded-xl border border-slate-200 p-4 space-y-2">
                       <div className="font-semibold text-sm">{paper.title||campaign.name}</div>
                       <p className="text-xs text-slate-600">{campaign.name} · {paper.paper_questions_paper_id_rel?.length||0} câu</p>
                       <span className={`inline-block rounded-md px-2 py-1 text-xs font-semibold ${paper.status==='LOCKED'?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700'}`}>{paper.status==='LOCKED'?'Đã khóa':'Đang soạn'}</span>
                       <div className="flex gap-3 text-sm font-semibold"><button className="text-blue-700" disabled={busy} onClick={()=>void viewCampaign(campaign.id)}>Xem</button>
-                        {paper.status==='DRAFT' && <button className="text-amber-700" disabled={busy} onClick={()=>void resumeDraftPaper(campaign.id)}>Tiếp tục soạn</button>}</div>
+                        {paper.status==='DRAFT' && <button className="text-amber-700" disabled={busy} onClick={()=>{setDesignCampaignPreference(true);void resumeDraftPaper(campaign.id);}}>Tiếp tục soạn</button>}</div>
                     </div>)}</div>
                   </section>
                   {detail && <CampaignDetail key={detail.campaignId} campaign={(data.campaigns||[]).find((c:D)=>c.id===detail.campaignId)} paper={detail.paper} onClose={()=>setDetail(null)}/>}

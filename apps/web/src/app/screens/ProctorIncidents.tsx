@@ -1,4 +1,5 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 import { useCallback, useEffect, useState } from 'react';
 import type { ScreenModel } from '../ExamApp';
 import { C, MetricTile, displayVietnamDateTime, type D } from '../ExamUI';
@@ -29,7 +30,7 @@ export function ProctorIncidents({ model }: { model: ScreenModel }) {
     [e.type, e.detail?.note, e.detail?.category?.name, e.session_room_id_relation?.room_id_relation?.name,
       e.registration_id_relation?.student_id_relation?.student_code].join(' ').toLocaleLowerCase('vi').includes(query.toLocaleLowerCase('vi').trim()));
   return <div className="space-y-4">
-    <div className="flex flex-wrap justify-between items-center gap-3"><div><h2 className="text-xl font-bold">Sự cố</h2></div><button className="rounded-xl border border-slate-200 px-4 py-2 text-sm" onClick={load}>Làm mới</button></div>
+    <div className="flex flex-wrap justify-between items-center gap-3"><div><h2 className="text-xl font-bold">Sự cố</h2></div><RefreshAction onClick={load}/></div>
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{([['Tất cả', rows.length, 'ALL'], ['Mới', rows.filter(e => !e.detail?.officeStatus || e.detail.officeStatus === 'NEW').length, 'NEW'], ['Đang xử lý', rows.filter(e => e.detail?.officeStatus === 'REVIEWING').length, 'REVIEWING'], ['Đã xử lý', rows.filter(e => e.detail?.officeStatus === 'RESOLVED').length, 'RESOLVED']] as const).map(([name,total,key]) => <MetricTile key={key} label={name} value={total} selected={status===key} onClick={()=>setStatus(key)} />)}</div>
     <details className={`${C} space-y-2`}><summary className="font-semibold text-sm cursor-pointer">Danh mục sự cố đang áp dụng ({categories.length})</summary>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-3">{categories.map(c => <div key={c.id} className="rounded-lg bg-slate-50 p-3 text-sm"><p className="font-semibold">{c.name}</p><p className="text-xs text-slate-500 mt-1">{c.code} · {c.severity}</p></div>)}</div>

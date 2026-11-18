@@ -1,4 +1,5 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 import { useEffect, useMemo, useState } from "react";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
@@ -153,7 +154,7 @@ export function OfficeRegrading({ model }: { model: ScreenModel }) {
       {loadError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{loadError}</p>}
       <Heading
         title="Chấm phúc khảo"
-        action={<button className={B} onClick={() => void load()} disabled={loading}>{loading ? "Đang tải..." : "Làm mới"}</button>}
+        action={<RefreshAction onClick={() => void load()} loading={loading}/>}
       />
       <div className="grid gap-5 xl:grid-cols-[420px_minmax(0,1fr)] items-start">
         <section className={`${C} space-y-4`}>
@@ -175,7 +176,7 @@ export function OfficeRegrading({ model }: { model: ScreenModel }) {
                       <div className="mt-1 text-xs text-slate-500">{subjectNameOf(result)}</div>
                       <div className="mt-3 flex gap-2">
                         <button type="button" className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50" onClick={(e) => { e.preventDefault(); setResultDetailId(result.id); }}>
-                          Xem bài thi
+                          Xem bài và lượt chấm
                         </button>
                       </div>
                     </div>
@@ -246,7 +247,7 @@ export function OfficeRegrading({ model }: { model: ScreenModel }) {
                     <td className="px-4 py-3">
                       <div className="flex gap-2">
                         <button type="button" className="rounded-xl border border-slate-200 px-3 py-2 font-medium text-slate-700 hover:bg-slate-50" onClick={() => setResultDetailId(row.result_id)}>
-                          Xem bài thi
+                          Xem bài và lượt chấm
                         </button>
                         <button type="button" className="rounded-xl border border-slate-200 px-3 py-2 font-medium text-slate-700 hover:bg-slate-50" onClick={() => openResolve(row)}>
                           Xử lý

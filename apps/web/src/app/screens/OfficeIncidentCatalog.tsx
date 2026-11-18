@@ -1,4 +1,5 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 import { useEffect, useMemo, useState } from "react";
 import type { ScreenModel } from "../ExamApp";
 import { B, C, Heading, I, MetricTile } from "../ExamUI";
@@ -110,7 +111,7 @@ export function OfficeIncidentCatalog({ model }: { model: ScreenModel }) {
       {loadError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{loadError}</p>}
       <Heading
         title="Danh mục sự cố"
-        action={<button className={B} onClick={() => void load()} disabled={loading}>{loading ? "Đang tải..." : "Làm mới"}</button>}
+        action={<RefreshAction onClick={() => void load()} loading={loading}/>}
       />
       <div className="grid gap-5 xl:grid-cols-[360px_minmax(0,1fr)] items-start">
         <section className={`${C} space-y-4`}>

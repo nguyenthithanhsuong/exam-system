@@ -1,4 +1,5 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 import { MathText } from "../MathText";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
@@ -22,16 +23,14 @@ export function OfficeQuestions({ model }: { model: ScreenModel }) {
                     action={
                       <div className="flex items-center gap-3">
                         <Chip>{data.questions?.length || 0} câu hỏi</Chip>
-                        <button type="button" className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-blue-700 disabled:opacity-40" disabled={busy} onClick={() => run(refresh)}>
-                          Làm mới danh sách
-                        </button>
+                        <RefreshAction disabled={busy} onClick={() => void run(refresh)}/>
                       </div>
                     }
                   />
                   <section className={`${C} mb-4 flex flex-wrap items-center gap-3 justify-between`}>
                     <div className="min-w-0">
                       <h3 className="font-bold">Học phần</h3>
-                      <p className="text-sm text-slate-500">Chọn học phần hoặc mở quản lý để thêm, sửa, xóa.</p>
+                      
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <select aria-label="Chọn học phần" className={`${I} min-w-48 max-w-xs`} value={subject} onChange={e=>setSubject(e.target.value)}>
@@ -225,7 +224,7 @@ export function OfficeQuestions({ model }: { model: ScreenModel }) {
                               className="border rounded-xl px-4 text-sm"
                               onClick={() => setQuestion({ ...initQ })}
                             >
-                              Làm mới
+                              Đặt lại form
                             </button>
                           </div>
                         </div>

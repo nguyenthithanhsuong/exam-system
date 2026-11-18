@@ -6,6 +6,7 @@ import type { D } from "../ExamUI";
 import { Heading, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime } from "../ExamUI";
 import { RefreshAction } from "../RefreshAction";
 import { eligibleForAssignment } from "../campaign-eligibility";
+import { proctorAvailable, suggestedPerRoomCount } from "../office-room-planning";
 
 type RoomPlan = { roomId: string; count: number; proctorId: string };
 
@@ -51,9 +52,10 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
   } = model;
   const [watchedRoomId, setWatchedRoomId] = useState("");
   const [roomCount, setRoomCount] = useState(3);
-  const [maxPerRoom, setMaxPerRoom] = useState(17);
+  const [manualMaxPerRoom, setManualMaxPerRoom] = useState<number | null>(null);
   const [plans, setPlans] = useState<RoomPlan[]>([]);
   const [proctorChoices, setProctorChoices] = useState<Record<string, string>>({});
+  const [autoProctorBusy, setAutoProctorBusy] = useState(false);
   const [endTimeManual, setEndTimeManual] = useState(false);
   const [endTimeValue, setEndTimeValue] = useState("");
   const [newRoomVisible, setNewRoomVisible] = useState(false);
@@ -70,6 +72,7 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
     return String(a?.user_id_relation?.full_name || a?.student_code || "").localeCompare(
       String(b?.user_id_relation?.full_name || b?.student_code || ""), "vi");
   }), [selectedStudents, studentById]);
+  const maxPerRoom = manualMaxPerRoom ?? suggestedPerRoomCount(sortedStudents.length, roomCount);
   const suggestedEnd = vietnamEnd(startTimeVN, minutes);
   const endTimeVN = endTimeManual ? endTimeValue : suggestedEnd;
   const perRoomStudents = useMemo(() => plans.reduce<{ cursor: number; groups: string[][] }>((acc, plan) => {
@@ -111,6 +114,48 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
     setPlans(proposal); setSelectedViewRoom(null);
     setInfo(`Đã lập phương án chia ${sortedStudents.length} sinh viên: ${proposal.map((p, i) => `Phòng ${i + 1}: ${p.count}`).join(" · ")}. Chưa lưu vào DB.`);
   };
+  const autoAssignProctors = async () => {
+    if (!selectedCampaign) return setInfo('Chọn kỳ thi trước khi tự phân công giám thị.');
+    const targets: D[] = (data.rooms || []).filter((room: D) =>
+      room.session_subject_id_relation?.session_id_relation?.campaign_id === selectedCampaign &&
+      room.status !== 'CLOSED' &&
+      new Date(room.session_subject_id_relation?.session_id_relation?.start_time || 0).getTime() > now &&
+      !room.room_proctors_session_room_id_rel?.some((assignment: D) => assignment.status === 'ACTIVE'))
+      .sort((a: D,b: D) => String(a.session_subject_id_relation?.session_id_relation?.start_time).localeCompare(String(b.session_subject_id_relation?.session_id_relation?.start_time)));
+    if (!targets.length) return setInfo('Không có phòng sắp thi đang thiếu giám thị.');
+    if (!proctors.length) return setInfo('Chưa có giám thị hợp lệ để phân công.');
+    if (!window.confirm(`Tự phân giám thị chính cho ${targets.length} phòng chưa có giám thị? Chỉ thao tác với phòng chưa bắt đầu; phân công hiện tại được giữ nguyên.`)) return;
+    setAutoProctorBusy(true);
+    let assigned=0;
+    const failures: string[]=[];
+    const existing: {lecturerId:string;start:number;end:number}[]=(data.rooms||[]).flatMap((room:D)=>
+      (room.room_proctors_session_room_id_rel||[]).filter((p:D)=>p.status==='ACTIVE').map((p:D)=>({
+        lecturerId:String(p.lecturer_id),
+        start:new Date(room.session_subject_id_relation?.session_id_relation?.start_time||0).getTime(),
+        end:new Date(room.session_subject_id_relation?.end_time||0).getTime(),
+      })));
+    try {
+      for (const room of targets) {
+        const start=new Date(room.session_subject_id_relation?.session_id_relation?.start_time||0).getTime();
+        const end=new Date(room.session_subject_id_relation?.end_time||0).getTime();
+        let success=false;
+        if (!Number.isFinite(start)||!Number.isFinite(end)) { failures.push(String(room.room_id_relation?.code||room.id)); continue; }
+        for (const gt of proctors) {
+          if (!proctorAvailable(existing, gt.id, start, end)) continue;
+          try {
+            await api(`/rooms/${room.id}/assign-proctor`, 'POST', { lecturerId: gt.id });
+            existing.push({lecturerId:String(gt.id),start,end});
+            assigned++; success=true; break;
+          } catch { continue; }
+        }
+        if(!success) failures.push(String(room.room_id_relation?.code||room.id));
+      }
+      await refresh();
+      setInfo(`Đã tự phân ${assigned}/${targets.length} phòng.${failures.length?` Cần chọn thủ công: ${failures.join(', ')}.`:''}`);
+    } catch (error) {
+      setInfo(`Phân công chưa hoàn tất: ${error instanceof Error?error.message:String(error)}. Đã phân ${assigned} phòng.`);
+    } finally { setAutoProctorBusy(false); }
+  };
   const createRoom = () => run(async () => {
     const code = roomForm.code.trim(), name = roomForm.name.trim();
     if (!code || !name || !Number.isInteger(roomForm.capacity) || roomForm.capacity < 1)
@@ -135,7 +180,9 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
   return <>
     <Heading title="Phân phòng & phân công" action={<RefreshAction disabled={busy} onClick={() => void run(refresh)}/>} />
     <div className="space-y-5">
-      <div className="min-w-0 space-y-5">
+      <details className={`${C} space-y-4`} open>
+        <summary className="cursor-pointer font-bold text-lg py-1">Phân phòng</summary>
+        <div className="space-y-5 mt-4">
         <section className={`${C} space-y-4`}>
           <h3 className="font-bold text-lg">Kỳ thi và thời gian</h3>
           <label className="block text-sm font-semibold">Đợt thi
@@ -177,10 +224,10 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
           <p className="text-sm text-slate-600">Đã nhập <b>{sortedStudents.length} sinh viên</b>.</p>
           <div className="grid sm:grid-cols-2 gap-3">
             <label className="text-sm font-semibold">Số phòng muốn chia
-              <input type="number" min={1} max={20} className={`${I} mt-2`} value={roomCount} onChange={e => { setRoomCount(Number(e.target.value)); setPlans([]); }} />
+              <input type="number" min={1} max={20} className={`${I} mt-2`} value={roomCount} onChange={e => { setRoomCount(Number(e.target.value)); setManualMaxPerRoom(null); setPlans([]); }} />
             </label>
             <label className="text-sm font-semibold">Số SV dự kiến / phòng
-              <input type="number" min={1} className={`${I} mt-2`} value={maxPerRoom} onChange={e => { setMaxPerRoom(Number(e.target.value)); setPlans([]); }} />
+              <input type="number" min={1} className={`${I} mt-2`} value={maxPerRoom || ""} onChange={e => { setManualMaxPerRoom(e.target.value ? Number(e.target.value) : null); setPlans([]); }} />
             </label>
           </div>
           <button type="button" className={`${B} w-full`} disabled={busy || !sortedStudents.length} onClick={makePlan}>Tự chia {sortedStudents.length} SV vào {roomCount} phòng</button>
@@ -232,11 +279,18 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
           </div>}
           <button type="button" className={`${B} w-full`} disabled={!canCommit} onClick={commit}>Lưu phiên thi và danh sách phòng ({plans.length} phòng)</button>
         </section>}
-      </div>
+        </div>
+      </details>
       <section className={`${C} min-w-0 space-y-4`}>
         <section className="space-y-3">
-          <h3 className="font-bold">Phân công giám thị</h3>
-          {(data.rooms || []).filter((r: D) => !r.room_proctors_session_room_id_rel?.some((p: D) => p.status === 'ACTIVE') && r.status !== 'CLOSED'
+          <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="font-bold">Phân công giám thị</h3><button type="button" className={B} disabled={busy||autoProctorBusy||!proctors.length||!selectedCampaign} onClick={()=>void autoAssignProctors()}>{autoProctorBusy?'Đang phân công…':'Tự phân giám thị chính'}</button></div>
+          <label className="block text-sm font-semibold">Kỳ thi
+            <select className={`${I} mt-2`} value={selectedCampaign} onChange={e=>setSelectedCampaign(e.target.value)}>
+              <option value="">Chọn kỳ thi cần phân công</option>
+              {(data.campaigns||[]).filter((c:D)=>(data.rooms||[]).some((r:D)=>r.session_subject_id_relation?.session_id_relation?.campaign_id===c.id)).map((c:D)=><option value={c.id} key={c.id}>{c.name}</option>)}
+            </select>
+          </label>
+          {(data.rooms || []).filter((r: D) => r.session_subject_id_relation?.session_id_relation?.campaign_id===selectedCampaign && !r.room_proctors_session_room_id_rel?.some((p: D) => p.status === 'ACTIVE') && r.status !== 'CLOSED'
             && new Date(r.session_subject_id_relation?.session_id_relation?.start_time || 0).getTime() > now)
             .map((r: D) => <div key={r.id} className="rounded-xl border border-slate-200 p-3 space-y-2">
               <p className="text-sm font-semibold">{r.room_id_relation?.code || r.room_id_relation?.name} · {r.session_subject_id_relation?.session_id_relation?.campaign_id_relation?.name}</p>

@@ -21,7 +21,7 @@ export const menuGroups: Record<string, { label?: string; items: [string, string
       ["regrading", "Chấm phúc khảo"],
       ["results", "Kết quả thi"],
     ] },
-    { label: "Library", items: [
+    { label: "Library", nested: ["questions", "barems", "room-admin", "incident-catalog", "help"], items: [
       ["questions", "Ngân hàng câu hỏi"],
       ["barems", "Cấu trúc đề thi"],
       ["room-admin", "Phòng thi (vật lý)"],
@@ -527,7 +527,6 @@ export function PaperQuestionPicker({ questions, subjects, campaignSubjectId, ca
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 marker:hidden [&::-webkit-details-marker]:hidden">
         <div>
           <h3 className="font-bold text-lg">Chọn câu hỏi cho bộ đề</h3>
-          <p className="text-xs text-slate-500 mt-1">Lọc theo nhiều tiêu chí đồng thời, xem đáp án, chỉnh độ khó và chọn câu hàng loạt.</p>
           <p className="text-xs font-semibold text-blue-700 mt-2">{usableSelected.length} câu đã chọn · {formatScore(totalScore)} điểm</p>
         </div>
         <span className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-blue-700">

@@ -27,6 +27,7 @@ import { OfficeRooms } from "./screens/OfficeRooms";
 import { OfficeImport } from "./screens/OfficeImport";
 import { OfficeQuestions, questionScoreBound } from "./screens/OfficeQuestions";
 import { OfficeDashboard } from "./screens/OfficeDashboard";
+import { OfficeNotifications } from "./OfficeNotifications";
 import { OfficeHelp } from "./screens/OfficeHelp";
 import { OfficeIncidentCatalog } from "./screens/OfficeIncidentCatalog";
 import { OfficeRegrading } from "./screens/OfficeRegrading";
@@ -863,7 +864,7 @@ function useExamController() {
     setBaremPlans(Object.fromEntries(plans.map((plan:D) => [String(plan.campaignSubjectId), {
       baremId: String(plan.baremId), questionCount: Number(plan.questionCount),
     }])));
-    setBasketOpen(true);
+    setBasketOpen(false);
     setInfo('Đã khôi phục đề nháp. Chỉnh sửa giỏ câu hỏi hoặc Barem rồi bấm Lưu nháp / Khóa đề.');
   });
   const lockDraftPaper = (campaignId:string, subjectId?:string) => run(async()=>{
@@ -1015,6 +1016,7 @@ export type ScreenModel = ReturnType<typeof useExamController>;
 export default function ExamApp() {
   const model = useExamController();
   const { auth, login, setLogin, tab, error, setError, info, setInfo, busy, exam, resultDetailId, setResultDetailId, role, goTo, api, signIn, logout, setChosenRole } = model;
+  const [libraryExpanded, setLibraryExpanded] = useState(true);
   const desktopNavigationRef = useRef<HTMLElement>(null);
   const mobileNavigationRef = useRef<HTMLDivElement>(null);
   const hasCurrentExam = role === "SV" && Boolean(exam);
@@ -1131,7 +1133,8 @@ if (!auth)
         <nav ref={desktopNavigationRef} aria-label="Điều hướng chính" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-4">
           {(menuGroups[role] || []).map((group, index) => (
             <div key={group.label || index} role="group" aria-label={group.label} className="space-y-1">
-              {group.label && <h2 className="px-4 pt-2 pb-1 text-[11px] uppercase tracking-widest text-slate-400">{group.label}</h2>}
+              {group.label === 'Library' ? <button type="button" aria-expanded={libraryExpanded} aria-controls="office-library-items" onClick={() => setLibraryExpanded(value => !value)} className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-100 hover:bg-white/10"><span>Library</span><span aria-hidden="true">{libraryExpanded ? '⌄' : '›'}</span></button> : group.label ? <h2 className="px-4 pt-2 pb-1 text-[11px] uppercase tracking-widest text-slate-400">{group.label}</h2> : null}
+              <div id={group.label === 'Library' ? 'office-library-items' : undefined} className="space-y-1" hidden={group.label === 'Library' && !libraryExpanded}>
               {group.items.map(([id, label]) => (
                 <div key={id}>
                   {group.subheadings?.[id] && <div className="px-4 pt-3 pb-1 text-xs font-semibold text-slate-200">{group.subheadings[id]}</div>}
@@ -1144,6 +1147,7 @@ if (!auth)
                 </button>
                 </div>
               ))}
+              </div>
             </div>
           ))}
           {hasCurrentExam && (
@@ -1189,6 +1193,7 @@ if (!auth)
                         : "Sinh viên"}
               </div>
             </div>
+            {role === "KT" && <OfficeNotifications model={model} />}
             <button
               onClick={logout}
               className="rounded-xl px-3.5 py-2 border border-slate-200 text-sm hover:bg-slate-50"

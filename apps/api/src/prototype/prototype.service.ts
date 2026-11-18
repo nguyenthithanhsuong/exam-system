@@ -1270,6 +1270,62 @@ private questionSignature(item: any): string {
     });
   }
 
+  private async gradingAuditForOffice(attemptId: string) {
+    const [attempt, assignments, reviews] = await Promise.all([
+      this.db.examAttempts.findUnique({ where: { id: attemptId }, select: {
+        id: true,
+        attempt_questions_attempt_id_rel: {
+          where: { paper_question_id_relation: { section: 'ESSAY' } },
+          orderBy: { display_sort_no: 'asc' },
+          select: { display_sort_no: true,
+            paper_question_id_relation: { select: { score: true, question_version_id_relation: { select: { content: true } } } },
+            attempt_answers_attempt_question_id_rel: { select: { id: true, essay_text: true } },
+          },
+        },
+      } }),
+      this.db.gradingAssignments.findMany({ where: { attempt_id: attemptId },
+        orderBy: [{ round: 'asc' }, { slot: 'asc' }],
+        include: {
+          grader_id_relation: { select: { user_id_relation: { select: { full_name: true, email: true } } } },
+          essay_grades_assignment_id_rel: { select: { answer_id: true, score: true, comment: true, graded_at: true } },
+        },
+      }),
+      this.db.gradingReviews.findMany({ where: { attempt_id: attemptId }, orderBy: { round: 'asc' } }),
+    ]);
+    if (!attempt) throw new NotFoundException('Không tìm thấy bài thi');
+    const questions = attempt.attempt_questions_attempt_id_rel.map(q => ({
+      answerId: q.attempt_answers_attempt_question_id_rel?.id || null,
+      order: q.display_sort_no,
+      content: q.paper_question_id_relation.question_version_id_relation.content,
+      response: q.attempt_answers_attempt_question_id_rel?.essay_text || '',
+      maxScore: Number(q.paper_question_id_relation.score),
+    }));
+    return {
+      attemptId,
+      questions,
+      assignments: assignments.map(a => ({
+        id: a.id, round: a.round, slot: a.slot, status: a.status,
+        graderName: a.grader_id_relation.user_id_relation.full_name,
+        graderEmail: a.grader_id_relation.user_id_relation.email,
+        assignedAt: a.assigned_at, doneAt: a.done_at,
+        grades: a.essay_grades_assignment_id_rel.map(g => ({
+          answerId: g.answer_id, score: Number(g.score), comment: g.comment || '', gradedAt: g.graded_at,
+        })),
+      })),
+      reviews: reviews.map(r => ({
+        round: r.round, status: r.status, grader1Total: Number(r.grader1_total),
+        grader2Total: Number(r.grader2_total), scoreGap: Number(r.score_gap),
+        average: r.average_score === null ? null : Number(r.average_score),
+        evaluatedAt: r.evaluated_at,
+      })),
+    };
+  }
+
+  async gradingAttemptDetail(auth: string, attemptId: string) {
+    await this.user(auth, ['KT']);
+    return this.gradingAuditForOffice(attemptId);
+  }
+
   /** UC53 – audit-friendly KT inspection of the persisted personal question/option shuffle and last accepted answers. */
   async resultDetail(auth: string, resultId: string) {
     await this.user(auth, ['KT']);
@@ -1328,6 +1384,7 @@ private questionSignature(item: any): string {
           essay: answer?.essay_text||'', flagged:answer?.is_flagged||false, lastSavedAt:answer?.updated_at||null,
           clientSeq:answer?.client_seq||0, answerVersion:answer?.answer_version||0 };
       }),
+      grading: await this.gradingAuditForOffice(attempt.id),
       timeline: events, versions: result.result_versions_result_id_rel,
       limitations: ['Chỉ có mốc lưu cuối của mỗi câu; phiên bản trước của câu trả lời không được lưu.',
         'Các sự kiện chỉ hiển thị khi đã được hệ thống ghi vào attempt_events.']

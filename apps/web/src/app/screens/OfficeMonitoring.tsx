@@ -32,6 +32,7 @@ export function OfficeMonitoring({ model }: { model: ScreenModel }) {
     return () => window.clearTimeout(initial);
   }, []);
   const [selectedId, setSelectedId] = useState('');
+  const [selectedView, setSelectedView] = useState<'students'|'incidents'>('students');
   const [error, setError] = useState('');
   const [actionBusy,setActionBusy] = useState('');
   const [selectedProctor,setSelectedProctor] = useState<Record<string,string>>({});
@@ -103,7 +104,8 @@ export function OfficeMonitoring({ model }: { model: ScreenModel }) {
           <td className="p-3">{ss?.paper_id_relation?.title || '—'}</td><td className="p-3 whitespace-nowrap">{displayVietnamDateTime(ss?.session_id_relation?.start_time)}<p className="text-slate-500">{displayVietnamDateTime(ss?.end_time)}</p></td>
           <td className="p-3">{room.exam_registrations_session_room_id_rel?.length ?? '—'}</td><td className="p-3">{proctors || <span className="text-amber-700">Chưa phân công</span>}</td>
           <td className="p-3"><span className={`rounded-lg px-2 py-1 text-xs font-semibold ${badgeStyle[state]}`}>{labels[state]}</span></td>
-          <td className="p-3 space-y-2 min-w-48"><button type="button" className={B} onClick={() => setSelectedId(room.id)}>Danh sách / tiến độ</button>
+          <td className="p-3 space-y-2 min-w-48"><button type="button" className={B} onClick={() => {setSelectedView('students');setSelectedId(room.id);}}>Danh sách / tiến độ</button>
+            <button type="button" className="block rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100" onClick={()=>{setSelectedView('incidents');setSelectedId(room.id);}}>Sự cố phòng</button>
             {state==='UPCOMING'&&<div className="space-y-2 text-xs border-t pt-2">
               <label className="block font-medium">Giám thị chính<select className={`${I} mt-1`} aria-label={`Giám thị phòng ${room.room_id_relation?.code||''}`} value={selectedProctor[room.id]||''} onChange={e=>setSelectedProctor(old=>({...old,[room.id]:e.target.value}))}>
                 <option value="">Chọn người thay / bổ sung</option>{(modelData.proctors||[]).map((p:D)=><option key={p.id} value={p.id}>{p.user_id_relation?.full_name||p.lecturer_code}</option>)}
@@ -116,6 +118,6 @@ export function OfficeMonitoring({ model }: { model: ScreenModel }) {
       {!loading && !error && !filtered.length && <p className="text-sm text-slate-500 py-3">Không có phòng phù hợp bộ lọc.</p>}
 
     </section>
-    {selected && <RoomMonitorModal api={api} room={selected as unknown as D} onClose={() => setSelectedId('')} />}
+    {selected && <RoomMonitorModal api={api} room={selected as unknown as D} initialView={selectedView} onClose={() => setSelectedId('')} />}
   </div>;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 import { useMemo } from "react";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
@@ -67,7 +68,7 @@ export function OfficeResults({ model }: { model: ScreenModel }) {
                 <>
                   <Heading
                     title="Kết quả thi"
-                    action={<div className="flex flex-wrap gap-2"><button className={B} onClick={()=>run(refresh)}>Cập nhật điểm</button><button className={B} disabled={busy} onClick={exportResultsXlsx}>Xuất XLSX (toàn bộ)</button>
+                    action={<div className="flex flex-wrap gap-2"><RefreshAction disabled={busy} onClick={()=>void run(refresh)}/><button className={B} disabled={busy} onClick={exportResultsXlsx}>Xuất XLSX (toàn bộ)</button>
                       <button className={B} onClick={exportResultsCsv}>Xuất CSV (đã lọc)</button></div>}
                   />
                   <section className={`${C} space-y-4`}>
@@ -126,6 +127,9 @@ export function OfficeResults({ model }: { model: ScreenModel }) {
                         <option value="oldest">Lượt thi: cũ nhất</option>
                       </select>
                     </div>
+                    <p className="text-xs text-slate-500">Phòng được lấy từ kết quả đã tải và giới hạn theo đợt đã chọn. CSV theo bộ lọc; XLSX xuất toàn bộ kết quả.
+                      {resultMissingRoomCount > 0 && ` Có ${resultMissingRoomCount} kết quả thiếu ID phòng theo phiên, vẫn hiển thị khi chọn tất cả phòng.`}
+                    </p>
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead className="bg-slate-50 text-left text-slate-600">

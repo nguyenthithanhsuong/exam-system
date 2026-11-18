@@ -1,4 +1,5 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { Heading, B, C, displayVietnamDateTime, stateName } from "../ExamUI";
@@ -11,9 +12,7 @@ export function StudentExams({ model }: { model: ScreenModel }) {
                   <Heading
                     title="Kỳ thi"
                     action={
-                      <button className={B} onClick={() => run(refresh)}>
-                        Làm mới
-                      </button>
+                      <RefreshAction onClick={() => void run(refresh)}/>
                     }
                   />
                   {now === 0 && <section className={`${C} text-sm text-slate-500`}>Đang đồng bộ thời gian...</section>}

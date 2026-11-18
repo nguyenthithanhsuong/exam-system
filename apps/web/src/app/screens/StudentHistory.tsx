@@ -1,11 +1,12 @@
 "use client";
+import { RefreshAction } from "../RefreshAction";
 import type { ScreenModel } from '../ExamApp';
 import { C, displayVietnamDateTime, type D } from '../ExamUI';
 import { isStudentHistory } from '../role-workflows';
 export function StudentHistory({ model }: { model: ScreenModel }) {
   const { data, now, run, refresh } = model;
   const rows: D[] = now > 0 ? (data.registrations || []).filter((r: D) => isStudentHistory(r, now)) : [];
-  return <div className="space-y-4"><div className="flex flex-wrap justify-between gap-3"><div><h2 className="text-xl font-bold">Lịch sử thi</h2></div><button className="rounded-lg border border-slate-200 px-3 py-2 text-sm" onClick={() => run(refresh)}>Làm mới</button></div>
+  return <div className="space-y-4"><div className="flex flex-wrap justify-between gap-3"><div><h2 className="text-xl font-bold">Lịch sử thi</h2></div><RefreshAction onClick={() => void run(refresh)}/></div>
     {now === 0 && <p className="text-sm text-slate-500">Đang đồng bộ thời gian...</p>}
     <div className="grid gap-3">{rows.map((r: D) => {
       const room = r.session_room_id_relation;

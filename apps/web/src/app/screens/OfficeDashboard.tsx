@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { RoomMonitorModal } from "../RoomMonitorModal";
-import { B, C, Heading, MetricTile, isLiveExamRoom, displayVietnamDateTime } from "../ExamUI";
+import { C, Heading, MetricTile, isLiveExamRoom, displayVietnamDateTime } from "../ExamUI";
+import { RefreshAction } from "../RefreshAction";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { questionTypeLabel } from '../question-types';
@@ -61,38 +62,18 @@ function OccupancyBars({ rooms }: { rooms: D[] }) {
     })}
   </div>;
 }
-function beep() {
-  const ctx = new AudioContext();
-  const oscillator = ctx.createOscillator(), gain = ctx.createGain();
-  oscillator.frequency.setValueAtTime(780,ctx.currentTime);
-  oscillator.frequency.setValueAtTime(620,ctx.currentTime+0.17);
-  gain.gain.setValueAtTime(0.04,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.28);
-  oscillator.connect(gain);gain.connect(ctx.destination);
-  oscillator.start();oscillator.stop(ctx.currentTime+0.3);
-  oscillator.onended = () => { void ctx.close(); };
-}
 export function OfficeDashboard({ model }: { model: ScreenModel }) {
   const { api, now, data, setData, run, refresh, busy, error, goTo } = model;
   const [watchedRoomId,setWatchedRoomId] = useState('');
-  const [soundEnabled,setSoundEnabled] = useState(false);
   const [syncError,setSyncError] = useState('');
-  const seen = useRef<Set<string>|null>(null);
-  const soundRef = useRef(false);
-  useEffect(()=>{soundRef.current=soundEnabled;},[soundEnabled]);
   useEffect(()=>{
     let active=true;
     const poll = async () => {
       if (document.hidden) return;
       try {
-        const [next,roomData] = await Promise.all([api('/overview'),api('/rooms')]);
+        const roomData = await api('/rooms');
         if (!active) return;
-        const ids = new Set<string>((next.urgentIncidents||[]).map((incident:D)=>String(incident.id)));
-        if (seen.current && [...ids].some(id=>!seen.current!.has(id)) && soundRef.current) {
-          try { beep(); } catch { /* Browser may deny audio even after an opt-in. */ }
-        }
-        seen.current=ids;
-        setData(old=>({...old,overview:next,rooms:Array.isArray(roomData)?roomData:old.rooms}));setSyncError('');
+        setData(old=>({...old,rooms:Array.isArray(roomData)?roomData:old.rooms}));setSyncError('');
       } catch { if(active) setSyncError('Không thể đồng bộ cảnh báo mới.'); }
     };
     void poll();
@@ -135,10 +116,7 @@ export function OfficeDashboard({ model }: { model: ScreenModel }) {
     roomGroups.get(key)!.rooms.push(room);
   }
   return <main className="space-y-5" aria-busy={busy}>
-    <Heading title="Tổng quan" action={<div className="flex flex-wrap gap-2">
-      <button type="button" className={B} disabled={busy} onClick={()=>void run(refresh)}>{busy?'Đang tải…':'Làm mới'}</button>
-      <button type="button" aria-pressed={soundEnabled} className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold" onClick={()=>{if(!soundEnabled) try{beep();}catch{};setSoundEnabled(v=>!v);}}>{soundEnabled?'🔔':'🔕'}</button>
-    </div>} />
+    <Heading title="Tổng quan" action={<RefreshAction disabled={busy} onClick={()=>void run(refresh)}/>} />
     {(error||syncError)&&<p role="alert" className="text-sm text-amber-700">{syncError||'Không tải được một phần dữ liệu. Hiển thị dữ liệu đã tải gần nhất.'}</p>}
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
       {[
