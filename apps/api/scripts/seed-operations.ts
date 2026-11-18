@@ -38,7 +38,7 @@ const intArg = (key:string, fallback:string, min:number, max:number) => {
   if (value < min || value > max) throw Error(`${key}: giá trị từ ${min} đến ${max}`);
   return value;
 };
-const offsets = get('offsets','-1500,-90,-5,45').split(',').map(s => /^-?\d+$/.test(s) ? Number(s) : NaN);
+const offsets = get('offsets','-1500,-90,5,50').split(',').map(s => /^-?\d+$/.test(s) ? Number(s) : NaN);
 const minutes = intArg('minutes','30',10,180);
 const roomsCount = intArg('rooms','4',1,10);
 const studentsCount = intArg('students','24',roomsCount,200);
@@ -97,7 +97,7 @@ async function main() {
         db.campaignSubjects.count({where:{campaign_id:c.id}}),
         roomIds.length?db.examRegistrations.count({where:{session_room_id:{in:roomIds}}}):Promise.resolve(0),
         roomIds.length?db.roomEvents.count({where:{session_room_id:{in:roomIds}}}):Promise.resolve(0),
-        db.baremTemplates.count({where:{name:`[TEST ${marker?.[1] || ''}] Barem phòng thi (tái sử dụng)`}}),
+        db.baremTemplates.count({where:{name:{in:[`[TEST ${marker?.[1] || ''}] Barem phòng thi (tái sử dụng)`, `[TEST ${marker?.[1] || ''}] Barem phân bổ thay thế`, `[TEST ${marker?.[1] || ''}] Barem nháp`]}}}),
       ]);
       rows.push({id:c.id,code:c.code,subjects,papers,barems,sessions:c.exam_sessions_campaign_id_rel.length,
         assignedRooms:roomIds.length,registrations,incidents});
@@ -130,9 +130,9 @@ async function main() {
     timezone:'Asia/Ho_Chi_Minh',
     sessions:times.map(t=>({code:`L${t.index+1}`,start:t.start.toISOString(),end:t.end.toISOString(),localStart:localTime(t.start),localEnd:localTime(t.end),phase:t.phase})),
     roomsPerSession:roomsCount,studentsPerSession:studentsCount,generatedStudents:studentsCount,
-    generatedProctors:roomsCount,questions:questionsEach*2,subjects:2,
+    generatedProctors:roomsCount,questions:questionsEach*2,bankQuestions:questionsEach*2+4,subjects:2,
     registrations:studentsCount*times.length,estimatedIncidents:incidentSessions*roomsCount*incidentsPerRoom,
-    baremTemplates:1,lockedPapers:1,examSubjects:2,physicalRooms:roomsCount,
+    baremTemplates:3,lockedPapers:1,examSubjects:2,physicalRooms:roomsCount,
     assignments:roomsCount*times.length,proctorAssignments:roomsCount*times.length,
     incidentStatuses:['NEW','REVIEWING','RESOLVED'],
   };
@@ -146,7 +146,7 @@ async function main() {
     try { await access(absoluteOutput,constants.F_OK); throw Error(`File log đã tồn tại: ${absoluteOutput}`); }
     catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
   }
-  const password = process.env.DEMO_OPERATIONS_PASSWORD || process.env.DEMO_PASSWORD || 'password';
+  const password = process.env.DEMO_PASSWORD || 'password';
   if (password.length < 6) throw Error('Mật khẩu demo cần ít nhất 6 ký tự');
   const hash = await argon2.hash(password);
   const result = await db.$transaction(async tx => {
@@ -173,12 +173,35 @@ async function main() {
         questions.push({question_version_id:q.question_versions_question_id_rel[0].id,
           section:essay?'ESSAY':'MCQ',original_sort_no:++ordinal,score:'1'});
       }
+      // Independent MCQ_MULTI questions exercise question-bank filters without
+      // changing the counts of the already locked exam paper.
+      for (let extra = 0; extra < 2; extra++) await tx.questions.create({data:{
+        pool_id:pool.id,type:'MCQ_MULTI',difficulty_level:2+extra,default_score:'1',
+        status:'ACTIVE',created_by:kt.id,
+        question_versions_question_id_rel:{create:{version:1,
+          content:`[TEST ${runId}] Môn ${s+1} - mẫu ${extra+1}: Chọn các số chẵn trong danh sách.`,
+          options_snapshot:[{key:'A',text:'2',correct:true},{key:'B',text:'3',correct:false},
+            {key:'C',text:'4',correct:true},{key:'D',text:'5',correct:false}],
+        }},
+      }});
     }
     const percentages = makePercentages(questionsEach);
     const barem = await tx.baremTemplates.create({data:{
       name:`[TEST ${runId}] Barem phòng thi (tái sử dụng)`,
       difficulty_percentages:percentages.difficulty,type_percentages:percentages.types,
       status:'PUBLISHED',created_by:kt.id,published_by:kt.id,published_at:now,
+    }});
+    const secondaryBarem = await tx.baremTemplates.create({data:{
+      name:`[TEST ${runId}] Barem phân bổ thay thế`,
+      difficulty_percentages:{'1':20,'2':20,'3':20,'4':20,'5':20},
+      type_percentages:{MCQ_SINGLE:60,MCQ_MULTI:20,ESSAY:20},
+      status:'PUBLISHED',created_by:kt.id,published_by:kt.id,published_at:now,
+    }});
+    const draftBarem = await tx.baremTemplates.create({data:{
+      name:`[TEST ${runId}] Barem nháp`,
+      difficulty_percentages:{'1':40,'2':20,'3':20,'4':10,'5':10},
+      type_percentages:{MCQ_SINGLE:50,MCQ_MULTI:30,ESSAY:20},
+      status:'DRAFT',created_by:kt.id,
     }});
     const paper = await tx.examPapers.create({data:{campaign_id:campaign.id,title:`[TEST ${runId}] Đề tổng hợp 2 môn`,
       barem_snapshot:subjects.map(({campaignSubjectId,subjectId})=>({
@@ -260,11 +283,11 @@ async function main() {
       }
       sessionDetails.push({code:session.code,start:t.start.toISOString(),end:t.end.toISOString(),phase:t.phase,rooms:detailRooms});
     }
-    return {runId,campaignId:campaign.id,campaignCode:prefix,paperId:paper.id,baremId:barem.id,
+    return {runId,campaignId:campaign.id,campaignCode:prefix,paperId:paper.id,baremId:barem.id,baremIds:[barem.id,secondaryBarem.id,draftBarem.id],
       generatedStudents:students.length,generatedProctors:proctors.length,studentsPerSession:studentsCount,
       sessions:sessionDetails,incidents,incidentStatuses:seenStates,
       demoStudentExample:`lab.${runId}.sv001@example.test`,demoProctorExample:`lab.${runId}.gt01@example.test`,
-      note:'Mật khẩu lấy từ DEMO_OPERATIONS_PASSWORD, sau đó DEMO_PASSWORD, cuối cùng password; không ghi vào manifest.'};
+      note:'Tài khoản LAB dùng DEMO_PASSWORD giống seed-demo, mặc định password; không ghi mật khẩu vào manifest.'};
   },{timeout:180000,maxWait:30000});
   console.log('CREATED:',JSON.stringify(result,null,2));
   if (absoluteOutput) {

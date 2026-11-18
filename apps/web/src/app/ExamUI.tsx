@@ -21,7 +21,7 @@ export const menuGroups: Record<string, { label?: string; items: [string, string
       ["regrading", "Chấm phúc khảo"],
       ["results", "Kết quả thi"],
     ] },
-    { label: "Library", subheadings: { questions: "Thư viện" }, nested: ["questions", "barems", "room-admin", "incident-catalog", "help"], items: [
+    { label: "Library", items: [
       ["questions", "Ngân hàng câu hỏi"],
       ["barems", "Cấu trúc đề thi"],
       ["room-admin", "Phòng thi (vật lý)"],
@@ -101,6 +101,17 @@ export function stateName(s: string) {
     )[s] || s
   );
 }
+/** Shared density, typography and interaction for dashboard and role KPI cards. */
+export function MetricTile({ label, value, onClick, selected = false }: {
+  label: string; value: React.ReactNode; onClick?: () => void; selected?: boolean;
+}) {
+  const cls = `${C} min-h-[104px] text-left flex flex-col justify-center gap-1.5 ${onClick ? 'w-full transition-colors hover:border-blue-300 hover:bg-blue-50/30 focus-visible:ring-2 focus-visible:ring-blue-500' : ''} ${selected ? 'border-blue-300 ring-1 ring-blue-100' : ''}`;
+  const content = <><span className="text-sm text-slate-600">{label}</span>
+    <strong className="text-2xl font-bold tabular-nums tracking-tight text-slate-900">{value}</strong></>;
+  return onClick ? <button type="button" className={cls} aria-pressed={selected} onClick={onClick}>{content}</button> :
+    <div className={cls}>{content}</div>;
+}
+
 export function Heading({
   title,
   sub,

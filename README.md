@@ -256,3 +256,11 @@ The seed also adds a subject, sample questions and room **A101**. Re-seeding may
 ## Getting started
 
 For all prerequisites, **clone → install → configure `.env` → Docker → Prisma → seed → build → run → verify** in one reproducible checklist, see **[SetUP.md](SetUP.md)**.
+
+## Demo Exam Lab và phản hồi theo vai trò (13/11/2026)
+
+Tạo dữ liệu thử với lịch bắt đầu từ **5 phút sau lúc seed**, phòng/giám thị/sinh viên, hai môn, một đề đã khóa, ba Barem (2 published + 1 draft), câu hỏi đủ ba loại và sự cố: xem [hướng dẫn Demo Exam Lab](docs/DEMO_EXAM_LAB_GUIDE.md).
+
+Lịch sử Giám thị và Giảng viên sử dụng modal chỉ đọc. Giảng viên có thể gửi yêu cầu xử lý tới Khảo thí bằng nút nổi, kèm minh chứng PDF/PNG/JPG/TXT tối đa 2 MiB. API lưu metadata vào bảng `files` sẵn có và file vào `EXAM_PRIVATE_UPLOAD_DIR` (mặc định tại `apps/api/.private_uploads/grading-incidents`). Sử dụng volume bền vững và backup khi triển khai. Khảo thí xem và tải file qua API có xác thực, ghi chú phản hồi sẽ hiển thị trong lịch sử giảng viên.
+
+Đọc [báo cáo QA của bản cập nhật](docs/ROLE_FEEDBACK_QA_2026-11-13.md) trước khi chạy trên local/test. Không cần migration mới cho bản này; **full build/Prisma/E2E cần chạy lại trong môi trường có dependencies và PostgreSQL thực tế**.

@@ -78,3 +78,14 @@ button:disabled { cursor: not-allowed; }
   :where(*, *::before, *::after) { border-color: #dbe3ef; }
   :where(button, input, textarea, select, a, [role="dialog"]):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 }
+
+/* Role-wide surfaces. Tailwind's default border can otherwise appear black
+   in native details, legacy panels and unstyled selects. */
+@layer base {
+  :where(button, input, textarea, select, details, fieldset, table, [role="dialog"]) {
+    border-color: #dbe3ef;
+  }
+  :where(button, input, textarea, select):focus-visible {
+    outline-color: #2563eb;
+  }
+}

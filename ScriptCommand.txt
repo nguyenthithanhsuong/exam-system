@@ -9,22 +9,14 @@ node scripts/demo-exam-autopilot.mjs --campaign-id=UUID_THUC_TE
 3. Chạy mô phỏng:
 node scripts/demo-exam-autopilot.mjs --campaign-id=UUID_THUC_TE --apply --confirm=RUN_DEMO_50 --output=demo-exam-run-01.jsonl
 
+
 Seed Kỳ thi linh hoạt cho Debugging:
 1. Xem danh sách kỳ thi LAB:
 node scripts/demo-exam-lab.mjs --list-campaigns
 
-2. Kiểm tra trước khi seed:
-node scripts/demo-exam-lab.mjs --run-id=lab1311 --rooms=4 --students=24 --incidents=3 "--offsets=-1500,-90,-5,45" --minutes=30 --questions=5
-
-3. Seed thực tế:
-node scripts/demo-exam-lab.mjs --run-id=lab1311 --rooms=4 --students=24 --incidents=3 "--offsets=-1500,-90,-5,45" --minutes=30 --questions=5 --apply --confirm=SEED_LAB1311 --output=lab1311.json
+2. Seed thực tế:
+node scripts/demo-exam-lab.mjs --run-id=lab1311 --rooms=4 --students=200 --incidents=8 "--offsets=-1500,-90,-5,45" --minutes=30 --questions=5 --apply --confirm=SEED_LAB1311 --output=lab1311.json
+Có thể đổi các chỉ số qua lại để test kỹ hơn
 
 Xóa sau khi testing seed xong:
-4. Kiểm tra phạm vi xóa:
-node scripts/demo-exam-lab.mjs --cleanup --run-id=lab1311
-
-5. Xóa:
 node scripts/demo-exam-lab.mjs --cleanup --run-id=lab1311 --apply --confirm=DELETE_LAB1311 --purge-attempts
-
-6. Kiểm tra:
-node scripts/demo-exam-lab.mjs --list-campaigns

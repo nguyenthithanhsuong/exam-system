@@ -1156,11 +1156,7 @@ if (!auth)
             </button>
           )}
         </nav>
-        <div className="shrink-0 p-5 text-xs text-slate-400 border-t border-white/10">
-          University Examination Prototype
-          <br />
-          Version 2.0
-        </div>
+
       </aside>
       <div className="flex-1 lg:ml-[248px] min-w-0">
         <header className="bg-white border-b border-slate-200 px-5 lg:px-9 py-4 sticky top-0 z-20 flex items-center justify-between gap-4">

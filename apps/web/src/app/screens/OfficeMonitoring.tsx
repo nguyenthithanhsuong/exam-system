@@ -2,8 +2,9 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
-import { B, C, Heading, I, displayVietnamDateTime } from "../ExamUI";
+import { B, C, Heading, I, MetricTile, displayVietnamDateTime } from "../ExamUI";
 import { RoomMonitorModal } from "../RoomMonitorModal";
+import { RefreshAction } from "../RefreshAction";
 import { filterMonitoringRooms, monitoringSummary, phaseOfRoom, type MonitoringRoom, type MonitoringPhase } from "../monitoring-utils";
 
 const labels: Record<MonitoringPhase,string> = { UPCOMING: 'Sắp diễn ra', LIVE: 'Đang diễn ra', ENDED: 'Đã kết thúc', NEEDS_ATTENTION: 'Cần kiểm tra' };
@@ -71,17 +72,20 @@ export function OfficeMonitoring({ model }: { model: ScreenModel }) {
   };
   const selected = rooms.find(r => r.id === selectedId);
   return <div className="space-y-5">
-    <Heading title="Theo dõi thi / Quản lý phòng" />
-    <section className={`${C} space-y-3`}>
-      <div className="flex flex-wrap justify-between gap-3 items-center"><h2 className="font-bold">Tổng quan phòng theo phiên</h2><span className="text-xs text-slate-500">Tự đồng bộ 15 giây/lần khi trang đang hiển thị · {updated ? `Lần tải: ${updated.toLocaleTimeString('vi-VN')}` : 'Chưa tải'}</span></div>
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 text-sm">
-        {([['Tất cả',summary.total],['Đang thi',summary.live],['Sắp thi',summary.upcoming],['Kết thúc',summary.ended],['Cần kiểm tra',summary.needsAttention],['Chưa phân GT',summary.withoutProctor]] as const).map(([name,value]) => <div key={name} className="rounded-xl border bg-slate-50 p-3"><p className="text-xs text-slate-600">{name}</p><p className="text-2xl font-bold mt-1">{value}</p></div>)}
-      </div>
+    <Heading title="Theo phòng thi" action={<RefreshAction loading={loading} disabled={Boolean(actionBusy)} onClick={() => {
+      setLoading(true); setError('');
+      void reload().catch(e => setError(errorText(e))).finally(() => setLoading(false));
+    }}/>} />
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-6">
+      {([['Tất cả',summary.total],['Đang thi',summary.live],['Sắp thi',summary.upcoming],['Kết thúc',summary.ended],['Cần kiểm tra',summary.needsAttention],['Chưa phân GT',summary.withoutProctor]] as const).map(([name,value]) => <MetricTile key={name} label={name} value={value}/>)}
+    </div>
+    <section className={`${C} space-y-4`}>
+      <div className="flex flex-wrap justify-between gap-3 items-center"><h2 className="font-bold">Danh sách phòng thi</h2><span className="text-xs text-slate-500">{updated ? `Cập nhật: ${updated.toLocaleTimeString('vi-VN')}` : ''}</span></div>
       <div className="space-y-2" aria-label="Biểu đồ trạng thái phòng thi">
         <div className="h-3 bg-slate-100 overflow-hidden rounded-full flex" role="img" aria-label={`Đang thi ${summary.live}, sắp thi ${summary.upcoming}, kết thúc ${summary.ended}, cần kiểm tra ${summary.needsAttention}`}>
           {([['bg-emerald-500',summary.live],['bg-blue-500',summary.upcoming],['bg-slate-400',summary.ended],['bg-amber-500',summary.needsAttention]] as const).map(([color,count])=><div key={color} className={color} style={{width:`${summary.total?count/summary.total*100:0}%`}} />)}
         </div>
-        <p className="text-xs text-slate-500">Tỷ lệ trạng thái của {summary.total} phòng trong phạm vi đã chọn.</p>
+
       </div>
       <div className="grid sm:grid-cols-3 gap-3">
         <label className="text-sm font-semibold">Đợt thi<select className={`${I} mt-1`} value={campaignId} onChange={e => setCampaignId(e.target.value)}><option value="ALL">Tất cả đợt thi</option>{campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
@@ -110,7 +114,7 @@ export function OfficeMonitoring({ model }: { model: ScreenModel }) {
           </td></tr>;
       })}</tbody></table></div>
       {!loading && !error && !filtered.length && <p className="text-sm text-slate-500 py-3">Không có phòng phù hợp bộ lọc.</p>}
-      <p className="text-xs text-slate-500">Số sinh viên là số lượt đăng ký được trả về theo phiên, không phải số thí sinh đang trực tuyến. Tiến độ được tải riêng khi mở chi tiết phòng; không hiển thị nội dung đáp án.</p>
+
     </section>
     {selected && <RoomMonitorModal api={api} room={selected as unknown as D} onClose={() => setSelectedId('')} />}
   </div>;

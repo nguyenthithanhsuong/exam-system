@@ -2,7 +2,8 @@
 import { PrismaClient } from '../src/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { config } from 'dotenv';
-import { resolve } from 'node:path';
+import { resolve, join } from 'node:path';
+import { unlink } from 'node:fs/promises';
 config({path:resolve(process.cwd(),process.cwd().endsWith('api')?'../../.env':'.env')});
 if (!process.env.DATABASE_URL) throw Error('DATABASE_URL chưa cấu hình');
 if (process.env.NODE_ENV==='production'||process.env.ALLOW_EXAM_TEST_SEED!=='1') throw Error('Chỉ dọn dữ liệu test/dev với ALLOW_EXAM_TEST_SEED=1');
@@ -46,10 +47,24 @@ async function main(){
     lecturer_code:{startsWith:`${prefix}-GT`}},select:{id:true,user_id:true}});
   if (generatedStudents.length+generatedProctors.length!==generatedUsers.length)
     throw Error('Dữ liệu tài khoản LAB không còn khớp marker; từ chối cleanup để tránh xóa sai.');
-  const generatedBarems=await db.baremTemplates.findMany({where:{
-    name:`[TEST ${runId}] Barem phòng thi (tái sử dụng)`,status:'PUBLISHED',
-  },select:{id:true,name:true}});
-  if (generatedBarems.length>1) throw Error('Nhiều Barem LAB cùng marker; từ chối cleanup để kiểm tra thủ công');
+  const baremNames = [`[TEST ${runId}] Barem phòng thi (tái sử dụng)`,
+    `[TEST ${runId}] Barem phân bổ thay thế`, `[TEST ${runId}] Barem nháp`];
+  const generatedBarems=await db.baremTemplates.findMany({where:{ name:{in:baremNames} },select:{id:true,name:true}});
+  if (new Set(generatedBarems.map(b=>b.name)).size !== generatedBarems.length)
+    throw Error('Trùng marker Barem LAB; cần kiểm tra thủ công trước khi cleanup');
+  const relatedEvents = await db.roomEvents.findMany({where:{session_room_id:{in:roomIds}},select:{detail:true}});
+  const attachmentIds = [...new Set(relatedEvents.flatMap(e => {
+    const d = e.detail;
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return [];
+    const attachment = (d as Record<string,unknown>).attachment;
+    return attachment && typeof attachment === 'object' && !Array.isArray(attachment) && typeof (attachment as Record<string,unknown>).fileId === 'string'
+      ? [String((attachment as Record<string,unknown>).fileId)] : [];
+  }))];
+  const attachments = attachmentIds.length ? await db.files.findMany({where:{id:{in:attachmentIds},file_type:{in:['GRADING_INCIDENT','PROCTOR_INCIDENT']}}}) : [];
+  if (attachments.length !== attachmentIds.length || attachments.some(f=>
+    !(['GRADING_INCIDENT','PROCTOR_INCIDENT'].includes(f.file_type)) ||
+    f.storage_key !== `${f.file_type === 'GRADING_INCIDENT' ? 'grading-incidents' : 'proctor-incidents'}/${f.id}`))
+    throw Error('Không thể xác minh file minh chứng thuộc LAB. Dừng cleanup để kiểm tra thủ công.');
   const [incidentCount, paperCount, subjectCount, physicalRoomCount]=await Promise.all([
     roomIds.length?db.roomEvents.count({where:{session_room_id:{in:roomIds}}}):Promise.resolve(0),
     db.examPapers.count({where:{campaign_id:campaign.id}}),
@@ -58,7 +73,7 @@ async function main(){
   ]);
   const preview={runId,code:prefix,incidents:incidentCount,sessionCount:ids.length,roomAssignments:roomIds.length,
     paperCount,subjectCount,physicalRoomCount,registrations:regIds.length,attempts:attemptIds.length,
-    syntheticStudents:generatedStudents.length,syntheticProctors:generatedProctors.length,generatedBarems:generatedBarems.length,
+    syntheticStudents:generatedStudents.length,syntheticProctors:generatedProctors.length,generatedBarems:generatedBarems.length,attachments:attachments.length,
     willDelete:apply,attemptsAllowed:purgeAttempts};
   console.log(JSON.stringify(preview,null,2));
   if(!apply){console.log('Chế độ xem trước. Thêm --apply để thực sự dọn dữ liệu.');return;}
@@ -83,6 +98,7 @@ async function main(){
     await tx.attemptAnswers.deleteMany({where:{attempt_question_id:{in:aqIds}}});
     await tx.attemptEvents.deleteMany({where:{attempt_id:{in:attemptIds}}});
     await tx.timeAdjustmentRequests.deleteMany({where:{session_room_id:{in:roomIds}}});
+    if (attachmentIds.length) await tx.files.deleteMany({where:{id:{in:attachmentIds},file_type:{in:['GRADING_INCIDENT','PROCTOR_INCIDENT']}}});
     await tx.roomEvents.deleteMany({where:{session_room_id:{in:roomIds}}});
     await tx.attemptQuestions.deleteMany({where:{attempt_id:{in:attemptIds}}});
     await tx.examAttempts.deleteMany({where:{id:{in:attemptIds}}});
@@ -121,6 +137,12 @@ async function main(){
       await tx.users.deleteMany({where:{id:{in:generatedUserIds}}});
     }
   },{timeout:120000,maxWait:20000});
+  const attachmentDir = resolve(process.env.EXAM_PRIVATE_UPLOAD_DIR || join(process.cwd(), '.private_uploads', 'grading-incidents'));
+  for (const file of attachments) {
+    await unlink(join(attachmentDir, file.file_type === 'PROCTOR_INCIDENT' ? 'proctor' : '', file.id)).catch(error => {
+      console.warn(`Không dọn được file vật lý của ${file.id}: ${error instanceof Error ? error.message : String(error)}`);
+    });
+  }
   console.log(`Đã dọn dữ liệu test run-id=${runId}; không thay đổi dữ liệu ngoài phạm vi marker.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>db.$disconnect());

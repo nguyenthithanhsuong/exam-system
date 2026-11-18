@@ -30,7 +30,6 @@ export function StudentExam({ model }: { model: ScreenModel }) {
                 <>
                   <Heading
                     title="Bài thi trên máy tính"
-                    sub="Đề được hoán vị cố định cho từng thí sinh"
                     action={
                       <button
                         className="border rounded-xl px-4 py-2 text-sm"

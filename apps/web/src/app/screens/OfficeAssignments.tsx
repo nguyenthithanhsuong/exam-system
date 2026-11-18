@@ -4,6 +4,8 @@ import { RoomMonitorModal } from "../RoomMonitorModal";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { Heading, I, B, C, vietnamDateTimeToIso, displayVietnamDateTime } from "../ExamUI";
+import { RefreshAction } from "../RefreshAction";
+import { eligibleForAssignment } from "../campaign-eligibility";
 
 type RoomPlan = { roomId: string; count: number; proctorId: string };
 
@@ -44,8 +46,7 @@ function distributeStudents(total: number, rooms: D[], preferred: number): RoomP
 export function OfficeAssignments({ model }: { model: ScreenModel }) {
   const {
     api, data, busy, run, refresh, setInfo, selectedCampaign, setSelectedCampaign,
-    selectedStudents, setSelectedStudents,
-    studentsExpanded, setStudentsExpanded, minutes, setMinutes, startTimeVN, setStartTimeVN,
+    selectedStudents, minutes, setMinutes, startTimeVN, setStartTimeVN,
     now, sheetPreview, sheetFileBase64, sheetExamName, previewStudentXlsx, confirmStudentXlsx,
   } = model;
   const [watchedRoomId, setWatchedRoomId] = useState("");
@@ -61,6 +62,8 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
 
   const usableRooms: D[] = (data.examRooms || []).filter((r: D) => r.status === "ACTIVE" && Number(r.capacity) > 0);
   const proctors: D[] = data.proctors || [];
+  const eligibleCampaigns: D[] = (data.campaigns || []).filter((c: D) => eligibleForAssignment(c, now));
+  const campaignReady = eligibleCampaigns.some(c => c.id === selectedCampaign);
   const studentById = useMemo(() => new Map<string, D>((data.students || []).map((s: D) => [String(s.id), s])), [data.students]);
   const sortedStudents = useMemo(() => [...new Set(selectedStudents)].sort((left, right) => {
     const a = studentById.get(left), b = studentById.get(right);
@@ -83,9 +86,9 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
   const hasValidTimes = Boolean(startTimeVN && endTimeVN && safeVietnamTimestamp(endTimeVN) > safeVietnamTimestamp(startTimeVN) &&
     safeVietnamTimestamp(endTimeVN) - safeVietnamTimestamp(startTimeVN) === minutes * 60000);
   const validationIssues = [
-    !selectedCampaign && "Chưa chọn đợt thi.",
+    !campaignReady && "Chọn kỳ thi chưa bắt đầu và đã có đề tổng hợp được khóa.",
     (!plans.length || plans.length !== roomCount) && "Chưa tạo phương án chia đủ số phòng đã chọn.",
-    !sortedStudents.length && "Chưa chọn sinh viên.",
+    !sortedStudents.length && "Chưa import danh sách sinh viên bằng Excel.",
     allocated !== sortedStudents.length && `Tổng sĩ số đã chia ${allocated}/${sortedStudents.length}; cần đúng ${sortedStudents.length} sinh viên.`,
     !uniqueRooms && "Có phòng vật lý bị chọn trùng.",
     !validCapacities && "Sĩ số một hoặc nhiều phòng vượt sức chứa hoặc phòng không hợp lệ.",
@@ -95,11 +98,9 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
   const canCommit = now > 0 && validationIssues.length === 0 && !busy;
   const watchedRoom = (data.rooms || []).find((r: D) => r.id === watchedRoomId);
 
-  // The plan is a preview only: changing selection cannot silently commit a stale allocation.
-  const changeStudents = (next: string[]) => { setSelectedStudents(next); setPlans([]); setSelectedViewRoom(null); };
   const changeCampaign = (next: string) => { setSelectedCampaign(next); setPlans([]); };
   const makePlan = () => {
-    if (!sortedStudents.length) return setInfo("Chọn sinh viên trước khi chia phòng.");
+    if (!sortedStudents.length) return setInfo("Import Excel và xác nhận danh sách sinh viên trước khi chia phòng.");
     if (!Number.isInteger(roomCount) || roomCount < 1 || roomCount > 20 || roomCount > sortedStudents.length)
       return setInfo("Số phòng phải từ 1–20 và không vượt tổng sinh viên.");
     if (!Number.isInteger(maxPerRoom) || maxPerRoom < 1) return setInfo("Nhập số sinh viên dự kiến mỗi phòng hợp lệ.");
@@ -119,7 +120,7 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
     setInfo("Đã tạo phòng vật lý mới. Nhấn Tự chia để cập nhật phương án.");
   });
   const commit = () => run(async () => {
-    if (!canCommit) throw Error("Chưa chia đủ sinh viên, trùng phòng hoặc ngày giờ không hợp lệ.");
+    if (!canCommit || !campaignReady) throw Error("Kỳ thi chưa đủ điều kiện phân phòng hoặc phương án chưa hợp lệ.");
     if (!window.confirm(`Xác nhận lưu ${plans.length} phòng với ${allocated} sinh viên? Giám thị sẽ được phân công trong bước riêng trước giờ thi.`)) return;
     const roomPlans = plans.map((p, index) => ({ roomId: p.roomId, studentIds: perRoomStudents[index] }));
     const result = await api(`/campaigns/${selectedCampaign}/auto-schedule`, "POST", {
@@ -127,20 +128,20 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
       endTime: vietnamDateTimeToIso(endTimeVN), minutes,
       studentIds: sortedStudents, roomPlans, deferProctors: true,
     });
-    setInfo(`Đã phân ${result.registered} SV vào ${result.distribution.length} phòng. Chưa phân công GT — hãy hoàn thành bước 5 trước giờ thi.`);
+    setInfo(`Đã phân ${result.registered} SV vào ${result.distribution.length} phòng. Chưa phân công giám thị.`);
     setPlans([]); setSelectedViewRoom(null); await refresh();
   });
 
   return <>
-    <Heading title="Phân phòng & phân công" />
-    <div className="grid xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.85fr)] gap-5">
+    <Heading title="Phân phòng & phân công" action={<RefreshAction disabled={busy} onClick={() => void run(refresh)}/>} />
+    <div className="space-y-5">
       <div className="min-w-0 space-y-5">
         <section className={`${C} space-y-4`}>
-          <h3 className="font-bold text-lg">1. Đợt thi và thời gian</h3>
+          <h3 className="font-bold text-lg">Kỳ thi và thời gian</h3>
           <label className="block text-sm font-semibold">Đợt thi
-            <select className={`${I} mt-2`} value={selectedCampaign} onChange={e => changeCampaign(e.target.value)}>
-              <option value="">-- Chọn đợt --</option>
-              {(data.campaigns || []).map((c: D) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            <select className={`${I} mt-2`} value={campaignReady ? selectedCampaign : ''} onChange={e => changeCampaign(e.target.value)}>
+              <option value="">Chọn kỳ thi có đề đã khóa và chưa thi</option>
+              {eligibleCampaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </label>
           <div className="grid sm:grid-cols-3 gap-3">
@@ -155,14 +156,12 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
             </label>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-            <span>Ngày kết thúc mặc định = bắt đầu + thời gian làm bài. Hiện mỗi lượt thi dùng hạn nộp chung.</span>
             <button className="text-blue-700 font-semibold underline" type="button" onClick={() => setEndTimeManual(false)}>Tính lại giờ kết thúc</button>
           </div>
           {!hasValidTimes && (startTimeVN || endTimeVN) && <p className="text-xs text-amber-700">Giờ kết thúc phải đúng bằng bắt đầu cộng thời gian làm bài; nếu đổi thời lượng hãy bấm Tính lại.</p>}
         </section>
         <section className={`${C} space-y-3`}>
-          <h3 className="font-bold text-lg">2. Danh sách sinh viên</h3>
-          <p className="text-sm text-slate-600">Import Excel hoặc chọn các sinh viên hiện có. Chỉ xác nhận import mới tạo tài khoản còn thiếu.</p>
+          <h3 className="font-bold text-lg">Import sinh viên từ Excel</h3>
           <input type="file" accept=".xlsx" className="w-full text-sm" onChange={e => { const f = e.target.files?.[0]; if (f) { setPlans([]); void previewStudentXlsx(f); } }} />
           {sheetPreview.length > 0 && <div className="max-h-40 overflow-auto text-xs space-y-1 border rounded-xl p-3">
             <b>Kỳ thi: {sheetExamName || "Chưa ghi"} · {sheetPreview.filter((r: D) => !r.issue).length}/{sheetPreview.length} dòng hợp lệ</b>
@@ -174,8 +173,8 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
           </button>
         </section>
         <section className={`${C} space-y-4`}>
-          <h3 className="font-bold text-lg">3. Tự chia phòng</h3>
-          <p className="text-sm text-slate-600">Đã chọn <b>{sortedStudents.length} SV</b>.</p>
+          <h3 className="font-bold text-lg">Phân bổ phòng thi</h3>
+          <p className="text-sm text-slate-600">Đã nhập <b>{sortedStudents.length} sinh viên</b>.</p>
           <div className="grid sm:grid-cols-2 gap-3">
             <label className="text-sm font-semibold">Số phòng muốn chia
               <input type="number" min={1} max={20} className={`${I} mt-2`} value={roomCount} onChange={e => { setRoomCount(Number(e.target.value)); setPlans([]); }} />
@@ -185,10 +184,10 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
             </label>
           </div>
           <button type="button" className={`${B} w-full`} disabled={busy || !sortedStudents.length} onClick={makePlan}>Tự chia {sortedStudents.length} SV vào {roomCount} phòng</button>
-          <button type="button" className="w-full rounded-xl border px-4 py-2 text-sm font-semibold text-blue-700" onClick={() => setNewRoomVisible(v => !v)}>
+          <button type="button" className="w-full rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-blue-700" onClick={() => setNewRoomVisible(v => !v)}>
             {newRoomVisible ? "− Đóng tạo phòng" : "+ Tạo phòng vật lý mới"}
           </button>
-          {newRoomVisible && <div className="grid sm:grid-cols-2 gap-3 rounded-xl border p-3">
+          {newRoomVisible && <div className="grid sm:grid-cols-2 gap-3 rounded-xl border border-slate-200 p-3">
             <label className="text-sm">Mã phòng<input className={`${I} mt-1`} value={roomForm.code} onChange={e => setRoomForm(v => ({ ...v, code: e.target.value }))} /></label>
             <label className="text-sm">Tên phòng<input className={`${I} mt-1`} value={roomForm.name} onChange={e => setRoomForm(v => ({ ...v, name: e.target.value }))} /></label>
             <label className="text-sm">Vị trí<input className={`${I} mt-1`} value={roomForm.location} onChange={e => setRoomForm(v => ({ ...v, location: e.target.value }))} /></label>
@@ -202,7 +201,7 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
             <h4 className="font-semibold">Phương án phân phòng (chưa lưu)</h4>
             {plans.map((p, index) => {
               const room = usableRooms.find(r => r.id === p.roomId);
-              return <div className="rounded-xl border p-3 space-y-2" key={index}>
+              return <div className="rounded-xl border border-slate-200 p-3 space-y-2" key={index}>
                 <div className="grid sm:grid-cols-[1fr_110px] gap-3">
                   <label className="text-xs font-semibold">Phòng {index + 1} — Phòng vật lý
                     <select className={`${I} mt-1`} value={p.roomId} onChange={e => setPlans(old => old.map((v, j) => j === index ? { ...v, roomId: e.target.value } : v))}>
@@ -227,38 +226,19 @@ export function OfficeAssignments({ model }: { model: ScreenModel }) {
           </div>}
         </section>
         {plans.length > 0 && <section className={`${C} space-y-3`}>
-          <h3 className="font-bold text-lg">4. Xác nhận phân phòng</h3>
-          <p className="text-sm text-slate-600">Phương án hiện chỉ ở dạng xem trước. Lưu phòng và danh sách SV trước; phân công giám thị trong bước riêng sau khi tạo phiên thi.</p>
+          <h3 className="font-bold text-lg">Xác nhận phân phòng</h3>
           {validationIssues.length > 0 && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 space-y-1">
             <strong>Chưa thể xác nhận vì:</strong>{validationIssues.map((reason, i) => <p key={i}>• {reason}</p>)}
           </div>}
           <button type="button" className={`${B} w-full`} disabled={!canCommit} onClick={commit}>Lưu phiên thi và danh sách phòng ({plans.length} phòng)</button>
-          <p className="text-xs text-amber-800">Phiên thi mở theo lịch. Phải hoàn thành phân công GT cho các phòng trước giờ bắt đầu.</p>
         </section>}
       </div>
       <section className={`${C} min-w-0 space-y-4`}>
-        <button className="w-full flex items-center justify-between text-left" aria-expanded={studentsExpanded} onClick={() => setStudentsExpanded((v: boolean) => !v)}>
-          <strong>Danh sách sinh viên ({selectedStudents.length} đã chọn)</strong>
-          <span className="text-blue-700 text-sm font-semibold">{studentsExpanded ? "Thu gọn −" : "Mở rộng +"}</span>
-        </button>
-        {studentsExpanded && <>
-          <div className="flex gap-4 text-sm">
-            <button className="text-blue-700 font-semibold" onClick={() => changeStudents((data.students || []).map((s: D) => String(s.id)))}>Chọn tất cả</button>
-            <button className="text-slate-500" onClick={() => changeStudents([])}>Bỏ chọn</button>
-          </div>
-          <div className="max-h-96 overflow-y-auto space-y-2">
-            {(data.students || []).map((s: D) => <label key={s.id} className="flex gap-3 items-center rounded-xl border p-3 text-sm cursor-pointer">
-              <input type="checkbox" checked={selectedStudents.includes(s.id)} onChange={e => changeStudents(e.target.checked ? [...selectedStudents, s.id] : selectedStudents.filter(id => id !== s.id))} />
-              <span className="min-w-0"><strong>{s.user_id_relation?.full_name || "—"}</strong><br /><span className="text-xs text-slate-500">{s.student_code} · {s.user_id_relation?.email || "—"}</span></span>
-            </label>)}
-          </div>
-        </>}
-        <section className="border-t pt-4 space-y-3">
-          <h3 className="font-bold">5. Phân công giám thị (sau khi lưu phòng)</h3>
-          <p className="text-xs text-slate-600">Chỉ phòng chưa có GT và chưa đến giờ thi mới phân công được. Hệ thống kiểm tra tài khoản GT hợp lệ và lịch trùng trước khi lưu.</p>
+        <section className="space-y-3">
+          <h3 className="font-bold">Phân công giám thị</h3>
           {(data.rooms || []).filter((r: D) => !r.room_proctors_session_room_id_rel?.some((p: D) => p.status === 'ACTIVE') && r.status !== 'CLOSED'
             && new Date(r.session_subject_id_relation?.session_id_relation?.start_time || 0).getTime() > now)
-            .map((r: D) => <div key={r.id} className="rounded-xl border p-3 space-y-2">
+            .map((r: D) => <div key={r.id} className="rounded-xl border border-slate-200 p-3 space-y-2">
               <p className="text-sm font-semibold">{r.room_id_relation?.code || r.room_id_relation?.name} · {r.session_subject_id_relation?.session_id_relation?.campaign_id_relation?.name}</p>
               <p className="text-xs text-slate-600">{displayVietnamDateTime(r.session_subject_id_relation?.session_id_relation?.start_time)}</p>
               <label className="block text-xs font-semibold">Chọn giám thị

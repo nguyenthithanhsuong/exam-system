@@ -9,7 +9,6 @@ export function OfficeImport({ model }: { model: ScreenModel }) {
                 <>
                   <Heading
                     title="Import câu hỏi"
-                    sub="Tải tệp Word .docx, nhận biết đáp án đúng bằng gạch chân, kiểm tra trước khi nhập"
                   />
                   <div className="grid xl:grid-cols-[minmax(0,1fr)_minmax(480px,1.1fr)] gap-5">
                     <section className={`${C} space-y-4`}>

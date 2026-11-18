@@ -1,150 +1,155 @@
 {
-  "createdAt": "2026-11-12T18:48:15.890Z",
+  "createdAt": "2026-11-13T06:59:39.252Z",
   "runId": "lab1311",
-  "campaignId": "24870fcd-1fe7-49da-a49b-60eb7e892285",
+  "campaignId": "00cf3dac-855c-48cf-aefe-d867bfbd496b",
   "campaignCode": "QTLAB1311",
-  "paperId": "afc989aa-283a-4551-8ae8-b3801e0317f6",
-  "baremId": "a4783a04-de59-4b65-b272-9e59e4220282",
-  "generatedStudents": 24,
+  "paperId": "78ee0e05-7aea-4bad-93b8-a620ca2b93f1",
+  "baremId": "9a46c4c2-0158-4378-a8d7-725e953b8265",
+  "baremIds": [
+    "9a46c4c2-0158-4378-a8d7-725e953b8265",
+    "e3f29dc1-eb60-49fe-ab6b-66fdbdcc5426",
+    "f699c1e1-31a4-4f07-9c2c-7b981f2e612b"
+  ],
+  "generatedStudents": 200,
   "generatedProctors": 4,
-  "studentsPerSession": 24,
+  "studentsPerSession": 200,
   "sessions": [
     {
       "code": "L1",
-      "start": "2026-11-11T17:48:13.151Z",
-      "end": "2026-11-11T18:18:13.151Z",
+      "start": "2026-11-12T05:59:32.625Z",
+      "end": "2026-11-12T06:29:32.625Z",
       "phase": "ENDED",
       "rooms": [
         {
-          "roomId": "eb69440b-3355-4858-8a7e-9b5eae3dbe49",
+          "roomId": "79e0fc5c-0d78-4f19-9ae1-f3f597eef378",
           "code": "QTLAB1311-P1",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt01@example.test"
         },
         {
-          "roomId": "e842d664-8620-4d4f-8649-a30937ba4934",
+          "roomId": "db32e923-f4c9-40e4-b650-cd95c78b99a8",
           "code": "QTLAB1311-P2",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt02@example.test"
         },
         {
-          "roomId": "c31b54e4-fde5-4bc4-ade7-1d0bdd81c99e",
+          "roomId": "66ae3970-fec6-4c73-b639-6eed9a5d659c",
           "code": "QTLAB1311-P3",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt03@example.test"
         },
         {
-          "roomId": "977358ee-6528-4703-b791-923b25d61e2e",
+          "roomId": "679a7e50-9c60-406b-8ac7-189b6b81dde8",
           "code": "QTLAB1311-P4",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt04@example.test"
         }
       ]
     },
     {
       "code": "L2",
-      "start": "2026-11-12T17:18:13.151Z",
-      "end": "2026-11-12T17:48:13.151Z",
+      "start": "2026-11-13T05:29:32.625Z",
+      "end": "2026-11-13T05:59:32.625Z",
       "phase": "ENDED",
       "rooms": [
         {
-          "roomId": "a4ca7ec2-ba77-4aee-a2b3-6d50bcdd5183",
+          "roomId": "c6ef98ad-1ff9-4261-863f-8ace1a5b577a",
           "code": "QTLAB1311-P1",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt01@example.test"
         },
         {
-          "roomId": "e5bfc2d4-1827-44cb-884f-3dacb2738b3e",
+          "roomId": "72e809dc-9cd1-4548-b587-19944560efb6",
           "code": "QTLAB1311-P2",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt02@example.test"
         },
         {
-          "roomId": "feddf13c-5a10-4f8c-bf99-fa1fa5994fe3",
+          "roomId": "05cb59ec-529a-4160-b3df-62111aff53f9",
           "code": "QTLAB1311-P3",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt03@example.test"
         },
         {
-          "roomId": "ac3a6c57-7c8f-485a-8dfa-e2ababd27d00",
+          "roomId": "d030dfbf-ce6d-4431-a933-073ef77172cb",
           "code": "QTLAB1311-P4",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt04@example.test"
         }
       ]
     },
     {
       "code": "L3",
-      "start": "2026-11-12T18:43:13.151Z",
-      "end": "2026-11-12T19:13:13.151Z",
+      "start": "2026-11-13T06:54:32.625Z",
+      "end": "2026-11-13T07:24:32.625Z",
       "phase": "LIVE",
       "rooms": [
         {
-          "roomId": "87c3eec1-bda9-4437-986f-ee79cbceace9",
+          "roomId": "0fc81ebe-8e5a-455d-b673-39b285f6b157",
           "code": "QTLAB1311-P1",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt01@example.test"
         },
         {
-          "roomId": "3a4e7526-1b69-4975-8d8b-69031def1d90",
+          "roomId": "9764247d-ad10-4062-88a2-bdecfd4ec8c1",
           "code": "QTLAB1311-P2",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt02@example.test"
         },
         {
-          "roomId": "f2c87d57-e2dc-450d-b47e-d03865077cfa",
+          "roomId": "6ee3cf13-a562-46ad-ae0e-68d7f25d5b86",
           "code": "QTLAB1311-P3",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt03@example.test"
         },
         {
-          "roomId": "d9a70335-5d72-4d66-89fd-29e18afbab4a",
+          "roomId": "3305aac9-8bb7-49a2-b0c0-0c1c7164b515",
           "code": "QTLAB1311-P4",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt04@example.test"
         }
       ]
     },
     {
       "code": "L4",
-      "start": "2026-11-12T19:33:13.151Z",
-      "end": "2026-11-12T20:03:13.151Z",
+      "start": "2026-11-13T07:44:32.625Z",
+      "end": "2026-11-13T08:14:32.625Z",
       "phase": "UPCOMING",
       "rooms": [
         {
-          "roomId": "8e1fec01-82a4-4f84-9cab-9e5476df6933",
+          "roomId": "3f6ec90d-3a08-410c-a55a-cd7728fcc530",
           "code": "QTLAB1311-P1",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt01@example.test"
         },
         {
-          "roomId": "beb1edc0-7fac-436b-b44c-bba8730faffe",
+          "roomId": "37712971-b196-4d31-9aa4-73151905ef15",
           "code": "QTLAB1311-P2",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt02@example.test"
         },
         {
-          "roomId": "c2a5ea9e-e734-4b25-bd9a-d5097df2d5f3",
+          "roomId": "907a8ea9-bc54-4157-9f3c-faed75f714e7",
           "code": "QTLAB1311-P3",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt03@example.test"
         },
         {
-          "roomId": "1a8a17ac-744e-478e-8dd2-ecb51343e67a",
+          "roomId": "d8f6fa4c-71f8-4a95-b079-ea5726ea630b",
           "code": "QTLAB1311-P4",
-          "students": 6,
+          "students": 50,
           "proctorEmail": "lab.lab1311.gt04@example.test"
         }
       ]
     }
   ],
-  "incidents": 36,
+  "incidents": 96,
   "incidentStatuses": {
-    "NEW": 12,
-    "REVIEWING": 12,
-    "RESOLVED": 12
+    "NEW": 32,
+    "REVIEWING": 32,
+    "RESOLVED": 32
   },
   "demoStudentExample": "lab.lab1311.sv001@example.test",
   "demoProctorExample": "lab.lab1311.gt01@example.test",
-  "note": "Mật khẩu lấy từ DEMO_OPERATIONS_PASSWORD, sau đó DEMO_PASSWORD, cuối cùng password; không ghi vào manifest."
+  "note": "Tài khoản LAB dùng DEMO_PASSWORD giống seed-demo, mặc định password; không ghi mật khẩu vào manifest."
 }

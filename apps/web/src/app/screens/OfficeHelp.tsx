@@ -40,7 +40,8 @@ const sections: GuideSection[] = [
     title: "Coi thi & sự cố",
     bullets: [
       "Theo dõi trạng thái phòng trong thời gian thi từ Live View.",
-      "Xem và xử lý báo cáo tại mục Sự cố; quản lý các loại sự cố tại Danh mục sự cố.",
+      "Giám thị có thể gửi minh chứng PDF, PNG, JPG hoặc TXT (tối đa 2 MB) khi ghi nhận sự cố.",
+      "Khảo thí có thể xem hoặc tải minh chứng và cập nhật trạng thái xử lý trong mục Sự cố.",
     ],
   },
   {

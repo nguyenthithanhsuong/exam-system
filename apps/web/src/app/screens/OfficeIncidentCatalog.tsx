@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import type { ScreenModel } from "../ExamApp";
-import { B, C, Heading, I } from "../ExamUI";
+import { B, C, Heading, I, MetricTile } from "../ExamUI";
 
 type IncidentCategory = {
   id: string;
@@ -162,10 +162,10 @@ export function OfficeIncidentCatalog({ model }: { model: ScreenModel }) {
             <input className="w-full sm:w-72 rounded-xl border border-slate-200 px-3 py-2.5 text-sm shadow-sm" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm theo mã, tên hoặc mô tả..." />
           </div>
           <div className="grid gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4"><div className="text-xs text-slate-500">Tổng loại sự cố</div><div className="mt-2 text-2xl font-bold">{rows.length}</div></div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4"><div className="text-xs text-slate-500">Đang dùng</div><div className="mt-2 text-2xl font-bold">{rows.filter((row) => row.status === "ACTIVE").length}</div></div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4"><div className="text-xs text-slate-500">Mức cao / nghiêm trọng</div><div className="mt-2 text-2xl font-bold">{rows.filter((row) => ["HIGH", "CRITICAL"].includes(row.severity)).length}</div></div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4"><div className="text-xs text-slate-500">Cần phê duyệt riêng</div><div className="mt-2 text-2xl font-bold">{rows.filter((row) => row.requires_minutes_approval).length}</div></div>
+            <MetricTile label="Tổng loại sự cố" value={rows.length}/>
+            <MetricTile label="Đang dùng" value={rows.filter(row => row.status === 'ACTIVE').length}/>
+            <MetricTile label="Mức cao / nghiêm trọng" value={rows.filter(row => ['HIGH', 'CRITICAL'].includes(row.severity)).length}/>
+            <MetricTile label="Cần phê duyệt riêng" value={rows.filter(row => row.requires_minutes_approval).length}/>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-slate-200">
             <table className="min-w-[880px] w-full text-sm text-left">

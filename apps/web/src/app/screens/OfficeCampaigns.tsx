@@ -1,7 +1,12 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import { MathText } from "../MathText";
 import { BasketBaremComparison } from "../BasketBaremComparison";
+import { PaperBaremPreview } from "../PaperBaremPreview";
+import { RefreshAction } from "../RefreshAction";
+import { campaignPapers, eligibleForPaper } from "../campaign-eligibility";
+import { CampaignDetail } from "../ExamUI";
+import { sortBasketIds } from "../paper-basket-sort";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { Heading, PaperQuestionPicker, I, B, C } from "../ExamUI";
@@ -20,11 +25,19 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
   const [basketSearch, setBasketSearch] = useState('');
   const [basketTab, setBasketTab] = useState<'questions'|'barem'>('questions');
   const [designCampaignOpen, setDesignCampaignOpen] = useState(true);
-  const { data, busy, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions,
+  const [autosaveStatus,setAutosaveStatus]=useState('');
+  const autoSavedSignature=useRef('');
+  const { data, busy, now, auth, selectedCampaign, setSelectedCampaign, selectedQuestions, setSelectedQuestions,
     selectedCampaignSubjectId, setSelectedCampaignSubjectId,
-    setInfo, baremPlans, setBaremPlans, basketOpen, setBasketOpen, draftPaperId, setDraftPaperId, resumeDraftPaper, api, refresh, buildPaper } = model;
+    setInfo, baremPlans, setBaremPlans, basketOpen, setBasketOpen, draftPaperId, setDraftPaperId,
+    resumeDraftPaper, api, refresh, buildPaper, run, detail, setDetail, viewCampaign } = model;
   const campaignSubjects: D[] = data.campaigns?.find((c:D)=>c.id===selectedCampaign)?.campaign_subjects_campaign_id_rel || [];
   const compositeMode = campaignSubjects.length > 1;
+  const eligibleCampaigns: D[] = (data.campaigns||[]).filter((c:D)=>eligibleForPaper(c,now));
+  const isExistingDraftEditing = Boolean(draftPaperId && campaignSubjects.some((cs:D)=>
+    (cs.exam_paper_subjects_campaign_subject_id_rel||[]).some((link:D)=>link.paper_id_relation?.id===draftPaperId && link.paper_id_relation?.status==='DRAFT')));
+  const campaignSelectValue = eligibleCampaigns.some(c=>c.id===selectedCampaign)||isExistingDraftEditing ? selectedCampaign : '';
+  const allPapers = (data.campaigns||[]).flatMap((campaign:D)=>campaignPapers(campaign).map(paper=>({campaign,paper})));
   const savedPaper = campaignSubjects.flatMap(cs => [
     cs.exam_paper_subjects_campaign_subject_id_rel?.[0]?.paper_id_relation,
   ]).find(p => p?.id);
@@ -69,12 +82,56 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
     group.total++;
     if (visibleIds.has(id)) group.ids.push(id);
   }
-  const visibleBasketGroups = [...basketGroups.values()].filter(group=>group.ids.length);
+  const visibleBasketGroups = [...basketGroups.values()].filter(group=>group.ids.length)
+    .sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+  for (const group of visibleBasketGroups) group.ids=sortBasketIds(group.ids,questionById);
+  const orderedIds=visibleBasketGroups.flatMap(g=>g.ids);
+  const ordinalById=new Map(orderedIds.map((id,i)=>[id,i+1]));
   const basketFiltersActive = Boolean(effectiveSubjectFilter || searchTerm);
+  // After the first explicit server save, debounce subsequent draft edits to the API.
+  // Incomplete configurations are not persisted as a valid paper.
+  useEffect(()=>{
+    if(!draftPaperId||!isExistingDraftEditing||busy||!selectedQuestions.length||!campaignSubjects.length)return;
+    const plans=campaignSubjects.map(cs=>({campaignSubjectId:String(cs.id),baremId:baremPlans[cs.id]?.baremId||'',questionCount:baremPlans[cs.id]?.questionCount}));
+    if(plans.some(plan=>!plan.baremId||!Number.isInteger(plan.questionCount)||Number(plan.questionCount)<1||Number(plan.questionCount)>200)
+      ||plans.reduce((sum,plan)=>sum+Number(plan.questionCount),0)>200)return;
+    const payload={ campaignSubjectIds:campaignSubjects.map(cs=>cs.id),baremPlans:plans,questionIds:selectedQuestions,
+      suggestOnly:false,confirmLock:false,allowManualDeviation:true,shuffleQuestions:true,shuffleOptions:true };
+    const signature=JSON.stringify([selectedCampaign,draftPaperId,payload]);
+    if(signature===autoSavedSignature.current)return;
+    const timer=window.setTimeout(()=>{
+      setAutosaveStatus('Đang tự lưu...');
+      void api(`/campaigns/${selectedCampaign}/papers/${draftPaperId}`,'PATCH',payload).then(()=>{
+        autoSavedSignature.current=signature;setAutosaveStatus('Đã tự lưu lên hệ thống');
+      }).catch((error:unknown)=>setAutosaveStatus(`Chưa tự lưu được: ${error instanceof Error?error.message:String(error)}`));
+    },3500);
+    return ()=>window.clearTimeout(timer);
+  },[api,busy,selectedCampaign,draftPaperId,isExistingDraftEditing,campaignSubjects,selectedQuestions,baremPlans]);
+  // The first unpublished composition can be restored on this browser until server-save.
+  useEffect(()=>{
+    if(!selectedCampaign||!auth?.user?.id||!selectedQuestions.length||draftPaperId)return;
+    const key=`exam-paper-recovery:${auth.user.id}:${selectedCampaign}`;
+    const timer=window.setTimeout(()=>{
+      window.sessionStorage.setItem(key,JSON.stringify({ids:selectedQuestions,plans:baremPlans}));
+      setAutosaveStatus('Đã lưu tạm trên trình duyệt · bấm Lưu đề nháp để lưu trên hệ thống');
+    },1000);
+    return ()=>window.clearTimeout(timer);
+  },[selectedCampaign,auth?.user?.id,selectedQuestions,baremPlans,draftPaperId]);
+  const restoreLocal=()=>{
+    if(!selectedCampaign||!auth?.user?.id)return;
+    const value=window.sessionStorage.getItem(`exam-paper-recovery:${auth.user.id}:${selectedCampaign}`);
+    if(!value)return setInfo('Không có bản sao lưu trên trình duyệt.');
+    try {const saved=JSON.parse(value) as {ids:unknown;plans:unknown};
+      if(!Array.isArray(saved.ids)||!saved.plans||typeof saved.plans!=='object')throw Error('Invalid backup');
+      setSelectedQuestions(saved.ids.filter((id):id is string=>typeof id==='string'&&data.questions?.some((q:D)=>q.id===id)));
+      setBaremPlans(saved.plans as Record<string,{baremId:string;questionCount:number}>);
+      setInfo('Đã khôi phục bản lưu trên trình duyệt. Hãy kiểm tra rồi Lưu đề nháp.');
+    } catch {setInfo('Bản sao lưu không hợp lệ.');}
+  };
   return (
                 <>
-                  <Heading title="Đề thi / Soạn đề" />
-                  <div className="grid lg:grid-cols-[360px_1fr] gap-5">
+                  <Heading title="Đề thi / Soạn đề" action={<RefreshAction disabled={busy} onClick={()=>void run(refresh)}/>} />
+                  <div className="grid lg:grid-cols-[minmax(320px,410px)_minmax(0,1fr)] gap-5">
                     <section className={`${C} space-y-4`}>
                       <div className="space-y-3">
                         <button type="button" className="flex w-full items-center justify-between gap-3 rounded-lg text-left font-bold hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500" aria-expanded={designCampaignOpen} aria-controls="design-campaign-panel" onClick={() => setDesignCampaignOpen(open => !open)}>
@@ -84,7 +141,7 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                         {designCampaignOpen && <div id="design-campaign-panel" className="space-y-3">
                       <select
                         className={I}
-                        value={selectedCampaign}
+                        value={campaignSelectValue}
                         onChange={(e) => {
                           setSelectedCampaign(e.target.value);
                           setSelectedCampaignSubjectId(''); setBaremPlans({}); setDraftPaperId('');
@@ -92,18 +149,22 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                         }}
                       >
                         <option value="">-- Chọn đợt thi --</option>
-                        {(data.campaigns || []).map((x: D) => <option key={x.id} value={x.id}>{x.name}</option>)}
+                        {isExistingDraftEditing && !eligibleCampaigns.some(c=>c.id===selectedCampaign) && <option value={selectedCampaign}>Đang sửa nháp · {(data.campaigns||[]).find((c:D)=>c.id===selectedCampaign)?.name}</option>}
+                        {eligibleCampaigns.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}
                       </select>
 
                       {existingDraft && draftPaperId !== existingDraft.id && <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-3">
                         <p className="text-sm font-medium text-amber-900">Đợt này đã có đề nháp. Hãy tiếp tục đề cũ thay vì tạo đề mới.</p>
                         <button type="button" disabled={busy} className={`${B} w-full !bg-amber-700`} onClick={() => resumeDraftPaper(selectedCampaign)}>Tiếp tục soạn đề nháp</button>
                       </div>}
-                      {savedPaper?.status === 'LOCKED' && <p className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-900">Đợt này đã có đề đã khóa. Có thể sử dụng đề tại nhiều phòng; không thể thay đổi câu hỏi.</p>}
-                      {selectedCampaign && <div className="space-y-3 rounded-xl border bg-slate-50 p-3">
+                      {campaignSelectValue && !draftPaperId && <button type="button" className="text-sm font-medium text-blue-700 underline" onClick={restoreLocal}>Khôi phục bản lưu tạm</button>}
+                      {campaignSelectValue && <div className="space-y-3 rounded-xl border bg-slate-50 p-3">
                         <h4 className="font-semibold text-sm">Cấu hình số câu và Barem theo từng môn</h4>
                         
-                        {(compositeMode ? campaignSubjects : campaignSubjects.filter(cs => cs.id === (selectedCampaignSubjectId || campaignSubjects[0]?.id))).map(cs => <div key={cs.id} className="space-y-2 rounded-lg border bg-white p-3">
+                        <div className="space-y-2 max-h-72 overflow-y-auto">
+                        {(compositeMode ? campaignSubjects : campaignSubjects.filter(cs => cs.id === (selectedCampaignSubjectId || campaignSubjects[0]?.id))).map(cs => <details key={cs.id} open className="rounded-lg border border-slate-200 bg-white p-3">
+                          <summary className="cursor-pointer font-semibold text-sm">{cs.subject_id_relation?.name || cs.subject_id}</summary>
+                          <div className="space-y-2 pt-3">
                           <p className="font-semibold text-sm">{cs.subject_id_relation?.name || cs.subject_id}</p>
                           <label className="block text-xs font-semibold">Số câu của môn
                             <input className={`${I} mt-1`} type="number" min="1" max="200" step="1" aria-label={`Số câu môn ${cs.subject_id_relation?.name || cs.subject_id}`}
@@ -117,13 +178,16 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                               {(data.barems || []).filter((b:D) => b.status === 'PUBLISHED').map((b:D) => <option key={b.id} value={b.id}>{b.name}</option>)}
                             </select>
                           </label>
-                        </div>)}
+                          </div>
+                        </details>)}
+                        </div>
                         {!(data.barems || []).some((b:D) => b.status === 'PUBLISHED') && <p className="text-xs text-amber-800">Chưa có Barem đã ban hành. Hãy tạo trong mục Cấu trúc ra đề trước.</p>}
-                        <p className="text-xs text-slate-600">Tổng dự kiến: <b>{(compositeMode ? campaignSubjects : campaignSubjects.filter(cs => cs.id === (selectedCampaignSubjectId || campaignSubjects[0]?.id))).reduce((sum, cs) => sum + (baremPlans[cs.id]?.questionCount ?? 20), 0)}</b> câu.</p>
+                        <div className="text-sm font-semibold text-slate-700">Chỉ số thực tế và Barem</div>
+                        <PaperBaremPreview campaignSubjects={campaignSubjects} baremPlans={baremPlans} barems={data.barems||[]} questions={data.questions||[]} selectedQuestions={selectedQuestions}/>
+                        {autosaveStatus && <p role="status" className="text-xs text-slate-600">{autosaveStatus}</p>}
                       </div>}
-                      <p className="text-xs text-slate-600">Chọn câu thủ công trong ngân hàng ở bên phải, hoặc gợi ý tự động để đưa vào giỏ. Chưa khóa đề ở bước này.</p>
                       <button type="button" className={`${B} w-full !bg-emerald-700`}
-                        disabled={busy || !selectedCampaign || Boolean(savedPaper && draftPaperId !== savedPaper.id) || !(compositeMode ? campaignSubjects : campaignSubjects.filter(cs => cs.id === (selectedCampaignSubjectId || campaignSubjects[0]?.id))).every(cs => {
+                        disabled={busy || !campaignSelectValue || Boolean(savedPaper && draftPaperId !== savedPaper.id) || !(compositeMode ? campaignSubjects : campaignSubjects.filter(cs => cs.id === (selectedCampaignSubjectId || campaignSubjects[0]?.id))).every(cs => {
                           const p = baremPlans[cs.id]; return p?.baremId && Number.isInteger(p.questionCount) && p.questionCount > 0 && p.questionCount <= 200;
                         })}
                         onClick={() => buildPaper(true)}>
@@ -143,7 +207,7 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                         campaignSubjectIds={compositeMode ? campaignSubjects.map(x => x.subject_id) : undefined}
                         selected={selectedQuestions}
                         onSelectionChange={setSelectedQuestions}
-                        disabled={busy || !selectedCampaign || Boolean(savedPaper && draftPaperId !== savedPaper.id)}
+                        disabled={busy || !campaignSelectValue || Boolean(savedPaper && draftPaperId !== savedPaper.id)}
                         onDifficultyChange={async (id, difficulty) => {
                           await api(`/questions/${id}/difficulty`, 'PATCH', { difficulty });
                           await refresh();
@@ -152,11 +216,11 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                       <button className="fixed bottom-8 right-8 z-30 bg-blue-700 text-white px-5 py-4 rounded-full shadow-xl font-semibold" onClick={()=>setBasketOpen(true)}>Giỏ câu hỏi ({selectedQuestions.length})</button>
                       {basketOpen && (
                         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-2 sm:p-4" onClick={()=>setBasketOpen(false)}>
-                          <div role="dialog" aria-modal="true" aria-label="Giỏ câu hỏi" className="flex w-full max-w-[1440px] max-h-[94dvh] min-h-0 flex-col overflow-hidden rounded-2xl bg-white shadow-2xl" onClick={e=>e.stopPropagation()}>
+                          <div role="dialog" aria-modal="true" aria-label="Giỏ câu hỏi" className="flex h-[94dvh] w-full max-w-[1440px] min-h-0 max-h-[920px] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl" onClick={e=>e.stopPropagation()}>
                             <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-6">
                               <div>
                                 <h3 className="text-lg sm:text-xl font-bold">Giỏ câu hỏi đã chọn</h3>
-                                <p className="text-xs text-slate-500">{selectedQuestions.length} câu trong giỏ · Có thể tìm, lọc, bỏ hoặc thay câu</p>
+                                <p className="text-xs text-slate-500">{selectedQuestions.length} câu trong giỏ</p>
                               </div>
                               <div className="flex flex-wrap items-center gap-2">
                                 <button type="button" className="rounded-lg border border-rose-200 px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-40"
@@ -205,13 +269,13 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                                 <div className="max-h-[48vh] min-h-[160px] overflow-y-auto rounded-xl border px-3 sm:px-4">
                                   {visibleBasketGroups.map(group=><section key={group.subjectId ?? 'unknown-subject'} aria-label={`Nhóm câu hỏi: ${group.name}`} className="border-t py-2 first:border-t-0">
                                     <h5 className="font-semibold text-sm py-2 break-words">{group.name} <span className="font-normal text-slate-500">— {basketFiltersActive ? `Hiển thị ${group.ids.length}/${group.total} câu` : `${group.total} câu`}</span></h5>
-                                    {group.ids.map((id:string)=>{
+                                    {group.ids.map((id:string,index:number)=>{
                                     const q=questionById.get(id);
                                     if(!q)return null;
                                     return <div key={id} className="border-t py-3 first:border-t-0">
                                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                                       <div className="min-w-0 flex-1 space-y-1">
-                                        <div className="text-sm font-semibold leading-relaxed"><span className="text-slate-500">Câu {selectedQuestions.indexOf(id)+1}. </span><MathText text={q.question_versions_question_id_rel?.[0]?.content}/></div>
+                                        <div className="text-sm font-semibold leading-relaxed"><span className="text-slate-500">Câu {ordinalById.get(id) || index+1}. </span><MathText text={q.question_versions_question_id_rel?.[0]?.content}/></div>
                                         <p className="text-xs text-slate-600">{q.pool_id_relation?.subject_id_relation?.name||'Môn thuộc đợt'} · Độ khó {q.difficulty_level} · {q.type} · {q.default_score} điểm</p>
                                       </div>
                                       <div className="flex shrink-0 gap-2 sm:flex-col">
@@ -260,6 +324,18 @@ export function OfficeCampaigns({ model }: { model: ScreenModel }) {
                       )}
                     </section>
                   </div>
+                  <section className={`${C} mt-5 space-y-3`} aria-label="Danh sách đề thi">
+                    <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="font-bold">Danh sách đề thi ({allPapers.length})</h3><span className="text-sm text-slate-500">Nháp · Đã khóa</span></div>
+                    {!allPapers.length && <p className="text-sm text-slate-500">Chưa có đề được lưu.</p>}
+                    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{allPapers.map(({campaign,paper})=><div key={paper.id} className="rounded-xl border border-slate-200 p-3 space-y-2">
+                      <div className="font-semibold text-sm">{paper.title||campaign.name}</div>
+                      <p className="text-xs text-slate-600">{campaign.name} · {paper.paper_questions_paper_id_rel?.length||0} câu</p>
+                      <span className={`inline-block rounded-md px-2 py-1 text-xs font-semibold ${paper.status==='LOCKED'?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700'}`}>{paper.status==='LOCKED'?'Đã khóa':'Đang soạn'}</span>
+                      <div className="flex gap-3 text-sm font-semibold"><button className="text-blue-700" disabled={busy} onClick={()=>void viewCampaign(campaign.id)}>Xem</button>
+                        {paper.status==='DRAFT' && <button className="text-amber-700" disabled={busy} onClick={()=>void resumeDraftPaper(campaign.id)}>Tiếp tục soạn</button>}</div>
+                    </div>)}</div>
+                  </section>
+                  {detail && <CampaignDetail key={detail.campaignId} campaign={(data.campaigns||[]).find((c:D)=>c.id===detail.campaignId)} paper={detail.paper} onClose={()=>setDetail(null)}/>}
                 </>
               );
 }

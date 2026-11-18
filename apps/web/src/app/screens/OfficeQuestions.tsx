@@ -19,7 +19,6 @@ export function OfficeQuestions({ model }: { model: ScreenModel }) {
                 <>
                   <Heading
                     title="Ngân hàng câu hỏi"
-                    sub="Thêm mới và chỉnh sửa theo phiên bản; hỗ trợ một đáp án hoặc nhiều đáp án đúng"
                     action={
                       <div className="flex items-center gap-3">
                         <Chip>{data.questions?.length || 0} câu hỏi</Chip>

@@ -3,15 +3,18 @@ import { questionTypes, type ExamQuestionType } from "./question-types";
 import { MathText } from "./MathText";
 import { incidentHistory } from "./incident-history";
 import { GradingIssueReport } from "./screens/GradingIssueReport";
+import { IncidentEvidence } from "./IncidentEvidence";
+import { prepareIncidentFile, type IncidentFile } from "./incident-files";
+import { B, C, I, MetricTile } from "./ExamUI";
 import type { D } from "./ExamUI";
 import type { ScreenModel } from "./ExamApp";
 import { useCallback, useEffect, useState } from "react";
 
 type Item = D;
 type Fetcher = (path: string, method?: string, body?: unknown) => ReturnType<ScreenModel["api"]>;
-const input = "w-full border border-slate-200 rounded-lg p-2 bg-white text-sm";
-const btn = "rounded-lg bg-blue-700 text-white px-4 py-2 text-sm disabled:opacity-40";
-const panel = "bg-white border rounded-2xl p-5 space-y-3";
+const input = I;
+const btn = B;
+const panel = `${C} space-y-4`;
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
 
 type ExamType = ExamQuestionType;
@@ -185,7 +188,6 @@ export function RulesPanel({api, campaigns, onChange}: {api: Fetcher; campaigns:
     </label>}
     {multi&&shared&&<div className={panel}>
       <h4 className="font-bold">Phân bổ số câu theo môn trong đợt thi</h4>
-      <p className="text-xs text-slate-500">Tổng 100%. Số câu nguyên được tính theo phần dư lớn nhất; mỗi môn tối thiểu 1 câu. Độ khó và loại câu được kiểm tra trên toàn đề.</p>
       {units.map(cs=><label key={cs.id} className="grid grid-cols-[minmax(0,1fr)_110px] gap-2 items-center text-sm">
         <span>{cs.subject_id_relation?.name||cs.subject_id}</span>
         <span className="flex items-center gap-1"><input type="number" className={input} step="0.1" min="0.1" max="100" value={subjectPercent[cs.id]??0}
@@ -262,7 +264,6 @@ export function RulesPanel({api, campaigns, onChange}: {api: Fetcher; campaigns:
         <button type="button" className={btn} disabled={!canSave} onClick={()=>void save()}>{busy?'Đang xử lý...':editingId?'Lưu thay đổi':'Tạo cấu trúc chưa ban hành'}</button>
         {editingId&&<button type="button" className={`${btn} !bg-slate-600`} disabled={busy} onClick={()=>{clearEdit();setNotice('Đã hủy chỉnh sửa.')}}>Hủy chỉnh sửa</button>}
       </div>
-      <p className="text-xs text-slate-500">Điểm từng câu khi tạo đề sẽ lấy từ điểm gốc của câu hỏi trong ngân hàng. Không còn ghi đè bằng “Điểm/câu” trong cấu trúc.</p>
     </div>}
     {!!campaignId&&<div className={panel}><h3 className="font-bold">Cấu trúc đề thuộc phạm vi đã chọn</h3>
       {scoped.map(rule=><div key={rule.id} className="flex flex-wrap justify-between items-center gap-3 border-t pt-3">
@@ -334,7 +335,6 @@ export function AccountsPanel({api,isAdmin=false}: {api:Fetcher; isAdmin?:boolea
   return <div className="space-y-5">
     <div className={panel}>
       <h2 className="text-xl font-bold">{isAdmin?'Quản lý tài khoản — Admin':'Quản lý tài khoản — Khảo thí'}</h2>
-      <p className="text-sm text-slate-600">Tạo tài khoản demo và phân quyền. Khảo thí được cấp SV, GT, GV, QLD, TK; chỉ Admin được cấp KT hoặc ADM.</p>
       <div className="border rounded-xl bg-slate-50 p-4 space-y-3">
         <h3 className="font-semibold">Tạo tài khoản demo mới</h3>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -454,8 +454,7 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
   };
   return <div className={panel}>
     <h2 className="text-xl font-bold">Phân chấm tự luận — Khảo thí</h2>
-    <p className="text-sm text-slate-600">Chọn <b>một đợt thi</b> để phân chấm. Sinh viên vắng thi không được đưa vào danh sách. Mỗi bài cần <b>hai giảng viên độc lập</b>, không chấm lớp mình.</p>
-    <label className="block text-sm font-semibold">Đợt thi cần phân chấm
+        <label className="block text-sm font-semibold">Đợt thi cần phân chấm
       <select aria-label="Chọn đợt thi phân chấm" className={`${input} mt-2`} disabled={working} value={campaignId} onChange={e=>{
         setLoading(true);setData(old=>({...old,attempts:[],graders:[]}));setCampaignId(e.target.value);setSelected({});setExpanded({});setPage(1);setQuery('');setStatusFilter('ALL');setNotice('');
       }}>
@@ -471,7 +470,7 @@ export function GradingAdminPanel({api}: {api:Fetcher}) {
         <div className="p-3 border bg-blue-50 rounded-xl"><div className="text-xs text-slate-600">Đề xuất lượt chấm/GV trong đợt</div><div className="text-2xl font-bold">≈ {loading?'…':recommended}</div></div>
       </div>
       <div className="grid md:grid-cols-[1fr_180px_auto] gap-3 items-end rounded-xl border p-3">
-        <div><p className="font-semibold text-sm">Tự động phân chấm theo đợt thi</p><p className="text-xs text-slate-500">Chỉ phân bài của đợt đang chọn; cân bằng số lượt đã phân trong đợt và tránh GV phụ trách lớp.</p></div>
+        <h3 className="font-semibold text-sm">Tự động phân chấm</h3>
         <label className="text-xs font-medium">Giới hạn lượt chấm/GV trong đợt (0 = không giới hạn)
           <input className={`${input} mt-1`} type="number" min="0" step="1" max="10000" value={limit} onChange={e=>setLimit(e.target.value)}/>
         </label>
@@ -570,7 +569,6 @@ export function GradingWorkspace({api}: {api:Fetcher}) {
   };
   return <div className="space-y-4">
     <h2 className="font-bold text-xl">Chấm tự luận được phân công</h2>
-    <p className="text-sm text-slate-600">Chọn bài bên trái, chấm các câu bên phải. Điểm chỉ được lưu khi <b>Chốt toàn bộ bài</b>; có thể thay đổi tự do trước khi chốt. GV không thấy điểm của người chấm còn lại.</p>
     {notice&&<div role="status" className={`rounded-xl p-3 text-sm ${notice.includes('⚠')?'border border-red-300 bg-red-50 text-red-900':'bg-blue-50 text-blue-900'}`}>{notice}</div>}
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(220px,3fr)_minmax(0,7fr)] gap-4 items-start">
       <aside className="rounded-2xl border bg-white p-3 min-w-0 space-y-3 lg:sticky lg:top-4">
@@ -606,11 +604,11 @@ export function GradingWorkspace({api}: {api:Fetcher}) {
               <label className="text-sm font-semibold">Nhận xét (không bắt buộc)<textarea className={`${input} mt-1`} rows={2} value={getComment(q)} onChange={e=>setValues(old=>({...old,[`${selected.id}:${q.answerId}`]:{score:getScore(q),comment:e.target.value}}))}/></label>
             </div>
           </div>)}
-          <GradingIssueReport api={api} assignmentId={selected.id}/>
           <div className="flex flex-wrap justify-end items-center gap-3 border-t pt-4"><span className="text-sm text-slate-500">{grades.filter(q=>getScore(q)!=='').length}/{grades.length} câu đã nhập điểm</span><button className={btn} disabled={!completed||working} onClick={()=>void finish()}>{working?'Đang chốt...':'Chốt toàn bộ bài và đóng'}</button></div>
         </>}
       </main>
     </div>
+    {selected && <GradingIssueReport api={api} assignmentId={selected.id} floating />}
   </div>;
 }
 
@@ -622,31 +620,44 @@ export function RoomEventPanel({api,roomId,students,initialRegistrationId,onSave
  const [pending,setPending]=useState(false);
  const [categories,setCategories]=useState<Item[]>([]);
  const [categoryId,setCategoryId]=useState('');
+ const [attachment,setAttachment]=useState<IncidentFile|null>(null);
+ const [readingFile,setReadingFile]=useState(false);
  useEffect(()=>{let alive=true;void api('/incident-categories').then((list:Item[])=>{if(alive)setCategories(list.filter(c=>c.status==='ACTIVE'));}).catch(()=>{if(alive)setCategories([])});return()=>{alive=false};},[api]);
  const selectedStudent=students.find(s=>s.registrationId===registrationId);
  const save=async()=>{
-   if(!registrationId || !note.trim() || pending)return;
+   if(!registrationId || !note.trim() || pending || readingFile)return;
    if(kind==='EXPEL'&&!confirm('Đình chỉ sẽ khóa bài thi của thí sinh. Xác nhận?'))return;
    setPending(true);
    try {
-     await api(`/rooms/${roomId}/events`,'POST',{registrationId,type:kind,note, ...(kind==='INCIDENT'&&categoryId?{categoryId}:{})});
+     await api(`/rooms/${roomId}/events`,'POST',{registrationId,type:kind,note, ...(kind==='INCIDENT'&&categoryId?{categoryId}:{}), ...(attachment?{attachment}:{})});
      setNotice('Đã lưu sự kiện; Khảo thí có thể xem trong mục Quản lý sự cố.');
-     setNote('');
+     setNote(''); setAttachment(null);
      onSaved?.();
    } catch(e) {setNotice(message(e));} finally {setPending(false);}
  };
  return <div className="space-y-4">
-   <h3 className="font-bold">Quản lý thí sinh / Ghi nhận sự cố</h3>
+   <h3 className="font-bold">Ghi nhận sự cố</h3>
    {initialRegistrationId ? <div className="rounded-xl bg-slate-50 border p-3 text-sm"><b>{selectedStudent?.studentCode}</b> — {selectedStudent?.name}</div> :
      <select aria-label="Chọn thí sinh" className={input} value={registrationId} onChange={e=>setRegistrationId(e.target.value)}><option value="">-- Chọn thí sinh --</option>{students.map(s=><option value={s.registrationId} key={s.registrationId}>{s.studentCode} — {s.name}</option>)}</select>}
    <label className="block text-sm font-semibold">Hành động
      <select className={`${input} mt-1`} value={kind} onChange={e=>setKind(e.target.value)}><option value="NOTE">Ghi chú</option><option value="INCIDENT">Báo sự cố</option><option value="CHEATING">Nghi ngờ gian lận</option><option value="EXPEL">Đình chỉ làm bài</option></select>
    </label>
-   {kind==='INCIDENT' && <label className="block text-sm font-semibold">Danh mục sự cố do Khảo thí quản lý
+   {kind==='INCIDENT' && <label className="block text-sm font-semibold">Danh mục sự cố
      <select className={`${input} mt-1`} value={categoryId} onChange={e=>setCategoryId(e.target.value)}><option value="">Sự cố khác / Chưa phân loại</option>{categories.map(c=><option key={c.id} value={c.id}>{c.name} ({c.severity})</option>)}</select>
    </label>}
    <label className="block text-sm font-semibold">Nội dung / lý do<textarea rows={3} className={`${input} mt-1`} value={note} onChange={e=>setNote(e.target.value)} placeholder="Mô tả sự việc và hướng xử lý"/></label>
-   <button className={btn} disabled={!registrationId||!note.trim()||pending} onClick={()=>void save()}>{pending?'Đang lưu...':'Xác nhận hành động'}</button>
+   <label className="block text-sm font-semibold">Minh chứng (PDF, PNG, JPG, TXT · tối đa 2 MB)
+     <input aria-label="Đính kèm minh chứng sự cố" type="file" className="mt-2 block w-full text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-blue-700" accept=".pdf,.png,.jpg,.jpeg,.txt" onChange={e=>{
+       const target=e.currentTarget;
+       const file=target.files?.[0]; target.value=''; setAttachment(null); setNotice('');
+       if(!file)return;
+       setReadingFile(true);
+       void prepareIncidentFile(file).then(setAttachment).catch(error=>setNotice(message(error))).finally(()=>setReadingFile(false));
+     }}/>
+   </label>
+   {readingFile && <p role="status" className="text-sm text-slate-600">Đang đọc file…</p>}
+   {attachment && <div className="flex items-center gap-3 text-sm"><span className="truncate">{attachment.filename}</span><button type="button" className="text-blue-700 font-semibold" onClick={()=>setAttachment(null)}>Bỏ file</button></div>}
+   <button className={btn} disabled={!registrationId||!note.trim()||pending||readingFile} onClick={()=>void save()}>{pending?'Đang lưu...':'Xác nhận hành động'}</button>
    {notice&&<p role="status" className="text-sm text-blue-700">{notice}</p>}
  </div>;
 }
@@ -684,12 +695,14 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
   const save=async()=>{
     if(!selected||saving||(!note.trim() && status===(selected.detail?.officeStatus||'NEW')))return;
     setSaving(true);
-    try {await api(`/room-events/${selected.id}/review`,'PATCH',{note,status});setNotice('Đã lưu ghi chú và trạng thái xử lý; báo cáo gốc của giám thị được bảo toàn.');setNote('');load();}
+    try {await api(`/room-events/${selected.id}/review`,'PATCH',{note,status});setNotice('Đã lưu xử lý sự cố.');setNote('');load();}
     catch(e){setNotice(message(e))}finally{setSaving(false)}
   };
-  return <div className={panel}>
-    <div className="flex flex-wrap justify-between gap-2 items-center"><h2 className="font-bold text-xl">Sự cố và báo cáo từ giám thị</h2><button className={`${btn} !bg-slate-600`} onClick={load}>Làm mới</button></div>
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">{([['Tất cả',counts.total],['Mới',counts.NEW],['Đang xử lý',counts.REVIEWING],['Đã xử lý',counts.RESOLVED]] as const).map(([label,total])=><div key={label} className="rounded-xl bg-slate-50 border p-3"><span className="text-slate-600">{label}</span><b className="block text-xl">{total}</b></div>)}</div>
+  return <div className="space-y-5">
+    <div className="flex flex-wrap justify-between gap-2 items-center"><h2 className="font-bold text-xl">Sự cố</h2><button className={`${btn} !bg-slate-600`} onClick={load}>Làm mới</button></div>
+    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{([['Tất cả',counts.total,'ALL'],['Mới',counts.NEW,'NEW'],['Đang xử lý',counts.REVIEWING,'REVIEWING'],['Đã xử lý',counts.RESOLVED,'RESOLVED']] as const).map(([label,total,key])=><MetricTile key={key} label={label} value={total} selected={filterStatus===key} onClick={()=>setFilterStatus(key)}/>)}</div>
+    <section className={`${C} space-y-4`}>
+      <h3 className="text-base font-bold text-slate-900">Tỷ lệ xử lý</h3>
     <div className="grid gap-3 sm:grid-cols-3" aria-label="Biểu đồ tỷ lệ xử lý sự cố">
       {([['Mới', counts.NEW, 'bg-rose-500'],['Đang xử lý', counts.REVIEWING, 'bg-amber-500'],['Đã xử lý', counts.RESOLVED, 'bg-emerald-500']] as const).map(([name,count,color])=><div className="rounded-xl border p-3" key={name}>
         <div className="flex justify-between text-sm mb-2"><span>{name}</span><b>{counts.total?Math.round(count/counts.total*100):0}%</b></div>
@@ -701,7 +714,6 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
       <label className="text-sm font-semibold">Loại sự cố<select className={`${input} mt-1`} value={filterType} onChange={e=>setFilterType(e.target.value)}><option value="ALL">Tất cả</option>{['NOTE','INCIDENT','CHEATING','EXPEL'].map(type=><option key={type} value={type}>{type}</option>)}</select></label>
       <label className="text-sm font-semibold">Tìm thí sinh / phòng<input className={`${input} mt-1`} value={filterText} onChange={e=>setFilterText(e.target.value)} placeholder="Mã SV, tên, phòng, nội dung..." /></label>
     </div>
-    <p className="text-sm text-slate-600">Cập nhật mỗi 5 giây. Bấm <b>Xem chi tiết</b> để xem báo cáo đầy đủ, ghi chú và thay đổi trạng thái xử lý. Bù giờ hoặc chuyển máy vẫn phải phê duyệt theo quy trình riêng.</p>
     <div className="overflow-x-auto"><table className="min-w-[720px] w-full text-sm text-left"><thead className="bg-slate-50"><tr>{['Loại','Thí sinh','Phòng','Nội dung báo cáo','Trạng thái','Thời điểm',''].map(x=><th key={x} className="p-2">{x}</th>)}</tr></thead><tbody>{filteredRows.map(e=><tr className="border-t" key={e.id}>
       <td className="p-2 font-semibold">{e.detail?.category?.name || (e.detail?.source==='GRADING'?'Báo cáo GV chấm':e.type)}</td><td className="p-2">{e.registration_id_relation?.student_id_relation?.user_id_relation?.full_name||'—'}</td>
       <td className="p-2">{e.session_room_id_relation?.room_id_relation?.name||e.session_room_id_relation?.room_id_relation?.code||'—'}</td>
@@ -713,7 +725,8 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
     {!rows.length&&<p className="text-sm text-slate-500">Chưa có sự cố được ghi nhận.</p>}
     {rows.length>0 && !filteredRows.length && <p className="text-sm text-slate-500">Không có sự cố phù hợp bộ lọc.</p>}
     {notice&&<p role="status" className="rounded-lg bg-blue-50 p-3 text-sm text-blue-900">{notice}</p>}
-    {selected&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-3 md:p-8" onClick={()=>setSelectedId('')} role="presentation">
+    </section>
+    {selected&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-3 md:p-8" onClick={event=>{if(event.target===event.currentTarget)setSelectedId('');}} role="presentation">
       <div role="dialog" aria-modal="true" aria-label="Chi tiết sự cố" className="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-4 md:p-6 space-y-4" onClick={e=>e.stopPropagation()}>
         <div className="flex items-center justify-between gap-3"><h3 className="text-xl font-bold">Chi tiết sự cố — {selected.type}</h3><button onClick={()=>setSelectedId('')} className="border rounded-lg px-3 py-1" aria-label="Đóng">✕</button></div>
         <div className="grid sm:grid-cols-2 gap-3 text-sm rounded-xl bg-slate-50 border p-3">
@@ -722,19 +735,23 @@ export function IncidentDashboard({api}: {api:Fetcher}) {
           <div><span className="text-slate-500">Người báo:</span> {selected.proctor_id_relation?.user_id_relation?.full_name || selected.detail?.actorName || '—'}</div>
           <div><span className="text-slate-500">Báo lúc:</span> {new Date(selected.created_at).toLocaleString('vi-VN')}</div>
         </div>
-        <div><h4 className="font-semibold">Nội dung gốc của giám thị (chỉ đọc)</h4><div className="border bg-slate-50 rounded-lg p-3 whitespace-pre-wrap break-words text-sm">{selected.detail?.note||'Không có nội dung'}</div></div>
-        <div><h4 className="font-semibold">Nhật ký xử lý (không sửa/xóa lịch sử)</h4><div className="border rounded-lg p-3 space-y-2 max-h-52 overflow-y-auto">
+        <div><h4 className="font-semibold">Nội dung báo cáo</h4><div className="border bg-slate-50 rounded-lg p-3 whitespace-pre-wrap break-words text-sm">{selected.detail?.note||'Không có nội dung'}</div></div>
+        {selected.detail?.attachment?.fileId && <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <IncidentEvidence api={api} eventId={selected.id} filename={selected.detail.attachment.filename}
+            kind={selected.detail?.source==='GRADING'?'grading':'proctor'}/>
+        </div>}
+        <div><h4 className="font-semibold">Nhật ký xử lý</h4><div className="border rounded-lg p-3 space-y-2 max-h-52 overflow-y-auto">
           {incidentHistory(selected.detail).map((entry,i)=><div className="text-sm border-b last:border-b-0 pb-2" key={i}>
               <b>{entry.actorName||'Khảo thí'}</b> <span className="text-slate-500">{entry.at?new Date(entry.at).toLocaleString('vi-VN'):''}</span>
               {entry.toStatus && <span className="block text-xs text-blue-700">{entry.fromStatus==='RESOLVED'?'Đã xử lý':entry.fromStatus==='REVIEWING'?'Đang xử lý':'Mới'} → {entry.toStatus==='RESOLVED'?'Đã xử lý':entry.toStatus==='REVIEWING'?'Đang xử lý':'Mới'}</span>}
               {entry.note && <p className="whitespace-pre-wrap break-words">{entry.note}</p>}
             </div>)}
           {!selected.detail?.officeHistory?.length&&!selected.detail?.officeNotes?.length&&<p className="text-sm text-slate-500">Chưa có lần xử lý nào.</p>}
-        </div><p className="text-xs text-slate-500">Các sự cố cũ chỉ có ghi chú sẽ hiển thị ghi chú lịch sử; nhật ký đổi trạng thái bắt đầu từ bản cập nhật này.</p></div>
+        </div></div>
         <div className="grid sm:grid-cols-[190px_1fr] gap-3 items-start"><label className="font-semibold text-sm">Trạng thái<select className={`${input} mt-1`} value={status} onChange={e=>setStatus(e.target.value)}><option value="NEW">Mới</option><option value="REVIEWING">Đang xử lý</option><option value="RESOLVED">Đã xử lý</option></select></label>
-        <label className="font-semibold text-sm">Ghi chú mới (không sửa báo cáo gốc)<textarea className={`${input} mt-1`} rows={3} maxLength={2000} value={note} onChange={e=>setNote(e.target.value)} placeholder="Bước xử lý, kết luận hoặc thông tin cần bổ sung"/></label></div>
+        <label className="font-semibold text-sm">Ghi chú mới<textarea className={`${input} mt-1`} rows={3} maxLength={2000} value={note} onChange={e=>setNote(e.target.value)} placeholder="Bước xử lý, kết luận hoặc thông tin cần bổ sung"/></label></div>
         <div className="flex flex-wrap justify-end gap-3"><button className={`${btn} !bg-slate-500`} onClick={()=>setSelectedId('')}>Đóng</button><button className={btn} disabled={saving||(!note.trim()&&status===(selected.detail?.officeStatus||'NEW'))} onClick={()=>void save()}>{saving?'Đang lưu...':'Lưu xử lý'}</button></div>
-        <p className="text-xs text-amber-800">Ghi chú ở đây không tự bù giờ, không chuyển máy và không hủy quyết định đình chỉ. Các thao tác đó cần endpoint/quy trình phê duyệt riêng.</p>
+
       </div>
     </div>}
   </div>;

@@ -156,3 +156,6 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Private evidence storage: never commit files or expose via Next public assets
+.private_uploads/

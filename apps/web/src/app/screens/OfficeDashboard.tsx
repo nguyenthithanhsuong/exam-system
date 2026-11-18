@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { RoomMonitorModal } from "../RoomMonitorModal";
-import { B, C, Heading, isLiveExamRoom, displayVietnamDateTime } from "../ExamUI";
+import { B, C, Heading, MetricTile, isLiveExamRoom, displayVietnamDateTime } from "../ExamUI";
 import type { ScreenModel } from "../ExamApp";
 import type { D } from "../ExamUI";
 import { questionTypeLabel } from '../question-types';
@@ -44,7 +44,21 @@ function Timeline({ rows }: { rows: Array<{date:string;count:number}> }) {
       {rows.map((r,i)=><g key={r.date}><circle cx={28+i*44} cy={158-r.count/max*128} r="3.5" fill="#2458c7"><title>{r.date}: {r.count} phiên</title></circle>
         {(i%2===0||rows.length<8)&&<text x={28+i*44} y="178" textAnchor="middle" fontSize="9" fill="#64748b">{r.date.slice(5)}</text>}</g>)}
     </svg>
-    <p className="text-xs text-slate-500">Số phiên thi theo ngày bắt đầu (GMT+7). Không phải số sinh viên hoặc phòng.</p>
+  </div>;
+}
+function OccupancyBars({ rooms }: { rooms: D[] }) {
+  if (!rooms.length) return <p className="text-sm text-slate-500">Không có phòng sắp thi hoặc đang thi.</p>;
+  return <div className="space-y-3" role="img" aria-label="Số sinh viên được phân theo phòng thi">
+    {rooms.map(room => {
+      const name = String(room.room_id_relation?.code || room.room_id_relation?.name || 'Phòng');
+      const session = room.session_subject_id_relation?.session_id_relation?.code || 'Phiên';
+      const assigned = room.exam_registrations_session_room_id_rel?.length || 0;
+      const capacity = Math.max(1, Number(room.room_id_relation?.capacity || assigned));
+      return <div key={room.id} className="space-y-1">
+        <div className="flex justify-between gap-2 text-sm"><span className="truncate" title={`${session} · ${name}`}>{session} · {name}</span><b className="tabular-nums">{assigned}/{capacity}</b></div>
+        <div className="h-2.5 overflow-hidden rounded-full bg-slate-100"><div className={`h-full rounded-full ${assigned > capacity ? 'bg-rose-500' : 'bg-blue-600'}`} style={{width:`${Math.min(100,assigned/capacity*100)}%`}} /></div>
+      </div>;
+    })}
   </div>;
 }
 function beep() {
@@ -96,6 +110,21 @@ export function OfficeDashboard({ model }: { model: ScreenModel }) {
     return Number.isFinite(start)&&start>=now&&start<now+2*3_600_000&&
       !(room.room_proctors_session_room_id_rel||[]).some((p:D)=>p.status==='ACTIVE');
   }) || [];
+  const roomPhases: Record<string,number> = { 'Sắp thi': 0, 'Đang thi': 0, 'Chờ mở': 0, 'Đã kết thúc': 0 };
+  for (const room of rooms || []) {
+    const start = Date.parse(room.session_subject_id_relation?.session_id_relation?.start_time || '');
+    const end = Date.parse(room.session_subject_id_relation?.end_time || '');
+    if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+    const phase = now < start ? 'Sắp thi' : (now >= end || room.status === 'CLOSED' || room.closed_at) ? 'Đã kết thúc' :
+      isLiveExamRoom(room, now) ? 'Đang thi' : 'Chờ mở';
+    roomPhases[phase]++;
+  }
+  const relevantRooms = (rooms || []).filter(room => {
+    const end = Date.parse(room.session_subject_id_relation?.end_time || '');
+    const start = Date.parse(room.session_subject_id_relation?.session_id_relation?.start_time || '');
+    return now > 0 && Number.isFinite(start) && Number.isFinite(end) && end > now && start < now + 24 * 3600000;
+  }).sort((a,b) => Date.parse(a.session_subject_id_relation?.session_id_relation?.start_time || '') -
+    Date.parse(b.session_subject_id_relation?.session_id_relation?.start_time || '')).slice(0,8);
   const byType: Slice[] = (overview?.byType||[]).map((x:D)=>({name:questionTypeLabel(String(x.type)),value:Number(x.count)||0}));
   const paperStatus: Slice[] = (overview?.papersByStatus||[]).map((x:D)=>({name:({DRAFT:'Đang soạn',LOCKED:'Đã khóa',RETIRED:'Ngừng sử dụng'} as Record<string,string>)[x.status]||x.status,value:x.count}));
   const roomGroups = new Map<string, {name:string;rooms:D[]}>();
@@ -108,7 +137,7 @@ export function OfficeDashboard({ model }: { model: ScreenModel }) {
   return <main className="space-y-5" aria-busy={busy}>
     <Heading title="Tổng quan" action={<div className="flex flex-wrap gap-2">
       <button type="button" className={B} disabled={busy} onClick={()=>void run(refresh)}>{busy?'Đang tải…':'Làm mới'}</button>
-      <button type="button" aria-pressed={soundEnabled} className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold" onClick={()=>{if(!soundEnabled) try{beep();}catch{};setSoundEnabled(v=>!v);}}>{soundEnabled?'🔔 Âm thanh: bật':'🔕 Bật cảnh báo âm thanh'}</button>
+      <button type="button" aria-pressed={soundEnabled} className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold" onClick={()=>{if(!soundEnabled) try{beep();}catch{};setSoundEnabled(v=>!v);}}>{soundEnabled?'🔔':'🔕'}</button>
     </div>} />
     {(error||syncError)&&<p role="alert" className="text-sm text-amber-700">{syncError||'Không tải được một phần dữ liệu. Hiển thị dữ liệu đã tải gần nhất.'}</p>}
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -120,29 +149,37 @@ export function OfficeDashboard({ model }: { model: ScreenModel }) {
         ['Đề đã khóa',paperStatus.find(x=>x.name==='Đã khóa')?.value||0,'papers'],
         ['Lượt thi',overview?.attempts,'results'],
         ['Chờ chấm tự luận',overview?.pendingEssays,'grading-admin'],
-        ['Sự cố chưa xử lý (200 gần nhất)',overview?.incidentCounts?.unresolved,'incidents'],
-      ].map(([label,value,route])=><button type="button" key={String(label)} onClick={()=>goTo(String(route))} className={`${C} text-left hover:border-blue-300 focus-visible:ring-2 focus-visible:ring-blue-600`}>
-        <span className="block text-sm text-slate-500">{label}</span>
-        <strong className="block mt-2 text-3xl tracking-tight text-slate-900 tabular-nums">{compact(value)}</strong>
-      </button>)}
+        ['Sự cố chưa xử lý',overview?.incidentCounts?.unresolved,'incidents'],
+      ].map(([label,value,route])=><MetricTile key={String(label)} label={String(label)} value={compact(value)} onClick={()=>goTo(String(route))}/>)}
     </div>
     <section className={`${C} space-y-3`} aria-label="Cảnh báo cần xử lý">
-      <div className="flex flex-wrap justify-between gap-3"><h3 className="font-bold">Cần xử lý</h3><span className="text-xs text-slate-500">Cập nhật cảnh báo mỗi 15 giây khi đang xem · Âm thanh tắt mặc định</span></div>
-      {!urgent.length&&!notAssigned.length?<p className="text-sm text-slate-500">Không có sự cố chưa xử lý trong 200 báo cáo gần nhất hoặc phòng sắp thi trong 2 giờ mà chưa phân giám thị.</p>:<div className="space-y-2">
+      <div className="flex flex-wrap justify-between gap-3"><h3 className="font-bold">Cần xử lý</h3></div>
+      {!urgent.length&&!notAssigned.length?<p className="text-sm text-slate-500">Không có cảnh báo cần xử lý.</p>:<div className="space-y-2">
         {urgent.map(e=><button type="button" key={e.id} onClick={()=>goTo('incidents')} className="w-full text-left rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-sm text-rose-900">Sự cố {e.type} · Phòng {e.roomCode||'—'} · {e.status==='NEW'?'Mới':'Đang xử lý'} · {displayVietnamDateTime(e.createdAt)}</button>)}
         {notAssigned.slice(0,6).map(r=><button type="button" key={r.id} onClick={()=>goTo('assignment')} className="w-full text-left rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-900">Phòng {r.room_id_relation?.code||'—'} chưa có giám thị · Bắt đầu {displayVietnamDateTime(r.session_subject_id_relation?.session_id_relation?.start_time)}</button>)}
       </div>}
     </section>
-    <div className="grid gap-4 lg:grid-cols-2">
-      <section className={C}><h3 className="font-bold mb-3">Lịch phiên thi · 14 ngày</h3>{Array.isArray(overview?.sessionTimeline)?<Timeline rows={overview.sessionTimeline}/>:<p className="text-sm text-slate-500">Đang tải dữ liệu…</p>}</section>
-      <section className={C}><h3 className="font-bold mb-4">Tình trạng đề thi</h3><Donut caption="Trạng thái đề thi" data={paperStatus}/></section>
-      <section className={C}><h3 className="font-bold mb-4">Câu hỏi theo loại</h3><Donut caption="Ngân hàng câu hỏi" data={byType}/></section>
-      <section className={C}><h3 className="font-bold mb-4">Tình trạng kỳ thi</h3><Donut caption="Trạng thái kỳ thi theo lịch" data={[
-        {name:'Đang diễn ra',value:overview?.campaignPhases?.live||0},
-        {name:'Sắp diễn ra',value:overview?.campaignPhases?.upcoming||0},
-        {name:'Đã kết thúc',value:overview?.campaignPhases?.ended||0},
-        {name:'Chưa có lịch',value:overview?.campaignPhases?.unscheduled||0},
-      ]}/></section>
+    <div className="space-y-4" aria-label="Báo cáo thống kê trực quan">
+      <h3 className="text-base font-bold text-slate-800">Kỳ thi</h3>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className={C}><h4 className="font-bold mb-3">Số phiên thi theo ngày · 14 ngày</h4>{Array.isArray(overview?.sessionTimeline)?<Timeline rows={overview.sessionTimeline}/>:<p className="text-sm text-slate-500">Đang tải dữ liệu…</p>}</section>
+        <section className={C}><h4 className="font-bold mb-4">Phân bố kỳ thi theo tiến độ</h4><Donut caption="Trạng thái kỳ thi theo lịch" data={[
+          {name:'Đang diễn ra',value:overview?.campaignPhases?.live||0},
+          {name:'Sắp diễn ra',value:overview?.campaignPhases?.upcoming||0},
+          {name:'Đã kết thúc',value:overview?.campaignPhases?.ended||0},
+          {name:'Chưa có lịch',value:overview?.campaignPhases?.unscheduled||0},
+        ]}/></section>
+      </div>
+      <h3 className="text-base font-bold text-slate-800">Phòng thi</h3>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className={C}><h4 className="font-bold mb-4">Trạng thái phòng theo lịch</h4>{rooms ? <Donut caption="Trạng thái phòng thi" data={Object.entries(roomPhases).map(([name,value])=>({name,value}))} /> : <p className="text-sm text-slate-500">Đang tải phòng thi…</p>}</section>
+        <section className={C}><h4 className="font-bold mb-4">Sĩ số phòng sắp và đang thi · 24 giờ tới</h4><OccupancyBars rooms={relevantRooms}/></section>
+      </div>
+      <h3 className="text-base font-bold text-slate-800">Ngân hàng câu hỏi và đề thi</h3>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className={C}><h4 className="font-bold mb-4">Câu hỏi theo loại</h4><Donut caption="Ngân hàng câu hỏi" data={byType}/></section>
+        <section className={C}><h4 className="font-bold mb-4">Trạng thái đề thi</h4><Donut caption="Trạng thái đề thi" data={paperStatus}/></section>
+      </div>
     </div>
     <div className="grid gap-4 xl:grid-cols-2">
       <section className={`${C} space-y-3`}><div className="flex items-center justify-between gap-3"><h3 className="font-bold">Kỳ thi sắp diễn ra</h3><button className="text-blue-700 font-semibold text-sm" onClick={()=>goTo('campaigns')}>Xem kỳ thi</button></div>
@@ -154,7 +191,6 @@ export function OfficeDashboard({ model }: { model: ScreenModel }) {
         {!currentRooms.length&&<p className="text-sm text-slate-500">Không có phòng đang thi.</p>}
       </section>
     </div>
-    <p className="text-xs text-slate-500">Dữ liệu từ API thật, không có KPI giả. Thống kê sự cố giới hạn 200 báo cáo gần nhất; biểu đồ thời gian dựa trên 3.000 phiên gần nhất. Trạng thái kỳ thi được suy ra theo lịch phiên, không chỉ theo trạng thái lưu trữ.</p>
     {watchedRoom&&<RoomMonitorModal api={api} room={watchedRoom} onClose={()=>setWatchedRoomId('')}/>}
   </main>;
 }

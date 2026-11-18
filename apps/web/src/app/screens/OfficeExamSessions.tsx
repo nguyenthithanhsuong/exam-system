@@ -3,6 +3,8 @@ import { useState } from "react";
 import type { ScreenModel } from '../ExamApp';
 import type { D } from '../ExamUI';
 import { Heading, Chip, CampaignDetail, I, B, C } from '../ExamUI';
+import { RefreshAction } from '../RefreshAction';
+import { campaignPapers, eligibleForPaper, eligibleForAssignment, startedCampaign } from '../campaign-eligibility';
 
 function paperStatus(c: D): string {
   const subjectItems: D[] = c.campaign_subjects_campaign_id_rel || [];
@@ -28,7 +30,7 @@ export function OfficeExamSessions({ model }: { model: ScreenModel }) {
   const { data, now, busy, api, run, refresh, setInfo, campaignName, setCampaignName,
     editingCampaignId, setEditingCampaignId, newCampaignSubjectIds, setNewCampaignSubjectIds,
     selectedCampaign, setSelectedCampaign, setSelectedQuestions,
-    setDraftPaperId, setBaremPlans, detail, setDetail, viewCampaign, goTo } = model;
+    setDraftPaperId, setBaremPlans, detail, setDetail, viewCampaign, goTo, resumeDraftPaper } = model;
   const examPhase = (campaign:D):string => {
     const windows = (campaign.exam_sessions_campaign_id_rel||[]).flatMap((session:D)=>(session.session_subjects_session_id_rel||[]).map((ss:D)=>({start:Date.parse(session.start_time),end:Date.parse(ss.end_time)})));
     const timestamp = now;
@@ -56,7 +58,7 @@ export function OfficeExamSessions({ model }: { model: ScreenModel }) {
     setEditingCampaignId(''); setCampaignName(''); await refresh();
   });
   return <>
-    <Heading title="Kỳ thi / Đợt thi" />
+    <Heading title="Kỳ thi / Đợt thi" action={<RefreshAction disabled={busy} onClick={() => void run(refresh)}/>} />
     <div className="grid gap-5 lg:grid-cols-[minmax(280px,380px)_minmax(0,1fr)] items-start">
       <section className={`${C} space-y-3`}>
         <h3 className="font-bold">{editingCampaignId ? 'Sửa tên đợt thi' : 'Tạo đợt thi'}</h3>
@@ -88,8 +90,14 @@ export function OfficeExamSessions({ model }: { model: ScreenModel }) {
             <div className="flex flex-wrap gap-2 items-center"><Chip tone={examPhase(c)==='LIVE'?'green':examPhase(c)==='UPCOMING'?'blue':'gray'}>{statuses[examPhase(c)]}</Chip><Chip tone={paperStatus(c) === 'Đề đã khóa' ? 'green' : 'amber'}>{paperStatus(c)}</Chip></div></div>
           <div className="flex flex-wrap gap-3 text-sm font-semibold">
             <button className="text-indigo-700" disabled={busy} onClick={() => void viewCampaign(c.id)}>Xem chi tiết</button>
-            <button className="text-blue-700" disabled={busy} onClick={() => { setSelectedCampaign(c.id); setSelectedQuestions([]); setDraftPaperId(''); setBaremPlans({}); goTo('papers'); }}>Soạn đề</button>
-            <button className="text-slate-700" disabled={busy} onClick={() => { setSelectedCampaign(c.id); goTo('assignment'); }}>Phân phòng</button>
+            {eligibleForPaper(c, now) && <button className="text-blue-700" disabled={busy} onClick={() => {
+              setSelectedCampaign(c.id); setSelectedQuestions([]); setDraftPaperId(''); setBaremPlans({}); goTo('papers');
+            }}>Soạn đề nhanh</button>}
+            {!startedCampaign(c,now) && c.status !== 'CLOSED' && campaignPapers(c).some(p => p.status === 'DRAFT') && <button className="text-blue-700" disabled={busy} onClick={() => {
+              goTo('papers'); void resumeDraftPaper(c.id);
+            }}>Tiếp tục đề nháp</button>}
+            {campaignPapers(c).some(p => p.status === 'LOCKED') && <button className="text-blue-700" disabled={busy} onClick={() => void viewCampaign(c.id)}>Xem đề thi</button>}
+            {eligibleForAssignment(c, now) && <button className="text-slate-700" disabled={busy} onClick={() => { setSelectedCampaign(c.id); goTo('assignment'); }}>Phân phòng</button>}
             <button className="text-blue-700" disabled={busy} onClick={() => { setEditingCampaignId(c.id); setCampaignName(c.name); }}>Sửa tên</button>
             {draftPaperId(c) && <button className="text-rose-700" disabled={busy} onClick={() => {
               if (!window.confirm('Xóa đề nháp của đợt này? Toàn bộ câu đã lưu trong đề nháp sẽ bị bỏ. Câu trong ngân hàng vẫn giữ nguyên.')) return;
@@ -99,11 +107,11 @@ export function OfficeExamSessions({ model }: { model: ScreenModel }) {
                 setInfo('Đã xóa đề nháp. Barem và ngân hàng câu hỏi không thay đổi.');
               });
             }}>Xóa đề nháp</button>}
-            <button className="text-rose-700" disabled={busy} onClick={() => {
-              if (!window.confirm('Xóa đợt thi? Chỉ đợt chưa có đề hoặc phiên thi mới được xóa.')) return;
+            {!campaignPapers(c).length && !(c.exam_sessions_campaign_id_rel||[]).length && <button className="text-rose-700" disabled={busy} onClick={() => {
+              if (!window.confirm('Xóa kỳ thi chưa có đề/phiên? Các quy tắc chọn câu cũ thuộc riêng kỳ thi cũng sẽ bị xóa. Barem thư viện và ngân hàng câu hỏi được giữ nguyên.')) return;
               void run(async () => { await api(`/campaigns/${c.id}`, 'DELETE'); if (selectedCampaign === c.id) setSelectedCampaign('');
                 if (editingCampaignId === c.id) { setEditingCampaignId(''); setCampaignName(''); } await refresh(); setInfo('Đã xóa đợt thi.'); });
-            }}>Xóa</button>
+            }}>Xóa</button>}
           </div>
         </article>)}
         {!visible.length&&<p className="text-sm text-slate-500">Không có kỳ thi phù hợp.</p>}

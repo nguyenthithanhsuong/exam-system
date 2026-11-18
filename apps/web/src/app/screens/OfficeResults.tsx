@@ -126,9 +126,6 @@ export function OfficeResults({ model }: { model: ScreenModel }) {
                         <option value="oldest">Lượt thi: cũ nhất</option>
                       </select>
                     </div>
-                    <p className="text-xs text-slate-500">Phòng được lấy từ kết quả đã tải và giới hạn theo đợt đã chọn. CSV theo bộ lọc; XLSX xuất toàn bộ kết quả.
-                      {resultMissingRoomCount > 0 && ` Có ${resultMissingRoomCount} kết quả thiếu ID phòng theo phiên, vẫn hiển thị khi chọn tất cả phòng.`}
-                    </p>
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead className="bg-slate-50 text-left text-slate-600">

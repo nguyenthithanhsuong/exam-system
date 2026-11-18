@@ -74,7 +74,6 @@ export function OfficeBarems({ model }: { model: ScreenModel }) {
           </label>)}
           <p role="status" className={`text-xs ${typeValid ? 'text-emerald-700' : 'text-rose-700'}`}>Tổng: {num(total(questionType, types.map(t => t.id)))}% — phải bằng 100%.</p>
         </div>
-        <p className="text-xs text-slate-600">Barem không lưu tổng số câu, môn học, đợt thi hay điểm mỗi câu. Các tỷ lệ được quy đổi thành số câu bằng phương pháp phần dư lớn nhất tại bước soạn đề.</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" className={B} disabled={busy || !name.trim() || !difficultyValid || !typeValid} onClick={save}>{editingId ? 'Lưu thay đổi' : 'Tạo bản nháp'}</button>
           {editingId && <button type="button" className="border rounded-xl px-4 py-2 text-sm" onClick={reset} disabled={busy}>Hủy sửa</button>}

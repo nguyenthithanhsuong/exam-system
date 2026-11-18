@@ -2,7 +2,9 @@ import { BadRequestException, ForbiddenException, Injectable, Logger, NotFoundEx
 import { PrismaService } from './prisma.service';
 import * as argon2 from 'argon2';
 import * as jwt from 'jsonwebtoken';
-import { createHmac, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomUUID } from 'node:crypto';
+import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
+import { resolve, join } from 'node:path';
 import { parseQuestionDocx } from './docx-import';
 import { parseStudentXlsx } from './student-sheet';
 import { allocateQuestions, resolveTypeCounts, storedTypeCounts } from './rule-type-quota.js';
@@ -515,20 +517,44 @@ private questionSignature(item: any): string {
     });
   }
   async deleteCampaign(auth: string, id: string) {
-    await this.user(auth, ['KT']);
-    const campaign = await this.db.examCampaigns.findUnique({ where: { id } });
-    if (!campaign) throw new NotFoundException('Campaign not found');
-    // A paper or scheduled room is an auditable artifact. Never cascade-delete it via the campaign endpoint.
-    const [paperCount, sessionCount] = await Promise.all([
-      this.db.examPapers.count({ where: { campaign_id: id } }),
-      this.db.examSessions.count({ where: { campaign_id: id } }),
-    ]);
-    if (paperCount || sessionCount) throw new BadRequestException('Đợt đã có đề thi hoặc phiên/phòng thi: không thể xóa. Hãy lưu hồ sơ hoặc xóa đề nháp trước.');
-    const attempts = await this.db.examAttempts.count({ where: { registration_id_relation: { session_room_id_relation: { session_subject_id_relation: { session_id_relation: { campaign_id: id } } } } } });
-    if (attempts) throw new BadRequestException('Không xóa đợt đã phát sinh bài thi; chỉ được kết thúc và lưu hồ sơ');
-    // Only campaigns without papers, sessions or attempts can be deleted.
-    await this.db.examCampaigns.delete({ where: { id } });
-    return { success: true };
+    const actor = await this.user(auth, ['KT']);
+    // Delete only an UNUSED campaign. Legacy selection rules are campaign-owned,
+    // unlike reusable Barem templates, and must be removed with their rule items.
+    try {
+      return await this.db.$transaction(async tx => {
+        const campaign = await tx.examCampaigns.findUnique({ where: { id } });
+        if (!campaign) throw new NotFoundException('Không tìm thấy kỳ thi');
+        const [paperCount, sessionCount] = await Promise.all([
+          tx.examPapers.count({ where: { campaign_id: id } }),
+          tx.examSessions.count({ where: { campaign_id: id } }),
+        ]);
+        if (paperCount || sessionCount) throw new BadRequestException(
+          `Không thể xóa kỳ thi đã có ${paperCount} đề hoặc ${sessionCount} phiên thi. Xóa đề nháp trước hoặc đóng kỳ thi để lưu hồ sơ.`,
+        );
+        const rules = await tx.selectionRules.findMany({ where: { OR: [
+          { campaign_id: id },
+          { campaign_subject_id_relation: { campaign_id: id } },
+        ] }, select: { id: true } });
+        const ruleIds = rules.map(rule => rule.id);
+        if (ruleIds.length) {
+          const otherPaperUses = await tx.examPapers.count({ where: { rule_id: { in: ruleIds } } });
+          if (otherPaperUses) throw new BadRequestException('Không thể xóa: quy tắc chọn câu còn được đề thi sử dụng');
+          await tx.selectionRuleItems.deleteMany({ where: { rule_id: { in: ruleIds } } });
+          await tx.selectionRules.deleteMany({ where: { id: { in: ruleIds } } });
+        }
+        await tx.examCampaigns.delete({ where: { id } });
+        await tx.auditLogs.create({ data: { actor_user_id: actor.id,
+          action: 'CAMPAIGN_DELETED', entity_type: 'exam_campaigns', entity_id: id,
+          after_data: { campaignCode: campaign.code, removedLegacyRules: ruleIds.length },
+          created_at: new Date() } });
+        return { success: true, removedLegacyRules: ruleIds.length };
+      }, { isolationLevel: 'Serializable' });
+    } catch (error: unknown) {
+      if (error && typeof error === 'object' && 'code' in error && error.code === 'P2003') {
+        throw new BadRequestException('Kỳ thi vẫn có dữ liệu liên quan; làm mới và kiểm tra trước khi xóa.');
+      }
+      throw error;
+    }
   }
   // Supervisor CR: một đề gốc có thể bao gồm câu hỏi từ nhiều học phần trong cùng đợt.
   // exam_paper_subjects links multiple campaign_subject rows to the SAME immutable paper.
@@ -600,6 +626,11 @@ private questionSignature(item: any): string {
 
   async buildPaper(auth: string, campaignId: string, b: any) {
     const u = await this.user(auth, ['KT']);
+    const campaign = await this.db.examCampaigns.findUnique({ where: { id: campaignId } });
+    if (!campaign || campaign.status === 'CLOSED')
+      throw new BadRequestException('Kỳ thi không tồn tại hoặc đã đóng; không thể tạo đề.');
+    if (await this.db.examSessions.count({ where: { campaign_id: campaignId, start_time: { lte: new Date() } } }))
+      throw new BadRequestException('Kỳ thi đã bắt đầu hoặc đã diễn ra; không thể sửa/tạo đề.');
     const draftPaperId = b?.draftPaperId ? String(b.draftPaperId) : '';
     if (draftPaperId) {
       if (b?.confirmLock === true) throw new BadRequestException('Cập nhật nháp và khóa đề là hai thao tác riêng');
@@ -885,6 +916,14 @@ private questionSignature(item: any): string {
     return paper;
   }
 
+  /** A campaign with any started exam session is historical: do not add new rooms/sessions. */
+  private async ensureCampaignNotStarted(campaignId: string) {
+    const started = await this.db.examSessions.count({ where: {
+      campaign_id: campaignId, start_time: { lte: new Date() },
+    } });
+    if (started) throw new BadRequestException('Kỳ thi đã bắt đầu hoặc đã diễn ra; không thể tạo thêm phân phòng.');
+  }
+
   private timeWindow(start: Date, end: Date) { return { start, end }; }
   private async ensureNoConflict(tx: any, start: Date, end: Date, roomId: string, lecturerId?: string, studentIds: string[] = []) {
     const existing = await tx.sessionRooms.findMany({
@@ -900,6 +939,7 @@ private questionSignature(item: any): string {
   async schedule(auth: string, id: string, b: any) {
     const user = await this.user(auth, ['KT']);
     const paperForSession = await this.lockedPaperForCampaign(id);
+    await this.ensureCampaignNotStarted(id);
     const room = b.roomId ? await this.db.examRooms.findUnique({ where: { id: String(b.roomId) } }) : await this.db.examRooms.findFirst({where:{status:'ACTIVE'}});
     if (!room || room.status !== 'ACTIVE') throw new BadRequestException('Phòng thi không tồn tại hoặc không hoạt động');
     if (typeof b.startTime !== 'string' || !/([zZ]|[+-]\d{2}:\d{2})$/.test(b.startTime)) throw new BadRequestException('Giờ bắt đầu phải có múi giờ UTC/GMT+7 rõ ràng');
@@ -1034,7 +1074,11 @@ private questionSignature(item: any): string {
           include: {
             session_id_relation: { include: { campaign_id_relation: true } },
             campaign_subject_id_relation: { include: { subject_id_relation: true } },
-            paper_id_relation: { select: { id: true, title: true, status: true } },
+            paper_id_relation: { select: { id: true, title: true, status: true,
+              exam_paper_subjects_paper_id_rel: { select: { campaign_subject_id_relation: { select: {
+                subject_id_relation: { select: { id: true, name: true, code: true } },
+              } } } },
+            } },
           },
         },
         exam_registrations_session_room_id_rel: true,
@@ -1892,15 +1936,37 @@ private questionSignature(item: any): string {
       category = found[0];
     }
     const lecturer = await this.db.lecturers.findUnique({ where: { user_id: u.id } });
+    if (!lecturer) throw new ForbiddenException('Không có hồ sơ giám thị');
     if (type === 'EXPEL' && !reg.exam_attempts_registration_id_rel) throw new BadRequestException('Sinh viên chưa có bài để đình chỉ');
-    return this.db.$transaction(async tx => {
+    const attachment = this.decodeGradingAttachment(b?.attachment);
+    const fileId = attachment ? randomUUID() : null;
+    if (attachment && fileId) {
+      await mkdir(this.proctorEvidenceDirectory(), { recursive: true, mode: 0o700 });
+      await writeFile(join(this.proctorEvidenceDirectory(), fileId), attachment.buffer, { flag: 'wx', mode: 0o600 });
+    }
+    try {
+      return await this.db.$transaction(async tx => {
       if (type === 'EXPEL') {
         const attempt = reg.exam_attempts_registration_id_rel!;
         if (TERMINAL.includes(attempt.status)) throw new BadRequestException('Bài đã kết thúc');
         await tx.examAttempts.update({ where: { id: attempt.id }, data: { status: 'EXPELLED', submitted_at: new Date(), submit_type: 'EXPELLED' } });
       }
-      return tx.roomEvents.create({ data: { session_room_id: roomId, registration_id: reg.id, proctor_id: lecturer?.id, type, detail: { note, actor: u.id, timestamp: new Date().toISOString(), ...(category ? { category } : {}) } } });
-    });
+      if (attachment && fileId) await tx.files.create({ data: {
+        id: fileId, file_type: 'PROCTOR_INCIDENT', storage_key: `proctor-incidents/${fileId}`,
+        filename: attachment.filename, mime_type: attachment.mimeType, size_bytes: attachment.buffer.length,
+        checksum: attachment.checksum, uploaded_by: u.id, retention_status: 'ACTIVE',
+      } });
+      return tx.roomEvents.create({ data: { session_room_id: roomId, registration_id: reg.id, proctor_id: lecturer.id,
+        type, detail: { note, actor: u.id, timestamp: new Date().toISOString(), officeStatus: 'NEW',
+          ...(category ? { category } : {}),
+          ...(attachment && fileId ? { attachment: { fileId, filename: attachment.filename,
+            mimeType: attachment.mimeType, sizeBytes: attachment.buffer.length } } : {}),
+        } } });
+      });
+    } catch (error) {
+      if (fileId) await unlink(join(this.proctorEvidenceDirectory(), fileId)).catch(() => {});
+      throw error;
+    }
   }
   // UC40–47: one submitted essay attempt receives exactly two independent graders per round.
   // Only one selected campaign may be processed at a time. The relation is
@@ -2143,22 +2209,129 @@ private questionSignature(item: any): string {
       })) }));
   }
 
+  private gradingUploadDirectory() {
+    // Keep evidence out of web/public. Set this env to a persistent, private mount in deployment.
+    return resolve(process.env.EXAM_PRIVATE_UPLOAD_DIR || join(process.cwd(), '.private_uploads', 'grading-incidents'));
+  }
+
+  private proctorEvidenceDirectory() {
+    // Separate GT evidence from grading records without changing existing storage paths.
+    return join(this.gradingUploadDirectory(), 'proctor');
+  }
+
+  private decodeGradingAttachment(value: unknown) {
+    if (value == null) return null;
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new BadRequestException('File minh chứng không hợp lệ');
+    const data = value as Record<string, unknown>;
+    const filename = String(data.filename || '').replace(/[\\/]/g, '_').trim().slice(0, 180);
+    const mimeType = String(data.mimeType || '');
+    const permitted: Record<string, string[]> = {
+      'application/pdf': ['.pdf'], 'image/png': ['.png'], 'image/jpeg': ['.jpg', '.jpeg'], 'text/plain': ['.txt'],
+    };
+    const base64 = data.base64;
+    if (!filename || !permitted[mimeType]?.some(ext => filename.toLowerCase().endsWith(ext)) ||
+        typeof base64 !== 'string' || !base64.length || base64.length > 2_800_000 ||
+        !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(base64))
+      throw new BadRequestException('Chỉ hỗ trợ PDF, PNG, JPG hoặc TXT tối đa 2 MB');
+    const buffer = Buffer.from(base64, 'base64');
+    if (!buffer.length || buffer.length > 2 * 1024 * 1024 || buffer.toString('base64') !== base64)
+      throw new BadRequestException('Nội dung file không hợp lệ hoặc quá 2 MB');
+    const valid = mimeType === 'application/pdf' ? buffer.subarray(0, 5).toString() === '%PDF-' :
+      mimeType === 'image/png' ? buffer.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) :
+      mimeType === 'image/jpeg' ? buffer[0] === 0xff && buffer[1] === 0xd8 && buffer.at(-2) === 0xff && buffer.at(-1) === 0xd9 :
+      !buffer.includes(0) && Buffer.from(buffer.toString('utf8'), 'utf8').equals(buffer);
+    if (!valid) throw new BadRequestException('Loại nội dung file không trùng với phần mở rộng');
+    return { filename, mimeType, buffer, checksum: createHash('sha256').update(buffer).digest('hex') };
+  }
+
   async reportGradingIncident(auth: string, assignmentId: string, b: any) {
     const actor = await this.user(auth, ['GV']);
     const lecturer = await this.db.lecturers.findUnique({ where: { user_id: actor.id }, select: { id: true } });
     if (!lecturer) throw new ForbiddenException('Không có hồ sơ giảng viên');
     const note = String(b?.note || '').trim();
     if (!note || note.length > 2000) throw new BadRequestException('Mô tả sự cố cần từ 1–2000 ký tự');
+    const attachment = this.decodeGradingAttachment(b?.attachment);
     const assignment = await this.db.gradingAssignments.findFirst({ where: { id: assignmentId, grader_id: lecturer.id },
       select: { id: true, attempt_id_relation: { select: { registration_id: true, registration_id_relation: { select: { session_room_id: true } } } } } });
     if (!assignment) throw new ForbiddenException('Bài chấm không thuộc quyền của giảng viên');
-    const event = await this.db.roomEvents.create({ data: {
-      session_room_id: assignment.attempt_id_relation.registration_id_relation.session_room_id,
-      registration_id: assignment.attempt_id_relation.registration_id,
-      type: 'INCIDENT', detail: { note, source: 'GRADING', actor: actor.id, actorName: actor.full_name,
-        assignmentId, timestamp: new Date().toISOString() },
-    } });
-    return { id: event.id, createdAt: event.created_at, status: 'NEW' };
+    const fileId = attachment ? randomUUID() : null;
+    const storageKey = fileId ? `grading-incidents/${fileId}` : '';
+    if (attachment && fileId) {
+      await mkdir(this.gradingUploadDirectory(), { recursive: true, mode: 0o700 });
+      await writeFile(join(this.gradingUploadDirectory(), fileId), attachment.buffer, { flag: 'wx', mode: 0o600 });
+    }
+    try {
+      const event = await this.db.$transaction(async tx => {
+        if (attachment && fileId) await tx.files.create({ data: {
+          id: fileId, file_type: 'GRADING_INCIDENT', storage_key: storageKey,
+          filename: attachment.filename, mime_type: attachment.mimeType, size_bytes: attachment.buffer.length,
+          checksum: attachment.checksum, uploaded_by: actor.id, retention_status: 'ACTIVE',
+        } });
+        return tx.roomEvents.create({ data: {
+          session_room_id: assignment.attempt_id_relation.registration_id_relation.session_room_id,
+          registration_id: assignment.attempt_id_relation.registration_id,
+          type: 'INCIDENT', detail: { note, source: 'GRADING', actor: actor.id, actorName: actor.full_name,
+            assignmentId, timestamp: new Date().toISOString(), officeStatus: 'NEW',
+            ...(attachment && fileId ? { attachment: { fileId, filename: attachment.filename,
+              mimeType: attachment.mimeType, sizeBytes: attachment.buffer.length } } : {}) },
+        } });
+      });
+      return { id: event.id, createdAt: event.created_at, status: 'NEW' };
+    } catch (error) {
+      if (fileId) await unlink(join(this.gradingUploadDirectory(), fileId)).catch(() => {});
+      throw error;
+    }
+  }
+
+  async proctorIncidentAttachment(auth: string, eventId: string) {
+    const actor = await this.user(auth, ['KT', 'GT']);
+    const event = await this.db.roomEvents.findUnique({ where: { id: eventId },
+      select: { proctor_id: true, detail: true } });
+    if (!event || !event.detail || typeof event.detail !== 'object' || Array.isArray(event.detail))
+      throw new NotFoundException('Không tìm thấy minh chứng');
+    const detail = event.detail as Record<string, unknown>;
+    const attachment = detail.attachment && typeof detail.attachment === 'object' && !Array.isArray(detail.attachment)
+      ? detail.attachment as Record<string, unknown> : null;
+    if (detail.source === 'GRADING' || !attachment?.fileId)
+      throw new NotFoundException('Không tìm thấy minh chứng giám thị');
+    if (!actor.roles.includes('KT')) {
+      // Reporter's identity is checked from the room event, not from an untrusted fileId.
+      const lecturer = await this.db.lecturers.findUnique({ where: { user_id: actor.id }, select: { id: true } });
+      if (!lecturer || event.proctor_id !== lecturer.id || detail.actor !== actor.id)
+        throw new ForbiddenException('Chỉ giám thị đã gửi mới được xem minh chứng');
+    }
+    const file = await this.db.files.findFirst({ where: { id: String(attachment.fileId),
+      file_type: 'PROCTOR_INCIDENT', retention_status: 'ACTIVE' } });
+    if (!file || file.storage_key !== `proctor-incidents/${file.id}` || !/^[0-9a-f-]{36}$/i.test(file.id))
+      throw new NotFoundException('File minh chứng không tồn tại');
+    let content: Buffer;
+    try { content = await readFile(join(this.proctorEvidenceDirectory(), file.id)); }
+    catch { throw new NotFoundException('Không tìm thấy file trên máy chủ'); }
+    if (content.length !== file.size_bytes || createHash('sha256').update(content).digest('hex') !== file.checksum)
+      throw new ServiceUnavailableException('File không vượt qua kiểm tra toàn vẹn');
+    return { filename: file.filename, mimeType: file.mime_type, base64: content.toString('base64') };
+  }
+
+  async gradingIncidentAttachment(auth: string, eventId: string) {
+    const actor = await this.user(auth, ['KT', 'GV']);
+    const event = await this.db.roomEvents.findUnique({ where: { id: eventId }, select: { detail: true } });
+    if (!event || !event.detail || typeof event.detail !== 'object' || Array.isArray(event.detail))
+      throw new NotFoundException('Không tìm thấy minh chứng');
+    const detail = event.detail as Record<string, unknown>;
+    const attachment = detail.attachment && typeof detail.attachment === 'object' && !Array.isArray(detail.attachment)
+      ? detail.attachment as Record<string, unknown> : null;
+    if (detail.source !== 'GRADING' || !attachment?.fileId ||
+        (!actor.roles.includes('KT') && detail.actor !== actor.id))
+      throw new ForbiddenException('Không có quyền xem minh chứng này');
+    const file = await this.db.files.findFirst({ where: { id: String(attachment.fileId), file_type: 'GRADING_INCIDENT', retention_status: 'ACTIVE' } });
+    if (!file || !/^grading-incidents\/[0-9a-f-]{36}$/i.test(file.storage_key))
+      throw new NotFoundException('File minh chứng không tồn tại');
+    let content: Buffer;
+    try { content = await readFile(join(this.gradingUploadDirectory(), file.id)); }
+    catch { throw new NotFoundException('Không tìm thấy nội dung file trên máy chủ'); }
+    if (content.length !== file.size_bytes || createHash('sha256').update(content).digest('hex') !== file.checksum)
+      throw new ServiceUnavailableException('File không vượt qua kiểm tra toàn vẹn');
+    return { filename: file.filename, mimeType: file.mime_type, base64: content.toString('base64') };
   }
 
   async gradingIncidents(auth: string) {
@@ -2332,6 +2505,7 @@ private questionSignature(item: any): string {
         b.studentIds.some((id: unknown) => !studentIds.includes(String(id)))))
       throw new BadRequestException('Phân phòng chưa đủ hoặc có sinh viên ngoài danh sách đã chọn');
     const paper = await this.lockedPaperForCampaign(campaignId);
+    await this.ensureCampaignNotStarted(campaignId);
     if (typeof b.startTime !== 'string' || !/([zZ]|[+-]\d{2}:\d{2})$/.test(b.startTime) ||
         typeof b.endTime !== 'string' || !/([zZ]|[+-]\d{2}:\d{2})$/.test(b.endTime))
       throw new BadRequestException('Ngày giờ bắt đầu/kết thúc phải kèm múi giờ');
@@ -2528,6 +2702,7 @@ private questionSignature(item: any): string {
     const selectedProctors: string[] = Array.isArray(b?.proctorIds) ? [...new Set<string>(b.proctorIds.map((v:unknown)=>String(v)))] : [];
     if (!roomIds.length || roomIds.length > 20 || studentIds.length < roomIds.length || studentIds.length > 2000) throw new BadRequestException('Cần 1–20 phòng, mỗi phòng ít nhất một sinh viên');
     const paperForSession = await this.lockedPaperForCampaign(id);
+    await this.ensureCampaignNotStarted(id);
     if (typeof b.startTime !== 'string' || !/([zZ]|[+-]\d{2}:\d{2})$/.test(b.startTime)) throw new BadRequestException('Ngày/giờ phải kèm múi giờ');
     const start = new Date(b.startTime), minutes = Number(b.minutes);
     if (!Number.isFinite(start.getTime()) || start.getTime() <= Date.now() || !Number.isInteger(minutes) || minutes < 5 || minutes > 180) throw new BadRequestException('Giờ thi và thời lượng không hợp lệ');

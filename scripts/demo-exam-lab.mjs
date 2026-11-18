@@ -27,10 +27,10 @@ const help = `LAB kỳ thi — chỉ database local/test, Node >= 24, npm ci + P
    node scripts/demo-exam-lab.mjs --list-campaigns
 
 2) Kiểm tra trước (không ghi DB):
-   node scripts/demo-exam-lab.mjs --run-id=lab1311 --rooms=4 --students=24 --incidents=3 "--offsets=-1500,-90,-5,45" --minutes=30
+   node scripts/demo-exam-lab.mjs --run-id=lab1311 --rooms=4 --students=24 --incidents=3 "--offsets=-1500,-90,5,50" --minutes=30
 
-3) Tạo thật (mọi option phải giữ giống bước 2):
-   node scripts/demo-exam-lab.mjs --run-id=lab1311 --rooms=4 --students=24 --incidents=3 "--offsets=-1500,-90,-5,45" --minutes=30 --apply --confirm=SEED_LAB1311 --output=lab1311.json
+3) Tạo thật (mọi option phải giữ giống bước 2; phiên gần nhất bắt đầu +5 phút):
+   node scripts/demo-exam-lab.mjs --run-id=lab1311 --rooms=4 --students=24 --incidents=3 "--offsets=-1500,-90,5,50" --minutes=30 --apply --confirm=SEED_LAB1311 --output=lab1311.json
 
 4) Kiểm tra trước khi xóa:
    node scripts/demo-exam-lab.mjs --cleanup --run-id=lab1311
@@ -40,6 +40,7 @@ const help = `LAB kỳ thi — chỉ database local/test, Node >= 24, npm ci + P
 
 Nếu DB có bài làm/vắng thi tự động, cần chủ động thêm --purge-attempts khi xóa.
 Tất cả phiên/giờ bắt đầu tính từ LÚC CHẠY --apply, không phải lúc preview.
+Tài khoản LAB dùng DEMO_PASSWORD (giống db:seed), mặc định password.
 Không kết nối trực tiếp production. Không xóa hàng loạt DB. Không cần migration mới.
 `;
 
@@ -88,7 +89,7 @@ if (cleanup) {
 } else {
   script = join(api, 'scripts', 'seed-operations.ts');
   args = listing ? ['--list'] : [`--run-id=${runId}`,
-    `--offsets=${get('offsets','-1500,-90,-5,45')}`,
+    `--offsets=${get('offsets','-1500,-90,5,50')}`,
     `--minutes=${get('minutes','30')}`,
     `--rooms=${get('rooms','4')}`,
     `--students=${get('students','24')}`,

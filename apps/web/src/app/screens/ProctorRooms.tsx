@@ -24,7 +24,6 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
             <>
               <Heading
                 title="Phòng thi"
-                sub="Các phiên trong ngày, kể cả phiên đã kết thúc. Theo dõi thí sinh theo quyền giám thị."
                 action={
                   <button className={B} onClick={() => run(refresh)}>
                     Làm mới phòng
@@ -158,10 +157,7 @@ export function ProctorRooms({ model }: { model: ScreenModel }) {
                           </tbody>
                         </table>
                       </div>
-                      <p className="text-xs text-slate-500 mt-3">
-                        Giám thị không có API xem điểm, nội dung đáp án hay đáp
-                        án đúng của SV.
-                      </p>
+
                     </div>
                   )}
                 </section>

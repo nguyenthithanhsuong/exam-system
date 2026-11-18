@@ -10,7 +10,6 @@ export function StudentExams({ model }: { model: ScreenModel }) {
                 <>
                   <Heading
                     title="Kỳ thi"
-                    sub="Xem trước lịch và phòng thi; chỉ được vào thi từ giờ bắt đầu đến trước giờ kết thúc."
                     action={
                       <button className={B} onClick={() => run(refresh)}>
                         Làm mới
