@@ -1,0 +1,18 @@
+{
+  "name": "exam-platform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-env.mjs",
+    "dev:khao-thi": "node --env-file=khao-thi/.env khao-thi/server.mjs",
+    "dev:thi": "node --env-file=thi/.env thi/server.mjs",
+    "seed:list": "node --env-file=khao-thi/.env scripts/demo-office.mjs --list",
+    "seed:preview": "node --env-file=khao-thi/.env scripts/demo-office.mjs --preview",
+    "seed:apply": "node --env-file=khao-thi/.env scripts/demo-office.mjs --apply --confirm=SEED_OFFICE_DEMO",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check khao-thi/server.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --test tests/*.test.mjs"
+  }
+}
