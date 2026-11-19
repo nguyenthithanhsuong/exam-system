@@ -46,7 +46,7 @@ node scripts/setup-env.mjs
 node --env-file=khao-thi/.env khao-thi/server.mjs
 ```
 
-Truy cập http://localhost:4200; đọc `OFFICE_ADMIN_TOKEN` trong `exam-platform/khao-thi/.env` và điền vào ô Mã quản trị ở giao diện.
+Truy cập http://localhost:3000; trước lần đăng nhập đầu, chạy `cd exam-platform; npm run seed:admin:apply` để tạo tài khoản `khaothi` và nhận mật khẩu ngẫu nhiên. `OFFICE_ADMIN_TOKEN` chỉ dành cho script/API.
 
 **Terminal 2 — Thi LAN (không cần Khảo thí đang chạy khi thi):**
 
@@ -71,7 +71,7 @@ npm run db:seed
 npm run dev:prototype
 ```
 
-Prototype: http://localhost:3000 (web), http://localhost:4000 (API). Xem `prototype/README.md` và `prototype/SETUP.md`.
+Prototype: http://localhost:4000 (web), http://localhost:4001 (API). Xem `prototype/README.md` và `prototype/SETUP.md`.
 
 ## Seed kiểm thử riêng cho Khảo thí
 
@@ -112,3 +112,11 @@ Luồng: Khảo thí tạo/khóa đề → phát gói mã hóa từng phòng →
 ## Tabbed development terminal
 
 Run `npm run dev:all:tabs` to switch between Khảo thí, Thi LAN, Prototype and a Docker/API status tab in one terminal. `npm run dev:system:tabs` runs only the deliverable apps. See [TABBED_TERMINAL.md](TABBED_TERMINAL.md).
+
+## Giao diện (19/11/2026)
+
+Khảo thí/Thi LAN giữ giao diện thiết kế mới và tài nguyên SVG/CSS local. **Prototype đã phục hồi nguyên bộ giao diện cũ từ `prototype.rar`** (login/sidebar/dashboard/CSS), không dùng UI redesign. Xem `docs/PROTOTYPE_RESTORE_AND_SEEDS_2026-11-19.md` về tài khoản và các lệnh seed.
+
+## Docker độc lập & khắc phục Prisma Prototype
+
+Xem `docs/PROTOTYPE_DOCKER_AND_PRISMA_RECOVERY_2026-11-19.md`. Hai Compose project `exam-system-prototype` và `exam-platform-system` tách riêng. `npm run repair:prototype:prisma` tái sinh client và kiểm tra API trước khi chạy.

@@ -18,8 +18,14 @@ npm run db:seed
 npm run dev:prototype
 ```
 
-Mặc định Frontend: http://localhost:3000, API: http://localhost:4000. Chỉ truy cập pgAdmin tại http://localhost:5050. File `.env` đính kèm là **local-development only**, tạo từ đầu với giá trị ngẫu nhiên; không dùng làm khóa production. Nếu DB Docker đã tồn tại trước đây, **giữ nguyên mật khẩu của volume cũ** và sửa `.env` cho trùng, không reset volume.
+Mặc định Frontend: http://localhost:4000, API: http://localhost:4001. Chỉ truy cập pgAdmin tại http://localhost:5050. File `.env` đính kèm là **local-development only**, tạo từ đầu với giá trị ngẫu nhiên; không dùng làm khóa production. Nếu DB Docker đã tồn tại trước đây, **giữ nguyên mật khẩu của volume cũ** và sửa `.env` cho trùng, không reset volume.
 
 Kiểm tra: `npm run typecheck`, `npm run lint`, `npm run build`, `npm test`. Xem `SETUP.md`, `API.md`, `docs/` cho phần legacy.
 
 Dữ liệu ví dụ legacy: `examples/`; CLI mô phỏng `scripts/demo-exam-lab.mjs`, `scripts/demo-exam-autopilot.mjs` chỉ chạy trong Prototype. Xóa dữ liệu qua cleanup có xác nhận, không xóa database tùy tiện.
+
+## Khôi phục giao diện cũ và tài khoản demo
+
+UI (`ExamApp`, login, sidebar, Dashboard, CSS) đã khôi phục theo `prototype.rar` gốc; không dùng giao diện redesign của Exam Platform. Xem `../docs/PROTOTYPE_RESTORE_AND_SEEDS_2026-11-19.md` để có toàn bộ danh sách email/role, hướng dẫn seed/dry-run/cleanup và tài khoản Khảo thí riêng.
+
+`npm run db:seed:logins:info` chỉ liệt kê thông tin fixture, không sửa database; `-- --show-password` để in password local theo `DEMO_PASSWORD` nếu cần. `npm run db:seed` có thể thay đổi mật khẩu tài khoản demo trùng tên.

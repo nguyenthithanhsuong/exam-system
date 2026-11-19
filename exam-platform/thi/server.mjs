@@ -21,7 +21,7 @@ const error=(message,status=400)=>fail(message,status);
 const fullPin=(candidate, expected)=>verifyPin(candidate, expected);
 const now=()=>Date.now();
 const authHeader=req=>String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');
-const asAdmin=req=>{if(!isToken(authHeader(req),process.env.ROOM_ADMIN_TOKEN))error('Cần mã quản trị phòng thi',401);return {role:'ADMIN'};};
+const asAdmin=req=>{const bearer=authHeader(req),s=sessions.get(bearer);if(s?.role==='ADMIN'&&s.exp>now())return s;if(!isToken(bearer,process.env.ROOM_ADMIN_TOKEN))error('Cần quyền quản trị phòng thi',401);return {role:'ADMIN'};};
 const asUser=(req,roles)=>{
   const t=authHeader(req),s=sessions.get(t);
   if(!s || s.bundleId!==state.bundle?.bundleId || s.exp<now() || !roles.includes(s.role))error('Phiên đăng nhập hết hạn hoặc không đủ quyền',403);
@@ -68,7 +68,7 @@ function importBundle(container) {
   const b=unseal('exam-package',container);
   if(b.version!==1 || !b.bundleId || !b.campaign?.id || !b.room?.id || !b.paper?.questions?.length || !b.students?.length || !b.proctors?.length || !b.operator)error('Gói thi thiếu thông tin bắt buộc');
   const allCodes=[...b.students.map(s=>s.code),...b.proctors.map(p=>p.code),b.operator.code];
-  if(new Set(allCodes).size!==allCodes.length)error('Trùng mã người dùng giữa các vai trò');
+  if(new Set(allCodes.map(code=>String(code).toUpperCase())).size!==allCodes.length || allCodes.some(code=>String(code).toUpperCase()==='ADMIN'))error('Trùng mã người dùng hoặc mã ADMIN được dành riêng cho quản trị phòng');
   if(new Set(b.paper.questions.map(q=>q.id)).size!==b.paper.questions.length)error('Trùng câu hỏi');
   if(b.paper.questions.some(q=>!Array.isArray(q.choices)||q.choices.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3))error('Đề không hỗ trợ câu hỏi ngoài trắc nghiệm một đáp án');
   for(const p of [...b.students,...b.proctors,b.operator]) if(!p.pinHash) error('Thiếu xác thực của người dùng');
@@ -78,7 +78,7 @@ function importBundle(container) {
   b.proctors=b.proctors.map(({code,name,pinHash})=>({code,name,pinHash}));
   b.operator={code:b.operator.code,name:b.operator.name,pinHash:b.operator.pinHash};
   state={version:1,bundle:b,startedAt:null,attempts:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:state.lastPurge||null};
-  sessions.clear();event('PACKAGE_IMPORTED',{bundleId:b.bundleId});save();
+  for(const [token,session] of sessions)if(session.role!=='ADMIN')sessions.delete(token);event('PACKAGE_IMPORTED',{bundleId:b.bundleId});save();
   return {bundleId:b.bundleId,room:b.room,campaign:b.campaign,studentCount:b.students.length,questionCount:b.paper.questions.length,proctorCount:b.proctors.length};
 }
 function verifyReceipt(container) {
@@ -96,14 +96,22 @@ async function handle(req,res) {
       const ip=String(req.socket.remoteAddress),x=failedLogins.get(ip)||{count:0,until:0};
       if(x.count>=5&&now()<x.until)error('Quá nhiều lần đăng nhập sai; thử lại sau 15 phút',429);
       if(now()>=x.until){x.count=0;x.until=now()+15*60_000;}
-      const body=await readJson(req,10_000),code=text(body.code,50).toUpperCase(),pin=text(body.pin,200),b=ensureBundle();
-      const person=b.students.find(s=>s.code===code),proctor=b.proctors.find(s=>s.code===code),operator=b.operator.code===code?b.operator:null;
-      const target=operator||proctor||person,role=operator?'OPERATOR':proctor?'PROCTOR':person?'STUDENT':null;
-      if(!target||!fullPin(pin,target.pinHash)){x.count++;failedLogins.set(ip,x);error('Thông tin đăng nhập không hợp lệ',401);}
+      const body=await readJson(req,10_000),code=text(body.code,50).toUpperCase(),pin=text(body.pin,200);
+      let role=null,target=null;
+      if(code==='ADMIN' && isToken(pin,process.env.ROOM_ADMIN_TOKEN))role='ADMIN';
+      else if(state.bundle){
+        const b=state.bundle,person=b.students.find(s=>s.code===code),proctor=b.proctors.find(s=>s.code===code),operator=b.operator.code===code?b.operator:null;
+        target=operator||proctor||person;role=operator?'OPERATOR':proctor?'PROCTOR':person?'STUDENT':null;
+      }
+      if(!role || (role!=='ADMIN'&&!fullPin(pin,target.pinHash))){x.count++;failedLogins.set(ip,x);error('Thông tin đăng nhập không hợp lệ',401);}
       failedLogins.delete(ip);
-      if(role==='STUDENT') for(const [key,active] of sessions) if(active.role==='STUDENT'&&active.code===code) sessions.delete(key);
-      const token=createId()+createId();sessions.set(token,{role,code,bundleId:b.bundleId,exp:now()+8*3600_000});
-      return respond(res,200,{token,role,code,room:b.room,exam:b.campaign.name});
+      if(role==='STUDENT')for(const [key,active] of sessions)if(active.role==='STUDENT'&&active.code===code)sessions.delete(key);
+      const token=createId()+createId();sessions.set(token,{role,code,bundleId:state.bundle?.bundleId||null,exp:now()+8*3600_000});
+      return respond(res,200,{token,role,code,room:state.bundle?.room||null,exam:state.bundle?.campaign?.name||null});
+    }
+    if(req.method==='POST'&&path==='/api/auth/logout') {
+      const t=authHeader(req);if(t&&sessions.has(t))sessions.delete(t);
+      return respond(res,200,{ok:true});
     }
     if(req.method==='GET'&&path==='/api/me') {const u=asUser(req,['STUDENT','PROCTOR','OPERATOR']);return respond(res,200,{role:u.role,code:u.code});}
     if(req.method==='GET'&&path==='/api/room') {asUser(req,['PROCTOR','OPERATOR']);return respond(res,200,publicRoom());}
@@ -131,7 +139,7 @@ async function handle(req,res) {
         if(body.confirm!==`PURGE_${state.bundle.room.code}`)error(`Cần xác nhận chính xác PURGE_${state.bundle.room.code}`);
         const receipt={bundleId:state.bundle.bundleId,exportId:state.acknowledged.exportId,at:new Date().toISOString()};
         state={version:1,bundle:null,startedAt:null,attempts:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:receipt};
-        sessions.clear();save();return respond(res,200,{purged:true,receipt});
+        for(const [token,session] of sessions)if(session.role!=='ADMIN')sessions.delete(token);save();return respond(res,200,{purged:true,receipt});
       }
       if(path==='/api/room/start') {
         const u=asUser(req,['PROCTOR','OPERATOR']);ensureBundle();
@@ -186,9 +194,9 @@ async function handle(req,res) {
     error('API không tồn tại',404);
   }
   const asset=path==='/'?'index.html':path.slice(1);
-  if(!['index.html','app.js','styles.css'].includes(asset))return respond(res,404,{error:'Not found'});
+  if(!['index.html','app.js','styles.css','icons.svg','favicon.svg'].includes(asset))return respond(res,404,{error:'Not found'});
   const content=readFileSync(join(here,'public',asset));
-  res.writeHead(200,{'Content-Type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff'});res.end(content);
+  res.writeHead(200,{'Content-Type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':asset.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff'});res.end(content);
 }
 const tls=process.env.THI_TLS_CERT&&process.env.THI_TLS_KEY;
 const handler=(req,res)=>{Promise.resolve(handle(req,res)).catch(e=>{const code=e.status||400;respond(res,code,{error:code===500?'Lỗi nội bộ':e.message});if(code===500)console.error(e);});};

@@ -12,12 +12,14 @@ try {
     $from = Join-Path $root $part
     $to = Join-Path $base $part
     New-Item -ItemType Directory -Force $to | Out-Null
-    foreach ($name in @('server.mjs','store.mjs','secure.mjs','io.mjs','package.json','.env.example','README.md','.gitignore')) {
+    foreach ($name in @('server.mjs','store.mjs','secure.mjs','io.mjs','office-auth.mjs','package.json','.env.example','README.md','.gitignore','Dockerfile')) {
       if (Test-Path (Join-Path $from $name)) { Copy-Item -LiteralPath (Join-Path $from $name) -Destination $to }
     }
     Copy-Item -Path (Join-Path $from 'public') -Destination $to -Recurse
     New-Item -ItemType Directory -Force (Join-Path $to 'data') | Out-Null
   }
+  foreach ($name in @('compose.yaml','.dockerignore')) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $base }
+  Copy-Item -Path (Join-Path $root 'ui') -Destination $base -Recurse
   foreach ($part in @('examples','docs','tests','scripts')) {
     Copy-Item -Path (Join-Path $root $part) -Destination $base -Recurse
   }
@@ -30,7 +32,9 @@ try {
     $_.FullName -match '[\\/](node_modules|outputs|\.next)[\\/]'
   } | Remove-Item -Force
   if (Test-Path $destination) { throw "File ZIP da ton tai: $destination (khong ghi de)" }
-  Compress-Archive -Path $base -DestinationPath $destination -CompressionLevel Optimal
+  # ZipFile includes hidden dotfiles (.dockerignore, .env.example), unlike Compress-Archive on some Windows setups.
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  [System.IO.Compression.ZipFile]::CreateFromDirectory($base, $destination, [System.IO.Compression.CompressionLevel]::Optimal, $true)
   Write-Host "Created: $destination"
   Write-Host 'Included: Khao thi + Thi + docs/examples/tests/scripts; excluded: Prototype, .env, data and PIN outputs.'
 } finally { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue }

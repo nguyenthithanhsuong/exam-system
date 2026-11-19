@@ -64,9 +64,39 @@ jobs:
       - name: Check app separation and default ports
         run: node --test exam-platform/tests/default-port-contract.test.mjs
 
+  docker-system:
+    name: 'Required - Docker: isolated Exam Platform containers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Create ephemeral test credentials and storage
+        run: |
+          npm --prefix exam-platform run setup
+          node exam-platform/scripts/prepare-docker.mjs
+          sudo chown -R 1000:1000 exam-platform/khao-thi/data exam-platform/thi/data
+      - name: Validate independent Compose project
+        run: |
+          docker compose -f exam-platform/compose.yaml config --quiet
+          test "$(docker compose -f exam-platform/compose.yaml config --format json | node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).name')" = 'exam-platform-system'
+      - name: Build and start both services
+        run: docker compose -f exam-platform/compose.yaml up -d --build --wait
+      - name: "Real HTTP smoke: both apps, separate ports"
+        run: |
+          node -e "Promise.all([[3000,'khao-thi'],[3001,'thi']].map(async ([p,app])=>{let r=await fetch('http://127.0.0.1:'+p+'/api/health');let j=await r.json();if(!r.ok||j.app!==app)throw Error(app+' unhealthy')})).catch(e=>{console.error(e);process.exitCode=1})"
+      - name: Show Compose status
+        if: always()
+        run: docker compose -f exam-platform/compose.yaml ps -a
+      - name: Stop only Exam Platform project (preserve data)
+        if: always()
+        run: docker compose -f exam-platform/compose.yaml down
+
   delivery:
     name: 'Required - clean handover package and independent setup'
-    needs: [khao-thi, thi-lan]
+    needs: [khao-thi, thi-lan, docker-system]
     runs-on: windows-latest
     timeout-minutes: 15
     steps:

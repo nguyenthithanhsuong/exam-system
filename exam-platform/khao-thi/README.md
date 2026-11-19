@@ -9,7 +9,8 @@ node --env-file=.env server.mjs
 ```
 
 - Local: http://localhost:3000
-- Token quản trị: `OFFICE_ADMIN_TOKEN` trong `.env` local. Không đưa `.env` thật lên Git.
+- Giao diện: username `khaothi` + mật khẩu local sinh bằng `cd exam-platform; npm run seed:admin:apply`; chỉ lưu scrypt hash trong `.env`. Không dùng SSO/email hay bảng tài khoản.
+- `OFFICE_ADMIN_TOKEN` giữ riêng cho các API/CLI seed, xuất/nhập gói; **không** dùng trên màn hình đăng nhập. Không đưa `.env` thật lên Git.
 - Dữ liệu: `data/question-bank.json` (lâu dài), `data/exam-workspace.json` (kỳ thi tạm), `data/exam-results.json` (kết quả lâu dài). Không lưu email/SSO hoặc PIN dạng rõ.
 - Quản lý môn/CĐR, trắc nghiệm một đáp án, ma trận đề, kỳ thi, nhập sinh viên, chia phòng, xuất gói/nhận kết quả và minh chứng.
 - File `.env.example` là mẫu; nếu thiếu `.env`, chạy `node scripts/setup-env.mjs` trong `exam-platform/` hoặc tự tạo khóa qua kênh bảo mật.

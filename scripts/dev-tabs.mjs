@@ -9,8 +9,8 @@ import http from 'node:http';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const mode = process.argv[2] || 'all';
-if (!['all','system','prototype'].includes(mode)) {
-  console.error('Usage: node scripts/dev-tabs.mjs all|system|prototype'); process.exit(2);
+if (!['all','system','faculty','testing','prototype'].includes(mode)) {
+  console.error('Usage: node scripts/dev-tabs.mjs all|system|faculty|testing|prototype'); process.exit(2);
 }
 if (!process.stdin.isTTY || !process.stdout.isTTY) {
   console.error('Tabbed UI requires an interactive terminal (PowerShell, Windows Terminal, or VS Code terminal).');
@@ -24,7 +24,7 @@ const specs = [
   { id:'exam', title:'THI LAN', port:3001, endpoint:'/api/health', expected:'thi', cmd:process.execPath, args:['--env-file=thi/.env','thi/server.mjs'], cwd:platform, env:join(platform,'thi','.env') },
   { id:'proto', title:'PROTOTYPE (WEB + API)', port:4000, endpoint:'/', cmd:process.execPath, args:['scripts/dev-prototype.mjs'], cwd:prototype, env:join(prototype,'.env') },
 ];
-const selectedSpecs=specs.filter(s=>mode==='all'||(mode==='system'&&s.id!=='proto')||(mode==='prototype'&&s.id==='proto'));
+const selectedSpecs=specs.filter(s=>mode==='all'||(mode==='system'&&s.id!=='proto')||(mode==='prototype'&&s.id==='proto')||(mode==='faculty'&&s.id==='office')||(mode==='testing'&&s.id==='exam'));
 const tabs=[...selectedSpecs.map(s=>s.title),'STATUS'];
 let active=0, stopping=false, statusBusy=false, lastStatus='not checked';
 const services=selectedSpecs.map(s=>({...s, process:null, state:'waiting', exit:null, logs:[], partial:['',''], checks:{}}));
@@ -90,7 +90,7 @@ function render(){
   }
   while(seq.length<h-2)seq.push('');
   seq.push('─'.repeat(Math.min(w-1,120)));
-  seq.push(' 1-4 / Tab / ← →: switch   R: restart tab   X: stop tab   S: refresh status   Q / Ctrl+C: quit');
+  seq.push(` 1-${tabs.length} / Tab / ← →: switch   R: restart tab   X: stop tab   S: refresh status   Q / Ctrl+C: quit`);
   process.stdout.write(seq.slice(0,h).join('\n')+'\x1b[J');
 }
 function httpCheck(port,path,expected){return new Promise(resolve=>{
@@ -102,14 +102,26 @@ function httpCheck(port,path,expected){return new Promise(resolve=>{
   });req.on('timeout',()=>req.destroy(new Error('timeout')));req.on('error',()=>resolve('offline'));
 });}
 let dockerStatus='not checked',dockerDetails=[];
-function queryDocker(){return new Promise(resolve=>{
-  const child=execFile('docker',['compose','ps','--format','json'],{cwd:prototype,windowsHide:true,timeout:4000,maxBuffer:1024*1024},(e,out)=>{
-    dockerStatus=e?'Docker unavailable / stopped':'compose ps reachable';
-    dockerDetails=e?[trimLine(e.message,140)]:out.trim().split('\n').filter(Boolean).map(line=>{
-      try{const x=JSON.parse(line);return `${x.Name||x.Service||'container'}: ${x.State||x.Status||'unknown'} ${x.Health||''}`;}catch{return line;}
-    });resolve();
-  });child.on('error',()=>resolve());
-});}
+function queryDocker(){
+  const projects=[
+    {label:'PROTOTYPE (Postgres/pgAdmin)',cwd:prototype,args:['compose','ps','-a','--format','json']},
+    {label:'SYSTEM (Khao Thi/Thi LAN)',cwd:platform,args:['compose','-f','compose.yaml','ps','-a','--format','json']},
+  ];
+  return Promise.all(projects.map(project=>new Promise(resolve=>{
+    const child=execFile('docker',project.args,{cwd:project.cwd,windowsHide:true,timeout:5000,maxBuffer:1024*1024},(err,out)=>{
+      if(err){resolve({ok:false,lines:[`${project.label}: unavailable (${trimLine(err.message,100)})`]});return;}
+      const rows=out.trim().split('\n').filter(Boolean).map(line=>{
+        try{const x=JSON.parse(line);return `${project.label} | ${x.Name||x.Service||'container'}: ${x.State||x.Status||'unknown'} ${x.Health||''}`;}
+        catch{return `${project.label} | ${line}`;}
+      });
+      resolve({ok:true,lines:rows.length?rows:[`${project.label}: no running containers`]});
+    });
+    child.on('error',e=>resolve({ok:false,lines:[`${project.label}: ${e.message}`]}));
+  }))).then(items=>{
+    dockerStatus=items.every(x=>x.ok)?'Two isolated Compose projects reachable':'Some Docker projects unavailable';
+    dockerDetails=items.flatMap(x=>x.lines);
+  });
+}
 async function refreshStatus(){if(statusBusy)return;statusBusy=true;
   try{await Promise.all(services.map(async s=>{
     s.checks.port=await httpCheck(s.port,s.endpoint,s.expected);

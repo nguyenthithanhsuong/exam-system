@@ -2,9 +2,17 @@ const el=id=>document.getElementById(id), html=(s)=>String(s??'').replace(/[&<>"
 let state={subjects:[],questions:[],campaigns:[],papers:[],imports:[],archivedCampaigns:[]};
 let suggested=[],matrixCache=[],view='dashboard',activePaper=null,activeCampaign=null,editingQuestion=null,activeAttachment=null,attachmentUrl=null;
 const token=()=>sessionStorage.getItem('office_token')||'';
-const notice=(s,error=false)=>{const x=el('notice');x.classList.remove('hidden');x.classList.toggle('error',error);x.textContent=s;};
+const notice=(s,error=false)=>{const x=el('notice');x.classList.remove('hidden');x.classList.toggle('error',error);x.textContent=s;const authError=el('auth-error');if(error&&authError&&!el('auth-gate').classList.contains('hidden')){authError.textContent=s;authError.classList.remove('hidden');}};
+let pending=0;
+function loading(active){pending=Math.max(0,pending+(active?1:-1));el('loading-strip').classList.toggle('hidden',pending===0);}
+function authenticated(yes){const shell=el('app-shell');shell.inert=!yes;shell.classList.toggle('is-locked',!yes);el('auth-gate').classList.toggle('hidden',yes);el('connection-dot').classList.toggle('online',yes);el('connection-state').textContent=yes?'Đã kết nối máy chủ':'Chưa kết nối';if(yes){el('auth-error').classList.add('hidden');}}
+function closeNav(){el('app-shell').classList.remove('sidebar-open');el('sidebar-toggle').setAttribute('aria-expanded','false');}
+el('sidebar-toggle').onclick=()=>{const open=el('app-shell').classList.toggle('sidebar-open');el('sidebar-toggle').setAttribute('aria-expanded',String(open));};
+el('sidebar-scrim').onclick=closeNav;
+el('office-logout').onclick=()=>{sessionStorage.removeItem('office_token');location.reload();};
+el('office-login').addEventListener('submit',e=>{e.preventDefault();el('connect').click();});
 async function api(path,method='GET',body){const r=await fetch('/api'+path,{method,headers:{Authorization:`Bearer ${token()}`, ...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body!==undefined?JSON.stringify(body):undefined});const j=await r.json();if(!r.ok)throw Error(j.error||`HTTP ${r.status}`);return j;}
-async function run(action){try{await action();}catch(e){notice(e.message,true);}}
+async function run(action){loading(true);try{await action();}catch(e){notice(e.message,true);}finally{loading(false);}}
 const download=(name,object)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(object,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 const val=id=>el(id).value;
 const nameOf=(id)=>state.subjects.find(s=>s.id===id)?.name||id;
@@ -15,6 +23,11 @@ const byId=(c,id)=>c.find(x=>x.id===id);
 const fmt=t=>t?new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'—';
 function putSelect(id,arr,label,selected){el(id).innerHTML=options(arr,label,selected);}
 function render(){
+  const difficulties=[1,2,3,4,5,6].map(level=>({label:`Mức ${level}`,count:state.questions.filter(q=>Number(q.difficulty)===level).length}));
+  const paperGroups=[{label:'Đang soạn',count:state.papers.filter(p=>p.status==='DRAFT').length},{label:'Đã khóa',count:state.papers.filter(p=>p.status==='LOCKED').length}];
+  const bars=items=>{const max=Math.max(1,...items.map(i=>i.count));return items.some(i=>i.count)?items.map(i=>`<div class="chart-item"><span>${html(i.label)}</span><div class="bar-track" role="meter" aria-label="${html(i.label)}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${i.count}"><div class="bar-fill" style="--percent:${(i.count/max*100).toFixed(1)}%"></div></div><strong>${i.count}</strong></div>`).join(''):'<div class="chart-empty">Chưa có dữ liệu để hiển thị.</div>';};
+  el('difficulty-chart').innerHTML=bars(difficulties);
+  el('paper-chart').innerHTML=bars(paperGroups);
   el('stats').innerHTML=[['Môn học',state.subjects.length],['Câu hỏi',state.questions.length],['Đề thi',state.papers.length],['Kỳ thi',state.campaigns.length],['Phòng',state.campaigns.reduce((n,c)=>n+c.rooms.length,0)],['Phòng đã nhận kết quả',state.imports.length]].map(([name,n])=>`<div class="stat"><strong>${n}</strong><small>${name}</small></div>`).join('');
   el('dash-campaigns').innerHTML=table(['Kỳ thi','Đề','Phòng','Giờ dự kiến'],state.campaigns.slice(-8).reverse().map(c=>row([html(c.code+' · '+c.name),html(state.papers.find(p=>p.campaignId===c.id)?.status||'Chưa có'),c.rooms.length,fmt(c.plannedStart)])));
   el('list-subjects').innerHTML=table(['Mã','Tên môn','Chuẩn đầu ra'],state.subjects.map(s=>row([html(s.code),html(s.name),s.outcomes.map(o=>`<span class="pill">${html(o.code)} · ${html(o.title)}</span>`).join(' ')])));
@@ -36,7 +49,7 @@ function drawPapers(){const q=val('paper-search').toLocaleLowerCase('vi'),status
 function drawManual(){const c=byId(state.campaigns,val('paper-campaign'));if(!c){el('manual-questions').textContent='Chưa chọn kỳ thi';return;}el('manual-questions').innerHTML=state.questions.filter(q=>c.subjectIds.includes(q.subjectId)).map(q=>`<label class="qchoice"><input type="checkbox" class="manual-choice" value="${q.id}" ${suggested.includes(q.id)?'checked':''}><span>${html(nameOf(q.subjectId))} · ${html(q.outcomeCode)} · mức ${q.difficulty} — ${html(q.stem)}</span></label>`).join('');}
 function drawRoom(){const c=byId(state.campaigns,val('room-campaign'));el('list-rooms').innerHTML=c?table(['Phòng logic','Phòng máy','Số sinh viên','Giám thị','Gói'],c.rooms.map(r=>row([html(r.code),html(r.physicalCode),r.students.length,html(r.proctorCodes.join(', ')),r.exports?.length?'Đã xuất':'Chưa xuất']))):'Chưa có kỳ thi';}
 function drawExport(){el('export-rooms').innerHTML=state.campaigns.map(c=>`<div class="list-item"><strong>${html(c.code)} — ${html(c.name)}</strong><div class="actions">${c.rooms.map(r=>`<button class="btn secondary" data-export="${c.id}:${r.id}" ${r.exports?.length?'disabled':''}>Xuất ${html(r.code)} · ${html(r.physicalCode)}</button>`).join('')||'<small>Chưa phân phòng</small>'}</div></div>`).join('')||'Chưa có kỳ thi';}
-async function refresh(){state=await api('/state');render();}
+async function refresh(){state=await api('/state');render();authenticated(true);}
 function matrixFromInput(){const c=byId(state.campaigns,val('paper-campaign'));if(!c)throw Error('Chưa chọn kỳ thi');const lines=val('matrix').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const matrix=lines.map(line=>{const [code,outcomeCode,difficulty,count]=line.split(',').map(x=>x?.trim());const subject=state.subjects.find(s=>s.code===code);if(!subject)throw Error(`Không tìm thấy môn ${code}`);return {subjectId:subject.id,outcomeCode,difficulty:Number(difficulty),count:Number(count)};});return {campaignId:c.id,matrix};}
 async function onForm(id,fn){el(id).addEventListener('submit',e=>{e.preventDefault();run(()=>fn(new FormData(e.currentTarget)));});}
 onForm('form-subject',async f=>{const outcomes=String(f.get('outcomes')).split(/\r?\n/).filter(Boolean).map(line=>{const [code,title]=line.split('|').map(x=>x.trim());return {code,title};});await api('/subjects','POST',{code:f.get('code'),name:f.get('name'),outcomes});notice('Đã thêm môn học');await refresh();});
@@ -45,9 +58,16 @@ onForm('form-campaign',async f=>{const subjectIds=[...el('campaign-subjects').se
 el('form-paper').addEventListener('submit',e=>{e.preventDefault();run(async()=>{const input=matrixFromInput(),manual=[...document.querySelectorAll('.manual-choice:checked')].map(e=>e.value);const ids=manual.length?manual:suggested;let p;if(activePaper){p=await api(`/papers/${activePaper}`,'PATCH',{...input,title:el('form-paper').elements.title.value,selectedIds:ids});}else{p=await api('/papers','POST',{...input,title:el('form-paper').elements.title.value,selectedIds:ids});activePaper=p.id;}notice(`Đã lưu đề nháp ${p.title}`);await refresh();});});
 el('preview').onclick=()=>run(async()=>{const input=matrixFromInput(),p=await api('/papers/preview','POST',input);suggested=p.selectedIds;matrixCache=input.matrix;el('matrix-preview').innerHTML=`<div class="status">Đã gợi ý ${p.selectedIds.length} câu. Thiếu: ${p.shortages.length} ô ma trận.</div>${table(['Môn','CĐR','Mức','Mục tiêu','Thực tế'],p.stats.map(s=>row([html(nameOf(s.subjectId)),html(s.outcomeCode),s.difficulty,s.count,s.actual])))}`;drawManual();});
 function openPaper(id){const p=byId(state.papers,id);activePaper=id;view='papers';showView();el('paper-campaign').value=p.campaignId;el('form-paper').elements.title.value=p.title;el('matrix').value=p.matrix.map(x=>[state.subjects.find(s=>s.id===x.subjectId)?.code,x.outcomeCode,x.difficulty,x.count].join(',')).join('\n');suggested=p.selectedIds;drawManual();el('matrix-preview').innerHTML=`<div class="status">${p.status} · ${p.selectedIds.length} câu. ${p.status==='LOCKED'?'Đề đã khóa, không thể sửa.':''}</div>`;window.scrollTo({top:0,behavior:'smooth'});}
-function showView(){document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==view));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));el('headline').textContent={dashboard:'Tổng quan',subjects:'Môn & Chuẩn đầu ra',questions:'Ngân hàng câu hỏi',campaigns:'Kỳ thi',papers:'Soạn đề',rooms:'Phân phòng',handoff:'Xuất / nhận kết quả',results:'Kết quả thô'}[view];}
-document.querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>{view=x.dataset.view;showView();});
-el('connect').onclick=()=>run(async()=>{sessionStorage.setItem('office_token',val('office-token'));await refresh();notice('Kết nối Khảo thí thành công');});
+function showView(){document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==view));document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});el('headline').textContent={dashboard:'Tổng quan',subjects:'Môn & Chuẩn đầu ra',questions:'Ngân hàng câu hỏi',campaigns:'Kỳ thi',papers:'Soạn đề',rooms:'Phân phòng',handoff:'Xuất / nhận kết quả',results:'Kết quả thô'}[view];closeNav();}
+document.querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>{view=x.dataset.view;showView();window.scrollTo({top:0,behavior:'smooth'});});
+el('connect').onclick=()=>run(async()=>{
+  const res=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:val('office-user'),password:val('office-password')})});
+  const result=await res.json();el('office-password').value='';
+  if(!res.ok)throw Error(result.error||`HTTP ${res.status}`);
+  sessionStorage.setItem('office_token',result.token);
+  try{await refresh();notice('Đăng nhập Khảo thí thành công');}
+  catch(e){sessionStorage.removeItem('office_token');authenticated(false);throw e;}
+});
 el('refresh').onclick=()=>run(async()=>{await refresh();notice('Dữ liệu đã được làm mới');});
 el('seed-demo').onclick=()=>run(async()=>{if(!confirm('Tạo kỳ thi demo và tài khoản thử nghiệm trong database Khảo thí?'))return;const x=await api('/demo/seed','POST',{});download(`taikhoan-${x.code}.json`,x);notice('Đã tạo bộ dữ liệu demo. Tệp tài khoản vừa được tải về; bảo quản an toàn.');await refresh();});
 el('question-import').onclick=()=>run(async()=>{
@@ -99,7 +119,7 @@ el('save-operator').onclick=()=>run(async()=>{const r=await api(`/campaigns/${va
 el('auto-rooms').onclick=()=>run(async()=>{const c=val('room-campaign'),physicalCodes=val('physical-codes').split(',').map(x=>x.trim()).filter(Boolean);const r=await api(`/campaigns/${c}/rooms/auto`,'POST',{count:Number(val('room-count')),proctorsPerRoom:Number(val('proctors-per-room')),physicalCodes});notice(`Đã phân ${r.rooms.length} phòng`);await refresh();});
 el('import-results').onclick=()=>run(async()=>{const file=el('result-file').files[0];if(!file)throw Error('Hãy chọn file kết quả');const x=JSON.parse(await file.text());const r=await api('/results/import','POST',x);download(`xac-nhan-${r.summary.exportId}.json`,r.receipt);notice(`Đã nhận kết quả ${r.summary.room}: ${r.summary.received} bài. Tệp biên nhận vừa được tải về.`);await refresh();});
 el('show-results').onclick=()=>run(async()=>{const result=await api(`/reports/${val('result-campaign')}`);el('result-display').innerHTML=result.rooms.map(r=>`<div class="list-item"><h3>${html(r.code)} · ${html(r.physicalCode)}</h3>${table(['Sinh viên','Trạng thái','Đúng','Sai','Tổng câu'],r.results.map(s=>row([html(s.studentCode),html(s.status),s.correct,s.wrong,s.total])))}<h3 style="margin-top:16px">Sự cố phòng (${r.incidents.length})</h3>${table(['Thời gian','Sinh viên','Loại','Nội dung','Minh chứng'],r.incidents.map(i=>row([fmt(i.at),html(i.studentCode||'Toàn phòng'),html(i.category),html(i.message),i.attachment?`<button class="btn secondary" data-evidence="${html(i.id)}">Xem file</button>`:'—'])))}</div>`).join('');});
-if(token()){el('office-token').value=token();run(refresh);}showView();
+if(token()){run(async()=>{try{await refresh();}catch(e){sessionStorage.removeItem('office_token');authenticated(false);throw e;}});}showView();
 
 function closeEvidence(){el('incident-dialog').close();if(attachmentUrl){URL.revokeObjectURL(attachmentUrl);attachmentUrl=null;}activeAttachment=null;}
 el('incident-close').onclick=closeEvidence;

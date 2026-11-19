@@ -1,0 +1,12 @@
+**/.env
+**/.env.*
+**/data/
+**/outputs/
+**/node_modules/
+**/*.log
+.git/
+prototype/
+tests/
+docs/
+examples/
+scripts/

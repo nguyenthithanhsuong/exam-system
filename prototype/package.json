@@ -56,7 +56,11 @@
     "test:improvements": "node scripts/test-improvements.mjs",
     "db:seed:scenarios": "npm exec --workspace=api -- tsx scripts/seed-scenarios.ts",
     "db:cleanup:scenarios": "npm exec --workspace=api -- tsx scripts/cleanup-scenarios.ts",
-    "dev:prototype": "node scripts/dev-prototype.mjs"
+    "dev:prototype": "node scripts/dev-prototype.mjs",
+    "db:seed:lab": "node scripts/demo-exam-lab.mjs",
+    "db:seed:autopilot": "node scripts/demo-exam-autopilot.mjs",
+    "db:seed:logins:info": "node scripts/print-demo-logins.mjs",
+    "db:repair:client": "npm run db:generate && npm run typecheck:api"
   },
   "devDependencies": {
     "turbo": "^2.11.8"

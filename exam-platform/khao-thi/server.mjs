@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { createId, makePin, pinHash, isToken, seal, unseal, digestEnvelope } from './secure.mjs';
 import { readJson, respond, fail } from './io.mjs';
 import { openOfficeStore, officePublicState } from './store.mjs';
+import { verifyOfficePassword, createOfficeSession, verifyOfficeSession } from './office-auth.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const storage = resolve(process.env.KHAO_THI_DATA_DIR || join(here, 'data'));
 const port = Number(process.env.KHAO_THI_PORT || 3000);
@@ -14,6 +15,8 @@ const host = process.env.KHAO_THI_HOST || '127.0.0.1';
 if (!process.env.OFFICE_ADMIN_TOKEN || process.env.OFFICE_ADMIN_TOKEN.length < 24) throw Error('Cần OFFICE_ADMIN_TOKEN bí mật ít nhất 24 ký tự');
 if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32) throw Error('Cần EXAM_TRANSFER_KEY ít nhất 32 ký tự');
 const { data, save: persist } = openOfficeStore(storage);
+// In-memory login throttling: no persistent account or email database.
+const loginAttempts=new Map();
 const text = (s, max = 250) => String(s ?? '').trim().slice(0, max);
 const required = (v, label) => { const x = text(v); if (!x) fail(`Thiếu ${label}`); return x; };
 const find = (arr, id, label) => arr.find(x => x.id === id) || fail(`${label} không tồn tại`, 404);
@@ -185,8 +188,30 @@ function cleanupDemo(campaignId, confirmation) {
 async function handle(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`), path = url.pathname;
   if (req.method === 'GET' && path === '/api/health') return respond(res, 200, { ok: true, app: 'khao-thi', independent: true });
+  if (req.method === 'POST' && path === '/api/auth/login') {
+    if (!process.env.OFFICE_ADMIN_USERNAME || !process.env.OFFICE_ADMIN_PASSWORD_HASH)
+      fail('Chưa tạo tài khoản quản trị. Chạy npm run seed:admin trong exam-platform, sau đó khởi động lại app.', 503);
+    const ip=req.socket.remoteAddress || 'local';
+    const tracker=loginAttempts.get(ip) || {count:0,until:0};
+    if (tracker.until > Date.now()) fail('Đăng nhập quá nhiều lần. Vui lòng thử lại sau.', 429);
+    const body=await readJson(req, 8_192);
+    const validUser=typeof body.username==='string' && body.username===process.env.OFFICE_ADMIN_USERNAME;
+    const validPassword=verifyOfficePassword(body.password,process.env.OFFICE_ADMIN_PASSWORD_HASH);
+    if (!validUser || !validPassword) {
+      tracker.count++;
+      tracker.until=tracker.count>=7?Date.now()+15*60_000:0;
+      loginAttempts.set(ip,tracker);
+      fail('Tên đăng nhập hoặc mật khẩu không đúng',401);
+    }
+    loginAttempts.delete(ip);
+    const session=createOfficeSession(process.env.OFFICE_ADMIN_USERNAME,process.env.OFFICE_ADMIN_TOKEN);
+    return respond(res,200,{username:process.env.OFFICE_ADMIN_USERNAME,...session});
+  }
   if (path.startsWith('/api/')) {
-    if (!isToken((req.headers.authorization || '').replace(/^Bearer\s+/i, ''), process.env.OFFICE_ADMIN_TOKEN)) fail('Bạn chưa xác thực tài khoản Khảo thí', 401);
+    const bearer=(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    if (!isToken(bearer, process.env.OFFICE_ADMIN_TOKEN) &&
+        !verifyOfficeSession(bearer,process.env.OFFICE_ADMIN_USERNAME,process.env.OFFICE_ADMIN_TOKEN))
+      fail('Bạn chưa xác thực tài khoản Khảo thí', 401);
     if (req.method === 'GET' && path === '/api/state') return respond(res, 200, { ...officePublicState(data), archivedCampaigns: [...new Map(data.imports.filter(i=>i.campaignSnapshot).map(i=>[i.campaignId, i.campaignSnapshot])).values()] });
     if (req.method === 'GET' && path === '/api/demo/cleanup/preview') return respond(res,200,previewDemoCleanup(url.searchParams.get('campaignId')));
     if (req.method === 'GET' && path === '/api/summary') return respond(res, 200, { subjects:data.subjects.length, questions:data.questions.length, papers:data.papers.length, campaigns:data.campaigns.length, rooms:data.campaigns.reduce((n,c)=>n+c.rooms.length,0), importedResults:data.imports.length });
@@ -384,9 +409,9 @@ async function handle(req, res) {
     fail('API không tồn tại',404);
   }
   const asset = path === '/' ? 'index.html' : path.slice(1);
-  if(!['index.html','app.js','styles.css'].includes(asset)) return respond(res,404,{error:'Not found'});
+  if(!['index.html','app.js','styles.css','icons.svg','favicon.svg'].includes(asset)) return respond(res,404,{error:'Not found'});
   const content=readFileSync(join(here,'public',asset));
-  res.writeHead(200,{'Content-Type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self' blob:",'X-Content-Type-Options':'nosniff'});res.end(content);
+  res.writeHead(200,{'Content-Type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':asset.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self' blob:",'X-Content-Type-Options':'nosniff'});res.end(content);
 }
 const server=http.createServer((req,res)=>{Promise.resolve(handle(req,res)).catch(e=>{const status=Number(e.status)||400;respond(res,status>=400&&status<600?status:500,{error:status===500?'Lỗi nội bộ':e.message});if(status===500) console.error(e);});});
 server.listen(port,host,()=>console.log(`Khảo thí: http://${host}:${port} (storage ${storage})`));

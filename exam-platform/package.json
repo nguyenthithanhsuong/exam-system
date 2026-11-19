@@ -13,7 +13,14 @@
     "seed:preview": "node --env-file=khao-thi/.env scripts/demo-office.mjs --preview",
     "seed:apply": "node --env-file=khao-thi/.env scripts/demo-office.mjs --apply --confirm=SEED_OFFICE_DEMO",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check khao-thi/server.mjs && node --check khao-thi/store.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --check scripts/transfer.mjs && node --test tests/*.test.mjs",
-    "transfer": "node scripts/transfer.mjs"
+    "check": "node --check khao-thi/server.mjs && node --check khao-thi/store.mjs && node --check khao-thi/office-auth.mjs && node --check scripts/seed-office-admin.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --check scripts/transfer.mjs && node --test tests/*.test.mjs",
+    "transfer": "node scripts/transfer.mjs",
+    "seed:admin": "node scripts/seed-office-admin.mjs",
+    "seed:admin:apply": "node scripts/seed-office-admin.mjs --apply --confirm=SEED_OFFICE_ADMIN",
+    "docker:prepare": "node scripts/prepare-docker.mjs",
+    "docker:up": "npm run docker:prepare && docker compose -f compose.yaml up -d --build",
+    "docker:status": "docker compose -f compose.yaml ps",
+    "docker:logs": "docker compose -f compose.yaml logs --tail=80 khao-thi thi",
+    "docker:down": "docker compose -f compose.yaml down"
   }
 }
