@@ -1,0 +1,71 @@
+{
+  "kind": "reference-only",
+  "rooms": [
+    {
+      "physicalCode": "UHS-04-P01",
+      "students": [
+        "KT04SV001",
+        "KT04SV002",
+        "KT04SV003",
+        "KT04SV004",
+        "KT04SV005",
+        "KT04SV006",
+        "KT04SV007",
+        "KT04SV008",
+        "KT04SV009",
+        "KT04SV010",
+        "KT04SV011",
+        "KT04SV012",
+        "KT04SV013",
+        "KT04SV014",
+        "KT04SV015",
+        "KT04SV016",
+        "KT04SV017",
+        "KT04SV018",
+        "KT04SV019",
+        "KT04SV020",
+        "KT04SV021",
+        "KT04SV022",
+        "KT04SV023",
+        "KT04SV024"
+      ],
+      "proctors": [
+        "KT04GT01",
+        "KT04GT02"
+      ]
+    },
+    {
+      "physicalCode": "UHS-04-P02",
+      "students": [
+        "KT04SV025",
+        "KT04SV026",
+        "KT04SV027",
+        "KT04SV028",
+        "KT04SV029",
+        "KT04SV030",
+        "KT04SV031",
+        "KT04SV032",
+        "KT04SV033",
+        "KT04SV034",
+        "KT04SV035",
+        "KT04SV036",
+        "KT04SV037",
+        "KT04SV038",
+        "KT04SV039",
+        "KT04SV040",
+        "KT04SV041",
+        "KT04SV042",
+        "KT04SV043",
+        "KT04SV044",
+        "KT04SV045",
+        "KT04SV046",
+        "KT04SV047",
+        "KT04SV048"
+      ],
+      "proctors": [
+        "KT04GT03",
+        "KT04GT04"
+      ]
+    }
+  ]
+}

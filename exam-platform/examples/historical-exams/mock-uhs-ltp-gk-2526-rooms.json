@@ -1,0 +1,38 @@
+{
+  "kind": "reference-only",
+  "rooms": [
+    {
+      "physicalCode": "UHS-01-P01",
+      "students": [
+        "KT01SV001",
+        "KT01SV002",
+        "KT01SV003",
+        "KT01SV004",
+        "KT01SV005",
+        "KT01SV006",
+        "KT01SV007",
+        "KT01SV008",
+        "KT01SV009",
+        "KT01SV010",
+        "KT01SV011",
+        "KT01SV012",
+        "KT01SV013",
+        "KT01SV014",
+        "KT01SV015",
+        "KT01SV016",
+        "KT01SV017",
+        "KT01SV018",
+        "KT01SV019",
+        "KT01SV020",
+        "KT01SV021",
+        "KT01SV022",
+        "KT01SV023",
+        "KT01SV024"
+      ],
+      "proctors": [
+        "KT01GT01",
+        "KT01GT02"
+      ]
+    }
+  ]
+}

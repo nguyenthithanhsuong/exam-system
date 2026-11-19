@@ -168,3 +168,7 @@ Stop development servers using `Ctrl+C`.
 - Do not delete PostgreSQL volumes when cleaning build artifacts.
 - Commit `turbo.json`, root `package.json` and `package-lock.json` to GitHub.
 - Turborepo coordinates builds and development servers; it does not automatically start PostgreSQL or deploy the applications.
+
+## Windows: Docker Desktop Paused / Next.js SWC EPERM
+
+Nếu `setup.ps1` báo `Docker Desktop is manually paused` hoặc `npm ci` không xóa được `@next/swc-win32-x64-msvc/*.node`, đọc [`docs/WINDOWS_DOCKER_SWC_EPERM.md`](docs/WINDOWS_DOCKER_SWC_EPERM.md) và chạy script chẩn đoán an toàn `scripts/repair-windows-deps.ps1`. Không xóa PostgreSQL volume hoặc DB để xử lý lỗi này.

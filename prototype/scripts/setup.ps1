@@ -3,6 +3,8 @@
 [CmdletBinding()]
 param(
   [switch]$NoStart,
+  [switch]$SkipInstall,
+  [switch]$SkipSeed,
   [switch]$SkipBuild,
   [switch]$RunSmokeTest
 )
@@ -40,7 +42,7 @@ $nodeVersion = [version]$versionText
 if ($nodeVersion.Major -ne 24 -or $nodeVersion -lt [version]'24.15.0') {
   Fail "Node.js 24.15.0+ (24.x) required; detected $versionText. Use nvm-windows to install/switch versions."
 }
-Invoke-Checked 'docker' @('info','--format','{{.ServerVersion}}')
+try { Invoke-Checked 'docker' @('info','--format','{{.ServerVersion}}') } catch { Fail 'Docker Engine chua san sang (co the Docker Desktop dang Pause). Mo Docker Desktop > Resume, doi Engine Running roi chay lai. Khong xoa volume.' }
 Invoke-Checked 'docker' @('compose','version')
 foreach ($path in @('package.json','package-lock.json','docker-compose.yml','.env.example','apps/api/prisma/schema.prisma','apps/api/prisma7.config.ts','apps/api/scripts/seed-demo.ts','apps/web/src/app/page.tsx','docker/pgadmin/servers.json')) {
   if (-not (Test-Path (Join-Path $root $path))) { Fail "Missing '$path'. Confirm the complete V3 source has been committed to GitHub." }
@@ -75,7 +77,24 @@ if ((git check-ignore .env 2>$null) -ne '.env') {
 }
 
 Stage 'Installing npm dependencies'
-Invoke-Checked 'npm' @('ci','--no-audit','--no-fund')
+if ($SkipInstall) {
+  if (-not (Test-Path (Join-Path $root 'node_modules/.bin/prisma.cmd'))) {
+    Fail '-SkipInstall chi dung khi node_modules da cai day du. Dong server va chay npm ci de phuc hoi.'
+  }
+  Write-Host 'SkipInstall enabled: reusing existing dependencies.' -ForegroundColor Yellow
+} else {
+  # npm ci removes native modules, so a concurrently running Next.js process
+  # can leave the installation half-finished with Windows EPERM (SWC .node).
+  $running = @(Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue | Where-Object {
+    $_.CommandLine -and $_.CommandLine.Contains($root)
+  })
+  if ($running.Count -gt 0) {
+    $running | Select-Object ProcessId, CommandLine | Format-Table -Wrap
+    Fail 'Prototype dang duoc Node su dung. Dong dev:all/dev:prototype truoc khi chay npm ci. Khong dung taskkill /F /IM node.exe.'
+  }
+  try { Invoke-Checked 'npm' @('ci','--no-audit','--no-fund') }
+  catch { Fail 'npm ci that bai: Neu EPERM next-swc.win32-x64-msvc.node, hay dong terminal dev/Next.js va cac process dang dung Prototype, roi thu lai. Khong xoa DB/volume. Chi tiet: scripts/repair-windows-deps.ps1 -Help.' }
+}
 # npm ci depends on DOCX dependencies already being committed to the API workspace lockfile.
 # Avoid npm install here: setup should be reproducible and not rewrite package-lock.json.
 foreach ($pkg in @('jszip','@xmldom/xmldom')) {
@@ -102,7 +121,8 @@ Invoke-Checked 'npm' @('run','db:validate')
 Invoke-Checked 'npm' @('run','db:migrate:deploy')
 Invoke-Checked 'npm' @('run','db:generate')
 Stage 'Seeding local demo accounts and question bank'
-Invoke-Checked 'npm' @('run','db:seed')
+if ($SkipSeed) { Write-Host 'SkipSeed enabled: existing database records preserved.' -ForegroundColor Yellow }
+else { Invoke-Checked 'npm' @('run','db:seed') }
 
 if (-not $SkipBuild) {
   Stage 'Compiling API and web applications'

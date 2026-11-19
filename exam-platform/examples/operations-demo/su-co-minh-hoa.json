@@ -1,0 +1,23 @@
+{
+  "kind": "reference-only-not-importable",
+  "cases": [
+    {
+      "role": "STUDENT",
+      "category": "CONNECTION",
+      "message": "Không thể lưu đáp án khi kết nối LAN gián đoạn",
+      "expected": "Giám thị thấy báo cáo và xác nhận xử lý"
+    },
+    {
+      "role": "STUDENT",
+      "category": "DEVICE",
+      "message": "Bàn phím không phản hồi",
+      "expected": "Giám thị ghi nhận và phối hợp vận hành"
+    },
+    {
+      "role": "PROCTOR",
+      "category": "OTHER",
+      "message": "Sinh viên cần hỗ trợ truy cập",
+      "expected": "Quản trị phòng theo dõi trạng thái"
+    }
+  ]
+}

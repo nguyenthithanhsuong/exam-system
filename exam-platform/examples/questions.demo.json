@@ -1,22 +1,19 @@
 {
   "questions": [
     {
-      "subjectCode": "LTP",
-      "outcomeCode": "CLO1",
-      "difficulty": 2,
-      "stem": "Kết quả của biểu thức 2 + 2 là gì?",
-      "choices": ["3", "4", "5", "6"],
-      "correctIndex": 1,
-      "author": "Giảng viên phụ trách"
-    },
-    {
-      "subjectCode": "LTP",
-      "outcomeCode": "CLO2",
-      "difficulty": 3,
-      "stem": "Một danh sách có 5 phần tử, chỉ số cuối (0-based) là?",
-      "choices": ["3", "4", "5", "6"],
-      "correctIndex": 1,
-      "author": "Giảng viên phụ trách"
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH01-D1-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Biến” trong Biến, kiểu dữ liệu và phạm vi?",
+      "choices": [
+        "Kiểu dữ liệu biểu diễn dãy ký tự",
+        "Thao tác đặt giá trị ban đầu khi khai báo biến",
+        "Vị trí lưu dữ liệu có tên và giá trị có thể thay đổi",
+        "Thao tác chuyển biểu diễn giá trị giữa các kiểu dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
     }
   ]
 }

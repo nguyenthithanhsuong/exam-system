@@ -1,0 +1,27 @@
+{
+  "kind": "reference-only-not-importable",
+  "rooms": [
+    {
+      "roomCode": "P1",
+      "physicalCode": "UHS-LAB101",
+      "studentCodes": [
+        "DEMO-SV001",
+        "DEMO-SV002",
+        "DEMO-SV003",
+        "DEMO-SV004",
+        "DEMO-SV005",
+        "DEMO-SV006",
+        "DEMO-SV007",
+        "DEMO-SV008",
+        "DEMO-SV009",
+        "DEMO-SV010",
+        "DEMO-SV011",
+        "DEMO-SV012"
+      ],
+      "proctorCodes": [
+        "DEMO-GT01",
+        "DEMO-GT02"
+      ]
+    }
+  ]
+}

@@ -39,7 +39,7 @@ export function openOfficeStore(directory) {
   const matrixLibrary = read(matrixPath, matrixDefault);
   const data = {
     version: 2,
-    subjects: bank.subjects || [], questions: (bank.questions || []).map(q => ({ ...q, type: 'MCQ_SINGLE' })),
+    subjects: bank.subjects || [], questions: (bank.questions || []).map(q => ({ ...q, type: 'MCQ_SINGLE', version:Number(q.version)||1 })),
     papers: work.papers || [], campaigns: (work.campaigns || []).map(cleanCampaign),
     audits: work.audits || [], imports: results.imports || [],
     matrices: matrixLibrary.templates || [],

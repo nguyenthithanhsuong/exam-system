@@ -1,5 +1,6 @@
+# Chỉ tham khảo. Thư viện Ma trận đề thi không hỗ trợ import CSV trực tiếp.
 # Mã môn,CĐR,Độ khó,Số câu
-LTP,CLO1,1,2
-LTP,CLO2,3,3
-CSDL,CLO1,1,2
-CSDL,CLO2,5,1
+DEMO-LTP,CH01,1,5
+DEMO-LTP,CH01,2,5
+DEMO-LTP,CH02,1,5
+DEMO-LTP,CH02,2,5

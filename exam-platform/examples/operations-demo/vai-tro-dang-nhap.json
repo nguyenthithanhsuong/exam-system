@@ -1,0 +1,31 @@
+{
+  "kind": "reference-only-not-importable",
+  "authentication": {
+    "office": {
+      "role": "OFFICE_ADMIN",
+      "username": "Tạo bằng seed:admin:apply; không cố định mật khẩu",
+      "password": "Không nằm trong examples"
+    },
+    "roomAdmin": {
+      "role": "ROOM_ADMIN",
+      "code": "ADMIN",
+      "password": "ROOM_ADMIN_TOKEN từ thi/.env, không kèm examples"
+    },
+    "proctor": {
+      "role": "PROCTOR",
+      "codeExample": "DEMO-GT01",
+      "pin": "Do Khảo thí tạo khi nhập CSV; ghi riêng trong outputs/"
+    },
+    "student": {
+      "role": "STUDENT",
+      "codeExample": "DEMO-SV001",
+      "pin": "Do Khảo thí tạo khi nhập CSV; ghi riêng trong outputs/"
+    },
+    "operator": {
+      "role": "OPERATOR",
+      "codeExample": "DEMO-VH01",
+      "pin": "Do Khảo thí tạo khi tạo tài khoản vận hành; ghi riêng trong outputs/"
+    }
+  },
+  "note": "Không phải danh sách tài khoản có sẵn. Chỉ minh họa luồng vai trò; không nhập trực tiếp vào hệ thống."
+}

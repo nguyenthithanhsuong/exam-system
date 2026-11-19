@@ -1,0 +1,135 @@
+{
+  "kind": "reference-only-import-xlsx-instead",
+  "subjects": [
+    {
+      "code": "DEMO-LTP",
+      "name": "[DEMO] Kỹ thuật lập trình",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Biến, kiểu dữ liệu và phạm vi"
+        },
+        {
+          "code": "CH02",
+          "title": "Toán tử và biểu thức"
+        },
+        {
+          "code": "CH03",
+          "title": "Cấu trúc điều khiển"
+        },
+        {
+          "code": "CH04",
+          "title": "Hàm và lời gọi"
+        },
+        {
+          "code": "CH05",
+          "title": "Mảng và chuỗi"
+        }
+      ]
+    },
+    {
+      "code": "DEMO-CSDL",
+      "name": "[DEMO] Cơ sở dữ liệu",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Mô hình thực thể–liên kết"
+        },
+        {
+          "code": "CH02",
+          "title": "Mô hình quan hệ"
+        },
+        {
+          "code": "CH03",
+          "title": "Truy vấn SQL"
+        },
+        {
+          "code": "CH04",
+          "title": "Chuẩn hóa và ràng buộc"
+        },
+        {
+          "code": "CH05",
+          "title": "Giao dịch và chỉ mục"
+        }
+      ]
+    },
+    {
+      "code": "DEMO-CTDL",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Mảng và danh sách liên kết"
+        },
+        {
+          "code": "CH02",
+          "title": "Stack và Queue"
+        },
+        {
+          "code": "CH03",
+          "title": "Cây và tìm kiếm"
+        },
+        {
+          "code": "CH04",
+          "title": "Thuật toán sắp xếp"
+        },
+        {
+          "code": "CH05",
+          "title": "Đồ thị và thuật toán"
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MMT",
+      "name": "[DEMO] Mạng máy tính",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Mô hình mạng và giao thức"
+        },
+        {
+          "code": "CH02",
+          "title": "Địa chỉ IP và subnet"
+        },
+        {
+          "code": "CH03",
+          "title": "Ethernet và chuyển mạch"
+        },
+        {
+          "code": "CH04",
+          "title": "TCP và UDP"
+        },
+        {
+          "code": "CH05",
+          "title": "Dịch vụ mạng và bảo mật"
+        }
+      ]
+    },
+    {
+      "code": "DEMO-CNPM",
+      "name": "[DEMO] Công nghệ phần mềm",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Yêu cầu phần mềm"
+        },
+        {
+          "code": "CH02",
+          "title": "Thiết kế và UML"
+        },
+        {
+          "code": "CH03",
+          "title": "Kiểm thử phần mềm"
+        },
+        {
+          "code": "CH04",
+          "title": "Quản lý mã nguồn và CI/CD"
+        },
+        {
+          "code": "CH05",
+          "title": "Vận hành và bảo trì"
+        }
+      ]
+    }
+  ]
+}

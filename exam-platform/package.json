@@ -13,7 +13,7 @@
     "seed:preview": "node --env-file=khao-thi/.env scripts/demo-office.mjs --preview",
     "seed:apply": "node --env-file=khao-thi/.env scripts/demo-office.mjs --apply --confirm=SEED_OFFICE_DEMO",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check khao-thi/server.mjs && node --check khao-thi/store.mjs && node --check khao-thi/office-auth.mjs && node --check scripts/seed-office-admin.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --check scripts/transfer.mjs && node --check scripts/faculty-7500-fixtures.mjs && node --check scripts/generate-faculty-7500.mjs && node --check scripts/seed-faculty-7500.mjs && node --test tests/*.test.mjs",
+    "check": "node --check khao-thi/server.mjs && node --check khao-thi/store.mjs && node --check khao-thi/office-auth.mjs && node --check scripts/seed-office-admin.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --check scripts/transfer.mjs && node --check scripts/faculty-7500-fixtures.mjs && node --check scripts/generate-faculty-7500.mjs && node --check scripts/seed-faculty-7500.mjs && node --check scripts/generate-operations-examples.mjs && node --check scripts/seed-operations-examples.mjs && node --check scripts/seed-historical-exams.mjs && node --test tests/*.test.mjs",
     "transfer": "node scripts/transfer.mjs",
     "seed:admin": "node scripts/seed-office-admin.mjs",
     "seed:admin:apply": "node scripts/seed-office-admin.mjs --apply --confirm=SEED_OFFICE_ADMIN",
@@ -25,6 +25,13 @@
     "examples:faculty:generate": "node scripts/generate-faculty-7500.mjs",
     "seed:faculty:preview": "node scripts/seed-faculty-7500.mjs --preview",
     "seed:faculty:apply": "node --env-file=khao-thi/.env scripts/seed-faculty-7500.mjs --apply --confirm=SEED_FACULTY_7500",
-    "seed:faculty:verify": "node --env-file=khao-thi/.env scripts/seed-faculty-7500.mjs --verify"
+    "seed:faculty:verify": "node --env-file=khao-thi/.env scripts/seed-faculty-7500.mjs --verify",
+    "examples:operations:generate": "node scripts/generate-operations-examples.mjs",
+    "seed:operations:preview": "node scripts/seed-operations-examples.mjs --preview",
+    "seed:operations:apply": "node --env-file=khao-thi/.env scripts/seed-operations-examples.mjs --apply --confirm=SEED_OPERATIONS_EXAMPLES",
+    "seed:operations:verify": "node --env-file=khao-thi/.env scripts/seed-operations-examples.mjs --verify",
+    "seed:historical:preview": "node scripts/seed-historical-exams.mjs --preview",
+    "seed:historical:apply": "node --env-file=khao-thi/.env scripts/seed-historical-exams.mjs --apply --confirm=SEED_HISTORICAL_UHS",
+    "seed:historical:verify": "node --env-file=khao-thi/.env scripts/seed-historical-exams.mjs --verify"
   }
 }

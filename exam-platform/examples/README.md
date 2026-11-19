@@ -1,19 +1,41 @@
-# Ví dụ của sản phẩm Khảo thí / Thi
+# Examples — Khảo thí và Thi LAN UHS
 
-Các file `.csv` chỉ là **dữ liệu hư cấu**; mẫu thao tác trong app Khảo thí sử dụng ô nhập nhiều dòng CSV, có thể sao chép nội dung không bao gồm header.
+**Tất cả là dữ liệu mô phỏng, không có thông tin cá nhân thật hay PIN cố định.** Các tệp ở đây chỉ dùng để demo và kiểm thử.
 
-- `students.demo.csv`: `Mã SV,Họ tên,Lớp,Email` (bốn cột, không header).
-- `proctors.demo.csv`: `Mã giám thị,Họ tên` (hai cột, không header).
-- `matrix.demo.csv`: `Mã môn,CĐR,Độ khó,Số câu`, bỏ dòng bắt đầu `#`.
+## 1. Bộ mẫu đầy đủ (khuyên dùng)
 
-Mã môn/CĐR phải tồn tại trong app trước khi sử dụng ma trận. Dùng nút `Tạo bộ dữ liệu demo` hoặc lệnh seed ở `../README.md` để có bộ dữ liệu đầy đủ có thể xuất gói.
+[`operations-demo/README.md`](operations-demo/README.md) hướng dẫn đủ từ nhập **môn + CĐR → ngân hàng câu hỏi → ma trận → kỳ thi → danh sách 150 sinh viên + 10 giám thị → phân 5 phòng → Thi LAN → nhận kết quả**.
 
-**Không để danh sách sinh viên thật, PIN hoặc file gói thi vào thư mục examples hoặc commit Git.** Gói thi được tải xuống sau khi xuất, kết quả và biên nhận được trao đổi ngoài mạng LAN bằng kênh kiểm soát.
+- `operations-demo/mon-hoc-5mon-25cdr.xlsx`: Excel có sẵn 25 dòng (5 môn × 5 CĐR), dùng trực tiếp với nút **Nhập Excel**.
+- `operations-demo/sinh-vien-{01phong,03phong,05phong}.csv`: 12/60/150 sinh viên, `Mã,Họ tên,Lớp`, **không header**.
+- `operations-demo/giam-thi-{01phong,03phong,05phong}.csv`: 2/6/10 giám thị, `Mã,Họ tên`, **không header**.
+- `operations-demo/phan-phong-*.json`, `ky-thi-05phong.json`, `su-co-minh-hoa.json`: file **tham khảo**, không hỗ trợ nhập trực tiếp vào UI.
 
-- `questions.demo.json`: import câu hỏi trắc nghiệm một đáp án, sau khi tạo môn và CĐR khớp `subjectCode/outcomeCode`.
+## 2. Ngân hàng quy mô lớn
 
-## Bộ dữ liệu quy mô lớn để thử nghiệp vụ Ma trận đề
+- [`faculty-7500/README.md`](faculty-7500/README.md): 5 môn × 5 chương × 6 độ khó × 50 câu = **7.500 câu**; 25 file JSON cho import câu hỏi và 50 ma trận trong 5 file JSON.
+- Chỉ CLI `seed:faculty:apply` mới nhập toàn bộ ma trận JSON, tránh trùng; nhập file câu hỏi thủ công phải kiểm tra để không import lặp.
 
-Xem [`faculty-7500/README.md`](faculty-7500/README.md): 5 môn × 5 chương × 6 độ khó × 50 câu, 25 file JSON nhập câu hỏi và 50 ma trận đề.
+## 3. Các mẫu nhỏ/legacy
 
-Các câu hỏi trong bộ này **chỉ là dữ liệu giả lập, không dùng để thi thật**. Dùng `npm --prefix exam-platform run seed:faculty:preview`, `seed:faculty:apply`, `seed:faculty:verify` tại root repository.
+- `students.demo.csv`, `proctors.demo.csv`: bộ CSV nhỏ 1 phòng, đúng format form Phân phòng.
+- `questions.demo.json`: ví dụ trắc nghiệm một đáp án theo mã `DEMO-LTP/CH01`, cần có môn/CĐR trước khi import.
+- `matrix.demo.csv`: ví dụ bảng mô tả ô ma trận; **không có nút import CSV ma trận** ở thư viện hiện tại.
+- `uhs-mau-mon-hoc-cdr.xlsx`: Excel mẫu trống có sẵn giao diện chuẩn.
+
+## Lệnh nhanh
+
+```powershell
+npm --prefix exam-platform run seed:faculty:preview
+npm --prefix exam-platform run seed:faculty:apply
+npm --prefix exam-platform run seed:faculty:verify
+npm --prefix exam-platform run seed:operations:preview
+npm --prefix exam-platform run seed:operations:apply
+npm --prefix exam-platform run seed:operations:verify
+```
+
+**Không lưu PIN, gói thi mã hóa, đáp án thật, thông tin người dùng UHS thực hoặc file kết quả của phòng vào `examples/`.** PIN do server tạo khi import danh sách, lưu riêng tại `exam-platform/outputs/` và phải bảo vệ. Các kỳ thi demo không chứng minh hệ thống sẵn sàng tổ chức thi thực tế.
+
+## Lịch sử kỳ thi giả lập (thêm 20/11/2026)
+
+Xem [`historical-exams/README.md`](historical-exams/README.md) để dùng 5 kỳ thi có tên tự nhiên, danh sách sinh viên/giám thị, phân phòng và lệnh seed có xem trước/xác minh. Các dữ liệu này **chỉ mô phỏng**, không phải kết quả thi thật.
