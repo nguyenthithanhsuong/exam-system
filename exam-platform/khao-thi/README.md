@@ -10,8 +10,11 @@ node --env-file=.env server.mjs
 
 - Local: http://localhost:3000
 - Token quản trị: `OFFICE_ADMIN_TOKEN` trong `.env` local. Không đưa `.env` thật lên Git.
-- Dữ liệu: `data/office.json` (JSON, chỉ phục vụ pilot; sao lưu trước mỗi lần chạy).
+- Dữ liệu: `data/question-bank.json` (lâu dài), `data/exam-workspace.json` (kỳ thi tạm), `data/exam-results.json` (kết quả lâu dài). Không lưu email/SSO hoặc PIN dạng rõ.
 - Quản lý môn/CĐR, trắc nghiệm một đáp án, ma trận đề, kỳ thi, nhập sinh viên, chia phòng, xuất gói/nhận kết quả và minh chứng.
 - File `.env.example` là mẫu; nếu thiếu `.env`, chạy `node scripts/setup-env.mjs` trong `exam-platform/` hoặc tự tạo khóa qua kênh bảo mật.
 
 **Chưa phải hệ thống sản xuất**: dữ liệu JSON thiếu giao dịch, chưa có RBAC nhiều cán bộ, audit hệ thống chuẩn, HA và chữ ký số.
+
+
+**Lưu trữ/chuyển gói cải tiến:** xem `../docs/OPERATIONS_V2.md`.

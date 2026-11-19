@@ -1,0 +1,22 @@
+{
+  "questions": [
+    {
+      "subjectCode": "LTP",
+      "outcomeCode": "CLO1",
+      "difficulty": 2,
+      "stem": "Kết quả của biểu thức 2 + 2 là gì?",
+      "choices": ["3", "4", "5", "6"],
+      "correctIndex": 1,
+      "author": "Giảng viên phụ trách"
+    },
+    {
+      "subjectCode": "LTP",
+      "outcomeCode": "CLO2",
+      "difficulty": 3,
+      "stem": "Một danh sách có 5 phần tử, chỉ số cuối (0-based) là?",
+      "choices": ["3", "4", "5", "6"],
+      "correctIndex": 1,
+      "author": "Giảng viên phụ trách"
+    }
+  ]
+}

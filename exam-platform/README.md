@@ -2,13 +2,15 @@
 
 Thư mục này **không import một dòng code hay phụ thuộc npm/DB nào từ `../prototype`**. Khảo thí và Thi có server riêng, kho JSON riêng, file `.env` và lệnh riêng. Máy chủ Thi không kết nối API Khảo thí trong ca thi; trao đổi qua file mã hóa được kiểm tra toàn vẹn.
 
+**Bản cải tiến quản lý dữ liệu và chuyển gói:** xem `docs/OPERATIONS_V2.md`.
+
 ## Cấu trúc
 
 ```text
 exam-platform/
-  khao-thi/{server.mjs,secure.mjs,io.mjs,public/,data/,.env,.env.example,package.json}
+  khao-thi/{server.mjs,store.mjs,secure.mjs,io.mjs,public/,data/,.env,.env.example,package.json}
   thi/{server.mjs,secure.mjs,io.mjs,public/,data/,.env,.env.example,package.json}
-  scripts/{setup-env.mjs,demo-office.mjs,package-delivery.ps1}
+  scripts/{setup-env.mjs,demo-office.mjs,transfer.mjs,package-delivery.ps1}
   examples/{students.demo.csv,proctors.demo.csv,matrix.demo.csv}
   tests/ docs/ outputs/ package.json
 ```

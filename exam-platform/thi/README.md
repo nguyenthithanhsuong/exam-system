@@ -15,3 +15,6 @@ node --env-file=.env server.mjs
 - Điều hành phòng, Giám thị mở thi, sinh viên làm bài, cán bộ vận hành gia hạn, sự cố và trao đổi biên nhận.
 
 Không commit `.env`, PIN, đề thi xuất hoặc kết quả về Git. Không xóa thư mục `data` để bỏ qua quy trình bàn giao.
+
+
+**Lưu trữ/chuyển gói cải tiến:** xem `../docs/OPERATIONS_V2.md`.

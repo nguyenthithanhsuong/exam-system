@@ -12,7 +12,7 @@ try {
     $from = Join-Path $root $part
     $to = Join-Path $base $part
     New-Item -ItemType Directory -Force $to | Out-Null
-    foreach ($name in @('server.mjs','secure.mjs','io.mjs','package.json','.env.example','README.md','.gitignore')) {
+    foreach ($name in @('server.mjs','store.mjs','secure.mjs','io.mjs','package.json','.env.example','README.md','.gitignore')) {
       if (Test-Path (Join-Path $from $name)) { Copy-Item -LiteralPath (Join-Path $from $name) -Destination $to }
     }
     Copy-Item -Path (Join-Path $from 'public') -Destination $to -Recurse

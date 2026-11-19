@@ -67,10 +67,16 @@ function importBundle(container) {
   if(state.bundle)error('Phòng đã có gói thi; phải bàn giao và dọn trước khi nhập gói khác');
   const b=unseal('exam-package',container);
   if(b.version!==1 || !b.bundleId || !b.campaign?.id || !b.room?.id || !b.paper?.questions?.length || !b.students?.length || !b.proctors?.length || !b.operator)error('Gói thi thiếu thông tin bắt buộc');
-  if(new Set(b.students.map(s=>s.code)).size!==b.students.length)error('Trùng thí sinh');
+  const allCodes=[...b.students.map(s=>s.code),...b.proctors.map(p=>p.code),b.operator.code];
+  if(new Set(allCodes).size!==allCodes.length)error('Trùng mã người dùng giữa các vai trò');
   if(new Set(b.paper.questions.map(q=>q.id)).size!==b.paper.questions.length)error('Trùng câu hỏi');
   if(b.paper.questions.some(q=>!Array.isArray(q.choices)||q.choices.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3))error('Đề không hỗ trợ câu hỏi ngoài trắc nghiệm một đáp án');
   for(const p of [...b.students,...b.proctors,b.operator]) if(!p.pinHash) error('Thiếu xác thực của người dùng');
+  // Accept historical packages but never retain email/SSO or plaintext PIN in LAN storage.
+  const onlyRuntimeIdentity=({code,name,className,pinHash})=>({code,name,className,pinHash});
+  b.students=b.students.map(onlyRuntimeIdentity);
+  b.proctors=b.proctors.map(({code,name,pinHash})=>({code,name,pinHash}));
+  b.operator={code:b.operator.code,name:b.operator.name,pinHash:b.operator.pinHash};
   state={version:1,bundle:b,startedAt:null,attempts:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:state.lastPurge||null};
   sessions.clear();event('PACKAGE_IMPORTED',{bundleId:b.bundleId});save();
   return {bundleId:b.bundleId,room:b.room,campaign:b.campaign,studentCount:b.students.length,questionCount:b.paper.questions.length,proctorCount:b.proctors.length};

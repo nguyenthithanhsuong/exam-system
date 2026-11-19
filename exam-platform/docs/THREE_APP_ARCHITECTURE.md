@@ -17,7 +17,7 @@ Node HTTP độc lập, port 3000 và kho JSON riêng, xác thực `OFFICE_ADMIN
 
 ## Thi LAN mới
 
-Node HTTP độc lập, port 3001 và kho JSON riêng, không có kết nối DB hay API với Khảo thí/Prototype. Mỗi máy chủ phòng nhập **một gói tại một thời điểm**, dành cho một phòng vật lý. Các máy sinh viên, giám thị và cán bộ vận hành chỉ truy cập server phòng qua mạng LAN.
+Node HTTP độc lập, port 3001 và kho JSON riêng, không có kết nối DB hay API với Khảo thí/Prototype. Mỗi máy chủ phòng nhập **một gói tại một thời điểm**, dành cho một phòng vật lý. Các máy sinh viên, giám thị và cán bộ vận hành chỉ truy cập server phòng qua mạng LAN; có thể truyền file qua USB hoặc script port trong mạng cách ly.
 
 - **Sinh viên**: mã + PIN; chỉ thấy câu hỏi sau khi mở ca; lưu từng đáp án; nộp; sau khi nộp không thể xem lại.
 - **Giám thị**: mã + PIN; xem trạng thái sinh viên, **chủ động bắt đầu thi**, báo sự cố kèm ảnh/PDF/TXT <= 1 MB. Không có quyền cộng giờ.
@@ -30,7 +30,7 @@ Node HTTP độc lập, port 3001 và kho JSON riêng, không có kết nối DB
 ```text
 Prototype (apps/web → apps/api → PostgreSQL riêng)
     [không có kết nối dữ liệu]
-Khảo thí (khao-thi → office.json)
+Khảo thí (khao-thi → question-bank.json + exam-workspace.json + exam-results.json)
      -- file package mã hóa (USB/kênh kiểm soát) -->
 Thi / phòng A (thi → room.json) ... Thi / phòng N
      -- file kết quả mã hóa -->

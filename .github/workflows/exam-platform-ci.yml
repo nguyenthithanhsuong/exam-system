@@ -35,12 +35,14 @@ jobs:
           npm --prefix exam-platform/khao-thi run check
           node --check exam-platform/scripts/demo-office.mjs
           node --check exam-platform/scripts/setup-env.mjs
+          node --check exam-platform/khao-thi/store.mjs
+          node --check exam-platform/scripts/transfer.mjs
       - name: Seed / cleanup / export protection (real HTTP server)
         working-directory: exam-platform
         run: node --test tests/office-cli.test.mjs tests/office-demo-cleanup.test.mjs
       - name: Negative cases - isolated LAN integration
         working-directory: exam-platform
-        run: node --test tests/three-apps-offline.test.mjs
+        run: node --test tests/three-apps-offline.test.mjs tests/office-lifecycle-transfer.test.mjs
 
   thi-lan:
     name: 'Required - Thi LAN: syntax + offline end-to-end'
@@ -56,6 +58,9 @@ jobs:
       - name: Real network test - login, exam, incidents, export, receipt, purge
         working-directory: exam-platform
         run: node --test tests/three-apps-offline.test.mjs
+      - name: Port transfer, data minimization and archive lifecycle
+        working-directory: exam-platform
+        run: node --test tests/office-lifecycle-transfer.test.mjs
       - name: Check app separation and default ports
         run: node --test exam-platform/tests/default-port-contract.test.mjs
 

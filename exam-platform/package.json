@@ -13,6 +13,7 @@
     "seed:preview": "node --env-file=khao-thi/.env scripts/demo-office.mjs --preview",
     "seed:apply": "node --env-file=khao-thi/.env scripts/demo-office.mjs --apply --confirm=SEED_OFFICE_DEMO",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check khao-thi/server.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --test tests/*.test.mjs"
+    "check": "node --check khao-thi/server.mjs && node --check khao-thi/store.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --check scripts/transfer.mjs && node --test tests/*.test.mjs",
+    "transfer": "node scripts/transfer.mjs"
   }
 }
