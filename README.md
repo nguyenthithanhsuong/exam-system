@@ -16,6 +16,24 @@ exam-system/
     scripts/ examples/ tests/ docs/ package.json
 ```
 
+
+## Chạy nhanh từ repository root (Node.js 24)
+
+```powershell
+npm run setup:system
+npm run ports:sync
+npm run dev:system          # Khảo thí :3000 + Thi LAN :3001
+npm run dev:prototype       # Prototype web :4000 + API :4001 (cần Docker, npm ci riêng)
+npm run dev:all             # cả 3 app, Ctrl+C để dừng
+npm run dev:all:turbo       # Turbo TUI cho Prototype, log riêng cho 2 app hệ thống
+npm run check:system        # required checks
+npm run check:all           # Prototype advisory, lỗi Prototype không làm fail
+```
+
+**Cổng:** Khảo thí http://localhost:3000, Thi LAN http://localhost:3001, Prototype http://localhost:4000, Prototype API http://localhost:4001, pgAdmin http://localhost:5050. `npm run ports:sync` giữ nguyên token/khóa, chỉ cập nhật các biến cổng và URL trong ba file `.env`, tạo backup `*.ports-backup` (đã ignore khỏi Git).
+
+Xem `PORTS_AND_CI.md` về CI yêu cầu cho hệ thống, job advisory Prototype và phạm vi kiểm thử.
+
 ## Khởi động từ đầu trên Windows (PowerShell)
 
 Yêu cầu: Node.js **24.15.x** (để chạy cả Prototype và hai app mới), npm, Docker Desktop chỉ cho Prototype. Mở **hai hoặc ba terminal riêng**:
@@ -90,3 +108,7 @@ Luồng: Khảo thí tạo/khóa đề → phát gói mã hóa từng phòng →
 **Bàn giao:** chỉ đóng gói `exam-platform/khao-thi`, `exam-platform/thi`, `exam-platform/docs`, `exam-platform/examples` cùng hướng dẫn; bỏ `prototype/` và các file `.env` có khóa thật, thư mục `data/`, `outputs/`. Xem `exam-platform/README.md` và lệnh đóng gói ở `exam-platform/scripts/package-delivery.ps1`.
 
 **Giới hạn:** Đây là bản pilot. App mới hiện dùng JSON, chưa có giao dịch database, HA hoặc vận hành nhiều phòng trên mạng thực; phải đánh giá bảo mật, đồng bộ thời gian, mất kết nối, tải đồng thời, khôi phục và quy trình chấm/đối soát trước kỳ thi chính thức.
+
+## Tabbed development terminal
+
+Run `npm run dev:all:tabs` to switch between Khảo thí, Thi LAN, Prototype and a Docker/API status tab in one terminal. `npm run dev:system:tabs` runs only the deliverable apps. See [TABBED_TERMINAL.md](TABBED_TERMINAL.md).

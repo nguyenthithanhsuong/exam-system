@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const args=process.argv.slice(2),has=x=>args.includes(x),get=(x,d)=>args.find(a=>a.startsWith(`--${x}=`))?.slice(x.length+3)??d;
 const token=process.env.OFFICE_ADMIN_TOKEN;
 if (!token) throw Error('Chưa có OFFICE_ADMIN_TOKEN: chạy với node --env-file=khao-thi/.env');
-const host=process.env.KHAO_THI_HOST||'127.0.0.1',port=process.env.KHAO_THI_PORT||'4200';
+const host=process.env.KHAO_THI_HOST||'127.0.0.1',port=process.env.KHAO_THI_PORT||'3000';
 if(!['127.0.0.1','localhost','::1'].includes(host)) throw Error('Seed CLI chỉ chạy qua loopback trên máy local');
 const base=`http://127.0.0.1:${port}/api`;
 const request=async(path,method='GET',body)=>{

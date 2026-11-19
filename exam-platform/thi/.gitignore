@@ -3,3 +3,6 @@ data/*.json
 .env.*
 !.env.example
 *.log
+
+# Port sync backups contain sensitive local secrets
+*.ports-backup

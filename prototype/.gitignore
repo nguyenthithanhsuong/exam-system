@@ -172,3 +172,6 @@ apps/thi/data/
 # avoid bundling private uploads, backups, or secrets
 apps/api/.private_uploads/
 .env.*.local
+
+# Port sync backups contain sensitive local secrets
+*.ports-backup

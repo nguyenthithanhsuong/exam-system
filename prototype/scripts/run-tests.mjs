@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const api = (process.env.API_URL || 'http://localhost:4000/api/prototype').replace(/\/$/, '');
+const api = (process.env.API_URL || 'http://localhost:4001/api/prototype').replace(/\/$/, '');
 const required = [
   'scripts/test-security.mjs',
   'scripts/test-functional.mjs',

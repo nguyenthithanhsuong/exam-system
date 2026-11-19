@@ -14,7 +14,7 @@ const getArg = (key, def = undefined) => {
 const has = key => args.includes(`--${key}`);
 async function main() {
 const opts = {
-  api: ensureLocalApi(getArg('api', 'http://localhost:4000/api/prototype')),
+  api: ensureLocalApi(getArg('api', 'http://localhost:4001/api/prototype')),
   roster: resolve(getArg('roster', 'scripts/demo-exam/students-50.demo.txt')),
   campaign: getArg('campaign-id'), password: process.env.DEMO_STUDENT_PASSWORD || 'password',
   minMinutes: Number(getArg('min-minutes-left', '10')),
@@ -28,7 +28,7 @@ if (has('help')) {
   node scripts/demo-exam-autopilot.mjs --list-campaigns
   node scripts/demo-exam-autopilot.mjs --campaign-id=UUID
   node scripts/demo-exam-autopilot.mjs --campaign-id=UUID --apply --confirm=RUN_DEMO_50
-  Options: --api=http://localhost:4000/api/prototype --roster=... --concurrency=1..5
+  Options: --api=http://localhost:4001/api/prototype --roster=... --concurrency=1..5
            --min-minutes-left=10 --seed=mixed-2026 --output=demo-exam-run.jsonl
   DEMO_STUDENT_PASSWORD is read from the environment. Only localhost is allowed.`);
   return;

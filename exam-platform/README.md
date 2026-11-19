@@ -25,7 +25,7 @@ node --env-file=khao-thi/.env khao-thi/server.mjs
 node --env-file=thi/.env thi/server.mjs
 ```
 
-Hoặc chạy từng app ở thư mục riêng: `cd khao-thi; npm run start` và `cd thi; npm run start` (chúng không cần cùng ở một máy). Local: http://localhost:4200 và http://localhost:4300.
+Hoặc chạy từng app ở thư mục riêng: `cd khao-thi; npm run start` và `cd thi; npm run start` (chúng không cần cùng ở một máy). Local: http://localhost:3000 và http://localhost:3001.
 
 ## Seed preview → tạo → cleanup
 

@@ -9,11 +9,11 @@ if (k1&&k2&&k1!==k2){console.error('Khóa trao đổi đang khác nhau. Không s
 else {
  const shared=k1||k2||randomBytes(48).toString('hex');
  if (!existsSync(office)){
-  writeFileSync(office,`# LOCAL DEV ONLY; do not commit\nKHAO_THI_HOST=127.0.0.1\nKHAO_THI_PORT=4200\nOFFICE_ADMIN_TOKEN=${randomBytes(32).toString('hex')}\nEXAM_TRANSFER_KEY=${shared}\n`,{mode:0o600,flag:'wx'});
+  writeFileSync(office,`# LOCAL DEV ONLY; do not commit\nKHAO_THI_HOST=127.0.0.1\nKHAO_THI_PORT=3000\nOFFICE_ADMIN_TOKEN=${randomBytes(32).toString('hex')}\nEXAM_TRANSFER_KEY=${shared}\n`,{mode:0o600,flag:'wx'});
   console.log('Created',office);
  }
  if(!existsSync(room)){
-  writeFileSync(room,`# LOCAL DEV ONLY; do not commit\nTHI_HOST=127.0.0.1\nTHI_PORT=4300\nROOM_ADMIN_TOKEN=${randomBytes(32).toString('hex')}\nEXAM_TRANSFER_KEY=${shared}\n`,{mode:0o600,flag:'wx'});
+  writeFileSync(room,`# LOCAL DEV ONLY; do not commit\nTHI_HOST=127.0.0.1\nTHI_PORT=3001\nROOM_ADMIN_TOKEN=${randomBytes(32).toString('hex')}\nEXAM_TRANSFER_KEY=${shared}\n`,{mode:0o600,flag:'wx'});
   console.log('Created',room);
  }
  if(existsSync(office)&&existsSync(room))console.log('Khảo thí / Thi have independent configs and a matching transfer key.');

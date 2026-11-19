@@ -45,4 +45,4 @@ if (-not $SkipInstall) {
   } finally { Pop-Location }
 }
 Write-Host ""
-Write-Host "Done. Restart npm run dev:all, then visit http://localhost:4000/api/docs"
+Write-Host "Done. Restart npm run dev:all, then visit http://localhost:4001/api/docs"

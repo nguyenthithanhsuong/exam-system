@@ -26,7 +26,7 @@ test('reject early entry, closed room, existing attempts and expired campaigns',
   assert.throws(() => validatePreflight({...item,assignment:{...item.assignment,room:{...item.assignment.room, released_at:null}}},now,10,true), /opened\/released/);
 });
 test('validate local safety',()=>{
-  assert.equal(ensureLocalApi('http://localhost:4000/api/prototype'), 'http://localhost:4000/api/prototype');
+  assert.equal(ensureLocalApi('http://localhost:4001/api/prototype'), 'http://localhost:4001/api/prototype');
   assert.throws(()=>ensureLocalApi('https://example.org/api/prototype'),/only accepts localhost/);
 });
 test('only valid MCQ choices; all essays nonempty and varied',()=>{

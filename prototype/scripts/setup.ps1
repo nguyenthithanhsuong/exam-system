@@ -60,10 +60,10 @@ if (-not (Test-Path '.env')) {
   $envText = Set-EnvLine $envText 'PGADMIN_DEFAULT_EMAIL' 'admin@example.local'
   $envText = Set-EnvLine $envText 'PGADMIN_DEFAULT_PASSWORD' $pgPass
   $envText = Set-EnvLine $envText 'DEMO_PASSWORD' 'Demo12345!'
-  $envText = Set-EnvLine $envText 'WEB_ORIGIN' 'http://localhost:3000'
-  $envText = Set-EnvLine $envText 'NEXT_PUBLIC_API_URL' 'http://localhost:4000/api'
-  $envText = Set-EnvLine $envText 'API_PORT' '4000'
-  $envText = Set-EnvLine $envText 'WEB_PORT' '3000'
+  $envText = Set-EnvLine $envText 'WEB_ORIGIN' 'http://localhost:4000'
+  $envText = Set-EnvLine $envText 'NEXT_PUBLIC_API_URL' 'http://localhost:4001/api'
+  $envText = Set-EnvLine $envText 'API_PORT' '4001'
+  $envText = Set-EnvLine $envText 'WEB_PORT' '4000'
   [System.IO.File]::WriteAllText((Join-Path $root '.env'), $envText, [System.Text.UTF8Encoding]::new($false))
   Write-Host 'Created .env with generated local DB, pgAdmin and JWT secrets.' -ForegroundColor Green
   Write-Warning 'If an existing PostgreSQL Docker volume was previously initialized using different credentials, use its ORIGINAL credentials in .env. Never delete the volume to fix login.'
@@ -116,8 +116,8 @@ if ($RunSmokeTest) {
   Write-Host 'After start, run in a SECOND terminal: node scripts/smoke-demo.mjs'
 }
 Stage 'Setup completed'
-Write-Host 'Frontend: http://localhost:3000' -ForegroundColor Green
-Write-Host 'API:      http://localhost:4000/api/prototype/health' -ForegroundColor Green
+Write-Host 'Frontend: http://localhost:4000' -ForegroundColor Green
+Write-Host 'API:      http://localhost:4001/api/prototype/health' -ForegroundColor Green
 Write-Host 'pgAdmin:  http://localhost:5050' -ForegroundColor Green
 Write-Host 'Logins (if freshly seeded): khaothi / giamthi / sv001 / sv002; password from DEMO_PASSWORD in .env.'
 Write-Host 'Stopping npm dev with Ctrl+C does NOT delete Docker volumes.'

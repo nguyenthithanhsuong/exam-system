@@ -3,7 +3,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-const BASE = process.env.API_URL || 'http://localhost:4000/api/prototype';
+const BASE = process.env.API_URL || 'http://localhost:4001/api/prototype';
 const password = process.env.DEMO_PASSWORD || 'Demo12345!';
 async function request(token, route, method = 'GET', payload, expected = 200) {
   const response = await fetch(`${BASE}${route}`, {

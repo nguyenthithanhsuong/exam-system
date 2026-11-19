@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
+import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
+try { loadEnvFile(fileURLToPath(new URL('../.env', import.meta.url))); } catch (e) { if (e.code !== 'ENOENT') throw e; }
 const win = process.platform === 'win32';
 const launch = name => {
   const cmd = win ? 'cmd.exe' : 'npm';

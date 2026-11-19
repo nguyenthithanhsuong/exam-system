@@ -16,3 +16,6 @@
 exam-platform/outputs/
 prototype/reports/
 *.log
+
+# Port sync backups contain sensitive local secrets
+*.ports-backup

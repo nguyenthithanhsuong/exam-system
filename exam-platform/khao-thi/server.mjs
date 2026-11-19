@@ -8,7 +8,7 @@ import { createId, makePin, pinHash, isToken, seal, unseal, digestEnvelope } fro
 import { loadState, saveState, readJson, respond, fail } from './io.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const file = resolve(process.env.KHAO_THI_DATA_DIR || join(here, 'data'), 'office.json');
-const port = Number(process.env.KHAO_THI_PORT || 4200);
+const port = Number(process.env.KHAO_THI_PORT || 3000);
 const host = process.env.KHAO_THI_HOST || '127.0.0.1';
 if (!process.env.OFFICE_ADMIN_TOKEN || process.env.OFFICE_ADMIN_TOKEN.length < 24) throw Error('Cần OFFICE_ADMIN_TOKEN bí mật ít nhất 24 ký tự');
 if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32) throw Error('Cần EXAM_TRANSFER_KEY ít nhất 32 ký tự');

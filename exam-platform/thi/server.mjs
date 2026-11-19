@@ -9,7 +9,7 @@ import { createId, verifyPin, isToken, seal, unseal, digestEnvelope } from './se
 import { loadState, saveState, readJson, respond, fail } from './io.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const file = resolve(process.env.THI_DATA_DIR || join(here, 'data'), 'room.json');
-const port = Number(process.env.THI_PORT || 4300);
+const port = Number(process.env.THI_PORT || 3001);
 const host = process.env.THI_HOST || '127.0.0.1';
 if (!process.env.ROOM_ADMIN_TOKEN || process.env.ROOM_ADMIN_TOKEN.length < 24) throw Error('Cần ROOM_ADMIN_TOKEN bí mật ít nhất 24 ký tự');
 if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32) throw Error('Cần EXAM_TRANSFER_KEY ít nhất 32 ký tự');

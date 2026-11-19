@@ -2,7 +2,7 @@
 import { MathText } from "./MathText";
 import { useState } from "react";
 export const API =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/prototype";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4001/api/prototype";
 // Prototype API uses heterogeneous JSON payloads; replace with endpoint DTOs as modules stabilize.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type D = Record<string, any>;

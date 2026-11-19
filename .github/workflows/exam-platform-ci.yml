@@ -1,19 +1,124 @@
-name: Exam Platform (independent offline tests)
+name: Exam Platform - required CI / Prototype - advisory
 on:
   push:
-    paths: ["exam-platform/**", ".github/workflows/exam-platform-ci.yml"]
+    paths:
+      - 'exam-platform/**'
+      - 'prototype/**'
+      - 'package.json'
+      - 'scripts/**'
+      - '.github/workflows/exam-platform-ci.yml'
   pull_request:
-    paths: ["exam-platform/**", ".github/workflows/exam-platform-ci.yml"]
+    paths:
+      - 'exam-platform/**'
+      - 'prototype/**'
+      - 'package.json'
+      - 'scripts/**'
+      - '.github/workflows/exam-platform-ci.yml'
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: exam-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  offline-flow:
+  khao-thi:
+    name: 'Required - Khao Thi: syntax + seed + API'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Test completely offline two-server workflow
+      - name: Syntax check (app and CLI)
+        run: |
+          npm --prefix exam-platform/khao-thi run check
+          node --check exam-platform/scripts/demo-office.mjs
+          node --check exam-platform/scripts/setup-env.mjs
+      - name: Seed / cleanup / export protection (real HTTP server)
         working-directory: exam-platform
-        run: npm run check
+        run: node --test tests/office-cli.test.mjs tests/office-demo-cleanup.test.mjs
+      - name: Negative cases - isolated LAN integration
+        working-directory: exam-platform
+        run: node --test tests/three-apps-offline.test.mjs
+
+  thi-lan:
+    name: 'Required - Thi LAN: syntax + offline end-to-end'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax check
+        run: npm --prefix exam-platform/thi run check
+      - name: Real network test - login, exam, incidents, export, receipt, purge
+        working-directory: exam-platform
+        run: node --test tests/three-apps-offline.test.mjs
+      - name: Check app separation and default ports
+        run: node --test exam-platform/tests/default-port-contract.test.mjs
+
+  delivery:
+    name: 'Required - clean handover package and independent setup'
+    needs: [khao-thi, thi-lan]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Package handover without Prototype or credentials
+        shell: pwsh
+        run: .\exam-platform\scripts\package-delivery.ps1 -Output 'exam-platform-ci-delivery.zip'
+      - name: Validate packaging exclusions
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression
+          $zip = [IO.Compression.ZipFile]::OpenRead('exam-platform-ci-delivery.zip')
+          try {
+            $names = @($zip.Entries | ForEach-Object FullName)
+            if ($names | Where-Object { $_ -match '(^|/)prototype/|(^|/)\.env$|(^|/)(data|outputs)/[^/]+\.(json|jsonl)$' }) { throw 'Unsafe delivery contents' }
+            if (-not ($names | Where-Object { $_ -match 'khao-thi/server.mjs$' })) { throw 'Missing Khao Thi' }
+            if (-not ($names | Where-Object { $_ -match 'thi/server.mjs$' })) { throw 'Missing Thi LAN' }
+          } finally { $zip.Dispose() }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exam-platform-delivery
+          path: exam-platform-ci-delivery.zip
+          retention-days: 7
+
+  prototype-advisory:
+    name: 'Advisory only - Prototype (never blocks product CI)'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: prototype/package-lock.json
+      - name: Install Prototype dependencies
+        working-directory: prototype
+        run: npm ci
+      - name: Generate Prisma client (no production DB required)
+        working-directory: prototype
+        run: npm run db:generate
+      - name: Prototype typecheck, lint, build, tests
+        working-directory: prototype
+        shell: bash
+        run: |
+          set +e
+          failed=0
+          for command in 'npm run typecheck' 'npm run lint' 'npm run build' 'npm run test:unit'; do
+            echo "::group::$command"
+            bash -lc "$command"
+            rc=$?
+            echo "::endgroup::"
+            if [ "$rc" -ne 0 ]; then failed=1; echo "::warning::Prototype command failed: $command ($rc)"; fi
+          done
+          if [ "$failed" -ne 0 ]; then echo 'Prototype: FAIL (advisory, no product CI failure)' >> "$GITHUB_STEP_SUMMARY"; else echo 'Prototype: PASS (advisory)' >> "$GITHUB_STEP_SUMMARY"; fi
+          exit 0

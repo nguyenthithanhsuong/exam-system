@@ -8,7 +8,7 @@ node --env-file=.env server.mjs
 # Hoặc: npm run start
 ```
 
-- Local: http://localhost:4200
+- Local: http://localhost:3000
 - Token quản trị: `OFFICE_ADMIN_TOKEN` trong `.env` local. Không đưa `.env` thật lên Git.
 - Dữ liệu: `data/office.json` (JSON, chỉ phục vụ pilot; sao lưu trước mỗi lần chạy).
 - Quản lý môn/CĐR, trắc nghiệm một đáp án, ma trận đề, kỳ thi, nhập sinh viên, chia phòng, xuất gói/nhận kết quả và minh chứng.

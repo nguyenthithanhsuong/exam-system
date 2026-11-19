@@ -6,7 +6,7 @@
 
 ## Khảo thí mới
 
-Node HTTP độc lập, port 4200 và kho JSON riêng, xác thực `OFFICE_ADMIN_TOKEN`. Thực hiện các nghiệp vụ từ phần transcript đã trao đổi:
+Node HTTP độc lập, port 3000 và kho JSON riêng, xác thực `OFFICE_ADMIN_TOKEN`. Thực hiện các nghiệp vụ từ phần transcript đã trao đổi:
 
 - **Môn và chuẩn đầu ra**: mỗi môn sở hữu danh sách CLO; mỗi câu hỏi thuộc đúng một CLO, môn, mức độ khó.
 - **Ngân hàng câu hỏi**: chỉ `MCQ_SINGLE` (4 lựa chọn, 1 đáp án). Đây là phạm vi triển khai mới, không rút bớt loại câu của Prototype.
@@ -17,7 +17,7 @@ Node HTTP độc lập, port 4200 và kho JSON riêng, xác thực `OFFICE_ADMIN
 
 ## Thi LAN mới
 
-Node HTTP độc lập, port 4300 và kho JSON riêng, không có kết nối DB hay API với Khảo thí/Prototype. Mỗi máy chủ phòng nhập **một gói tại một thời điểm**, dành cho một phòng vật lý. Các máy sinh viên, giám thị và cán bộ vận hành chỉ truy cập server phòng qua mạng LAN.
+Node HTTP độc lập, port 3001 và kho JSON riêng, không có kết nối DB hay API với Khảo thí/Prototype. Mỗi máy chủ phòng nhập **một gói tại một thời điểm**, dành cho một phòng vật lý. Các máy sinh viên, giám thị và cán bộ vận hành chỉ truy cập server phòng qua mạng LAN.
 
 - **Sinh viên**: mã + PIN; chỉ thấy câu hỏi sau khi mở ca; lưu từng đáp án; nộp; sau khi nộp không thể xem lại.
 - **Giám thị**: mã + PIN; xem trạng thái sinh viên, **chủ động bắt đầu thi**, báo sự cố kèm ảnh/PDF/TXT <= 1 MB. Không có quyền cộng giờ.

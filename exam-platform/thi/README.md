@@ -8,7 +8,7 @@ node --env-file=.env server.mjs
 # Hoặc: npm run start
 ```
 
-- Local: http://localhost:4300 (mặc định chỉ loopback).
+- Local: http://localhost:3001 (mặc định chỉ loopback).
 - Khi chạy ở LAN cô lập: cấu hình `THI_HOST=0.0.0.0` và firewall chỉ cho phép dải IP phòng thi; sử dụng TLS nếu có thể. HTTP chỉ dùng trong lab cách ly, **không dùng cho kỳ thi chính thức**.
 - `EXAM_TRANSFER_KEY` phải khớp khóa xuất gói bên Khảo thí. `ROOM_ADMIN_TOKEN` **riêng cho từng phòng**.
 - Dữ liệu thi: `data/room.json`; sao lưu trước khi triển khai/nhận gói; chỉ cho dọn khi đã có biên nhận kết quả.
