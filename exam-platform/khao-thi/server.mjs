@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createId, makePin, pinHash, isToken, seal, unseal, digestEnvelope } from './secure.mjs';
-import { readJson, respond, fail } from './io.mjs';
+import { readJson, respond, fail, loadState, saveState } from './io.mjs';
 import { openOfficeStore, officePublicState } from './store.mjs';
 import { verifyOfficePassword, createOfficeSession, verifyOfficeSession } from './office-auth.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
@@ -15,6 +15,27 @@ const host = process.env.KHAO_THI_HOST || '127.0.0.1';
 if (!process.env.OFFICE_ADMIN_TOKEN || process.env.OFFICE_ADMIN_TOKEN.length < 24) throw Error('Cần OFFICE_ADMIN_TOKEN bí mật ít nhất 24 ký tự');
 if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32) throw Error('Cần EXAM_TRANSFER_KEY ít nhất 32 ký tự');
 const { data, save: persist } = openOfficeStore(storage);
+// Short-lived editing drafts are separate from the durable question bank and exam records.
+// Drafts never publish a paper, assign students or change room allocation.
+const uiDraftFile = join(storage, 'ui-drafts.json');
+const uiDrafts = loadState(uiDraftFile, {version:1, sections:{}});
+const editableSections = new Set(['questions','subjects','matrices','campaigns','papers','rooms']);
+const sensitiveFields = new Set(['pin','password','email','ssotoken','ssold','accesstoken','refreshtoken','students','proctors','operator','studentscsv','proctorscsv']);
+function validateDraftSection(section, value) {
+  if (!editableSections.has(section)) fail('Mục bản nháp không hợp lệ');
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail('Bản nháp không hợp lệ');
+  const scan = (node, depth = 0) => {
+    if (depth > 12) fail('Bản nháp quá sâu');
+    if (Array.isArray(node)) { if(node.length > 600) fail('Bản nháp quá dài'); for (const x of node) scan(x, depth+1); }
+    else if (node && typeof node === 'object') for (const [key, val] of Object.entries(node)) {
+      if (sensitiveFields.has(key.toLowerCase())) fail('Không lưu thông tin định danh hoặc mã đăng nhập vào bản nháp');
+      scan(val, depth+1);
+    }
+  };
+  scan(value);
+  if (JSON.stringify(value).length > 60_000) fail('Bản nháp vượt giới hạn');
+}
+
 // In-memory login throttling: no persistent account or email database.
 const loginAttempts=new Map();
 const text = (s, max = 250) => String(s ?? '').trim().slice(0, max);
@@ -37,21 +58,52 @@ function normalizeQuestion(body) {
     correctIndex, author: text(body.author, 120) };
 }
 
-function validateMatrix(c, matrix) {
+// A reusable matrix is an independent master record, not an exam paper.
+// Validate subject and outcome codes against the permanent question bank.
+function validateMatrixRows(matrix, allowedSubjects = null) {
   if (!Array.isArray(matrix) || matrix.length < 1 || matrix.length > 100) fail('Ma trận cần 1–100 dòng');
   const keys = new Set();
   return matrix.map(row => {
     const subject = find(data.subjects, row.subjectId, 'Môn học');
-    if (!c.subjectIds.includes(subject.id)) fail('Môn không thuộc kỳ thi');
-    if (!subject.outcomes.some(x => x.code === row.outcomeCode)) fail(`Chuẩn đầu ra ${row.outcomeCode} không thuộc ${subject.name}`);
+    if (allowedSubjects && !allowedSubjects.includes(subject.id)) fail('Môn không thuộc kỳ thi');
+    const outcomeCode = required(row.outcomeCode, 'mã CĐR').toUpperCase();
+    if (!subject.outcomes.some(x => x.code === outcomeCode)) fail(`Chuẩn đầu ra ${outcomeCode} không thuộc ${subject.name}`);
     const difficulty = Number(row.difficulty), count = Number(row.count);
-    if (!Number.isInteger(difficulty) || difficulty < 1 || difficulty > 6) fail('Độ khó dự kiến từ 1–6 (có thể cấu hình sau khi xác nhận)');
+    if (!Number.isInteger(difficulty) || difficulty < 1 || difficulty > 6) fail('Độ khó từ 1–6');
     if (!Number.isInteger(count) || count < 1 || count > 200) fail('Số câu mỗi ô ma trận phải là số nguyên dương');
-    const k = `${subject.id}:${row.outcomeCode}:${difficulty}`;
+    const k = `${subject.id}:${outcomeCode}:${difficulty}`;
     if (keys.has(k)) fail(`Trùng ô ma trận ${k}`);
     keys.add(k);
-    return { subjectId: subject.id, outcomeCode: row.outcomeCode, difficulty, count };
+    return { subjectId: subject.id, outcomeCode, difficulty, count };
   });
+}
+function validateTemplate(body, existingId = null) {
+  const code = required(body.code, 'mã ma trận').toUpperCase();
+  if (data.matrices.some(m => m.id !== existingId && m.code === code)) fail('Mã ma trận đã tồn tại');
+  const rows = validateMatrixRows(body.rows);
+  return { code, name: required(body.name, 'tên ma trận'), rows };
+}
+function templateForCampaign(c, id) {
+  const template = find(data.matrices, id, 'Ma trận đề');
+  if (template.archivedAt) fail('Ma trận đã lưu trữ, không thể áp dụng cho đề mới');
+  return validateMatrixRows(template.rows, c.subjectIds);
+}
+function resolvePaperMatrix(c, body, fallback) {
+  if (body.templateId) return { matrix: templateForCampaign(c, body.templateId), templateId: body.templateId };
+  if (body.matrix) return { matrix: validateMatrixRows(body.matrix, c.subjectIds), templateId: null };
+  if (fallback) return { matrix: validateMatrixRows(fallback.matrix, c.subjectIds), templateId: fallback.templateId || null };
+  fail('Chưa chọn ma trận đề');
+}
+function normalizeOutcomes(outcomes) {
+  if (!Array.isArray(outcomes) || outcomes.length < 1 || outcomes.length > 100) fail('Cần từ 1 đến 100 chuẩn đầu ra/chương');
+  const list = outcomes.map(o => ({ code: required(o.code, 'mã CĐR/chương').toUpperCase(), title: required(o.title, 'tên CĐR/chương') }));
+  if (new Set(list.map(x => x.code)).size !== list.length) fail('Mã CĐR/chương không được trùng');
+  return list;
+}
+function outcomeIsReferenced(subjectId, code) {
+  return data.questions.some(q => q.subjectId === subjectId && q.outcomeCode === code)
+    || data.matrices.some(m => m.rows.some(r => r.subjectId === subjectId && r.outcomeCode === code))
+    || data.papers.some(p => p.matrix.some(r => r.subjectId === subjectId && r.outcomeCode === code));
 }
 function matrixStats(matrix, selectedIds) {
   const selected = selectedIds.map(id => find(data.questions, id, 'Câu hỏi'));
@@ -152,7 +204,9 @@ function seedDemo() {
   const operatorPin = makePin(); c.operator = { code:'KT01', name:'Cán bộ vận hành', pinHash: pinHash(operatorPin) };
   for (let i = 0; i < 3; i++) c.rooms.push({ id:createId(), code:`P${i+1}`, physicalCode:`LAB${101+i}`, students:c.students.slice(i*6,i*6+6).map(s=>s.code), proctorCodes:c.proctors.slice(i*2,i*2+2).map(p=>p.code), exports:[] });
   data.campaigns.push(c);
-  data.papers.push({ id:createId(), campaignId:c.id, title:'Đề tổng hợp mẫu', status:'LOCKED', matrix, selectedIds:pickMatrix(matrix).selectedIds, createdAt:new Date().toISOString() });
+  const demoMatrix = { id:createId(), code:`MT-${c.code}`, name:'Ma trận demo CĐR × Độ khó', rows:matrix, demoOwner:c.id, createdAt:new Date().toISOString(), updatedAt:new Date().toISOString(), archivedAt:null };
+  data.matrices.push(demoMatrix);
+  data.papers.push({ id:createId(), campaignId:c.id, title:'Đề tổng hợp mẫu', status:'LOCKED', matrix:matrix.map(x=>({...x})), templateId:demoMatrix.id, selectedIds:pickMatrix(matrix).selectedIds, createdAt:new Date().toISOString() });
   data.audits.push({ at:new Date().toISOString(), action:'DEMO_SEEDED', campaignId:c.id });
   return { campaignId:c.id, code:c.code, students:studentCredentials, proctors:proctorCredentials, operator: {code:c.operator.code,pin:operatorPin} };
 }
@@ -164,14 +218,16 @@ function previewDemoCleanup(campaignId) {
   const subjects = data.subjects.filter(s => s.demoOwner === c.id);
   const subjectIds = new Set(subjects.map(s => s.id));
   const questions = data.questions.filter(q => q.demoOwner === c.id);
+  const matrices = data.matrices.filter(m => m.demoOwner === c.id);
   const papers = data.papers.filter(p => p.campaignId === c.id);
   const imported = data.imports.filter(i => i.campaignId === c.id);
   const exported = !!c.exportedAt || c.rooms.some(r => r.exports?.length);
   const subjectUsedElsewhere = data.campaigns.some(other => other.id !== c.id && other.subjectIds.some(id => subjectIds.has(id)));
   const questionsUsedElsewhere = data.papers.some(p => p.campaignId !== c.id && p.selectedIds.some(id => questions.some(q => q.id === id)));
-  return { campaignId:c.id, code:c.code, subjects:subjects.length, questions:questions.length, papers:papers.length, rooms:c.rooms.length,
+  const matricesUsedElsewhere = data.papers.some(p => p.campaignId !== c.id && matrices.some(m => m.id === p.templateId));
+  return { campaignId:c.id, code:c.code, subjects:subjects.length, questions:questions.length, matrices:matrices.length, papers:papers.length, rooms:c.rooms.length,
     students:c.students.length, imported:imported.length, exported, subjectUsedElsewhere, questionsUsedElsewhere,
-    canDelete:!exported && !imported.length && !subjectUsedElsewhere && !questionsUsedElsewhere };
+    canDelete:!exported && !imported.length && !subjectUsedElsewhere && !questionsUsedElsewhere && !matricesUsedElsewhere };
 }
 function cleanupDemo(campaignId, confirmation) {
   const p=previewDemoCleanup(campaignId);
@@ -180,6 +236,7 @@ function cleanupDemo(campaignId, confirmation) {
   data.campaigns=data.campaigns.filter(c=>c.id!==campaignId);
   data.papers=data.papers.filter(p=>p.campaignId!==campaignId);
   data.questions=data.questions.filter(q=>q.demoOwner!==campaignId);
+  data.matrices=data.matrices.filter(m=>m.demoOwner!==campaignId);
   data.subjects=data.subjects.filter(s=>s.demoOwner!==campaignId);
   data.audits.push({at:new Date().toISOString(),action:'DEMO_CLEANED',campaignId});
   return {deleted:true,...p};
@@ -213,8 +270,29 @@ async function handle(req, res) {
         !verifyOfficeSession(bearer,process.env.OFFICE_ADMIN_USERNAME,process.env.OFFICE_ADMIN_TOKEN))
       fail('Bạn chưa xác thực tài khoản Khảo thí', 401);
     if (req.method === 'GET' && path === '/api/state') return respond(res, 200, { ...officePublicState(data), archivedCampaigns: [...new Map(data.imports.filter(i=>i.campaignSnapshot).map(i=>[i.campaignId, i.campaignSnapshot])).values()] });
+    if (path === '/api/ui-drafts') {
+      if (req.method === 'GET') return respond(res, 200, uiDrafts.sections);
+      if (req.method === 'PUT') {
+        const body = await readJson(req, 80_000);
+        validateDraftSection(body.section, body.payload);
+        uiDrafts.sections[body.section] = {payload:body.payload, savedAt:new Date().toISOString()};
+        saveState(uiDraftFile, uiDrafts);
+        return respond(res, 200, {savedAt:uiDrafts.sections[body.section].savedAt});
+      }
+      if (req.method === 'DELETE') {
+        const section = url.searchParams.get('section');
+        if (!editableSections.has(section)) fail('Mục bản nháp không hợp lệ');
+        delete uiDrafts.sections[section];
+        saveState(uiDraftFile, uiDrafts);
+        return respond(res, 200, {deleted:true});
+      }
+      fail('Phương thức không hỗ trợ', 405);
+    }
+    if (req.method === 'GET' && path === '/api/matrices') return respond(res, 200, { matrices: data.matrices });
+    const oneMatrix = req.method === 'GET' && path.match(/^\/api\/matrices\/([^/]+)$/);
+    if (oneMatrix) return respond(res, 200, find(data.matrices, oneMatrix[1], 'Ma trận đề'));
     if (req.method === 'GET' && path === '/api/demo/cleanup/preview') return respond(res,200,previewDemoCleanup(url.searchParams.get('campaignId')));
-    if (req.method === 'GET' && path === '/api/summary') return respond(res, 200, { subjects:data.subjects.length, questions:data.questions.length, papers:data.papers.length, campaigns:data.campaigns.length, rooms:data.campaigns.reduce((n,c)=>n+c.rooms.length,0), importedResults:data.imports.length });
+    if (req.method === 'GET' && path === '/api/summary') return respond(res, 200, { subjects:data.subjects.length, questions:data.questions.length, matrices:data.matrices.length, papers:data.papers.length, campaigns:data.campaigns.length, rooms:data.campaigns.reduce((n,c)=>n+c.rooms.length,0), importedResults:data.imports.length });
     if (req.method === 'POST') {
       const body = await readJson(req);
       if (path === '/api/demo/seed') return jsonRoute(res, seedDemo);
@@ -222,9 +300,26 @@ async function handle(req, res) {
       if (path === '/api/subjects') return jsonRoute(res, () => {
         const code = required(body.code, 'mã môn').toUpperCase();
         if (data.subjects.some(s=>s.code===code)) fail('Mã môn đã tồn tại');
-        const outcomes = (body.outcomes || []).map(x => ({code:required(x.code,'mã CĐR').toUpperCase(),title:required(x.title,'tên CĐR')}));
-        if (!outcomes.length || new Set(outcomes.map(o=>o.code)).size !== outcomes.length) fail('Cần chuẩn đầu ra không trùng nhau');
+        const outcomes = normalizeOutcomes(body.outcomes);
         const subject={id:createId(),code,name:required(body.name,'tên môn'),outcomes};data.subjects.push(subject);return subject;
+      });
+      if (path === '/api/matrices') return jsonRoute(res, () => {
+        const template = { id: createId(), ...validateTemplate(body), archivedAt: null, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+        data.matrices.push(template); return template;
+      });
+      const cloneMatrix = path.match(/^\/api\/matrices\/([^/]+)\/clone$/);
+      if (cloneMatrix) return jsonRoute(res, () => {
+        const source = find(data.matrices, cloneMatrix[1], 'Ma trận đề');
+        const template = { id: createId(), ...validateTemplate({ code: body.code, name: body.name, rows: source.rows }), archivedAt: null,
+          createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+        data.matrices.push(template); return template;
+      });
+      const archiveMatrix = path.match(/^\/api\/matrices\/([^/]+)\/archive$/);
+      if (archiveMatrix) return jsonRoute(res, () => {
+        const template = find(data.matrices, archiveMatrix[1], 'Ma trận đề');
+        if (template.archivedAt) fail('Ma trận đã lưu trữ');
+        template.archivedAt = new Date().toISOString(); template.updatedAt = template.archivedAt;
+        return template;
       });
       if (path === '/api/questions') return jsonRoute(res, () => {
         const q = { id: createId(), ...normalizeQuestion(body) };
@@ -268,16 +363,16 @@ async function handle(req, res) {
         return { archived: true, campaignId: c.id, resultCount: data.imports.filter(i=>i.campaignId===c.id).length };
       });
       if(path==='/api/papers/preview') {
-        const c=getCampaign(body.campaignId);const matrix=validateMatrix(c,body.matrix);
-        return respond(res,200,pickMatrix(matrix));
+        const c=getCampaign(body.campaignId);const {matrix,templateId}=resolvePaperMatrix(c,body);
+        return respond(res,200,{...pickMatrix(matrix),matrix,templateId});
       }
       if(path==='/api/papers') return jsonRoute(res,()=>{
         const c=getCampaign(body.campaignId);mustBeDraft(c);
         if(getPaper(c)) fail('Kỳ thi đã có đề; sửa nháp hiện tại thay vì tạo thêm');
-        const matrix=validateMatrix(c,body.matrix);
+        const {matrix,templateId}=resolvePaperMatrix(c,body);
         const selectedIds=body.selectedIds||pickMatrix(matrix).selectedIds;
         validateSelected(c,matrix,selectedIds,false);
-        const p={id:createId(),campaignId:c.id,title:required(body.title,'tên đề'),status:'DRAFT',matrix,selectedIds,createdAt:new Date().toISOString()}; data.papers.push(p);return p;
+        const p={id:createId(),campaignId:c.id,title:required(body.title,'tên đề'),status:'DRAFT',matrix,templateId,selectedIds,createdAt:new Date().toISOString()}; data.papers.push(p);return p;
       });
       const pLock=path.match(/^\/api\/papers\/([^/]+)\/lock$/);
       if(pLock) return jsonRoute(res,()=>{
@@ -353,6 +448,31 @@ async function handle(req, res) {
         if(questionIsReferenced(q.id)) fail('Câu hỏi đã nằm trong đề; không sửa để bảo toàn đáp án');
         Object.assign(q,normalizeQuestion({...q,...body}));return q;
       });
+      const subjectEdit = path.match(/^\/api\/subjects\/([^/]+)$/);
+      if (subjectEdit) return jsonRoute(res, () => {
+        const subject = find(data.subjects, subjectEdit[1], 'Môn học');
+        if (data.campaigns.some(c => c.exportedAt && c.subjectIds.includes(subject.id))) fail('Môn đang thuộc kỳ thi đã xuất gói; không thể sửa');
+        const updated = body.outcomes !== undefined ? normalizeOutcomes(body.outcomes) : subject.outcomes;
+        for (const old of subject.outcomes) {
+          if (!updated.some(o => o.code === old.code) && outcomeIsReferenced(subject.id, old.code))
+            fail(`CĐR/chương ${old.code} đang được sử dụng; không được xóa hoặc đổi mã`);
+        }
+        if (body.name !== undefined) subject.name = required(body.name, 'tên môn');
+        if (body.code !== undefined) {
+          const code=required(body.code,'mã môn').toUpperCase();
+          if (data.subjects.some(s=>s.id!==subject.id && s.code===code)) fail('Mã môn đã tồn tại');
+          subject.code=code;
+        }
+        subject.outcomes=updated;
+        return subject;
+      });
+      const matrixEdit=path.match(/^\/api\/matrices\/([^/]+)$/);
+      if (matrixEdit) return jsonRoute(res, () => {
+        const template=find(data.matrices,matrixEdit[1],'Ma trận đề');
+        if (template.archivedAt) fail('Không thể sửa ma trận đã lưu trữ');
+        Object.assign(template,validateTemplate({...template,...body},template.id),{updatedAt:new Date().toISOString()});
+        return template;
+      });
       const campaignEdit=path.match(/^\/api\/campaigns\/([^/]+)$/);
       if(campaignEdit) return jsonRoute(res,()=>{
         const c=getCampaign(campaignEdit[1]);mustBeDraft(c);
@@ -366,8 +486,9 @@ async function handle(req, res) {
       return jsonRoute(res,()=>{
         const p=find(data.papers,edit[1],'Đề');const c=getCampaign(p.campaignId);mustBeDraft(c);
         if(p.status!=='DRAFT') fail('Đề đã khóa không thể chỉnh sửa');
-        const matrix=validateMatrix(c,body.matrix||p.matrix),selectedIds=body.selectedIds||p.selectedIds;
-        validateSelected(c,matrix,selectedIds,false);p.matrix=matrix;p.selectedIds=selectedIds;p.title=text(body.title||p.title);return p;
+        const {matrix,templateId}=resolvePaperMatrix(c,body,p);
+        const selectedIds=body.selectedIds || (body.templateId && body.templateId!==p.templateId ? pickMatrix(matrix).selectedIds : p.selectedIds);
+        validateSelected(c,matrix,selectedIds,false);p.matrix=matrix;p.templateId=templateId;p.selectedIds=selectedIds;p.title=text(body.title||p.title);return p;
       });
     }
     if(req.method==='DELETE') {
@@ -397,7 +518,7 @@ async function handle(req, res) {
         const imported=data.imports.filter(i=>i.campaignId===report[1]);
         if(!c&&!imported.length)fail('Không tìm thấy kỳ thi',404);
         const rooms=c?.rooms || [...new Map(imported.map(i=>[i.roomId,i.roomSnapshot])).values()];
-        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,rooms:rooms.map(room=>({code:room.code,physicalCode:room.physicalCode,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,attachment})=>({id,at,category,message,studentCode,reportedBy,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null}))})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
+        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,rooms:rooms.map(room=>({code:room.code,physicalCode:room.physicalCode,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,reporterRole,status,updatedAt,handledBy,resolution,attachment})=>({id,at,category,message,studentCode,reportedBy,reporterRole:reporterRole||'PROCTOR',status:status||'NEW',updatedAt:updatedAt||at,handledBy:handledBy||null,resolution:resolution||null,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null}))})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
       }
       const evidence=path.match(/^\/api\/incidents\/([^/]+)\/attachment$/);
       if(evidence) {

@@ -1,0 +1,4508 @@
+{
+  "kind": "question-import",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-CNPM",
+  "outcomeCode": "CH04",
+  "questions": [
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Git” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Git” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q003] Chọn mô tả phù hợp nhất về “Git” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Git”?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q005] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Git” là gì?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Commit” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Commit” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q008] Chọn mô tả phù hợp nhất về “Commit” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Commit”?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q010] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Commit” là gì?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Branch” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Branch” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q013] Chọn mô tả phù hợp nhất về “Branch” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Branch”?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q015] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Branch” là gì?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Merge” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Merge” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q018] Chọn mô tả phù hợp nhất về “Merge” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Merge”?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q020] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Merge” là gì?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pull request” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pull request” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q023] Chọn mô tả phù hợp nhất về “Pull request” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pull request”?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q025] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pull request” là gì?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Code review” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Code review” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q028] Chọn mô tả phù hợp nhất về “Code review” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Code review”?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q030] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Code review” là gì?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Integration” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Integration” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q033] Chọn mô tả phù hợp nhất về “Continuous Integration” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Integration”?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q035] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Integration” là gì?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Delivery” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Delivery” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q038] Chọn mô tả phù hợp nhất về “Continuous Delivery” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Delivery”?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q040] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Delivery” là gì?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pipeline” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pipeline” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q043] Chọn mô tả phù hợp nhất về “Pipeline” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pipeline”?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q045] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pipeline” là gì?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Rollback” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Rollback” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q048] Chọn mô tả phù hợp nhất về “Rollback” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Rollback”?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D1-Q050] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Rollback” là gì?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Git” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Git” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q003] Chọn mô tả phù hợp nhất về “Git” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Git”?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q005] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Git” là gì?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Commit” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Commit” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q008] Chọn mô tả phù hợp nhất về “Commit” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Commit”?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q010] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Commit” là gì?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Branch” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Branch” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q013] Chọn mô tả phù hợp nhất về “Branch” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Branch”?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q015] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Branch” là gì?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Merge” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Merge” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q018] Chọn mô tả phù hợp nhất về “Merge” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Merge”?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q020] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Merge” là gì?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pull request” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pull request” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q023] Chọn mô tả phù hợp nhất về “Pull request” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pull request”?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q025] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pull request” là gì?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Code review” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Code review” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q028] Chọn mô tả phù hợp nhất về “Code review” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Code review”?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q030] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Code review” là gì?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Integration” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Integration” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q033] Chọn mô tả phù hợp nhất về “Continuous Integration” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Integration”?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q035] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Integration” là gì?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Delivery” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Delivery” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q038] Chọn mô tả phù hợp nhất về “Continuous Delivery” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Delivery”?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q040] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Delivery” là gì?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pipeline” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pipeline” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q043] Chọn mô tả phù hợp nhất về “Pipeline” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pipeline”?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q045] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pipeline” là gì?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Rollback” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Rollback” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q048] Chọn mô tả phù hợp nhất về “Rollback” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Rollback”?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D2-Q050] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Rollback” là gì?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Git” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Git” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q003] Chọn mô tả phù hợp nhất về “Git” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Git”?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q005] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Git” là gì?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Commit” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Commit” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q008] Chọn mô tả phù hợp nhất về “Commit” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Commit”?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q010] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Commit” là gì?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Branch” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Branch” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q013] Chọn mô tả phù hợp nhất về “Branch” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Branch”?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q015] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Branch” là gì?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Merge” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Merge” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q018] Chọn mô tả phù hợp nhất về “Merge” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Merge”?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q020] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Merge” là gì?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pull request” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pull request” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q023] Chọn mô tả phù hợp nhất về “Pull request” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pull request”?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q025] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pull request” là gì?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Code review” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Code review” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q028] Chọn mô tả phù hợp nhất về “Code review” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Code review”?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q030] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Code review” là gì?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Integration” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Integration” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q033] Chọn mô tả phù hợp nhất về “Continuous Integration” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Integration”?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q035] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Integration” là gì?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Delivery” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Delivery” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q038] Chọn mô tả phù hợp nhất về “Continuous Delivery” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Delivery”?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q040] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Delivery” là gì?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pipeline” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pipeline” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q043] Chọn mô tả phù hợp nhất về “Pipeline” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pipeline”?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q045] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pipeline” là gì?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Rollback” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Rollback” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q048] Chọn mô tả phù hợp nhất về “Rollback” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Rollback”?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D3-Q050] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Rollback” là gì?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Git” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Git” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q003] Chọn mô tả phù hợp nhất về “Git” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Git”?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q005] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Git” là gì?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Commit” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Commit” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q008] Chọn mô tả phù hợp nhất về “Commit” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Commit”?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q010] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Commit” là gì?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Branch” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Branch” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q013] Chọn mô tả phù hợp nhất về “Branch” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Branch”?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q015] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Branch” là gì?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Merge” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Merge” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q018] Chọn mô tả phù hợp nhất về “Merge” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Merge”?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q020] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Merge” là gì?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pull request” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pull request” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q023] Chọn mô tả phù hợp nhất về “Pull request” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pull request”?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q025] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pull request” là gì?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Code review” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Code review” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q028] Chọn mô tả phù hợp nhất về “Code review” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Code review”?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q030] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Code review” là gì?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Integration” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Integration” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q033] Chọn mô tả phù hợp nhất về “Continuous Integration” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Integration”?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q035] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Integration” là gì?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Delivery” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Delivery” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q038] Chọn mô tả phù hợp nhất về “Continuous Delivery” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Delivery”?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q040] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Delivery” là gì?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pipeline” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pipeline” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q043] Chọn mô tả phù hợp nhất về “Pipeline” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pipeline”?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q045] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pipeline” là gì?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Rollback” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Rollback” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q048] Chọn mô tả phù hợp nhất về “Rollback” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Rollback”?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D4-Q050] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Rollback” là gì?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Git” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Git” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q003] Chọn mô tả phù hợp nhất về “Git” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Git”?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q005] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Git” là gì?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Commit” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Commit” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q008] Chọn mô tả phù hợp nhất về “Commit” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Commit”?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q010] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Commit” là gì?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Branch” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Branch” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q013] Chọn mô tả phù hợp nhất về “Branch” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Branch”?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q015] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Branch” là gì?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Merge” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Merge” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q018] Chọn mô tả phù hợp nhất về “Merge” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Merge”?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q020] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Merge” là gì?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pull request” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pull request” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q023] Chọn mô tả phù hợp nhất về “Pull request” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pull request”?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q025] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pull request” là gì?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Code review” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Code review” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q028] Chọn mô tả phù hợp nhất về “Code review” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Code review”?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q030] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Code review” là gì?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Integration” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Integration” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q033] Chọn mô tả phù hợp nhất về “Continuous Integration” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Integration”?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q035] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Integration” là gì?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Delivery” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Delivery” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q038] Chọn mô tả phù hợp nhất về “Continuous Delivery” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Delivery”?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q040] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Delivery” là gì?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pipeline” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pipeline” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q043] Chọn mô tả phù hợp nhất về “Pipeline” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pipeline”?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q045] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pipeline” là gì?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Rollback” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Rollback” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q048] Chọn mô tả phù hợp nhất về “Rollback” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Rollback”?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D5-Q050] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Rollback” là gì?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Git” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Git” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q003] Chọn mô tả phù hợp nhất về “Git” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Git”?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q005] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Git” là gì?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Commit” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Commit” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q008] Chọn mô tả phù hợp nhất về “Commit” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Commit”?",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q010] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Commit” là gì?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Branch” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Branch” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q013] Chọn mô tả phù hợp nhất về “Branch” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Branch”?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q015] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Branch” là gì?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Merge” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Merge” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q018] Chọn mô tả phù hợp nhất về “Merge” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Merge”?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q020] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Merge” là gì?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pull request” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pull request” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q023] Chọn mô tả phù hợp nhất về “Pull request” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pull request”?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q025] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pull request” là gì?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Code review” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Code review” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q028] Chọn mô tả phù hợp nhất về “Code review” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Code review”?",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q030] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Code review” là gì?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Integration” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Integration” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q033] Chọn mô tả phù hợp nhất về “Continuous Integration” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Integration”?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q035] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Integration” là gì?",
+      "choices": [
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Continuous Delivery” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Hệ thống quản lý phiên bản phân tán",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Continuous Delivery” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q038] Chọn mô tả phù hợp nhất về “Continuous Delivery” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Continuous Delivery”?",
+      "choices": [
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Hệ thống quản lý phiên bản phân tán",
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q040] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Continuous Delivery” là gì?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Pipeline” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Pipeline” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q043] Chọn mô tả phù hợp nhất về “Pipeline” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Pipeline”?",
+      "choices": [
+        "Ảnh chụp thay đổi được ghi vào lịch sử repository",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q045] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Pipeline” là gì?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Rollback” trong Quản lý mã nguồn và CI/CD?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Rollback” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q048] Chọn mô tả phù hợp nhất về “Rollback” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động",
+        "Chuỗi công việc tự động để kiểm tra, build và triển khai"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Rollback”?",
+      "choices": [
+        "Nhánh phát triển độc lập dựa trên một dòng lịch sử mã nguồn",
+        "Đề nghị xem xét và tích hợp thay đổi mã nguồn",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định",
+        "Thực hành tích hợp thường xuyên kèm kiểm tra tự động"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH04-D6-Q050] Xét nội dung Quản lý mã nguồn và CI/CD và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Rollback” là gì?",
+      "choices": [
+        "Thao tác kết hợp thay đổi từ các nhánh",
+        "Hoạt động kiểm tra chất lượng thay đổi trước khi tích hợp",
+        "Thực hành luôn duy trì phiên bản sẵn sàng phát hành",
+        "Thao tác đưa hệ thống trở lại phiên bản đã biết hoạt động ổn định"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    }
+  ]
+}

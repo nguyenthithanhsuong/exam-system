@@ -7,6 +7,7 @@ import { loadState, saveState } from './io.mjs';
 const bankDefault = { version: 2, subjects: [], questions: [] };
 const draftDefault = { version: 2, papers: [], campaigns: [], audits: [] };
 const resultDefault = { version: 2, imports: [] };
+const matrixDefault = { version: 1, templates: [] };
 const read = (path, fallback) => loadState(path, fallback);
 
 export const stripPrivateFields = (person) => {
@@ -25,6 +26,7 @@ export function openOfficeStore(directory) {
   const bankPath = join(directory, 'question-bank.json');
   const workPath = join(directory, 'exam-workspace.json');
   const resultsPath = join(directory, 'exam-results.json');
+  const matrixPath = join(directory, 'exam-matrices.json');
   const legacyPath = join(directory, 'office.json');
   const splitExists = [bankPath, workPath, resultsPath].some(existsSync);
   // Old format is imported once. The legacy file is preserved for explicit
@@ -34,11 +36,13 @@ export function openOfficeStore(directory) {
   const bank = legacy || read(bankPath, bankDefault);
   const work = legacy || read(workPath, draftDefault);
   const results = legacy || read(resultsPath, resultDefault);
+  const matrixLibrary = read(matrixPath, matrixDefault);
   const data = {
     version: 2,
     subjects: bank.subjects || [], questions: (bank.questions || []).map(q => ({ ...q, type: 'MCQ_SINGLE' })),
     papers: work.papers || [], campaigns: (work.campaigns || []).map(cleanCampaign),
     audits: work.audits || [], imports: results.imports || [],
+    matrices: matrixLibrary.templates || [],
   };
   let migrated = false;
   const save = () => {
@@ -46,6 +50,7 @@ export function openOfficeStore(directory) {
     saveState(bankPath, { version: 2, subjects: data.subjects, questions: data.questions });
     saveState(workPath, { version: 2, papers: data.papers, campaigns: data.campaigns.map(cleanCampaign), audits: data.audits.slice(-1000) });
     saveState(resultsPath, { version: 2, imports: data.imports });
+    saveState(matrixPath, { version: 1, templates: data.matrices });
     if (legacy && !migrated) {
       const renamed = `${legacyPath}.legacy-backup`;
       if (!existsSync(renamed)) {
@@ -55,7 +60,7 @@ export function openOfficeStore(directory) {
       migrated = true;
     }
   };
-  return { data, save, paths: { bankPath, workPath, resultsPath } };
+  return { data, save, paths: { bankPath, workPath, resultsPath, matrixPath } };
 }
 
 // Admin UI gets no PIN hashes, raw PINs, or emails. Exam runtime obtains
@@ -65,6 +70,7 @@ export function officePublicState(data) {
     subjects: data.subjects,
     questions: data.questions,
     papers: data.papers,
+    matrices: data.matrices,
     campaigns: data.campaigns.map(c => ({
       ...c,
       students: c.students.map(({ code, name, className }) => ({ code, name, className })),

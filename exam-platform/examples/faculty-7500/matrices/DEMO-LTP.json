@@ -1,0 +1,1057 @@
+{
+  "kind": "faculty-matrices",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-LTP",
+  "matrices": [
+    {
+      "code": "DEMO-MT-LTP-01",
+      "name": "[DEMO] Kỹ thuật lập trình · Kiến thức nền",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-LTP-02",
+      "name": "[DEMO] Kỹ thuật lập trình · Cơ bản – thông hiểu",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-LTP-03",
+      "name": "[DEMO] Kỹ thuật lập trình · Thông hiểu – vận dụng",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-LTP-04",
+      "name": "[DEMO] Kỹ thuật lập trình · Vận dụng",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 7
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-LTP-05",
+      "name": "[DEMO] Kỹ thuật lập trình · Phân tích",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 7
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-LTP-06",
+      "name": "[DEMO] Kỹ thuật lập trình · Nâng cao",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-LTP-07",
+      "name": "[DEMO] Kỹ thuật lập trình · Cân bằng sáu mức",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-LTP-08",
+      "name": "[DEMO] Kỹ thuật lập trình · Thiên về mức trung bình",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-LTP-09",
+      "name": "[DEMO] Kỹ thuật lập trình · Tổng hợp 1–5",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-LTP-10",
+      "name": "[DEMO] Kỹ thuật lập trình · Tổng hợp đủ sáu mức",
+      "rows": [
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-LTP",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 5
+        }
+      ]
+    }
+  ]
+}

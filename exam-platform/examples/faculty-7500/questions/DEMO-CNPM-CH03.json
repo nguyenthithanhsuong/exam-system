@@ -1,0 +1,4508 @@
+{
+  "kind": "question-import",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-CNPM",
+  "outcomeCode": "CH03",
+  "questions": [
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Unit test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Unit test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q003] Chọn mô tả phù hợp nhất về “Unit test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Unit test”?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q005] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Unit test” là gì?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Integration test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Integration test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q008] Chọn mô tả phù hợp nhất về “Integration test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Integration test”?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q010] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Integration test” là gì?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “System test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “System test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q013] Chọn mô tả phù hợp nhất về “System test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “System test”?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q015] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “System test” là gì?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Acceptance test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Acceptance test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q018] Chọn mô tả phù hợp nhất về “Acceptance test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Acceptance test”?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q020] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Acceptance test” là gì?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Regression test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Regression test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q023] Chọn mô tả phù hợp nhất về “Regression test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Regression test”?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q025] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Regression test” là gì?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Smoke test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Smoke test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q028] Chọn mô tả phù hợp nhất về “Smoke test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Smoke test”?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q030] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Smoke test” là gì?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test case” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test case” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q033] Chọn mô tả phù hợp nhất về “Test case” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test case”?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q035] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test case” là gì?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Assertion” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Assertion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q038] Chọn mô tả phù hợp nhất về “Assertion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Assertion”?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q040] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Assertion” là gì?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test coverage” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test coverage” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q043] Chọn mô tả phù hợp nhất về “Test coverage” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test coverage”?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q045] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test coverage” là gì?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Boundary value analysis” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Boundary value analysis” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q048] Chọn mô tả phù hợp nhất về “Boundary value analysis” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Boundary value analysis”?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D1-Q050] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Boundary value analysis” là gì?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Unit test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Unit test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q003] Chọn mô tả phù hợp nhất về “Unit test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Unit test”?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q005] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Unit test” là gì?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Integration test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Integration test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q008] Chọn mô tả phù hợp nhất về “Integration test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Integration test”?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q010] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Integration test” là gì?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “System test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “System test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q013] Chọn mô tả phù hợp nhất về “System test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “System test”?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q015] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “System test” là gì?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Acceptance test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Acceptance test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q018] Chọn mô tả phù hợp nhất về “Acceptance test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Acceptance test”?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q020] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Acceptance test” là gì?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Regression test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Regression test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q023] Chọn mô tả phù hợp nhất về “Regression test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Regression test”?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q025] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Regression test” là gì?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Smoke test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Smoke test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q028] Chọn mô tả phù hợp nhất về “Smoke test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Smoke test”?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q030] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Smoke test” là gì?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test case” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test case” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q033] Chọn mô tả phù hợp nhất về “Test case” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test case”?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q035] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test case” là gì?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Assertion” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Assertion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q038] Chọn mô tả phù hợp nhất về “Assertion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Assertion”?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q040] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Assertion” là gì?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test coverage” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test coverage” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q043] Chọn mô tả phù hợp nhất về “Test coverage” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test coverage”?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q045] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test coverage” là gì?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Boundary value analysis” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Boundary value analysis” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q048] Chọn mô tả phù hợp nhất về “Boundary value analysis” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Boundary value analysis”?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D2-Q050] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Boundary value analysis” là gì?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Unit test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Unit test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q003] Chọn mô tả phù hợp nhất về “Unit test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Unit test”?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q005] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Unit test” là gì?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Integration test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Integration test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q008] Chọn mô tả phù hợp nhất về “Integration test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Integration test”?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q010] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Integration test” là gì?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “System test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “System test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q013] Chọn mô tả phù hợp nhất về “System test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “System test”?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q015] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “System test” là gì?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Acceptance test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Acceptance test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q018] Chọn mô tả phù hợp nhất về “Acceptance test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Acceptance test”?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q020] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Acceptance test” là gì?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Regression test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Regression test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q023] Chọn mô tả phù hợp nhất về “Regression test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Regression test”?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q025] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Regression test” là gì?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Smoke test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Smoke test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q028] Chọn mô tả phù hợp nhất về “Smoke test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Smoke test”?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q030] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Smoke test” là gì?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test case” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test case” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q033] Chọn mô tả phù hợp nhất về “Test case” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test case”?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q035] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test case” là gì?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Assertion” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Assertion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q038] Chọn mô tả phù hợp nhất về “Assertion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Assertion”?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q040] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Assertion” là gì?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test coverage” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test coverage” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q043] Chọn mô tả phù hợp nhất về “Test coverage” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test coverage”?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q045] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test coverage” là gì?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Boundary value analysis” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Boundary value analysis” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q048] Chọn mô tả phù hợp nhất về “Boundary value analysis” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Boundary value analysis”?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D3-Q050] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Boundary value analysis” là gì?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Unit test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Unit test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q003] Chọn mô tả phù hợp nhất về “Unit test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Unit test”?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q005] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Unit test” là gì?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Integration test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Integration test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q008] Chọn mô tả phù hợp nhất về “Integration test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Integration test”?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q010] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Integration test” là gì?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “System test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “System test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q013] Chọn mô tả phù hợp nhất về “System test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “System test”?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q015] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “System test” là gì?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Acceptance test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Acceptance test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q018] Chọn mô tả phù hợp nhất về “Acceptance test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Acceptance test”?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q020] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Acceptance test” là gì?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Regression test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Regression test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q023] Chọn mô tả phù hợp nhất về “Regression test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Regression test”?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q025] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Regression test” là gì?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Smoke test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Smoke test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q028] Chọn mô tả phù hợp nhất về “Smoke test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Smoke test”?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q030] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Smoke test” là gì?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test case” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test case” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q033] Chọn mô tả phù hợp nhất về “Test case” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test case”?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q035] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test case” là gì?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Assertion” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Assertion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q038] Chọn mô tả phù hợp nhất về “Assertion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Assertion”?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q040] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Assertion” là gì?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test coverage” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test coverage” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q043] Chọn mô tả phù hợp nhất về “Test coverage” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test coverage”?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q045] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test coverage” là gì?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Boundary value analysis” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Boundary value analysis” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q048] Chọn mô tả phù hợp nhất về “Boundary value analysis” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Boundary value analysis”?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D4-Q050] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Boundary value analysis” là gì?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Unit test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Unit test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q003] Chọn mô tả phù hợp nhất về “Unit test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Unit test”?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q005] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Unit test” là gì?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Integration test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Integration test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q008] Chọn mô tả phù hợp nhất về “Integration test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Integration test”?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q010] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Integration test” là gì?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “System test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “System test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q013] Chọn mô tả phù hợp nhất về “System test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “System test”?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q015] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “System test” là gì?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Acceptance test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Acceptance test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q018] Chọn mô tả phù hợp nhất về “Acceptance test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Acceptance test”?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q020] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Acceptance test” là gì?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Regression test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Regression test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q023] Chọn mô tả phù hợp nhất về “Regression test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Regression test”?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q025] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Regression test” là gì?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Smoke test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Smoke test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q028] Chọn mô tả phù hợp nhất về “Smoke test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Smoke test”?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q030] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Smoke test” là gì?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test case” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test case” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q033] Chọn mô tả phù hợp nhất về “Test case” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test case”?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q035] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test case” là gì?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Assertion” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Assertion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q038] Chọn mô tả phù hợp nhất về “Assertion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Assertion”?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q040] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Assertion” là gì?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test coverage” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test coverage” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q043] Chọn mô tả phù hợp nhất về “Test coverage” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test coverage”?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q045] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test coverage” là gì?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Boundary value analysis” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Boundary value analysis” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q048] Chọn mô tả phù hợp nhất về “Boundary value analysis” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Boundary value analysis”?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D5-Q050] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Boundary value analysis” là gì?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Unit test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Unit test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q003] Chọn mô tả phù hợp nhất về “Unit test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Unit test”?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q005] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Unit test” là gì?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Integration test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Integration test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q008] Chọn mô tả phù hợp nhất về “Integration test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Integration test”?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q010] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Integration test” là gì?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “System test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “System test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q013] Chọn mô tả phù hợp nhất về “System test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “System test”?",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q015] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “System test” là gì?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Acceptance test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Acceptance test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q018] Chọn mô tả phù hợp nhất về “Acceptance test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Acceptance test”?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q020] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Acceptance test” là gì?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Regression test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Regression test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q023] Chọn mô tả phù hợp nhất về “Regression test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Regression test”?",
+      "choices": [
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q025] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Regression test” là gì?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Smoke test” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Smoke test” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q028] Chọn mô tả phù hợp nhất về “Smoke test” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Smoke test”?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q030] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Smoke test” là gì?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test case” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test case” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q033] Chọn mô tả phù hợp nhất về “Test case” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test case”?",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q035] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test case” là gì?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Assertion” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Assertion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q038] Chọn mô tả phù hợp nhất về “Assertion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Assertion”?",
+      "choices": [
+        "Kiểm thử đơn vị nhỏ của mã nguồn trong phạm vi cô lập",
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q040] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Assertion” là gì?",
+      "choices": [
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Test coverage” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Test coverage” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q043] Chọn mô tả phù hợp nhất về “Test coverage” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Test coverage”?",
+      "choices": [
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử tương tác giữa nhiều thành phần tích hợp",
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q045] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Test coverage” là gì?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Boundary value analysis” trong Kiểm thử phần mềm?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Boundary value analysis” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q048] Chọn mô tả phù hợp nhất về “Boundary value analysis” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi",
+        "Chỉ số phản ánh phạm vi mã hoặc điều kiện được kiểm tra"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Boundary value analysis”?",
+      "choices": [
+        "Kiểm thử hành vi hệ thống hoàn chỉnh so với yêu cầu",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Kiểm thử lại để phát hiện chức năng cũ hỏng sau thay đổi",
+        "Đặc tả đầu vào, bước thực hiện và kết quả mong đợi"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH03-D6-Q050] Xét nội dung Kiểm thử phần mềm và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Boundary value analysis” là gì?",
+      "choices": [
+        "Kiểm thử xác nhận sản phẩm đáp ứng tiêu chí nghiệm thu",
+        "Bộ kiểm tra nhanh nhằm xác nhận chức năng trọng yếu có thể chạy",
+        "Kỹ thuật chọn giá trị kiểm thử quanh các ranh giới đầu vào",
+        "Phát biểu kiểm tra kết quả thực tế so với kỳ vọng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    }
+  ]
+}

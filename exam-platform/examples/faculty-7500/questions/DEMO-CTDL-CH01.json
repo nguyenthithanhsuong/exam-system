@@ -1,0 +1,4508 @@
+{
+  "kind": "question-import",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-CTDL",
+  "outcomeCode": "CH01",
+  "questions": [
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng tĩnh” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng tĩnh” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q003] Chọn mô tả phù hợp nhất về “Mảng tĩnh” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng tĩnh”?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q005] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng tĩnh” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng động” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng động” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q008] Chọn mô tả phù hợp nhất về “Mảng động” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng động”?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q010] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng động” là gì?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Danh sách liên kết” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Danh sách liên kết” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q013] Chọn mô tả phù hợp nhất về “Danh sách liên kết” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Danh sách liên kết”?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q015] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Danh sách liên kết” là gì?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q018] Chọn mô tả phù hợp nhất về “Nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Nút”?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q020] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Nút” là gì?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ head” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ head” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q023] Chọn mô tả phù hợp nhất về “Con trỏ head” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ head”?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q025] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ head” là gì?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ tail” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ tail” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q028] Chọn mô tả phù hợp nhất về “Con trỏ tail” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ tail”?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q030] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ tail” là gì?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Duyệt tuyến tính” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Duyệt tuyến tính” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q033] Chọn mô tả phù hợp nhất về “Duyệt tuyến tính” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Duyệt tuyến tính”?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q035] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Duyệt tuyến tính” là gì?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Chèn đầu danh sách” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Chèn đầu danh sách” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q038] Chọn mô tả phù hợp nhất về “Chèn đầu danh sách” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Chèn đầu danh sách”?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q040] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Chèn đầu danh sách” là gì?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Xóa nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Xóa nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q043] Chọn mô tả phù hợp nhất về “Xóa nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Xóa nút”?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q045] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Xóa nút” là gì?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy cập ngẫu nhiên” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Truy cập ngẫu nhiên” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q048] Chọn mô tả phù hợp nhất về “Truy cập ngẫu nhiên” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy cập ngẫu nhiên”?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D1-Q050] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy cập ngẫu nhiên” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng tĩnh” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng tĩnh” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q003] Chọn mô tả phù hợp nhất về “Mảng tĩnh” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng tĩnh”?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q005] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng tĩnh” là gì?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng động” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng động” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q008] Chọn mô tả phù hợp nhất về “Mảng động” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng động”?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q010] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng động” là gì?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Danh sách liên kết” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Danh sách liên kết” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q013] Chọn mô tả phù hợp nhất về “Danh sách liên kết” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Danh sách liên kết”?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q015] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Danh sách liên kết” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q018] Chọn mô tả phù hợp nhất về “Nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Nút”?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q020] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Nút” là gì?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ head” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ head” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q023] Chọn mô tả phù hợp nhất về “Con trỏ head” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ head”?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q025] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ head” là gì?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ tail” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ tail” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q028] Chọn mô tả phù hợp nhất về “Con trỏ tail” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ tail”?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q030] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ tail” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Duyệt tuyến tính” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Duyệt tuyến tính” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q033] Chọn mô tả phù hợp nhất về “Duyệt tuyến tính” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Duyệt tuyến tính”?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q035] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Duyệt tuyến tính” là gì?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Chèn đầu danh sách” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Chèn đầu danh sách” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q038] Chọn mô tả phù hợp nhất về “Chèn đầu danh sách” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Chèn đầu danh sách”?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q040] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Chèn đầu danh sách” là gì?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Xóa nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Xóa nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q043] Chọn mô tả phù hợp nhất về “Xóa nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Xóa nút”?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q045] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Xóa nút” là gì?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy cập ngẫu nhiên” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Truy cập ngẫu nhiên” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q048] Chọn mô tả phù hợp nhất về “Truy cập ngẫu nhiên” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy cập ngẫu nhiên”?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D2-Q050] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy cập ngẫu nhiên” là gì?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng tĩnh” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng tĩnh” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q003] Chọn mô tả phù hợp nhất về “Mảng tĩnh” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng tĩnh”?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q005] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng tĩnh” là gì?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng động” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng động” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q008] Chọn mô tả phù hợp nhất về “Mảng động” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng động”?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q010] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng động” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Danh sách liên kết” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Danh sách liên kết” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q013] Chọn mô tả phù hợp nhất về “Danh sách liên kết” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Danh sách liên kết”?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q015] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Danh sách liên kết” là gì?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q018] Chọn mô tả phù hợp nhất về “Nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Nút”?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q020] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Nút” là gì?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ head” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ head” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q023] Chọn mô tả phù hợp nhất về “Con trỏ head” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ head”?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q025] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ head” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ tail” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ tail” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q028] Chọn mô tả phù hợp nhất về “Con trỏ tail” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ tail”?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q030] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ tail” là gì?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Duyệt tuyến tính” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Duyệt tuyến tính” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q033] Chọn mô tả phù hợp nhất về “Duyệt tuyến tính” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Duyệt tuyến tính”?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q035] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Duyệt tuyến tính” là gì?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Chèn đầu danh sách” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Chèn đầu danh sách” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q038] Chọn mô tả phù hợp nhất về “Chèn đầu danh sách” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Chèn đầu danh sách”?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q040] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Chèn đầu danh sách” là gì?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Xóa nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Xóa nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q043] Chọn mô tả phù hợp nhất về “Xóa nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Xóa nút”?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q045] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Xóa nút” là gì?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy cập ngẫu nhiên” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Truy cập ngẫu nhiên” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q048] Chọn mô tả phù hợp nhất về “Truy cập ngẫu nhiên” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy cập ngẫu nhiên”?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D3-Q050] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy cập ngẫu nhiên” là gì?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng tĩnh” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng tĩnh” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q003] Chọn mô tả phù hợp nhất về “Mảng tĩnh” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng tĩnh”?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q005] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng tĩnh” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng động” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng động” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q008] Chọn mô tả phù hợp nhất về “Mảng động” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng động”?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q010] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng động” là gì?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Danh sách liên kết” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Danh sách liên kết” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q013] Chọn mô tả phù hợp nhất về “Danh sách liên kết” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Danh sách liên kết”?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q015] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Danh sách liên kết” là gì?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q018] Chọn mô tả phù hợp nhất về “Nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Nút”?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q020] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Nút” là gì?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ head” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ head” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q023] Chọn mô tả phù hợp nhất về “Con trỏ head” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ head”?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q025] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ head” là gì?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ tail” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ tail” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q028] Chọn mô tả phù hợp nhất về “Con trỏ tail” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ tail”?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q030] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ tail” là gì?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Duyệt tuyến tính” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Duyệt tuyến tính” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q033] Chọn mô tả phù hợp nhất về “Duyệt tuyến tính” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Duyệt tuyến tính”?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q035] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Duyệt tuyến tính” là gì?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Chèn đầu danh sách” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Chèn đầu danh sách” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q038] Chọn mô tả phù hợp nhất về “Chèn đầu danh sách” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Chèn đầu danh sách”?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q040] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Chèn đầu danh sách” là gì?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Xóa nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Xóa nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q043] Chọn mô tả phù hợp nhất về “Xóa nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Xóa nút”?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q045] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Xóa nút” là gì?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy cập ngẫu nhiên” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Truy cập ngẫu nhiên” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q048] Chọn mô tả phù hợp nhất về “Truy cập ngẫu nhiên” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy cập ngẫu nhiên”?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D4-Q050] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy cập ngẫu nhiên” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng tĩnh” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng tĩnh” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q003] Chọn mô tả phù hợp nhất về “Mảng tĩnh” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng tĩnh”?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q005] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng tĩnh” là gì?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng động” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng động” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q008] Chọn mô tả phù hợp nhất về “Mảng động” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng động”?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q010] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng động” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Danh sách liên kết” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Danh sách liên kết” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q013] Chọn mô tả phù hợp nhất về “Danh sách liên kết” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Danh sách liên kết”?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q015] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Danh sách liên kết” là gì?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q018] Chọn mô tả phù hợp nhất về “Nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Nút”?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q020] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Nút” là gì?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ head” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ head” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q023] Chọn mô tả phù hợp nhất về “Con trỏ head” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ head”?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q025] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ head” là gì?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ tail” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ tail” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q028] Chọn mô tả phù hợp nhất về “Con trỏ tail” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ tail”?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q030] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ tail” là gì?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Duyệt tuyến tính” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Duyệt tuyến tính” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q033] Chọn mô tả phù hợp nhất về “Duyệt tuyến tính” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Duyệt tuyến tính”?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q035] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Duyệt tuyến tính” là gì?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Chèn đầu danh sách” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Chèn đầu danh sách” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q038] Chọn mô tả phù hợp nhất về “Chèn đầu danh sách” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Chèn đầu danh sách”?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q040] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Chèn đầu danh sách” là gì?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Xóa nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Xóa nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q043] Chọn mô tả phù hợp nhất về “Xóa nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Xóa nút”?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q045] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Xóa nút” là gì?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy cập ngẫu nhiên” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Truy cập ngẫu nhiên” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q048] Chọn mô tả phù hợp nhất về “Truy cập ngẫu nhiên” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy cập ngẫu nhiên”?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D5-Q050] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy cập ngẫu nhiên” là gì?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng tĩnh” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng tĩnh” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q003] Chọn mô tả phù hợp nhất về “Mảng tĩnh” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng tĩnh”?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q005] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng tĩnh” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mảng động” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mảng động” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q008] Chọn mô tả phù hợp nhất về “Mảng động” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mảng động”?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q010] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mảng động” là gì?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Danh sách liên kết” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Danh sách liên kết” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q013] Chọn mô tả phù hợp nhất về “Danh sách liên kết” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Danh sách liên kết”?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q015] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Danh sách liên kết” là gì?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q018] Chọn mô tả phù hợp nhất về “Nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Nút”?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q020] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Nút” là gì?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ head” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ head” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q023] Chọn mô tả phù hợp nhất về “Con trỏ head” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ head”?",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q025] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ head” là gì?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Con trỏ tail” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Con trỏ tail” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q028] Chọn mô tả phù hợp nhất về “Con trỏ tail” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Con trỏ tail”?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q030] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Con trỏ tail” là gì?",
+      "choices": [
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Duyệt tuyến tính” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Duyệt tuyến tính” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q033] Chọn mô tả phù hợp nhất về “Duyệt tuyến tính” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Duyệt tuyến tính”?",
+      "choices": [
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q035] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Duyệt tuyến tính” là gì?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Chèn đầu danh sách” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Chèn đầu danh sách” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q038] Chọn mô tả phù hợp nhất về “Chèn đầu danh sách” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Chèn đầu danh sách”?",
+      "choices": [
+        "Dãy phần tử có kích thước được xác định cố định theo cấu trúc",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q040] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Chèn đầu danh sách” là gì?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Xóa nút” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Xóa nút” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q043] Chọn mô tả phù hợp nhất về “Xóa nút” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Xóa nút”?",
+      "choices": [
+        "Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q045] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Xóa nút” là gì?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy cập ngẫu nhiên” trong Mảng và danh sách liên kết?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Truy cập ngẫu nhiên” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q048] Chọn mô tả phù hợp nhất về “Truy cập ngẫu nhiên” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Thao tác loại phần tử và nối lại các liên kết liên quan"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy cập ngẫu nhiên”?",
+      "choices": [
+        "Dãy nút kết nối bằng các tham chiếu tới nút khác",
+        "Tham chiếu đến phần tử đầu của danh sách liên kết",
+        "Thao tác thăm từng phần tử theo thứ tự để tìm hoặc xử lý",
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CTDL",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CTDL-CH01-D6-Q050] Xét nội dung Mảng và danh sách liên kết và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy cập ngẫu nhiên” là gì?",
+      "choices": [
+        "Khả năng lấy phần tử bằng chỉ số trực tiếp mà không duyệt tuần tự",
+        "Phần tử của danh sách liên kết chứa dữ liệu và liên kết",
+        "Tham chiếu đến phần tử cuối của danh sách liên kết",
+        "Thao tác thêm nút mới trước nút head hiện tại"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "kind": "faculty-7500-demo",
+  "version": 1,
+  "questionType": "MCQ_SINGLE",
+  "difficultyLevels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "disclaimer": "DỮ LIỆU GIẢ LẬP phục vụ test import, filter, ma trận, hiệu năng; 6 mức khó chưa qua hiệu chuẩn. Không dùng làm đề thi chính thức.",
+  "subjects": [
+    {
+      "code": "DEMO-LTP",
+      "name": "[DEMO] Kỹ thuật lập trình",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Biến, kiểu dữ liệu và phạm vi"
+        },
+        {
+          "code": "CH02",
+          "title": "Toán tử và biểu thức"
+        },
+        {
+          "code": "CH03",
+          "title": "Cấu trúc điều khiển"
+        },
+        {
+          "code": "CH04",
+          "title": "Hàm và lời gọi"
+        },
+        {
+          "code": "CH05",
+          "title": "Mảng và chuỗi"
+        }
+      ],
+      "questionFiles": [
+        "questions/DEMO-LTP-CH01.json",
+        "questions/DEMO-LTP-CH02.json",
+        "questions/DEMO-LTP-CH03.json",
+        "questions/DEMO-LTP-CH04.json",
+        "questions/DEMO-LTP-CH05.json"
+      ],
+      "matricesFile": "matrices/DEMO-LTP.json"
+    },
+    {
+      "code": "DEMO-CSDL",
+      "name": "[DEMO] Cơ sở dữ liệu",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Mô hình thực thể–liên kết"
+        },
+        {
+          "code": "CH02",
+          "title": "Mô hình quan hệ"
+        },
+        {
+          "code": "CH03",
+          "title": "Truy vấn SQL"
+        },
+        {
+          "code": "CH04",
+          "title": "Chuẩn hóa và ràng buộc"
+        },
+        {
+          "code": "CH05",
+          "title": "Giao dịch và chỉ mục"
+        }
+      ],
+      "questionFiles": [
+        "questions/DEMO-CSDL-CH01.json",
+        "questions/DEMO-CSDL-CH02.json",
+        "questions/DEMO-CSDL-CH03.json",
+        "questions/DEMO-CSDL-CH04.json",
+        "questions/DEMO-CSDL-CH05.json"
+      ],
+      "matricesFile": "matrices/DEMO-CSDL.json"
+    },
+    {
+      "code": "DEMO-CTDL",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Mảng và danh sách liên kết"
+        },
+        {
+          "code": "CH02",
+          "title": "Stack và Queue"
+        },
+        {
+          "code": "CH03",
+          "title": "Cây và tìm kiếm"
+        },
+        {
+          "code": "CH04",
+          "title": "Thuật toán sắp xếp"
+        },
+        {
+          "code": "CH05",
+          "title": "Đồ thị và thuật toán"
+        }
+      ],
+      "questionFiles": [
+        "questions/DEMO-CTDL-CH01.json",
+        "questions/DEMO-CTDL-CH02.json",
+        "questions/DEMO-CTDL-CH03.json",
+        "questions/DEMO-CTDL-CH04.json",
+        "questions/DEMO-CTDL-CH05.json"
+      ],
+      "matricesFile": "matrices/DEMO-CTDL.json"
+    },
+    {
+      "code": "DEMO-MMT",
+      "name": "[DEMO] Mạng máy tính",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Mô hình mạng và giao thức"
+        },
+        {
+          "code": "CH02",
+          "title": "Địa chỉ IP và subnet"
+        },
+        {
+          "code": "CH03",
+          "title": "Ethernet và chuyển mạch"
+        },
+        {
+          "code": "CH04",
+          "title": "TCP và UDP"
+        },
+        {
+          "code": "CH05",
+          "title": "Dịch vụ mạng và bảo mật"
+        }
+      ],
+      "questionFiles": [
+        "questions/DEMO-MMT-CH01.json",
+        "questions/DEMO-MMT-CH02.json",
+        "questions/DEMO-MMT-CH03.json",
+        "questions/DEMO-MMT-CH04.json",
+        "questions/DEMO-MMT-CH05.json"
+      ],
+      "matricesFile": "matrices/DEMO-MMT.json"
+    },
+    {
+      "code": "DEMO-CNPM",
+      "name": "[DEMO] Công nghệ phần mềm",
+      "outcomes": [
+        {
+          "code": "CH01",
+          "title": "Yêu cầu phần mềm"
+        },
+        {
+          "code": "CH02",
+          "title": "Thiết kế và UML"
+        },
+        {
+          "code": "CH03",
+          "title": "Kiểm thử phần mềm"
+        },
+        {
+          "code": "CH04",
+          "title": "Quản lý mã nguồn và CI/CD"
+        },
+        {
+          "code": "CH05",
+          "title": "Vận hành và bảo trì"
+        }
+      ],
+      "questionFiles": [
+        "questions/DEMO-CNPM-CH01.json",
+        "questions/DEMO-CNPM-CH02.json",
+        "questions/DEMO-CNPM-CH03.json",
+        "questions/DEMO-CNPM-CH04.json",
+        "questions/DEMO-CNPM-CH05.json"
+      ],
+      "matricesFile": "matrices/DEMO-CNPM.json"
+    }
+  ]
+}

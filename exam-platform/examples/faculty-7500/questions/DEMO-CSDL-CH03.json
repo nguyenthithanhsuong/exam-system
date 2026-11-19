@@ -1,0 +1,4508 @@
+{
+  "kind": "question-import",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-CSDL",
+  "outcomeCode": "CH03",
+  "questions": [
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “SELECT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “SELECT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q003] Chọn mô tả phù hợp nhất về “SELECT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “SELECT”?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q005] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “SELECT” là gì?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “WHERE” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “WHERE” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q008] Chọn mô tả phù hợp nhất về “WHERE” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “WHERE”?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q010] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “WHERE” là gì?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “JOIN” trong Truy vấn SQL?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “JOIN” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q013] Chọn mô tả phù hợp nhất về “JOIN” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “JOIN”?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q015] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “JOIN” là gì?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “GROUP BY” trong Truy vấn SQL?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “GROUP BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q018] Chọn mô tả phù hợp nhất về “GROUP BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “GROUP BY”?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q020] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “GROUP BY” là gì?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “HAVING” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “HAVING” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q023] Chọn mô tả phù hợp nhất về “HAVING” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “HAVING”?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q025] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “HAVING” là gì?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “ORDER BY” trong Truy vấn SQL?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “ORDER BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q028] Chọn mô tả phù hợp nhất về “ORDER BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “ORDER BY”?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q030] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “ORDER BY” là gì?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “DISTINCT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “DISTINCT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q033] Chọn mô tả phù hợp nhất về “DISTINCT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “DISTINCT”?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q035] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “DISTINCT” là gì?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “COUNT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “COUNT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q038] Chọn mô tả phù hợp nhất về “COUNT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “COUNT”?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q040] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “COUNT” là gì?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “LIMIT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “LIMIT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q043] Chọn mô tả phù hợp nhất về “LIMIT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “LIMIT”?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q045] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “LIMIT” là gì?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy vấn con” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Truy vấn con” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q048] Chọn mô tả phù hợp nhất về “Truy vấn con” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy vấn con”?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D1-Q050] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy vấn con” là gì?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “SELECT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “SELECT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q003] Chọn mô tả phù hợp nhất về “SELECT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “SELECT”?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q005] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “SELECT” là gì?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “WHERE” trong Truy vấn SQL?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “WHERE” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q008] Chọn mô tả phù hợp nhất về “WHERE” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “WHERE”?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q010] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “WHERE” là gì?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “JOIN” trong Truy vấn SQL?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “JOIN” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q013] Chọn mô tả phù hợp nhất về “JOIN” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “JOIN”?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q015] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “JOIN” là gì?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “GROUP BY” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “GROUP BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q018] Chọn mô tả phù hợp nhất về “GROUP BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “GROUP BY”?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q020] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “GROUP BY” là gì?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “HAVING” trong Truy vấn SQL?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “HAVING” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q023] Chọn mô tả phù hợp nhất về “HAVING” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “HAVING”?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q025] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “HAVING” là gì?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “ORDER BY” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “ORDER BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q028] Chọn mô tả phù hợp nhất về “ORDER BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “ORDER BY”?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q030] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “ORDER BY” là gì?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “DISTINCT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “DISTINCT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q033] Chọn mô tả phù hợp nhất về “DISTINCT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “DISTINCT”?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q035] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “DISTINCT” là gì?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “COUNT” trong Truy vấn SQL?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “COUNT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q038] Chọn mô tả phù hợp nhất về “COUNT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “COUNT”?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q040] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “COUNT” là gì?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “LIMIT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “LIMIT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q043] Chọn mô tả phù hợp nhất về “LIMIT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “LIMIT”?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q045] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “LIMIT” là gì?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy vấn con” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Truy vấn con” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q048] Chọn mô tả phù hợp nhất về “Truy vấn con” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy vấn con”?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D2-Q050] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy vấn con” là gì?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “SELECT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “SELECT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q003] Chọn mô tả phù hợp nhất về “SELECT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “SELECT”?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q005] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “SELECT” là gì?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “WHERE” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “WHERE” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q008] Chọn mô tả phù hợp nhất về “WHERE” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “WHERE”?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q010] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “WHERE” là gì?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “JOIN” trong Truy vấn SQL?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “JOIN” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q013] Chọn mô tả phù hợp nhất về “JOIN” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “JOIN”?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q015] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “JOIN” là gì?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “GROUP BY” trong Truy vấn SQL?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “GROUP BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q018] Chọn mô tả phù hợp nhất về “GROUP BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “GROUP BY”?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q020] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “GROUP BY” là gì?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “HAVING” trong Truy vấn SQL?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “HAVING” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q023] Chọn mô tả phù hợp nhất về “HAVING” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “HAVING”?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q025] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “HAVING” là gì?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “ORDER BY” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “ORDER BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q028] Chọn mô tả phù hợp nhất về “ORDER BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “ORDER BY”?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q030] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “ORDER BY” là gì?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “DISTINCT” trong Truy vấn SQL?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “DISTINCT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q033] Chọn mô tả phù hợp nhất về “DISTINCT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “DISTINCT”?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q035] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “DISTINCT” là gì?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “COUNT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “COUNT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q038] Chọn mô tả phù hợp nhất về “COUNT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “COUNT”?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q040] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “COUNT” là gì?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “LIMIT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “LIMIT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q043] Chọn mô tả phù hợp nhất về “LIMIT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “LIMIT”?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q045] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “LIMIT” là gì?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy vấn con” trong Truy vấn SQL?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Truy vấn con” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q048] Chọn mô tả phù hợp nhất về “Truy vấn con” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy vấn con”?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D3-Q050] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy vấn con” là gì?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “SELECT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “SELECT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q003] Chọn mô tả phù hợp nhất về “SELECT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “SELECT”?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q005] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “SELECT” là gì?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “WHERE” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “WHERE” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q008] Chọn mô tả phù hợp nhất về “WHERE” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “WHERE”?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q010] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “WHERE” là gì?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “JOIN” trong Truy vấn SQL?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “JOIN” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q013] Chọn mô tả phù hợp nhất về “JOIN” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “JOIN”?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q015] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “JOIN” là gì?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “GROUP BY” trong Truy vấn SQL?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “GROUP BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q018] Chọn mô tả phù hợp nhất về “GROUP BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “GROUP BY”?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q020] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “GROUP BY” là gì?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “HAVING” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “HAVING” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q023] Chọn mô tả phù hợp nhất về “HAVING” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “HAVING”?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q025] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “HAVING” là gì?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “ORDER BY” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “ORDER BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q028] Chọn mô tả phù hợp nhất về “ORDER BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “ORDER BY”?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q030] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “ORDER BY” là gì?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “DISTINCT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “DISTINCT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q033] Chọn mô tả phù hợp nhất về “DISTINCT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “DISTINCT”?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q035] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “DISTINCT” là gì?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “COUNT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “COUNT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q038] Chọn mô tả phù hợp nhất về “COUNT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “COUNT”?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q040] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “COUNT” là gì?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “LIMIT” trong Truy vấn SQL?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “LIMIT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q043] Chọn mô tả phù hợp nhất về “LIMIT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “LIMIT”?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q045] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “LIMIT” là gì?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy vấn con” trong Truy vấn SQL?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Truy vấn con” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q048] Chọn mô tả phù hợp nhất về “Truy vấn con” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy vấn con”?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D4-Q050] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy vấn con” là gì?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “SELECT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “SELECT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q003] Chọn mô tả phù hợp nhất về “SELECT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “SELECT”?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q005] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “SELECT” là gì?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “WHERE” trong Truy vấn SQL?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “WHERE” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q008] Chọn mô tả phù hợp nhất về “WHERE” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “WHERE”?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q010] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “WHERE” là gì?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “JOIN” trong Truy vấn SQL?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “JOIN” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q013] Chọn mô tả phù hợp nhất về “JOIN” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “JOIN”?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q015] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “JOIN” là gì?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “GROUP BY” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “GROUP BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q018] Chọn mô tả phù hợp nhất về “GROUP BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “GROUP BY”?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q020] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “GROUP BY” là gì?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “HAVING” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “HAVING” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q023] Chọn mô tả phù hợp nhất về “HAVING” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “HAVING”?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q025] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “HAVING” là gì?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “ORDER BY” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “ORDER BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q028] Chọn mô tả phù hợp nhất về “ORDER BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “ORDER BY”?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q030] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “ORDER BY” là gì?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “DISTINCT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “DISTINCT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q033] Chọn mô tả phù hợp nhất về “DISTINCT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “DISTINCT”?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q035] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “DISTINCT” là gì?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “COUNT” trong Truy vấn SQL?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “COUNT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q038] Chọn mô tả phù hợp nhất về “COUNT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “COUNT”?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q040] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “COUNT” là gì?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “LIMIT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “LIMIT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q043] Chọn mô tả phù hợp nhất về “LIMIT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “LIMIT”?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q045] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “LIMIT” là gì?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy vấn con” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Truy vấn con” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q048] Chọn mô tả phù hợp nhất về “Truy vấn con” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy vấn con”?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D5-Q050] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy vấn con” là gì?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “SELECT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q002] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “SELECT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q003] Chọn mô tả phù hợp nhất về “SELECT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “SELECT”?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q005] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “SELECT” là gì?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “WHERE” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q007] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “WHERE” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q008] Chọn mô tả phù hợp nhất về “WHERE” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “WHERE”?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q010] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “WHERE” là gì?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “JOIN” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q012] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “JOIN” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q013] Chọn mô tả phù hợp nhất về “JOIN” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “JOIN”?",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q015] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “JOIN” là gì?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “GROUP BY” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q017] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “GROUP BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q018] Chọn mô tả phù hợp nhất về “GROUP BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “GROUP BY”?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q020] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “GROUP BY” là gì?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “HAVING” trong Truy vấn SQL?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q022] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “HAVING” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q023] Chọn mô tả phù hợp nhất về “HAVING” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “HAVING”?",
+      "choices": [
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q025] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “HAVING” là gì?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “ORDER BY” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q027] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “ORDER BY” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q028] Chọn mô tả phù hợp nhất về “ORDER BY” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “ORDER BY”?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q030] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “ORDER BY” là gì?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “DISTINCT” trong Truy vấn SQL?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q032] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “DISTINCT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q033] Chọn mô tả phù hợp nhất về “DISTINCT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “DISTINCT”?",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q035] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “DISTINCT” là gì?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “COUNT” trong Truy vấn SQL?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q037] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “COUNT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q038] Chọn mô tả phù hợp nhất về “COUNT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “COUNT”?",
+      "choices": [
+        "Mệnh đề xác định các cột hoặc biểu thức cần trả về",
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q040] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “COUNT” là gì?",
+      "choices": [
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “LIMIT” trong Truy vấn SQL?",
+      "choices": [
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q042] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “LIMIT” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q043] Chọn mô tả phù hợp nhất về “LIMIT” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “LIMIT”?",
+      "choices": [
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề lọc các hàng trước bước nhóm dữ liệu",
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q045] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “LIMIT” là gì?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Truy vấn con” trong Truy vấn SQL?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q047] Trong Chương 03, ở tình huống đang đọc tài liệu học phần, “Truy vấn con” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL",
+        "Truy vấn được lồng trong một truy vấn SQL khác"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q048] Chọn mô tả phù hợp nhất về “Truy vấn con” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả",
+        "Mệnh đề giới hạn số hàng được trả về trong một số hệ quản trị"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Truy vấn con”?",
+      "choices": [
+        "Phép kết hợp hàng từ các nguồn dữ liệu theo điều kiện liên kết",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Mệnh đề lọc các nhóm sau khi tổng hợp",
+        "Từ khóa loại các hàng trùng nhau trong phép chiếu kết quả"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CSDL",
+      "outcomeCode": "CH03",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CSDL-CH03-D6-Q050] Xét nội dung Truy vấn SQL và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Truy vấn con” là gì?",
+      "choices": [
+        "Mệnh đề gom hàng theo giá trị của nhóm biểu thức",
+        "Mệnh đề sắp xếp các hàng trong kết quả",
+        "Truy vấn được lồng trong một truy vấn SQL khác",
+        "Hàm tổng hợp dùng để đếm hàng hoặc giá trị khác NULL"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    }
+  ]
+}

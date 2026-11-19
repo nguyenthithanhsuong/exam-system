@@ -1,0 +1,4508 @@
+{
+  "kind": "question-import",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-LTP",
+  "outcomeCode": "CH04",
+  "questions": [
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm” trong Hàm và lời gọi?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q003] Chọn mô tả phù hợp nhất về “Hàm” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm”?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q005] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm” là gì?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tham số” trong Hàm và lời gọi?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tham số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q008] Chọn mô tả phù hợp nhất về “Tham số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tham số”?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q010] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tham số” là gì?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đối số” trong Hàm và lời gọi?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đối số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q013] Chọn mô tả phù hợp nhất về “Đối số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đối số”?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q015] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đối số” là gì?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Giá trị trả về” trong Hàm và lời gọi?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Giá trị trả về” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q018] Chọn mô tả phù hợp nhất về “Giá trị trả về” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Giá trị trả về”?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q020] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Giá trị trả về” là gì?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đệ quy” trong Hàm và lời gọi?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đệ quy” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q023] Chọn mô tả phù hợp nhất về “Đệ quy” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đệ quy”?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q025] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đệ quy” là gì?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Trường hợp cơ sở” trong Hàm và lời gọi?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Trường hợp cơ sở” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q028] Chọn mô tả phù hợp nhất về “Trường hợp cơ sở” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Trường hợp cơ sở”?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q030] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Trường hợp cơ sở” là gì?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Ngăn xếp lời gọi” trong Hàm và lời gọi?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Ngăn xếp lời gọi” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q033] Chọn mô tả phù hợp nhất về “Ngăn xếp lời gọi” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Ngăn xếp lời gọi”?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q035] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Ngăn xếp lời gọi” là gì?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Biến cục bộ” trong Hàm và lời gọi?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Biến cục bộ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q038] Chọn mô tả phù hợp nhất về “Biến cục bộ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Biến cục bộ”?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q040] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Biến cục bộ” là gì?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm thuần” trong Hàm và lời gọi?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm thuần” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q043] Chọn mô tả phù hợp nhất về “Hàm thuần” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm thuần”?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q045] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm thuần” là gì?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tác dụng phụ” trong Hàm và lời gọi?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tác dụng phụ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q048] Chọn mô tả phù hợp nhất về “Tác dụng phụ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tác dụng phụ”?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D1-Q050] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tác dụng phụ” là gì?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm” trong Hàm và lời gọi?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q003] Chọn mô tả phù hợp nhất về “Hàm” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm”?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q005] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm” là gì?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tham số” trong Hàm và lời gọi?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tham số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q008] Chọn mô tả phù hợp nhất về “Tham số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tham số”?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q010] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tham số” là gì?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đối số” trong Hàm và lời gọi?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đối số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q013] Chọn mô tả phù hợp nhất về “Đối số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đối số”?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q015] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đối số” là gì?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Giá trị trả về” trong Hàm và lời gọi?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Giá trị trả về” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q018] Chọn mô tả phù hợp nhất về “Giá trị trả về” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Giá trị trả về”?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q020] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Giá trị trả về” là gì?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đệ quy” trong Hàm và lời gọi?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đệ quy” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q023] Chọn mô tả phù hợp nhất về “Đệ quy” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đệ quy”?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q025] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đệ quy” là gì?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Trường hợp cơ sở” trong Hàm và lời gọi?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Trường hợp cơ sở” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q028] Chọn mô tả phù hợp nhất về “Trường hợp cơ sở” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Trường hợp cơ sở”?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q030] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Trường hợp cơ sở” là gì?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Ngăn xếp lời gọi” trong Hàm và lời gọi?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Ngăn xếp lời gọi” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q033] Chọn mô tả phù hợp nhất về “Ngăn xếp lời gọi” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Ngăn xếp lời gọi”?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q035] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Ngăn xếp lời gọi” là gì?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Biến cục bộ” trong Hàm và lời gọi?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Biến cục bộ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q038] Chọn mô tả phù hợp nhất về “Biến cục bộ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Biến cục bộ”?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q040] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Biến cục bộ” là gì?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm thuần” trong Hàm và lời gọi?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm thuần” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q043] Chọn mô tả phù hợp nhất về “Hàm thuần” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm thuần”?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q045] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm thuần” là gì?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tác dụng phụ” trong Hàm và lời gọi?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tác dụng phụ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q048] Chọn mô tả phù hợp nhất về “Tác dụng phụ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tác dụng phụ”?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D2-Q050] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tác dụng phụ” là gì?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm” trong Hàm và lời gọi?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q003] Chọn mô tả phù hợp nhất về “Hàm” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm”?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q005] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm” là gì?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tham số” trong Hàm và lời gọi?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tham số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q008] Chọn mô tả phù hợp nhất về “Tham số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tham số”?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q010] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tham số” là gì?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đối số” trong Hàm và lời gọi?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đối số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q013] Chọn mô tả phù hợp nhất về “Đối số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đối số”?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q015] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đối số” là gì?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Giá trị trả về” trong Hàm và lời gọi?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Giá trị trả về” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q018] Chọn mô tả phù hợp nhất về “Giá trị trả về” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Giá trị trả về”?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q020] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Giá trị trả về” là gì?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đệ quy” trong Hàm và lời gọi?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đệ quy” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q023] Chọn mô tả phù hợp nhất về “Đệ quy” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đệ quy”?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q025] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đệ quy” là gì?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Trường hợp cơ sở” trong Hàm và lời gọi?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Trường hợp cơ sở” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q028] Chọn mô tả phù hợp nhất về “Trường hợp cơ sở” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Trường hợp cơ sở”?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q030] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Trường hợp cơ sở” là gì?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Ngăn xếp lời gọi” trong Hàm và lời gọi?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Ngăn xếp lời gọi” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q033] Chọn mô tả phù hợp nhất về “Ngăn xếp lời gọi” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Ngăn xếp lời gọi”?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q035] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Ngăn xếp lời gọi” là gì?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Biến cục bộ” trong Hàm và lời gọi?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Biến cục bộ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q038] Chọn mô tả phù hợp nhất về “Biến cục bộ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Biến cục bộ”?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q040] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Biến cục bộ” là gì?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm thuần” trong Hàm và lời gọi?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm thuần” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q043] Chọn mô tả phù hợp nhất về “Hàm thuần” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm thuần”?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q045] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm thuần” là gì?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tác dụng phụ” trong Hàm và lời gọi?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tác dụng phụ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q048] Chọn mô tả phù hợp nhất về “Tác dụng phụ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tác dụng phụ”?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D3-Q050] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tác dụng phụ” là gì?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm” trong Hàm và lời gọi?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q003] Chọn mô tả phù hợp nhất về “Hàm” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm”?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q005] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm” là gì?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tham số” trong Hàm và lời gọi?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tham số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q008] Chọn mô tả phù hợp nhất về “Tham số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tham số”?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q010] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tham số” là gì?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đối số” trong Hàm và lời gọi?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đối số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q013] Chọn mô tả phù hợp nhất về “Đối số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đối số”?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q015] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đối số” là gì?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Giá trị trả về” trong Hàm và lời gọi?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Giá trị trả về” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q018] Chọn mô tả phù hợp nhất về “Giá trị trả về” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Giá trị trả về”?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q020] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Giá trị trả về” là gì?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đệ quy” trong Hàm và lời gọi?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đệ quy” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q023] Chọn mô tả phù hợp nhất về “Đệ quy” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đệ quy”?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q025] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đệ quy” là gì?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Trường hợp cơ sở” trong Hàm và lời gọi?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Trường hợp cơ sở” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q028] Chọn mô tả phù hợp nhất về “Trường hợp cơ sở” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Trường hợp cơ sở”?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q030] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Trường hợp cơ sở” là gì?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Ngăn xếp lời gọi” trong Hàm và lời gọi?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Ngăn xếp lời gọi” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q033] Chọn mô tả phù hợp nhất về “Ngăn xếp lời gọi” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Ngăn xếp lời gọi”?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q035] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Ngăn xếp lời gọi” là gì?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Biến cục bộ” trong Hàm và lời gọi?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Biến cục bộ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q038] Chọn mô tả phù hợp nhất về “Biến cục bộ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Biến cục bộ”?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q040] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Biến cục bộ” là gì?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm thuần” trong Hàm và lời gọi?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm thuần” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q043] Chọn mô tả phù hợp nhất về “Hàm thuần” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm thuần”?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q045] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm thuần” là gì?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tác dụng phụ” trong Hàm và lời gọi?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tác dụng phụ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q048] Chọn mô tả phù hợp nhất về “Tác dụng phụ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tác dụng phụ”?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D4-Q050] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tác dụng phụ” là gì?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm” trong Hàm và lời gọi?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q003] Chọn mô tả phù hợp nhất về “Hàm” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm”?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q005] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm” là gì?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tham số” trong Hàm và lời gọi?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tham số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q008] Chọn mô tả phù hợp nhất về “Tham số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tham số”?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q010] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tham số” là gì?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đối số” trong Hàm và lời gọi?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đối số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q013] Chọn mô tả phù hợp nhất về “Đối số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đối số”?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q015] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đối số” là gì?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Giá trị trả về” trong Hàm và lời gọi?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Giá trị trả về” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q018] Chọn mô tả phù hợp nhất về “Giá trị trả về” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Giá trị trả về”?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q020] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Giá trị trả về” là gì?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đệ quy” trong Hàm và lời gọi?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đệ quy” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q023] Chọn mô tả phù hợp nhất về “Đệ quy” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đệ quy”?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q025] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đệ quy” là gì?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Trường hợp cơ sở” trong Hàm và lời gọi?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Trường hợp cơ sở” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q028] Chọn mô tả phù hợp nhất về “Trường hợp cơ sở” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Trường hợp cơ sở”?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q030] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Trường hợp cơ sở” là gì?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Ngăn xếp lời gọi” trong Hàm và lời gọi?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Ngăn xếp lời gọi” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q033] Chọn mô tả phù hợp nhất về “Ngăn xếp lời gọi” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Ngăn xếp lời gọi”?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q035] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Ngăn xếp lời gọi” là gì?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Biến cục bộ” trong Hàm và lời gọi?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Biến cục bộ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q038] Chọn mô tả phù hợp nhất về “Biến cục bộ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Biến cục bộ”?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q040] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Biến cục bộ” là gì?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm thuần” trong Hàm và lời gọi?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm thuần” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q043] Chọn mô tả phù hợp nhất về “Hàm thuần” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm thuần”?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q045] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm thuần” là gì?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tác dụng phụ” trong Hàm và lời gọi?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tác dụng phụ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q048] Chọn mô tả phù hợp nhất về “Tác dụng phụ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tác dụng phụ”?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D5-Q050] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tác dụng phụ” là gì?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm” trong Hàm và lời gọi?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q002] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q003] Chọn mô tả phù hợp nhất về “Hàm” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm”?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q005] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm” là gì?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tham số” trong Hàm và lời gọi?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q007] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tham số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q008] Chọn mô tả phù hợp nhất về “Tham số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tham số”?",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q010] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tham số” là gì?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đối số” trong Hàm và lời gọi?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q012] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đối số” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q013] Chọn mô tả phù hợp nhất về “Đối số” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đối số”?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q015] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đối số” là gì?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Giá trị trả về” trong Hàm và lời gọi?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q017] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Giá trị trả về” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q018] Chọn mô tả phù hợp nhất về “Giá trị trả về” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Giá trị trả về”?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q020] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Giá trị trả về” là gì?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đệ quy” trong Hàm và lời gọi?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q022] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Đệ quy” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q023] Chọn mô tả phù hợp nhất về “Đệ quy” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đệ quy”?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q025] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đệ quy” là gì?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Trường hợp cơ sở” trong Hàm và lời gọi?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q027] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Trường hợp cơ sở” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q028] Chọn mô tả phù hợp nhất về “Trường hợp cơ sở” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Trường hợp cơ sở”?",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Giá trị thực tế truyền vào khi gọi hàm"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q030] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Trường hợp cơ sở” là gì?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Ngăn xếp lời gọi” trong Hàm và lời gọi?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q032] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Ngăn xếp lời gọi” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q033] Chọn mô tả phù hợp nhất về “Ngăn xếp lời gọi” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Ngăn xếp lời gọi”?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q035] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Ngăn xếp lời gọi” là gì?",
+      "choices": [
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Biến cục bộ” trong Hàm và lời gọi?",
+      "choices": [
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q037] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Biến cục bộ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q038] Chọn mô tả phù hợp nhất về “Biến cục bộ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Biến cục bộ”?",
+      "choices": [
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Khối lệnh có thể gọi lại để thực hiện một nhiệm vụ",
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q040] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Biến cục bộ” là gì?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Hàm thuần” trong Hàm và lời gọi?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q042] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Hàm thuần” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q043] Chọn mô tả phù hợp nhất về “Hàm thuần” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Hàm thuần”?",
+      "choices": [
+        "Tên biến được khai báo trong định nghĩa hàm để nhận đầu vào",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q045] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Hàm thuần” là gì?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tác dụng phụ” trong Hàm và lời gọi?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q047] Trong Chương 04, ở tình huống đang đọc tài liệu học phần, “Tác dụng phụ” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q048] Chọn mô tả phù hợp nhất về “Tác dụng phụ” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất",
+        "Hàm không gây tác dụng phụ và cho cùng kết quả với cùng đầu vào"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tác dụng phụ”?",
+      "choices": [
+        "Giá trị thực tế truyền vào khi gọi hàm",
+        "Kỹ thuật trong đó hàm gọi lại chính nó",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm",
+        "Cấu trúc theo dõi các hàm đang được thực thi chưa hoàn tất"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-LTP",
+      "outcomeCode": "CH04",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-LTP-CH04-D6-Q050] Xét nội dung Hàm và lời gọi và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tác dụng phụ” là gì?",
+      "choices": [
+        "Dữ liệu hàm gửi trở lại nơi gọi bằng cơ chế trả về",
+        "Điều kiện chấm dứt chuỗi lời gọi đệ quy",
+        "Biến được khai báo trong hàm hoặc khối và có phạm vi giới hạn",
+        "Sự thay đổi trạng thái bên ngoài kết quả trả về của hàm"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    }
+  ]
+}

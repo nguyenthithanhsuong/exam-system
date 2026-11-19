@@ -19,3 +19,7 @@ node --env-file=.env server.mjs
 
 
 **Lưu trữ/chuyển gói cải tiến:** xem `../docs/OPERATIONS_V2.md`.
+
+## Ma trận đề tái sử dụng
+
+Mục **Môn học & CĐR** quản lý danh sách chương/chuẩn đầu ra của từng môn. Ngân hàng câu hỏi được phân loại theo **môn → CĐR/chương → độ khó (1–6)**. Mục **Ma trận đề** là thư viện độc lập, quản lý các ô CĐR × độ khó × số câu, tạo/sửa/nhân bản/lưu trữ. Soạn đề có thể chọn ma trận có sẵn, kiểm tra số lượng câu và lưu bản chụp ma trận để không thay đổi đề cũ khi mẫu cập nhật. Dữ liệu ma trận nằm tại `data/exam-matrices.json`. Chi tiết: `../docs/FACULTY_MATRIX_LIBRARY_QA_2026-11-19.md`.

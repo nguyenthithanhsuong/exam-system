@@ -1,0 +1,1057 @@
+{
+  "kind": "faculty-matrices",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-CNPM",
+  "matrices": [
+    {
+      "code": "DEMO-MT-CNPM-01",
+      "name": "[DEMO] Công nghệ phần mềm · Kiến thức nền",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CNPM-02",
+      "name": "[DEMO] Công nghệ phần mềm · Cơ bản – thông hiểu",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CNPM-03",
+      "name": "[DEMO] Công nghệ phần mềm · Thông hiểu – vận dụng",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CNPM-04",
+      "name": "[DEMO] Công nghệ phần mềm · Vận dụng",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 7
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CNPM-05",
+      "name": "[DEMO] Công nghệ phần mềm · Phân tích",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 7
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CNPM-06",
+      "name": "[DEMO] Công nghệ phần mềm · Nâng cao",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CNPM-07",
+      "name": "[DEMO] Công nghệ phần mềm · Cân bằng sáu mức",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CNPM-08",
+      "name": "[DEMO] Công nghệ phần mềm · Thiên về mức trung bình",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CNPM-09",
+      "name": "[DEMO] Công nghệ phần mềm · Tổng hợp 1–5",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CNPM-10",
+      "name": "[DEMO] Công nghệ phần mềm · Tổng hợp đủ sáu mức",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CNPM",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 5
+        }
+      ]
+    }
+  ]
+}

@@ -11,3 +11,9 @@ Mã môn/CĐR phải tồn tại trong app trước khi sử dụng ma trận. D
 **Không để danh sách sinh viên thật, PIN hoặc file gói thi vào thư mục examples hoặc commit Git.** Gói thi được tải xuống sau khi xuất, kết quả và biên nhận được trao đổi ngoài mạng LAN bằng kênh kiểm soát.
 
 - `questions.demo.json`: import câu hỏi trắc nghiệm một đáp án, sau khi tạo môn và CĐR khớp `subjectCode/outcomeCode`.
+
+## Bộ dữ liệu quy mô lớn để thử nghiệp vụ Ma trận đề
+
+Xem [`faculty-7500/README.md`](faculty-7500/README.md): 5 môn × 5 chương × 6 độ khó × 50 câu, 25 file JSON nhập câu hỏi và 50 ma trận đề.
+
+Các câu hỏi trong bộ này **chỉ là dữ liệu giả lập, không dùng để thi thật**. Dùng `npm --prefix exam-platform run seed:faculty:preview`, `seed:faculty:apply`, `seed:faculty:verify` tại root repository.

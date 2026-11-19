@@ -1,0 +1,1057 @@
+{
+  "kind": "faculty-matrices",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-CTDL",
+  "matrices": [
+    {
+      "code": "DEMO-MT-CTDL-01",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Kiến thức nền",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CTDL-02",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Cơ bản – thông hiểu",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CTDL-03",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Thông hiểu – vận dụng",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CTDL-04",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Vận dụng",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 7
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CTDL-05",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Phân tích",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 7
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CTDL-06",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Nâng cao",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CTDL-07",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Cân bằng sáu mức",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CTDL-08",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Thiên về mức trung bình",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CTDL-09",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Tổng hợp 1–5",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-CTDL-10",
+      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật · Tổng hợp đủ sáu mức",
+      "rows": [
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-CTDL",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 5
+        }
+      ]
+    }
+  ]
+}

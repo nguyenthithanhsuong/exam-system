@@ -1,0 +1,1057 @@
+{
+  "kind": "faculty-matrices",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-MMT",
+  "matrices": [
+    {
+      "code": "DEMO-MT-MMT-01",
+      "name": "[DEMO] Mạng máy tính · Kiến thức nền",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-MMT-02",
+      "name": "[DEMO] Mạng máy tính · Cơ bản – thông hiểu",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-MMT-03",
+      "name": "[DEMO] Mạng máy tính · Thông hiểu – vận dụng",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-MMT-04",
+      "name": "[DEMO] Mạng máy tính · Vận dụng",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 7
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-MMT-05",
+      "name": "[DEMO] Mạng máy tính · Phân tích",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 7
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 7
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-MMT-06",
+      "name": "[DEMO] Mạng máy tính · Nâng cao",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-MMT-07",
+      "name": "[DEMO] Mạng máy tính · Cân bằng sáu mức",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 3
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-MMT-08",
+      "name": "[DEMO] Mạng máy tính · Thiên về mức trung bình",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 6
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-MMT-09",
+      "name": "[DEMO] Mạng máy tính · Tổng hợp 1–5",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 4
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "code": "DEMO-MT-MMT-10",
+      "name": "[DEMO] Mạng máy tính · Tổng hợp đủ sáu mức",
+      "rows": [
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH01",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH02",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH03",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH04",
+          "difficulty": 6,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 1,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 2,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 3,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 4,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 5,
+          "count": 5
+        },
+        {
+          "subjectCode": "DEMO-MMT",
+          "outcomeCode": "CH05",
+          "difficulty": 6,
+          "count": 5
+        }
+      ]
+    }
+  ]
+}

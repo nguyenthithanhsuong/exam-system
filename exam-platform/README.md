@@ -78,3 +78,15 @@ npm run docker:status
 ```
 
 Compose project `exam-platform-system` chứa riêng hai container Khảo thí và Thi LAN; không sử dụng PostgreSQL/pgAdmin của Prototype. Dữ liệu JSON được bind mount vào thư mục `khao-thi/data` và `thi/data` hiện tại. **Không chạy thêm tiến trình Node local trên các cổng này cùng lúc.** Xem `../docs/PROTOTYPE_DOCKER_AND_PRISMA_RECOVERY_2026-11-19.md`.
+
+## Dữ liệu mẫu lớn dành cho Khảo thí (chỉ test)
+
+Bộ 7.500 câu và 50 ma trận nằm ở `examples/faculty-7500/` (25 file JSON môn–chương, 5 file ma trận, có manifest). Để import qua server Khảo thí đang chạy:
+
+```sh
+npm run seed:faculty:preview
+npm run seed:faculty:apply
+npm run seed:faculty:verify
+```
+
+Chi tiết về mã môn, CĐR, 6 mức khó và import riêng từng file xem tại `examples/faculty-7500/README.md`. Chỉ gồm câu hỏi giả lập, không dùng để thi thật.

@@ -1,0 +1,4508 @@
+{
+  "kind": "question-import",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-CNPM",
+  "outcomeCode": "CH02",
+  "questions": [
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Class diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q002] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Class diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q003] Chọn mô tả phù hợp nhất về “Class diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Class diagram”?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q005] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Class diagram” là gì?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Sequence diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q007] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Sequence diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q008] Chọn mô tả phù hợp nhất về “Sequence diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Sequence diagram”?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q010] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Sequence diagram” là gì?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Activity diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q012] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Activity diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q013] Chọn mô tả phù hợp nhất về “Activity diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Activity diagram”?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q015] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Activity diagram” là gì?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Component diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q017] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Component diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q018] Chọn mô tả phù hợp nhất về “Component diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Component diagram”?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q020] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Component diagram” là gì?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Deployment diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q022] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Deployment diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q023] Chọn mô tả phù hợp nhất về “Deployment diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Deployment diagram”?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q025] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Deployment diagram” là gì?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Interface” trong Thiết kế và UML?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q027] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Interface” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q028] Chọn mô tả phù hợp nhất về “Interface” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Interface”?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q030] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Interface” là gì?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cohesion” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q032] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Cohesion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q033] Chọn mô tả phù hợp nhất về “Cohesion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cohesion”?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q035] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cohesion” là gì?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Coupling” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q037] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Coupling” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q038] Chọn mô tả phù hợp nhất về “Coupling” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Coupling”?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q040] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Coupling” là gì?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Encapsulation” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q042] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Encapsulation” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q043] Chọn mô tả phù hợp nhất về “Encapsulation” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Encapsulation”?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q045] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Encapsulation” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Kiến trúc phân lớp” trong Thiết kế và UML?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q047] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Kiến trúc phân lớp” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q048] Chọn mô tả phù hợp nhất về “Kiến trúc phân lớp” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Kiến trúc phân lớp”?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D1-Q050] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Kiến trúc phân lớp” là gì?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Class diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q002] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Class diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q003] Chọn mô tả phù hợp nhất về “Class diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Class diagram”?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q005] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Class diagram” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Sequence diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q007] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Sequence diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q008] Chọn mô tả phù hợp nhất về “Sequence diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Sequence diagram”?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q010] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Sequence diagram” là gì?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Activity diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q012] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Activity diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q013] Chọn mô tả phù hợp nhất về “Activity diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Activity diagram”?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q015] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Activity diagram” là gì?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Component diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q017] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Component diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q018] Chọn mô tả phù hợp nhất về “Component diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Component diagram”?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q020] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Component diagram” là gì?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Deployment diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q022] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Deployment diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q023] Chọn mô tả phù hợp nhất về “Deployment diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Deployment diagram”?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q025] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Deployment diagram” là gì?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Interface” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q027] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Interface” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q028] Chọn mô tả phù hợp nhất về “Interface” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Interface”?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q030] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Interface” là gì?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cohesion” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q032] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Cohesion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q033] Chọn mô tả phù hợp nhất về “Cohesion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cohesion”?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q035] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cohesion” là gì?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Coupling” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q037] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Coupling” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q038] Chọn mô tả phù hợp nhất về “Coupling” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Coupling”?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q040] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Coupling” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Encapsulation” trong Thiết kế và UML?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q042] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Encapsulation” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q043] Chọn mô tả phù hợp nhất về “Encapsulation” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Encapsulation”?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q045] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Encapsulation” là gì?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Kiến trúc phân lớp” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q047] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Kiến trúc phân lớp” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q048] Chọn mô tả phù hợp nhất về “Kiến trúc phân lớp” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Kiến trúc phân lớp”?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D2-Q050] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Kiến trúc phân lớp” là gì?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Class diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q002] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Class diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q003] Chọn mô tả phù hợp nhất về “Class diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Class diagram”?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q005] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Class diagram” là gì?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Sequence diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q007] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Sequence diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q008] Chọn mô tả phù hợp nhất về “Sequence diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Sequence diagram”?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q010] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Sequence diagram” là gì?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Activity diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q012] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Activity diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q013] Chọn mô tả phù hợp nhất về “Activity diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Activity diagram”?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q015] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Activity diagram” là gì?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Component diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q017] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Component diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q018] Chọn mô tả phù hợp nhất về “Component diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Component diagram”?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q020] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Component diagram” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Deployment diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q022] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Deployment diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q023] Chọn mô tả phù hợp nhất về “Deployment diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Deployment diagram”?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q025] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Deployment diagram” là gì?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Interface” trong Thiết kế và UML?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q027] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Interface” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q028] Chọn mô tả phù hợp nhất về “Interface” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Interface”?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q030] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Interface” là gì?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cohesion” trong Thiết kế và UML?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q032] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Cohesion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q033] Chọn mô tả phù hợp nhất về “Cohesion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cohesion”?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q035] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cohesion” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Coupling” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q037] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Coupling” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q038] Chọn mô tả phù hợp nhất về “Coupling” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Coupling”?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q040] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Coupling” là gì?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Encapsulation” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q042] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Encapsulation” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q043] Chọn mô tả phù hợp nhất về “Encapsulation” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Encapsulation”?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q045] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Encapsulation” là gì?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Kiến trúc phân lớp” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q047] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Kiến trúc phân lớp” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q048] Chọn mô tả phù hợp nhất về “Kiến trúc phân lớp” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Kiến trúc phân lớp”?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D3-Q050] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Kiến trúc phân lớp” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Class diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q002] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Class diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q003] Chọn mô tả phù hợp nhất về “Class diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Class diagram”?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q005] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Class diagram” là gì?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Sequence diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q007] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Sequence diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q008] Chọn mô tả phù hợp nhất về “Sequence diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Sequence diagram”?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q010] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Sequence diagram” là gì?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Activity diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q012] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Activity diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q013] Chọn mô tả phù hợp nhất về “Activity diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Activity diagram”?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q015] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Activity diagram” là gì?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Component diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q017] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Component diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q018] Chọn mô tả phù hợp nhất về “Component diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Component diagram”?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q020] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Component diagram” là gì?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Deployment diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q022] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Deployment diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q023] Chọn mô tả phù hợp nhất về “Deployment diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Deployment diagram”?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q025] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Deployment diagram” là gì?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Interface” trong Thiết kế và UML?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q027] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Interface” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q028] Chọn mô tả phù hợp nhất về “Interface” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Interface”?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q030] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Interface” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cohesion” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q032] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Cohesion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q033] Chọn mô tả phù hợp nhất về “Cohesion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cohesion”?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q035] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cohesion” là gì?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Coupling” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q037] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Coupling” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q038] Chọn mô tả phù hợp nhất về “Coupling” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Coupling”?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q040] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Coupling” là gì?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Encapsulation” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q042] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Encapsulation” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q043] Chọn mô tả phù hợp nhất về “Encapsulation” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Encapsulation”?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q045] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Encapsulation” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Kiến trúc phân lớp” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q047] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Kiến trúc phân lớp” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q048] Chọn mô tả phù hợp nhất về “Kiến trúc phân lớp” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Kiến trúc phân lớp”?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D4-Q050] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Kiến trúc phân lớp” là gì?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Class diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q002] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Class diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q003] Chọn mô tả phù hợp nhất về “Class diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Class diagram”?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q005] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Class diagram” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Sequence diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q007] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Sequence diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q008] Chọn mô tả phù hợp nhất về “Sequence diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Sequence diagram”?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q010] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Sequence diagram” là gì?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Activity diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q012] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Activity diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q013] Chọn mô tả phù hợp nhất về “Activity diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Activity diagram”?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q015] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Activity diagram” là gì?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Component diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q017] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Component diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q018] Chọn mô tả phù hợp nhất về “Component diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Component diagram”?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q020] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Component diagram” là gì?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Deployment diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q022] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Deployment diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q023] Chọn mô tả phù hợp nhất về “Deployment diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Deployment diagram”?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q025] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Deployment diagram” là gì?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Interface” trong Thiết kế và UML?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q027] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Interface” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q028] Chọn mô tả phù hợp nhất về “Interface” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Interface”?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q030] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Interface” là gì?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cohesion” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q032] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Cohesion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q033] Chọn mô tả phù hợp nhất về “Cohesion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cohesion”?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q035] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cohesion” là gì?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Coupling” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q037] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Coupling” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q038] Chọn mô tả phù hợp nhất về “Coupling” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Coupling”?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q040] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Coupling” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Encapsulation” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q042] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Encapsulation” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q043] Chọn mô tả phù hợp nhất về “Encapsulation” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Encapsulation”?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q045] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Encapsulation” là gì?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Kiến trúc phân lớp” trong Thiết kế và UML?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q047] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Kiến trúc phân lớp” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q048] Chọn mô tả phù hợp nhất về “Kiến trúc phân lớp” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Kiến trúc phân lớp”?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D5-Q050] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Kiến trúc phân lớp” là gì?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Class diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q002] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Class diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q003] Chọn mô tả phù hợp nhất về “Class diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Class diagram”?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q005] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Class diagram” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Sequence diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q007] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Sequence diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q008] Chọn mô tả phù hợp nhất về “Sequence diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Sequence diagram”?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q010] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Sequence diagram” là gì?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Activity diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q012] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Activity diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q013] Chọn mô tả phù hợp nhất về “Activity diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Activity diagram”?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q015] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Activity diagram” là gì?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Component diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q017] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Component diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q018] Chọn mô tả phù hợp nhất về “Component diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Component diagram”?",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q020] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Component diagram” là gì?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Deployment diagram” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q022] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Deployment diagram” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q023] Chọn mô tả phù hợp nhất về “Deployment diagram” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Deployment diagram”?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q025] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Deployment diagram” là gì?",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Interface” trong Thiết kế và UML?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q027] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Interface” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q028] Chọn mô tả phù hợp nhất về “Interface” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Interface”?",
+      "choices": [
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q030] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Interface” là gì?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cohesion” trong Thiết kế và UML?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q032] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Cohesion” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q033] Chọn mô tả phù hợp nhất về “Cohesion” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cohesion”?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q035] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cohesion” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Coupling” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q037] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Coupling” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q038] Chọn mô tả phù hợp nhất về “Coupling” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Coupling”?",
+      "choices": [
+        "Sơ đồ biểu diễn lớp, thuộc tính, phương thức và quan hệ",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q040] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Coupling” là gì?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Encapsulation” trong Thiết kế và UML?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q042] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Encapsulation” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q043] Chọn mô tả phù hợp nhất về “Encapsulation” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Encapsulation”?",
+      "choices": [
+        "Sơ đồ mô tả thứ tự tương tác thông điệp theo thời gian",
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q045] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Encapsulation” là gì?",
+      "choices": [
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Kiến trúc phân lớp” trong Thiết kế và UML?",
+      "choices": [
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q047] Trong Chương 02, ở tình huống đang đọc tài liệu học phần, “Kiến trúc phân lớp” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q048] Chọn mô tả phù hợp nhất về “Kiến trúc phân lớp” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau",
+        "Nguyên tắc giấu trạng thái nội bộ và cung cấp giao diện truy cập",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Kiến trúc phân lớp”?",
+      "choices": [
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Sơ đồ mô tả luồng công việc và các nhánh điều kiện",
+        "Sơ đồ mô tả việc bố trí thành phần trên các nút triển khai",
+        "Mức độ các trách nhiệm bên trong một mô-đun liên quan với nhau"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-CNPM",
+      "outcomeCode": "CH02",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-CNPM-CH02-D6-Q050] Xét nội dung Thiết kế và UML và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Kiến trúc phân lớp” là gì?",
+      "choices": [
+        "Sơ đồ biểu diễn các thành phần phần mềm và phụ thuộc",
+        "Cách tổ chức hệ thống thành các tầng trách nhiệm riêng",
+        "Hợp đồng khai báo các thao tác mà thành phần cung cấp",
+        "Mức độ phụ thuộc giữa các mô-đun của hệ thống"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    }
+  ]
+}

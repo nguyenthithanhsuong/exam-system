@@ -1,0 +1,4508 @@
+{
+  "kind": "question-import",
+  "formatVersion": 1,
+  "subjectCode": "DEMO-MMT",
+  "outcomeCode": "CH01",
+  "questions": [
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình OSI” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình OSI” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q003] Chọn mô tả phù hợp nhất về “Mô hình OSI” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình OSI”?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q005] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình OSI” là gì?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình TCP/IP” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình TCP/IP” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q008] Chọn mô tả phù hợp nhất về “Mô hình TCP/IP” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình TCP/IP”?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q010] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình TCP/IP” là gì?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng ứng dụng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng ứng dụng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q013] Chọn mô tả phù hợp nhất về “Tầng ứng dụng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng ứng dụng”?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q015] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng ứng dụng” là gì?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vận chuyển” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vận chuyển” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q018] Chọn mô tả phù hợp nhất về “Tầng vận chuyển” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vận chuyển”?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q020] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vận chuyển” là gì?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng mạng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng mạng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q023] Chọn mô tả phù hợp nhất về “Tầng mạng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng mạng”?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q025] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng mạng” là gì?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng liên kết dữ liệu” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng liên kết dữ liệu” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q028] Chọn mô tả phù hợp nhất về “Tầng liên kết dữ liệu” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng liên kết dữ liệu”?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q030] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng liên kết dữ liệu” là gì?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vật lý” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vật lý” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q033] Chọn mô tả phù hợp nhất về “Tầng vật lý” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vật lý”?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q035] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vật lý” là gì?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đóng gói” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Đóng gói” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q038] Chọn mô tả phù hợp nhất về “Đóng gói” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đóng gói”?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q040] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đóng gói” là gì?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Gói tin” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Gói tin” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q043] Chọn mô tả phù hợp nhất về “Gói tin” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Gói tin”?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q045] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Gói tin” là gì?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cổng giao thức” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Cổng giao thức” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q048] Chọn mô tả phù hợp nhất về “Cổng giao thức” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cổng giao thức”?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 1,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D1-Q050] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cổng giao thức” là gì?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình OSI” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình OSI” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q003] Chọn mô tả phù hợp nhất về “Mô hình OSI” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình OSI”?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q005] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình OSI” là gì?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình TCP/IP” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình TCP/IP” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q008] Chọn mô tả phù hợp nhất về “Mô hình TCP/IP” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình TCP/IP”?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q010] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình TCP/IP” là gì?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng ứng dụng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng ứng dụng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q013] Chọn mô tả phù hợp nhất về “Tầng ứng dụng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng ứng dụng”?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q015] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng ứng dụng” là gì?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vận chuyển” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vận chuyển” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q018] Chọn mô tả phù hợp nhất về “Tầng vận chuyển” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vận chuyển”?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q020] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vận chuyển” là gì?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng mạng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng mạng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q023] Chọn mô tả phù hợp nhất về “Tầng mạng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng mạng”?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q025] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng mạng” là gì?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng liên kết dữ liệu” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng liên kết dữ liệu” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q028] Chọn mô tả phù hợp nhất về “Tầng liên kết dữ liệu” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng liên kết dữ liệu”?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q030] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng liên kết dữ liệu” là gì?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vật lý” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vật lý” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q033] Chọn mô tả phù hợp nhất về “Tầng vật lý” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vật lý”?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q035] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vật lý” là gì?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đóng gói” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Đóng gói” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q038] Chọn mô tả phù hợp nhất về “Đóng gói” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đóng gói”?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q040] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đóng gói” là gì?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Gói tin” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Gói tin” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q043] Chọn mô tả phù hợp nhất về “Gói tin” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Gói tin”?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q045] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Gói tin” là gì?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cổng giao thức” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Cổng giao thức” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q048] Chọn mô tả phù hợp nhất về “Cổng giao thức” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cổng giao thức”?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 2,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D2-Q050] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cổng giao thức” là gì?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình OSI” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình OSI” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q003] Chọn mô tả phù hợp nhất về “Mô hình OSI” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình OSI”?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q005] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình OSI” là gì?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình TCP/IP” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình TCP/IP” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q008] Chọn mô tả phù hợp nhất về “Mô hình TCP/IP” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình TCP/IP”?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q010] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình TCP/IP” là gì?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng ứng dụng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng ứng dụng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q013] Chọn mô tả phù hợp nhất về “Tầng ứng dụng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng ứng dụng”?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q015] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng ứng dụng” là gì?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vận chuyển” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vận chuyển” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q018] Chọn mô tả phù hợp nhất về “Tầng vận chuyển” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vận chuyển”?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q020] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vận chuyển” là gì?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng mạng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng mạng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q023] Chọn mô tả phù hợp nhất về “Tầng mạng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng mạng”?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q025] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng mạng” là gì?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng liên kết dữ liệu” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng liên kết dữ liệu” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q028] Chọn mô tả phù hợp nhất về “Tầng liên kết dữ liệu” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng liên kết dữ liệu”?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q030] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng liên kết dữ liệu” là gì?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vật lý” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vật lý” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q033] Chọn mô tả phù hợp nhất về “Tầng vật lý” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vật lý”?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q035] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vật lý” là gì?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đóng gói” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Đóng gói” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q038] Chọn mô tả phù hợp nhất về “Đóng gói” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đóng gói”?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q040] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đóng gói” là gì?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Gói tin” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Gói tin” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q043] Chọn mô tả phù hợp nhất về “Gói tin” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Gói tin”?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q045] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Gói tin” là gì?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cổng giao thức” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Cổng giao thức” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q048] Chọn mô tả phù hợp nhất về “Cổng giao thức” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cổng giao thức”?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 3,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D3-Q050] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cổng giao thức” là gì?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình OSI” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình OSI” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q003] Chọn mô tả phù hợp nhất về “Mô hình OSI” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình OSI”?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q005] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình OSI” là gì?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình TCP/IP” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình TCP/IP” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q008] Chọn mô tả phù hợp nhất về “Mô hình TCP/IP” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình TCP/IP”?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q010] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình TCP/IP” là gì?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng ứng dụng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng ứng dụng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q013] Chọn mô tả phù hợp nhất về “Tầng ứng dụng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng ứng dụng”?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q015] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng ứng dụng” là gì?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vận chuyển” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vận chuyển” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q018] Chọn mô tả phù hợp nhất về “Tầng vận chuyển” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vận chuyển”?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q020] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vận chuyển” là gì?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng mạng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng mạng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q023] Chọn mô tả phù hợp nhất về “Tầng mạng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng mạng”?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q025] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng mạng” là gì?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng liên kết dữ liệu” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng liên kết dữ liệu” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q028] Chọn mô tả phù hợp nhất về “Tầng liên kết dữ liệu” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng liên kết dữ liệu”?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q030] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng liên kết dữ liệu” là gì?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vật lý” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vật lý” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q033] Chọn mô tả phù hợp nhất về “Tầng vật lý” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vật lý”?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q035] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vật lý” là gì?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đóng gói” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Đóng gói” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q038] Chọn mô tả phù hợp nhất về “Đóng gói” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đóng gói”?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q040] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đóng gói” là gì?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Gói tin” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Gói tin” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q043] Chọn mô tả phù hợp nhất về “Gói tin” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Gói tin”?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q045] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Gói tin” là gì?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cổng giao thức” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Cổng giao thức” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q048] Chọn mô tả phù hợp nhất về “Cổng giao thức” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cổng giao thức”?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 4,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D4-Q050] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cổng giao thức” là gì?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình OSI” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình OSI” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q003] Chọn mô tả phù hợp nhất về “Mô hình OSI” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình OSI”?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q005] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình OSI” là gì?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình TCP/IP” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình TCP/IP” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q008] Chọn mô tả phù hợp nhất về “Mô hình TCP/IP” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình TCP/IP”?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q010] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình TCP/IP” là gì?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng ứng dụng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng ứng dụng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q013] Chọn mô tả phù hợp nhất về “Tầng ứng dụng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng ứng dụng”?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q015] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng ứng dụng” là gì?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vận chuyển” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vận chuyển” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q018] Chọn mô tả phù hợp nhất về “Tầng vận chuyển” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vận chuyển”?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q020] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vận chuyển” là gì?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng mạng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng mạng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q023] Chọn mô tả phù hợp nhất về “Tầng mạng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng mạng”?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q025] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng mạng” là gì?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng liên kết dữ liệu” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng liên kết dữ liệu” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q028] Chọn mô tả phù hợp nhất về “Tầng liên kết dữ liệu” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng liên kết dữ liệu”?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q030] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng liên kết dữ liệu” là gì?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vật lý” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vật lý” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q033] Chọn mô tả phù hợp nhất về “Tầng vật lý” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vật lý”?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q035] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vật lý” là gì?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đóng gói” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Đóng gói” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q038] Chọn mô tả phù hợp nhất về “Đóng gói” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đóng gói”?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q040] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đóng gói” là gì?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Gói tin” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Gói tin” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q043] Chọn mô tả phù hợp nhất về “Gói tin” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Gói tin”?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q045] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Gói tin” là gì?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cổng giao thức” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Cổng giao thức” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q048] Chọn mô tả phù hợp nhất về “Cổng giao thức” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cổng giao thức”?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 5,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D5-Q050] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cổng giao thức” là gì?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q001] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình OSI” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q002] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình OSI” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q003] Chọn mô tả phù hợp nhất về “Mô hình OSI” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q004] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình OSI”?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q005] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình OSI” là gì?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q006] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Mô hình TCP/IP” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q007] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Mô hình TCP/IP” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q008] Chọn mô tả phù hợp nhất về “Mô hình TCP/IP” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q009] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Mô hình TCP/IP”?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q010] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Mô hình TCP/IP” là gì?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q011] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng ứng dụng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q012] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng ứng dụng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q013] Chọn mô tả phù hợp nhất về “Tầng ứng dụng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q014] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng ứng dụng”?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q015] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng ứng dụng” là gì?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q016] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vận chuyển” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q017] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vận chuyển” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q018] Chọn mô tả phù hợp nhất về “Tầng vận chuyển” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q019] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vận chuyển”?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q020] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vận chuyển” là gì?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q021] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng mạng” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q022] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng mạng” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q023] Chọn mô tả phù hợp nhất về “Tầng mạng” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q024] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng mạng”?",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q025] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng mạng” là gì?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q026] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng liên kết dữ liệu” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q027] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng liên kết dữ liệu” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q028] Chọn mô tả phù hợp nhất về “Tầng liên kết dữ liệu” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q029] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng liên kết dữ liệu”?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q030] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng liên kết dữ liệu” là gì?",
+      "choices": [
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q031] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Tầng vật lý” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q032] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Tầng vật lý” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q033] Chọn mô tả phù hợp nhất về “Tầng vật lý” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q034] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Tầng vật lý”?",
+      "choices": [
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q035] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Tầng vật lý” là gì?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q036] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Đóng gói” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q037] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Đóng gói” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q038] Chọn mô tả phù hợp nhất về “Đóng gói” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q039] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Đóng gói”?",
+      "choices": [
+        "Mô hình tham chiếu truyền thông gồm bảy tầng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q040] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Đóng gói” là gì?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q041] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Gói tin” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q042] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Gói tin” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q043] Chọn mô tả phù hợp nhất về “Gói tin” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q044] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Gói tin”?",
+      "choices": [
+        "Mô hình kiến trúc giao thức dùng để xây dựng Internet",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng",
+        "Tầng điều khiển truyền frame trong một liên kết mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q045] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Gói tin” là gì?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q046] Khi đang ôn tập lý thuyết, diễn giải nào đúng với thuật ngữ “Cổng giao thức” trong Mô hình mạng và giao thức?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q047] Trong Chương 01, ở tình huống đang đọc tài liệu học phần, “Cổng giao thức” được hiểu chính xác như thế nào?",
+      "choices": [
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 1,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q048] Chọn mô tả phù hợp nhất về “Cổng giao thức” khi đang phân tích một bài thực hành.",
+      "choices": [
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Đơn vị dữ liệu thường được chuyển tại tầng mạng"
+      ],
+      "correctIndex": 2,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q049] Bạn đang thiết kế lời giải cho bài tập; phát biểu nào xác định đúng “Cổng giao thức”?",
+      "choices": [
+        "Tầng cung cấp giao thức phục vụ ứng dụng như HTTP",
+        "Tầng chịu trách nhiệm định tuyến gói giữa các mạng",
+        "Tầng truyền tín hiệu và bit qua môi trường vật lý",
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển"
+      ],
+      "correctIndex": 3,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    },
+    {
+      "subjectCode": "DEMO-MMT",
+      "outcomeCode": "CH01",
+      "difficulty": 6,
+      "type": "MCQ_SINGLE",
+      "stem": "[DEMO-MMT-CH01-D6-Q050] Xét nội dung Mô hình mạng và giao thức và bối cảnh đang rà soát bài làm trên lớp: chức năng hoặc ý nghĩa của “Cổng giao thức” là gì?",
+      "choices": [
+        "Số dùng để phân biệt điểm cuối dịch vụ ở tầng vận chuyển",
+        "Tầng truyền dữ liệu đầu cuối giữa các tiến trình",
+        "Tầng điều khiển truyền frame trong một liên kết mạng",
+        "Quá trình mỗi tầng bổ sung thông tin điều khiển vào dữ liệu"
+      ],
+      "correctIndex": 0,
+      "author": "Ngân hàng DEMO – không dùng thi chính thức"
+    }
+  ]
+}
