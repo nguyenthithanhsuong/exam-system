@@ -410,3 +410,12 @@ input:focus,select:focus,textarea:focus {border-color:#668dba;box-shadow:0 0 0 3
 .history-entry summary{font-weight:700;cursor:pointer}
 .history-entry p{overflow-wrap:anywhere}
 #question-import-resume:disabled{opacity:.42}
+
+/* Testing UI refinement: fold question composer; float basket relative to viewport. */
+.question-create-fold{margin:0;padding:0;border:0;border-radius:0;background:transparent}
+.question-create-fold>.editor-summary{padding:0 0 13px;align-items:center}
+.question-create-fold>.editor-summary h2{margin:3px 0 0}
+.question-create-fold:not([open])>.editor-summary{padding-bottom:0}
+.question-create-fold:not([open])>.editor-summary .fold-hint{margin-left:auto}
+body>.paper-floating-cart{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:90}
+@media(max-width:600px){body>.paper-floating-cart{right:max(10px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}}

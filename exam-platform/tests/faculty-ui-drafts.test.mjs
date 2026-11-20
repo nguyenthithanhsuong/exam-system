@@ -1,3 +1,4 @@
+import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -41,7 +42,9 @@ test('faculty: authenticated editing drafts survive restart, exclude private ros
   const payload={form:{name:'Đề kiểm tra'},paperCampaign:'c1',templateId:'m1',selectedIds:['q1','q2']};
   assert.equal((await req('/ui-drafts','PUT',{section:'papers',payload})).status,200);
   assert.deepEqual((await req('/ui-drafts')).data.papers.payload,payload);
-  assert(existsSync(join(directory,'ui-drafts.json')));
+  assert(existsSync(join(directory,'khao-thi.sqlite')));
+  const snapshotDb=new DatabaseSync(join(directory,'khao-thi.sqlite'),{readOnly:true});
+  assert(JSON.parse(snapshotDb.prepare(`SELECT value FROM AppMeta WHERE key='ui-drafts'`).get().value).sections.papers);snapshotDb.close();
   assert.equal(existsSync(join(directory,'question-bank.json')),false,'draft write must not persist entire bank');
   assert.equal((await req('/ui-drafts','PUT',{section:'rooms',payload:{students:[{code:'SV1',pin:'123456'}]}})).status,400,'never persist roster secrets');
   assert.equal((await req('/ui-drafts','PUT',{section:'papers',payload:{email:'example@example.test'}})).status,400,'email forbidden');
@@ -51,6 +54,7 @@ test('faculty: authenticated editing drafts survive restart, exclude private ros
   assert.deepEqual((await req('/ui-drafts')).data.papers.payload,payload,'persisted across server restart');
   assert.equal((await req('/ui-drafts?section=papers','DELETE')).status,200);
   assert.equal((await req('/ui-drafts')).data.papers,undefined);
-  assert(!JSON.stringify(readFileSync(join(directory,'ui-drafts.json'),'utf8')).includes('q1'),'deleted draft no longer persisted');
+  const db=new DatabaseSync(join(directory,'khao-thi.sqlite'),{readOnly:true});
+  assert(!db.prepare(`SELECT value FROM AppMeta WHERE key='ui-drafts'`).get().value.includes('q1'),'deleted draft no longer persisted');db.close();
  }finally{await stop();rmSync(directory,{recursive:true,force:true});}
 });

@@ -36,8 +36,9 @@ test('complete examples: real XLSX + 1/3/5 rooms × 2 proctors, no stored PINs',
 test('operations CLI seeds complete campaign + generated PINs only in ignored private output; idempotence guard',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'uhs-operations-example-')),p=await port(),out=join(dir,'secret.json'),base=`http://127.0.0.1:${p}`;
  const env={...process.env,KHAO_THI_PORT:String(p),KHAO_THI_DATA_DIR:join(dir,'data'),OFFICE_ADMIN_TOKEN:token,EXAM_TRANSFER_KEY:randomBytes(32).toString('hex')};
- const proc=spawn(process.execPath,[resolve(root,'khao-thi/server.mjs')],{cwd:root,env,stdio:'ignore'});
- const request=async(path,method='GET',body)=>{const r=await fetch(base+'/api'+path,{method,headers:{Authorization:`Bearer ${token}`,...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body)}); const j=await r.json();assert.equal(r.status,200,JSON.stringify(j));return j;};
+ const proc=spawn(process.execPath,[resolve(root,'khao-thi/server.mjs')],{cwd:root,env,stdio:['ignore','ignore','pipe']});
+ let serverErrors='';proc.stderr.on('data',part=>{serverErrors+=String(part);});
+ const request=async(path,method='GET',body)=>{const r=await fetch(base+'/api'+path,{method,headers:{Authorization:`Bearer ${token}`,Connection:'close',...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body)}); const j=await r.json();assert.equal(r.status,200,JSON.stringify(j));return j;};
  try{
   await ready(base+'/api/health',proc);
   const s=await request('/subjects','POST',{code:'DEMO-LTP',name:'[DEMO] Kỹ thuật lập trình',outcomes:[{code:'CH01',title:'Biến, kiểu dữ liệu và phạm vi'}]});
@@ -48,7 +49,7 @@ test('operations CLI seeds complete campaign + generated PINs only in ignored pr
   const preview=call(['--preview']);assert.equal(preview.status,0,preview.stderr);assert.equal((await request('/state')).campaigns.length,0);
   const apply=call(['--apply','--confirm=SEED_OPERATIONS_EXAMPLES',`--output=${out}`]);assert.equal(apply.status,0,apply.stderr);assert(existsSync(out));
   const privateResult=JSON.parse(readFileSync(out,'utf8'));assert.equal(privateResult.status,'CREATED');assert.equal(privateResult.students.length,150);assert.equal(privateResult.proctors.length,10);assert.equal(privateResult.rooms.length,5);assert.equal(privateResult.rooms[0].proctors.length,2);assert(privateResult.students[0].pin);
-  const state=await request('/state');assert.equal(state.campaigns.length,1);assert(!JSON.stringify(state).includes(privateResult.students[0].pin));
+  let state;try{state=await request('/state');}catch(e){throw Error(`Server failed after CLI apply (exit=${proc.exitCode}, signal=${proc.signalCode}): ${serverErrors.slice(-3000)}; original: ${e.message}`); }assert.equal(state.campaigns.length,1);assert(!JSON.stringify(state).includes(privateResult.students[0].pin));
   const verify=call(['--verify']);assert.equal(verify.status,0,verify.stderr);
   const rerun=call(['--apply','--confirm=SEED_OPERATIONS_EXAMPLES',`--output=${join(dir,'do-not-create.json')}`]);assert.notEqual(rerun.status,0);assert(!existsSync(join(dir,'do-not-create.json')));
  } finally {proc.kill();rmSync(dir,{recursive:true,force:true});}

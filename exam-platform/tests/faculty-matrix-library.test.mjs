@@ -1,3 +1,4 @@
+import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -46,7 +47,10 @@ test('faculty matrix library: CDR/chapter + difficulty, CRUD, reusable snapshot,
     r=await req('/papers/preview','POST',{campaignId:campaign.id,templateId:template.id});assert.equal(r.status,400,'cannot use archived matrix for new paper');
     r=await req(`/papers/${paper.id}/lock`,'POST',{});assert.equal(r.status,200,'can lock paper using its saved matrix snapshot');
     r=await req('/subjects/'+subject.id,'PATCH',{outcomes:[{code:'CH2',title:'x'}]});assert.equal(r.status,400,'matrix or paper references prevent deleting CDR');
-    const file=JSON.parse(readFileSync(join(dir,'exam-matrices.json'),'utf8'));assert.equal(file.templates.length,3);
-    const bank=JSON.parse(readFileSync(join(dir,'question-bank.json'),'utf8'));assert.equal(bank.questions.length,1);assert(!Object.hasOwn(bank,'matrices'));
+    const db=new DatabaseSync(join(dir,'khao-thi.sqlite'),{readOnly:true});
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM "ExamMatrix"').get().n,3);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM "Question"').get().n,1);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM "Subject"').get().n,2);
+    db.close();
   }finally{child.kill();rmSync(dir,{recursive:true,force:true});}
 });

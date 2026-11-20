@@ -1,0 +1,10 @@
+cd F:\2026-2027\Internship\exam-system\exam-platform
+npm run db:snapshot
+npm run db:clean -- --confirm=CLEAN_TEST_DATA
+npm run db:seed -- --confirm=RESTORE_TEST_SNAPSHOT
+
+ Kỹ thuật lập trình | DEMO-LTP | CH01–CH05 | 1.500 | 10 |
+| Cơ sở dữ liệu | DEMO-CSDL | CH01–CH05 | 1.500 | 10 |
+| Cấu trúc dữ liệu & giải thuật | DEMO-CTDL | CH01–CH05 | 1.500 | 10 |
+| Mạng máy tính | DEMO-MMT | CH01–CH05 | 1.500 | 10 |
+| Công nghệ phần mềm | DEMO-CNPM | CH01–CH05 | 1.500 | 10 |

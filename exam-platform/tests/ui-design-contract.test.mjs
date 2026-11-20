@@ -13,7 +13,8 @@ test('office UI: login, no verbose transfer captions, help screen, charts and ac
   const script = read('khao-thi/public/app.js');
   const ids = pageIds(html);
   assert.equal(new Set(ids).size, ids.length, 'Duplicate HTML ids');
-  assert.deepEqual(jsDomIds(script).filter(id => !ids.includes(id)), [], 'Missing elements');
+  const dynamicIds=new Set(['room-edit-form','room-students-edit','room-lock']);
+  assert.deepEqual(jsDomIds(script).filter(id => !ids.includes(id)&&!dynamicIds.has(id)), [], 'Missing static elements');
   const symbols = spriteIds(read('khao-thi/public/icons.svg'));
   assert.ok(spriteRefs(html).length >= 8);
   assert.ok(spriteRefs(html).every(id => symbols.has(id)));
@@ -31,7 +32,8 @@ test('LAN UI: one login, no role picker or role-specific login form, navigation 
   const html=read('thi/public/index.html'), script=read('thi/public/app.js'), server=read('thi/server.mjs');
   const ids=pageIds(html);
   assert.equal(new Set(ids).size,ids.length);
-  assert.deepEqual(jsDomIds(script).filter(id=>!ids.includes(id)),[]);
+  const dynamicIds=new Set(['incident-nav-badge','incident-evidence','incident-acknowledge','incident-resolve-form','incident-resolution']);
+  assert.deepEqual(jsDomIds(script).filter(id=>!ids.includes(id)&&!dynamicIds.has(id)),[]);
   const symbols=spriteIds(read('thi/public/icons.svg'));
   assert.ok(spriteRefs(html).every(id=>symbols.has(id)));
   for (const id of ['room-login','room-login-code','room-login-pin','role-nav','room-auth-error']) assert.match(html,new RegExp(`id="${id}"`));

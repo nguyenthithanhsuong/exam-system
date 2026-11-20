@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.5.0"
   },
   "scripts": {
     "setup": "node scripts/setup-env.mjs",
@@ -12,8 +12,8 @@
     "seed:list": "node --env-file=khao-thi/.env scripts/demo-office.mjs --list",
     "seed:preview": "node --env-file=khao-thi/.env scripts/demo-office.mjs --preview",
     "seed:apply": "node --env-file=khao-thi/.env scripts/demo-office.mjs --apply --confirm=SEED_OFFICE_DEMO",
-    "test": "node --test tests/*.test.mjs",
-    "check": "node --check khao-thi/server.mjs && node --check khao-thi/store.mjs && node --check khao-thi/office-auth.mjs && node --check scripts/seed-office-admin.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --check scripts/transfer.mjs && node --check scripts/faculty-7500-fixtures.mjs && node --check scripts/generate-faculty-7500.mjs && node --check scripts/seed-faculty-7500.mjs && node --check scripts/generate-operations-examples.mjs && node --check scripts/seed-operations-examples.mjs && node --check scripts/seed-historical-exams.mjs && node --test tests/*.test.mjs",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
+    "check": "node --check khao-thi/server.mjs && node --check khao-thi/store.mjs && node --check khao-thi/db-store.mjs && node --check thi/db-store.mjs && node --check khao-thi/office-auth.mjs && node --check scripts/seed-office-admin.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --check scripts/transfer.mjs && node --check scripts/faculty-7500-fixtures.mjs && node --check scripts/generate-faculty-7500.mjs && node --check scripts/seed-faculty-7500.mjs && node --check scripts/generate-operations-examples.mjs && node --check scripts/seed-operations-examples.mjs && node --check scripts/seed-historical-exams.mjs && node --check scripts/testing-db.mjs && node --test --test-concurrency=2 tests/*.test.mjs",
     "transfer": "node scripts/transfer.mjs",
     "seed:admin": "node scripts/seed-office-admin.mjs",
     "seed:admin:apply": "node scripts/seed-office-admin.mjs --apply --confirm=SEED_OFFICE_ADMIN",
@@ -32,6 +32,15 @@
     "seed:operations:verify": "node --env-file=khao-thi/.env scripts/seed-operations-examples.mjs --verify",
     "seed:historical:preview": "node scripts/seed-historical-exams.mjs --preview",
     "seed:historical:apply": "node --env-file=khao-thi/.env scripts/seed-historical-exams.mjs --apply --confirm=SEED_HISTORICAL_UHS",
-    "seed:historical:verify": "node --env-file=khao-thi/.env scripts/seed-historical-exams.mjs --verify"
+    "seed:historical:verify": "node --env-file=khao-thi/.env scripts/seed-historical-exams.mjs --verify",
+    "studio:khao-thi": "cd khao-thi && prisma studio --config prisma.config.ts --port 5555",
+    "studio:thi": "cd thi && prisma studio --config prisma.config.ts --port 5556",
+    "db:status": "node scripts/testing-db.mjs status",
+    "db:snapshot": "node scripts/testing-db.mjs snapshot",
+    "db:clean": "node scripts/testing-db.mjs clean",
+    "db:seed": "node scripts/testing-db.mjs seed"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.0"
   }
 }

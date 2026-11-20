@@ -1,3 +1,4 @@
+import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -18,7 +19,7 @@ test('question import staged preview persists; selection/dedupe; version increme
  const env={...process.env,KHAO_THI_DATA_DIR:dir,KHAO_THI_PORT:String(port),KHAO_THI_HOST:'127.0.0.1',OFFICE_ADMIN_TOKEN:token,EXAM_TRANSFER_KEY:secret()};
  let server;
  const start=async()=>{server=spawn(process.execPath,[join(root,'khao-thi/server.mjs')],{cwd:root,env,stdio:'ignore'});for(let i=0;i<100;i++){try{const r=await fetch(`http://127.0.0.1:${port}/api/health`);if(r.ok)return;}catch{}await new Promise(r=>setTimeout(r,50));}throw Error('Server did not start');};
- const stop=async()=>{if(server){const p=server;server=null;p.kill();await new Promise(r=>p.once('exit',r));}};
+ const stop=async()=>{if(server){const p=server;server=null;if(p.exitCode!==null||p.signalCode!==null)return;p.kill();if(p.exitCode===null&&p.signalCode===null)await new Promise(r=>p.once('exit',r));}};
  const api=async(path,method='GET',body,auth=true)=>{const r=await fetch(`http://127.0.0.1:${port}/api${path}`,{method,headers:{...(auth?{Authorization:`Bearer ${token}`}:{}) ,...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body)});return {status:r.status,data:await r.json()};};
  try{
   await start();
@@ -34,7 +35,9 @@ test('question import staged preview persists; selection/dedupe; version increme
    {rowId:'row3',selected:false,question:{...question,stem:'Câu không chọn'}},
   ]});assert.equal(stage.status,200);assert.equal(stage.data.items.length,3);
   const before=await api('/state');assert.equal(before.data.questions.length,1);
-  assert(existsSync(join(dir,'question-import-stage.json')));
+  assert(existsSync(join(dir,'khao-thi.sqlite')));
+  const db=new DatabaseSync(join(dir,'khao-thi.sqlite'),{readOnly:true});
+  assert.equal(JSON.parse(db.prepare(`SELECT value FROM AppMeta WHERE key='question-import-stage'`).get().value).items.length,3);db.close();
   await stop();await start();
   stage=await api('/questions/import/draft');assert.equal(stage.data.items.length,3);
   const wrong=await api('/questions/import/draft/commit','POST',{updatedAt:'wrong'});assert.equal(wrong.status,409);

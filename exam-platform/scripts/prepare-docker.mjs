@@ -9,7 +9,7 @@ for (const app of ['khao-thi','thi']) {
     console.error(`Missing ${env}. Run npm run setup before Docker.`);
     process.exitCode=1;
   }
-  // Binds same data directory as native Node mode; keep existing JSON data.
+  // Binds the same SQLite data directory as native Node mode; legacy JSON is imported once, not deleted.
   mkdirSync(resolve(root,app,'data'),{recursive:true});
 }
 if (!process.exitCode) console.log('Exam Platform Docker storage ready. Compose project: exam-platform-system. No data deleted.');

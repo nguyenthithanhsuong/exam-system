@@ -1,3 +1,4 @@
+import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -85,9 +86,13 @@ test('question bank → editable exam → USB/port → result → archive', {tim
   assert.equal((await req(a,`/campaigns/${id}/archive`,'POST',{confirm:'ARCHIVE_KT01'})).code,200);
   const report=await req(a,`/reports/${id}`);assert.equal(report.code,200);assert.equal(report.body.rooms[0].results.length,2);assert.equal(report.body.rooms[0].results[0].correct,1);
   const archived=(await req(a,'/state')).body;assert.equal(archived.campaigns.length,0);assert.equal(archived.archivedCampaigns.length,1);
-  const work=readFileSync(join(dir,'office','exam-workspace.json'),'utf8');assert(!work.includes('SV01')&&!work.includes('ignored@example.test'));
-  assert.equal(JSON.parse(readFileSync(join(dir,'office','question-bank.json'),'utf8')).questions.length,1);
-  assert.equal(JSON.parse(readFileSync(join(dir,'office','exam-results.json'),'utf8')).imports.length,1);
+  const db=new DatabaseSync(join(dir,'office','khao-thi.sqlite'),{readOnly:true});
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM "Campaign"').get().n,0,'archived campaign no longer active');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM "Student"').get().n,0,'temporary PIN hashes and roster removed');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM "Question"').get().n,1);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM "ResultImport"').get().n,1);
+  assert(!db.prepare('SELECT data FROM "ResultImport"').get().data.includes('ignored@example.test'));
+  db.close();
   assert.equal((await req(b,'/admin/purge','POST',{confirm:'PURGE_P1'},roomToken)).code,200);
  }finally{for(const p of ps)p.kill();rmSync(dir,{recursive:true,force:true});}
 });

@@ -59,12 +59,14 @@ async function refreshAdminStatus(){
   const s=await api('/admin/status','GET',undefined,adminToken());
   const status=s.hasBundle?(s.finished?'Đã kết thúc':s.startedAt?'Đang thi':'Chưa mở'):'Chưa có gói thi';
   const transfer=s.acknowledged?'Đã nhận biên nhận':s.exported?'Chờ biên nhận':'Chưa xuất kết quả';
-  const items=[['Gói thi',s.hasBundle?`${s.room?.code||'Đã nhận'}`:'Chưa nhập'],['Phiên thi',status],['Bàn giao',transfer],['Dọn dữ liệu',s.lastPurge?date(s.lastPurge.at):'Chưa dọn']];
+  const items=[['Gói thi',s.hasBundle?`${s.room?.code||'Đã nhận'}`:'Chưa nhập'],['Phiên thi',status],['Bàn giao',transfer],['Dọn dữ liệu',s.lastPurge?date(s.lastPurge.at):'Chưa dọn'],['Hủy khẩn cấp',s.lastCancellation?date(s.lastCancellation.canceledAt):'Chưa hủy']];
   el('admin-info').innerHTML=items.map(([label,value])=>`<div class="stat"><small>${html(label)}</small><strong class="lan-status-value">${html(value)}</strong></div>`).join('');
   el('import-package').disabled=Boolean(s.hasBundle);
   el('export-result').disabled=!s.hasBundle||!s.finished;
   el('import-receipt').disabled=!s.exported||Boolean(s.acknowledged);
   el('purge').disabled=!s.acknowledged;
+  el('cancel-package').disabled=!s.hasBundle;
+  el('cancel-confirm').placeholder=s.room?.code?`CANCEL_${s.room.code}`:'CANCEL_P1';
 }
 function renderRoom(r,id){el('room-headline').textContent=`${r.campaign.name} · ${r.room.code} · ${r.room.physicalCode}`;const total=r.students.length||1,done=r.students.filter(s=>['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(s.status)).length,active=r.students.filter(s=>s.status==='IN_PROGRESS').length;
   const progress=`<div role="img" aria-label="${done} đã hoàn thành, ${active} đang làm, ${Math.max(0,r.students.length-done-active)} chưa thi" class="progress-track"><span class="done" style="width:${done/total*100}%"></span><span class="active" style="width:${active/total*100}%"></span><span class="waiting" style="width:${Math.max(0,r.students.length-done-active)/total*100}%"></span></div>`;
@@ -143,6 +145,16 @@ el('admin-status').onclick=()=>on(refreshAdminStatus);
 el('import-package').onclick=()=>on(async()=>{const b=await readSelectedFile('package-file');if(!confirm('Nhập gói thi vào máy này? Phòng chỉ nhận một gói trước khi bàn giao.'))return;const s=await api('/admin/import','POST',b,adminToken());notice(`Đã nhận ${s.campaign.name} · ${s.room.code} với ${s.studentCount} sinh viên`);el('room-headline').textContent=`${s.campaign.name} · ${s.room.code}`;el('admin-status').click();});
 el('export-result').onclick=()=>on(async()=>{const r=await api('/admin/export-results','POST',{},adminToken());download(`ket-qua-${r.exportId}.json`,r.envelope);notice('Đã xuất file kết quả.');el('admin-status').click();});
 el('import-receipt').onclick=()=>on(async()=>{const b=await readSelectedFile('receipt-file'),r=await api('/admin/receipt','POST',b,adminToken());notice(`Đã xác nhận biên nhận ${r.exportId}`);el('admin-status').click();});
+el('cancel-package').onclick=()=>on(async()=>{
+ const reason=el('cancel-reason').value.trim(),confirmCode=el('cancel-confirm').value.trim();
+ if(reason.length<8)throw Error('Cần lý do cụ thể, ít nhất 8 ký tự');
+ if(!confirm('HỦY GÓI THI ĐANG CHẠY? Mọi phiên làm bài sẽ kết thúc ngay. Gói đã hủy chỉ còn trong kho khôi phục SQLite và không thể gửi kết quả bình thường.'))return;
+ if(!confirm(`XÁC NHẬN LẦN CUỐI: hủy ${confirmCode}? Sinh viên sẽ bị đăng xuất và có thể nhập gói mới.`))return;
+ const r=await api('/admin/cancel-package','POST',{reason,confirm:confirmCode},adminToken());
+ el('cancel-confirm').value='';el('cancel-reason').value='';
+ notice(`Đã hủy ${r.roomCode} · ${r.bundleId}. Có thể nhập gói mới.`);
+ await refreshAdminStatus();
+});
 el('purge').onclick=()=>on(async()=>{if(!confirm('Xóa vĩnh viễn đề thi, danh sách sinh viên, câu trả lời và sự cố trên máy này?'))return;const r=await api('/admin/purge','POST',{confirm:el('purge-confirm').value},adminToken());notice(r.purged?'Đã dọn sạch dữ liệu phòng sau khi nhận biên nhận':'Không thể xóa');el('admin-status').click();});
 el('refresh').onclick=()=>on(async()=>{if(selectedView==='proctor')await refreshRoom('proctor');else if(selectedView==='operator')await refreshRoom('operator');else if(selectedView==='student'&&users.student){renderAttempt(await api('/student/attempt','GET',undefined,users.student.token));await refreshStudentIncidents();}else if(selectedView==='incidents')await refreshIncidents();else if(selectedView==='admin')await refreshAdminStatus();else if(selectedView==='help')await checkServer();notice('Đã cập nhật');});
 async function checkServer(){try{const h=await api('/health');const ok=h.app==='thi'&&h.ok===true;el('connection-dot').classList.toggle('online',ok);el('connection-state').textContent=ok?'Máy chủ hoạt động':'Chưa xác định máy chủ';el('login-connection-dot').classList.toggle('online',ok);el('login-connection-state').textContent=ok?(h.hasBundle?'Sẵn sàng':'Chưa có gói thi'):'Máy chủ không xác định';}catch{el('connection-dot').classList.remove('online');el('connection-state').textContent='Mất kết nối máy chủ';el('login-connection-dot').classList.remove('online');el('login-connection-state').textContent='Mất kết nối máy chủ';}}

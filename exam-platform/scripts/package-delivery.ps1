@@ -12,10 +12,11 @@ try {
     $from = Join-Path $root $part
     $to = Join-Path $base $part
     New-Item -ItemType Directory -Force $to | Out-Null
-    foreach ($name in @('server.mjs','store.mjs','secure.mjs','io.mjs','office-auth.mjs','package.json','.env.example','README.md','.gitignore','Dockerfile')) {
+    foreach ($name in @('server.mjs','store.mjs','db-store.mjs','secure.mjs','io.mjs','office-auth.mjs','subject-xlsx.mjs','prisma.config.ts','package.json','.env.example','README.md','.gitignore','Dockerfile')) {
       if (Test-Path (Join-Path $from $name)) { Copy-Item -LiteralPath (Join-Path $from $name) -Destination $to }
     }
     Copy-Item -Path (Join-Path $from 'public') -Destination $to -Recurse
+    if (Test-Path (Join-Path $from 'prisma')) { Copy-Item -Path (Join-Path $from 'prisma') -Destination $to -Recurse }
     New-Item -ItemType Directory -Force (Join-Path $to 'data') | Out-Null
   }
   foreach ($name in @('compose.yaml','.dockerignore')) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $base }

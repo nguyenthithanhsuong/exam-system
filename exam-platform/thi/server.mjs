@@ -6,15 +6,17 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createId, verifyPin, isToken, seal, unseal, digestEnvelope } from './secure.mjs';
-import { loadState, saveState, readJson, respond, fail } from './io.mjs';
+import { readJson, respond, fail } from './io.mjs';
+import { openSqliteRoomStore, emptyRoomState } from './db-store.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
-const file = resolve(process.env.THI_DATA_DIR || join(here, 'data'), 'room.json');
+const storage = resolve(process.env.THI_DATA_DIR || join(here, 'data'));
 const port = Number(process.env.THI_PORT || 3001);
 const host = process.env.THI_HOST || '127.0.0.1';
 if (!process.env.ROOM_ADMIN_TOKEN || process.env.ROOM_ADMIN_TOKEN.length < 24) throw Error('Cần ROOM_ADMIN_TOKEN bí mật ít nhất 24 ký tự');
 if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32) throw Error('Cần EXAM_TRANSFER_KEY ít nhất 32 ký tự');
-let state = loadState(file, { version:1, bundle:null, startedAt:null, attempts:{}, incidents:[], extensions:{}, audit:[], exports:[], acknowledged:null, lastPurge:null });
-const save = () => saveState(file, state);
+const roomStore = openSqliteRoomStore(storage);
+let state = roomStore.state;
+const save = () => { roomStore.state = state; roomStore.save(); };
 const sessions=new Map(), failedLogins=new Map();
 const text=(x,n=400)=>String(x??'').trim().slice(0,n);
 const error=(message,status=400)=>fail(message,status);
@@ -77,7 +79,7 @@ function importBundle(container) {
   b.students=b.students.map(onlyRuntimeIdentity);
   b.proctors=b.proctors.map(({code,name,pinHash})=>({code,name,pinHash}));
   b.operator={code:b.operator.code,name:b.operator.name,pinHash:b.operator.pinHash};
-  state={version:1,bundle:b,startedAt:null,attempts:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:state.lastPurge||null};
+  state={version:1,bundle:b,startedAt:null,attempts:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:state.lastPurge||null,lastCancellation:state.lastCancellation||null};
   for(const [token,session] of sessions)if(session.role!=='ADMIN')sessions.delete(token);event('PACKAGE_IMPORTED',{bundleId:b.bundleId});save();
   return {bundleId:b.bundleId,room:b.room,campaign:b.campaign,studentCount:b.students.length,questionCount:b.paper.questions.length,proctorCount:b.proctors.length};
 }
@@ -92,6 +94,7 @@ async function handle(req,res) {
   const path=new URL(req.url,`http://${req.headers.host||'localhost'}`).pathname;
   if(req.method==='GET'&&path==='/api/health')return respond(res,200,{ok:true,app:'thi',independent:true,hasBundle:!!state.bundle});
   if(path.startsWith('/api/')) {
+    roomStore.refresh(); state = roomStore.state;
     if(req.method==='POST'&&path==='/api/auth') {
       const ip=String(req.socket.remoteAddress),x=failedLogins.get(ip)||{count:0,until:0};
       if(x.count>=5&&now()<x.until)error('Quá nhiều lần đăng nhập sai; thử lại sau 15 phút',429);
@@ -119,7 +122,7 @@ async function handle(req,res) {
       const u=asUser(req,['STUDENT']);const result=getAttempt(u.code); if(result.status==='IN_PROGRESS')persist();return respond(res,200,result);
     }
     if(req.method==='GET'&&path==='/api/admin/status') {
-      asAdmin(req);return respond(res,200,{hasBundle:!!state.bundle,bundleId:state.bundle?.bundleId,room:state.bundle?.room,startedAt:state.startedAt,exported:state.exports.length>0,acknowledged:!!state.acknowledged,finished:state.bundle?state.bundle.students.every(s=>['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(s.code))):false,lastPurge:state.lastPurge});
+      asAdmin(req);return respond(res,200,{hasBundle:!!state.bundle,bundleId:state.bundle?.bundleId,room:state.bundle?.room,startedAt:state.startedAt,exported:state.exports.length>0,acknowledged:!!state.acknowledged,finished:state.bundle?state.bundle.students.every(s=>['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(s.code))):false,lastPurge:state.lastPurge,lastCancellation:state.lastCancellation});
     }
     if(req.method==='POST') {
       const body=await readJson(req,3_000_000);
@@ -134,11 +137,18 @@ async function handle(req,res) {
     }
 
       if(path==='/api/admin/receipt') {asAdmin(req);return respond(res,200,verifyReceipt(body));}
+      if(path==='/api/admin/cancel-package') {
+        asAdmin(req);
+        const cancelled = roomStore.cancelBundle(body.reason,body.confirm);
+        state=roomStore.state;
+        for(const [token,session] of sessions)if(session.role!=='ADMIN')sessions.delete(token);
+        return respond(res,200,cancelled);
+      }
       if(path==='/api/admin/purge') {
         asAdmin(req);if(!state.acknowledged||!state.bundle)error('Cần biên nhận từ Khảo thí trước khi xóa dữ liệu phòng');
         if(body.confirm!==`PURGE_${state.bundle.room.code}`)error(`Cần xác nhận chính xác PURGE_${state.bundle.room.code}`);
         const receipt={bundleId:state.bundle.bundleId,exportId:state.acknowledged.exportId,at:new Date().toISOString()};
-        state={version:1,bundle:null,startedAt:null,attempts:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:receipt};
+        state={version:1,bundle:null,startedAt:null,attempts:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:receipt,lastCancellation:state.lastCancellation};
         for(const [token,session] of sessions)if(session.role!=='ADMIN')sessions.delete(token);save();return respond(res,200,{purged:true,receipt});
       }
       if(path==='/api/room/start') {
@@ -201,4 +211,4 @@ async function handle(req,res) {
 const tls=process.env.THI_TLS_CERT&&process.env.THI_TLS_KEY;
 const handler=(req,res)=>{Promise.resolve(handle(req,res)).catch(e=>{const code=e.status||400;respond(res,code,{error:code===500?'Lỗi nội bộ':e.message});if(code===500)console.error(e);});};
 const server=tls?https.createServer({cert:readFileSync(process.env.THI_TLS_CERT),key:readFileSync(process.env.THI_TLS_KEY)},handler):http.createServer(handler);
-server.listen(port,host,()=>console.log(`Thi LAN: ${tls?'https':'http'}://${host}:${port} (storage ${file})${tls?'':' — CHỈ DÙNG HTTP TRÊN MẠNG TEST CÁCH LY'}`));
+server.listen(port,host,()=>console.log(`Thi LAN: ${tls?'https':'http'}://${host}:${port} (storage ${roomStore.dbPath})${tls?'':' — CHỈ DÙNG HTTP TRÊN MẠNG TEST CÁCH LY'}`));
