@@ -419,3 +419,50 @@ input:focus,select:focus,textarea:focus {border-color:#668dba;box-shadow:0 0 0 3
 .question-create-fold:not([open])>.editor-summary .fold-hint{margin-left:auto}
 body>.paper-floating-cart{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:90}
 @media(max-width:600px){body>.paper-floating-cart{right:max(10px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}}
+
+
+/* 2026-11-24: readable examination-office workstation layout. */
+:root{--canvas:#f1f4f8;--line:#d1dce5;--muted:#485c70;--primary:#1b5876;--primary-dark:#16435b;--radius:11px;--shadow:0 2px 11px #172c3a0b}
+body,input,select,textarea,button{font-size:16px;line-height:1.56}
+.panel{border-radius:11px;padding:23px 25px}
+.panel h2{font-size:clamp(22px,2.1vw,28px);letter-spacing:-.02em}
+.panel h3,h3{font-size:17px}
+.topbar h1{font-size:clamp(26px,2.6vw,35px)}
+.btn{min-height:45px;font-size:15px;background:var(--primary);box-shadow:none;border-radius:8px}
+.btn:hover{background:var(--primary-dark);box-shadow:none}
+.btn.secondary{border-color:#b7cad8;color:#17425e}
+.field label,label:not(.qchoice){font-size:14px;font-weight:700}
+input:not([type=radio]):not([type=checkbox]),select,textarea{min-height:46px;font-size:16px;border-radius:8px}
+.tablewrap th{font-size:14px;color:#314a60;background:#eef2f6}
+.tablewrap td{font-size:14px;padding:13px 12px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:13px}
+.stat{background:#fff!important;min-height:125px;border-radius:9px;padding:17px 19px;border-top:4px solid #1c6b87}
+.stat::before{display:none}
+.stat strong{font-size:clamp(34px,3vw,47px);letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:4px 0 10px;color:#15394f}
+.stat small{font-size:14px;color:#405972;font-weight:700}
+.paper-commit-bar{position:sticky;bottom:0;z-index:32;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 19px;margin:13px 0 18px;background:#fff;border:1px solid #b7c9d5;border-left:5px solid #1b5876;border-radius:9px;box-shadow:0 -5px 19px #0c253d1c}
+.paper-commit-bar strong{display:block;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums;color:#173a55}
+.paper-commit-bar small{display:block;font-size:13px;margin-top:6px;color:#4c6375}
+.paper-commit-bar .actions{margin:0;flex-shrink:0}
+.paper-commit-bar .btn{padding:12px 19px;font-size:16px}
+.paper-config-panel>.editor-fold{background:transparent}
+.matrix-barem-select{margin:13px 0 0;padding:13px 0 0;border-top:1px solid var(--line)}
+.matrix-grid-table th,.matrix-grid-table td{text-align:center;vertical-align:middle;font-size:14px;font-variant-numeric:tabular-nums}
+.matrix-grid-table th:first-child{text-align:left;min-width:155px}
+.matrix-grid-table td{min-width:67px}
+.matrix-grid-table .matrix-cell{width:70px;min-width:68px;text-align:center;font-size:16px;font-weight:700;padding:8px 3px}
+.paper-compare-grid .matrix-ok{background:#e5f5ed;color:#12613f;font-size:16px;font-weight:800}
+.paper-compare-grid .matrix-shortage{background:#fff0ec;color:#a13c27;font-size:16px;font-weight:800}
+.paper-compare-grid .matrix-unused{color:#a6b3bf}
+.paper-progress strong{font-size:24px}
+.paper-question-body p{font-size:16px;line-height:1.55}
+.paper-question-tags span{font-size:13px}
+@media(max-width:900px){.paper-commit-bar{flex-wrap:wrap}.paper-commit-bar .actions{width:100%}}
+@media(max-width:600px){.panel{padding:16px}.stat strong{font-size:34px}.paper-commit-bar{bottom:0;padding:12px}.paper-commit-bar .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.paper-commit-bar .btn{font-size:13px;padding:9px}.matrix-grid-table th:first-child{min-width:130px}}
+
+/* Môn thi có thời lượng riêng: bảng nhập rõ, hạn chế nhầm lịch */
+.campaign-subject-time-table{width:100%;border-collapse:collapse;margin-top:12px}
+.campaign-subject-time-table th,.campaign-subject-time-table td{padding:12px;text-align:left;border-bottom:1px solid var(--border,#ddd)}
+.campaign-subject-time-table input{font:inherit;font-size:1rem;min-height:44px;width:100%;max-width:270px;padding:8px 12px}
+.campaign-subject-time-table [data-session-duration]{max-width:125px}
+@media(max-width:650px){.campaign-subject-time-table{min-width:580px}}

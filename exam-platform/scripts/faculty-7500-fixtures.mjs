@@ -2,7 +2,7 @@
 // Difficulty 1..6 is a test classification, NOT an academically calibrated rating.
 export const demoSubjects = [
   {
-    code: 'DEMO-LTP', name: '[DEMO] Kỹ thuật lập trình', chapters: [
+    code: 'LTP101', name: 'Kỹ thuật lập trình', chapters: [
       ['CH01', 'Biến, kiểu dữ liệu và phạm vi', `Biến|Vị trí lưu dữ liệu có tên và giá trị có thể thay đổi
 Hằng|Giá trị được khai báo để không thay đổi trong quá trình chạy
 Kiểu số nguyên|Kiểu dữ liệu biểu diễn số không có phần thập phân
@@ -56,7 +56,7 @@ Lỗi vượt chỉ số|Lỗi truy cập phần tử tại vị trí nằm ngo�
     ],
   },
   {
-    code: 'DEMO-CSDL', name: '[DEMO] Cơ sở dữ liệu', chapters: [
+    code: 'CSDL201', name: 'Cơ sở dữ liệu', chapters: [
       ['CH01', 'Mô hình thực thể–liên kết', `Thực thể|Đối tượng có thể phân biệt và cần lưu thông tin trong miền nghiệp vụ
 Thuộc tính|Đặc trưng dùng để mô tả một thực thể
 Mối liên kết|Quan hệ nghiệp vụ giữa hai hoặc nhiều kiểu thực thể
@@ -110,7 +110,7 @@ Query plan|Kế hoạch thực thi do hệ quản trị chọn để xử lý tr
     ],
   },
   {
-    code: 'DEMO-CTDL', name: '[DEMO] Cấu trúc dữ liệu và giải thuật', chapters: [
+    code: 'CTDL201', name: 'Cấu trúc dữ liệu và giải thuật', chapters: [
       ['CH01', 'Mảng và danh sách liên kết', `Mảng tĩnh|Dãy phần tử có kích thước được xác định cố định theo cấu trúc
 Mảng động|Dãy phần tử có thể mở rộng dung lượng lưu trữ khi cần
 Danh sách liên kết|Dãy nút kết nối bằng các tham chiếu tới nút khác
@@ -164,7 +164,7 @@ Dijkstra|Thuật toán tìm đường ngắn nhất từ một nguồn khi trọ
     ],
   },
   {
-    code: 'DEMO-MMT', name: '[DEMO] Mạng máy tính', chapters: [
+    code: 'MMT301', name: 'Mạng máy tính', chapters: [
       ['CH01', 'Mô hình mạng và giao thức', `Mô hình OSI|Mô hình tham chiếu truyền thông gồm bảy tầng
 Mô hình TCP/IP|Mô hình kiến trúc giao thức dùng để xây dựng Internet
 Tầng ứng dụng|Tầng cung cấp giao thức phục vụ ứng dụng như HTTP
@@ -218,7 +218,7 @@ VPN|Cơ chế tạo kết nối mạng logic được bảo vệ qua hạ tầng
     ],
   },
   {
-    code: 'DEMO-CNPM', name: '[DEMO] Công nghệ phần mềm', chapters: [
+    code: 'CNPM301', name: 'Công nghệ phần mềm', chapters: [
       ['CH01', 'Yêu cầu phần mềm', `Yêu cầu chức năng|Mô tả hành vi hoặc chức năng mà hệ thống phải cung cấp
 Yêu cầu phi chức năng|Ràng buộc chất lượng như hiệu năng, bảo mật hoặc tính sẵn sàng
 Use case|Mô tả tương tác giữa tác nhân và hệ thống nhằm đạt mục tiêu
@@ -276,14 +276,14 @@ Technical debt|Chi phí kỹ thuật trong tương lai do những thỏa hiệp 
 export const difficultyLevels = Object.freeze([1, 2, 3, 4, 5, 6]);
 export const matrixProfiles = [
   { code: '01', name: 'Kiến thức nền', levels: [1, 2], count: 5 },
-  { code: '02', name: 'Cơ bản – thông hiểu', levels: [1, 2, 3], count: 4 },
+  { code: '02', name: 'Cơ bản – thông hiểu', levels: [1, 2, 3], count: 6 },
   { code: '03', name: 'Thông hiểu – vận dụng', levels: [2, 3], count: 6 },
   { code: '04', name: 'Vận dụng', levels: [3, 4], count: 7 },
   { code: '05', name: 'Phân tích', levels: [4, 5], count: 7 },
   { code: '06', name: 'Nâng cao', levels: [5, 6], count: 6 },
-  { code: '07', name: 'Cân bằng sáu mức', levels: [1, 2, 3, 4, 5, 6], count: 3 },
+  { code: '07', name: 'Cân bằng sáu mức', levels: [1, 2, 3, 4, 5, 6], count: 5 },
   { code: '08', name: 'Thiên về mức trung bình', levels: [2, 3, 4], count: 6 },
-  { code: '09', name: 'Tổng hợp 1–5', levels: [1, 2, 3, 4, 5], count: 4 },
+  { code: '09', name: 'Tổng hợp 1–5', levels: [1, 2, 3, 4, 5], count: 5 },
   { code: '10', name: 'Tổng hợp đủ sáu mức', levels: [1, 2, 3, 4, 5, 6], count: 5 },
 ];
 
@@ -293,51 +293,57 @@ function getConcepts(raw) {
   return rows;
 }
 
-export function makeChapterQuestions(subject, chapter) {
-  const [chapterCode, chapterTitle, raw] = chapter;
-  const concepts = getConcepts(raw);
-  const label = chapterCode.replace('CH', 'Chương ');
-  const scenarios = [
-    'đang ôn tập lý thuyết', 'đang đọc tài liệu học phần', 'đang phân tích một bài thực hành',
-    'đang thiết kế lời giải cho bài tập', 'đang rà soát bài làm trên lớp',
-  ];
-  const prompts = [
-    (term, ctx) => `Khi ${ctx}, diễn giải nào đúng với thuật ngữ “${term}” trong ${chapterTitle}?`,
-    (term, ctx) => `Trong ${label}, ở tình huống ${ctx}, “${term}” được hiểu chính xác như thế nào?`,
-    (term, ctx) => `Chọn mô tả phù hợp nhất về “${term}” khi ${ctx}.`,
-    (term, ctx) => `Bạn ${ctx}; phát biểu nào xác định đúng “${term}”?`,
-    (term, ctx) => `Xét nội dung ${chapterTitle} và bối cảnh ${ctx}: chức năng hoặc ý nghĩa của “${term}” là gì?`,
-  ];
-  const questions = [];
-  for (const difficulty of difficultyLevels) {
-    for (let n = 0; n < 50; n++) {
-      const conceptIndex = Math.floor(n / 5);
-      const contextIndex = n % 5;
-      const [term, correct] = concepts[conceptIndex];
-      // Distractors are *other* documented concepts in the same chapter.
-      const step = 1 + ((difficulty + contextIndex) % 3);
-      const distractors = [1, 2, 3].map(k => concepts[(conceptIndex + step + k * 2) % 10][1]);
-      const answerAt = (n + difficulty + chapterCode.charCodeAt(3)) % 4;
-      const choices = Array(4);
-      choices[answerAt] = correct;
-      for (let i = 0, j = 0; i < 4; i++) if (i !== answerAt) choices[i] = distractors[j++];
-      const questionCode = `${subject.code}-${chapterCode}-D${difficulty}-Q${String(n + 1).padStart(3, '0')}`;
-      questions.push({
-        subjectCode: subject.code, outcomeCode: chapterCode, difficulty, type: 'MCQ_SINGLE',
-        stem: `[${questionCode}] ${prompts[contextIndex](term, scenarios[contextIndex])}`,
-        choices, correctIndex: answerAt, author: 'Ngân hàng DEMO – không dùng thi chính thức',
-      });
-    }
-  }
-  return questions;
+export const sampleLecturers=['Nguyễn Thị Thu Hà','Trần Minh Phương','Lê Quốc Bảo','Phạm Ngọc Ánh','Đỗ Thanh Bình'];
+function countsFor(subject,chapter){
+ const si=demoSubjects.indexOf(subject),ci=subject.chapters.indexOf(chapter);
+ const base=[43,58,62,54,46,37], shift=(si*3+ci*2)%6;
+ // Sáu mức không đều nhau, mỗi chương có một phân bố khác nhau; tổng mỗi file = 300.
+ const out=Array.from({length:6},(_,i)=>base[(i+shift)%6]);
+ const variation=(si+ci)%5;
+ out[ci%6]+=variation;out[(ci+3)%6]-=variation;
+ return out;
 }
-
+export function makeChapterQuestions(subject, chapter) {
+ const [chapterCode, chapterTitle, raw] = chapter,concepts=getConcepts(raw);
+ const codePrefix=`${subject.code}-${chapterCode}`;
+ const subjectLabel=subject.name;
+ const prompts=[
+  (term,ctx)=>`Trong học phần ${subjectLabel}, tình huống ${ctx}: phát biểu nào mô tả đúng khái niệm “${term}”?`,
+  (term,ctx)=>`Khi xử lý nội dung ${chapterTitle} (${ctx}), nhận định chính xác về “${term}” là gì?`,
+  (term,ctx)=>`Giảng viên yêu cầu giải thích thuật ngữ “${term}” trong bài ${chapterTitle}. Chọn diễn giải phù hợp nhất.`,
+  (term,ctx)=>`Trong buổi thực hành ${chapterTitle}, cần phân biệt “${term}” với những thuật ngữ gần nghĩa. Chọn mô tả đúng.`,
+  (term,ctx)=>`Xét một bài tập về ${chapterTitle}. Ý nghĩa kỹ thuật chính xác của “${term}” là gì?`,
+  (term,ctx)=>`Để hoàn thiện báo cáo học phần ${subjectLabel} (${ctx}), sinh viên cần định nghĩa đúng “${term}”. Chọn đáp án đúng.`,
+  (term,ctx)=>`Trong tình huống kiểm tra kiến thức ${chapterTitle}, phát biểu nào về “${term}” phù hợp với lý thuyết?`,
+  (term,ctx)=>`Khi áp dụng kiến thức ${subjectLabel} vào ${ctx}, “${term}” được hiểu như thế nào?`
+ ];
+ const scenarios=['bài tập trên lớp','phân tích yêu cầu','thực hành theo nhóm','kiểm tra mã nguồn','thiết kế hệ thống','đánh giá phương án','báo cáo tiến độ','ôn tập cuối chương'];
+ const out=[];
+ for(const [index,amount] of countsFor(subject,chapter).entries()){
+  const difficulty=index+1;
+  for(let n=0;n<amount;n++){
+   const conceptIndex=Math.floor((n*10)/amount), contextIndex=(n+index)%scenarios.length;
+   const [term,correct]=concepts[conceptIndex];
+   const distractors=[1,2,3].map(k=>concepts[(conceptIndex+k*2+index+1)%10][1]);
+   // Tất cả đáp án nhiễu khác đáp án đúng và khác nhau (đảm bảo ở mỗi mức).
+   const validDistractors=distractors.filter(d=>d!==correct);
+   for(const [,description] of concepts)if(validDistractors.length<3&&description!==correct&&!validDistractors.includes(description))validDistractors.push(description);
+   const answerAt=(n+index+chapterCode.charCodeAt(3))%4;
+   const choices=Array(4);choices[answerAt]=correct;
+   for(let i=0,j=0;i<4;i++)if(i!==answerAt)choices[i]=validDistractors[j++];
+   const questionCode=`${codePrefix}-D${difficulty}-Q${String(n+1).padStart(3,'0')}`;
+   out.push({subjectCode:subject.code,outcomeCode:chapterCode,difficulty,type:'MCQ_SINGLE',stem:`[${questionCode}] ${prompts[(n+index)%prompts.length](term,scenarios[contextIndex])}`,choices,correctIndex:answerAt,author:sampleLecturers[demoSubjects.indexOf(subject)]});
+  }
+ }
+ if(out.length!==300||out.some(q=>new Set(q.choices).size!==4))throw Error('Ngân hàng ví dụ không đạt ràng buộc');
+ return out;
+}
 export function makeSubjectMatrices(subject) {
-  return matrixProfiles.map(profile => ({
-    code: `DEMO-MT-${subject.code.replace(/^DEMO-/, '')}-${profile.code}`,
-    name: `[DEMO] ${subject.name.replace(/^\[DEMO\]\s*/, '')} · ${profile.name}`,
-    rows: subject.chapters.flatMap(([outcomeCode]) => profile.levels.map(difficulty => ({
-      subjectCode: subject.code, outcomeCode, difficulty, count: profile.count,
-    }))),
-  }));
+ return matrixProfiles.map((profile,i)=>({
+   code:`MT-${subject.code}-${profile.code}`,
+   name:`${subject.name} – ${profile.name}`,
+   rows:subject.chapters.flatMap(([outcomeCode],chapterIndex)=>profile.levels.map(difficulty=>({
+     subjectCode:subject.code,outcomeCode,difficulty,count:profile.count+(chapterIndex+i+difficulty)%4,
+   }))),
+ }));
 }

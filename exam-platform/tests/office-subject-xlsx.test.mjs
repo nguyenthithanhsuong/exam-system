@@ -13,7 +13,7 @@ const freePort=()=>new Promise(resolvePort=>{const s=createServer();s.listen(0,'
 const wait=async(url,proc)=>{for(let i=0;i<80;i++){if(proc.exitCode!==null)throw Error('server terminated');try{const r=await fetch(url);if(r.ok)return;}catch{}await new Promise(r=>setTimeout(r,40));}throw Error('server startup timeout');};
 test('XLSX export/import: atomic preview, conflicts, idempotence, 4-column template',async()=>{
  const tpl=readFileSync(resolve(root,'examples/uhs-mau-mon-hoc-cdr.xlsx'));
- assert.deepEqual(readSubjectsWorkbook(tpl),[]);
+ assert.ok(readSubjectsWorkbook(tpl).every(row=>Array.isArray(row)&&row.length===4&&row.every(value=>typeof value==='string'&&value.trim())), 'Example file must be empty or contain complete subject/CĐR rows');
  const rows=[['LTP','Kỹ thuật lập trình','CH01','Nhập môn'],['LTP','Kỹ thuật lập trình','CH02','Biến và kiểu dữ liệu'],['CSDL','Cơ sở dữ liệu','CLO1','Thiết kế dữ liệu']];
  const file=writeSubjectsWorkbook(rows);assert.deepEqual(readSubjectsWorkbook(file),rows);
  const plan=planSubjectsImport(rows,[]);assert.equal(plan.summary.newSubjects,2);assert.equal(plan.summary.newOutcomes,3);

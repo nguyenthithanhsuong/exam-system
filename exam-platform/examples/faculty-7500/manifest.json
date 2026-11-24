@@ -1,6 +1,6 @@
 {
-  "kind": "faculty-7500-demo",
-  "version": 1,
+  "kind": "faculty-7500-office",
+  "version": 2,
   "questionType": "MCQ_SINGLE",
   "difficultyLevels": [
     1,
@@ -10,11 +10,11 @@
     5,
     6
   ],
-  "disclaimer": "DỮ LIỆU GIẢ LẬP phục vụ test import, filter, ma trận, hiệu năng; 6 mức khó chưa qua hiệu chuẩn. Không dùng làm đề thi chính thức.",
+  "disclaimer": "Dữ liệu hoàn toàn giả lập với tên người hư cấu, dùng kiểm thử; chưa được thẩm định hoặc chuẩn hóa thang khó. KHÔNG dùng làm đề thi thật.",
   "subjects": [
     {
-      "code": "DEMO-LTP",
-      "name": "[DEMO] Kỹ thuật lập trình",
+      "code": "LTP101",
+      "name": "Kỹ thuật lập trình",
       "outcomes": [
         {
           "code": "CH01",
@@ -38,17 +38,59 @@
         }
       ],
       "questionFiles": [
-        "questions/DEMO-LTP-CH01.json",
-        "questions/DEMO-LTP-CH02.json",
-        "questions/DEMO-LTP-CH03.json",
-        "questions/DEMO-LTP-CH04.json",
-        "questions/DEMO-LTP-CH05.json"
+        "questions/LTP101-CH01.xlsx",
+        "questions/LTP101-CH02.xlsx",
+        "questions/LTP101-CH03.xlsx",
+        "questions/LTP101-CH04.xlsx",
+        "questions/LTP101-CH05.xlsx"
       ],
-      "matricesFile": "matrices/DEMO-LTP.json"
+      "matricesFile": "matrices/LTP101.xlsx",
+      "difficultyCounts": {
+        "CH01": [
+          43,
+          58,
+          62,
+          54,
+          46,
+          37
+        ],
+        "CH02": [
+          62,
+          55,
+          46,
+          37,
+          42,
+          58
+        ],
+        "CH03": [
+          46,
+          37,
+          45,
+          58,
+          62,
+          52
+        ],
+        "CH04": [
+          40,
+          58,
+          62,
+          57,
+          46,
+          37
+        ],
+        "CH05": [
+          62,
+          50,
+          46,
+          37,
+          47,
+          58
+        ]
+      }
     },
     {
-      "code": "DEMO-CSDL",
-      "name": "[DEMO] Cơ sở dữ liệu",
+      "code": "CSDL201",
+      "name": "Cơ sở dữ liệu",
       "outcomes": [
         {
           "code": "CH01",
@@ -72,17 +114,59 @@
         }
       ],
       "questionFiles": [
-        "questions/DEMO-CSDL-CH01.json",
-        "questions/DEMO-CSDL-CH02.json",
-        "questions/DEMO-CSDL-CH03.json",
-        "questions/DEMO-CSDL-CH04.json",
-        "questions/DEMO-CSDL-CH05.json"
+        "questions/CSDL201-CH01.xlsx",
+        "questions/CSDL201-CH02.xlsx",
+        "questions/CSDL201-CH03.xlsx",
+        "questions/CSDL201-CH04.xlsx",
+        "questions/CSDL201-CH05.xlsx"
       ],
-      "matricesFile": "matrices/DEMO-CSDL.json"
+      "matricesFile": "matrices/CSDL201.xlsx",
+      "difficultyCounts": {
+        "CH01": [
+          55,
+          46,
+          37,
+          42,
+          58,
+          62
+        ],
+        "CH02": [
+          37,
+          45,
+          58,
+          62,
+          52,
+          46
+        ],
+        "CH03": [
+          58,
+          62,
+          57,
+          46,
+          37,
+          40
+        ],
+        "CH04": [
+          50,
+          46,
+          37,
+          47,
+          58,
+          62
+        ],
+        "CH05": [
+          37,
+          43,
+          58,
+          62,
+          54,
+          46
+        ]
+      }
     },
     {
-      "code": "DEMO-CTDL",
-      "name": "[DEMO] Cấu trúc dữ liệu và giải thuật",
+      "code": "CTDL201",
+      "name": "Cấu trúc dữ liệu và giải thuật",
       "outcomes": [
         {
           "code": "CH01",
@@ -106,17 +190,59 @@
         }
       ],
       "questionFiles": [
-        "questions/DEMO-CTDL-CH01.json",
-        "questions/DEMO-CTDL-CH02.json",
-        "questions/DEMO-CTDL-CH03.json",
-        "questions/DEMO-CTDL-CH04.json",
-        "questions/DEMO-CTDL-CH05.json"
+        "questions/CTDL201-CH01.xlsx",
+        "questions/CTDL201-CH02.xlsx",
+        "questions/CTDL201-CH03.xlsx",
+        "questions/CTDL201-CH04.xlsx",
+        "questions/CTDL201-CH05.xlsx"
       ],
-      "matricesFile": "matrices/DEMO-CTDL.json"
+      "matricesFile": "matrices/CTDL201.xlsx",
+      "difficultyCounts": {
+        "CH01": [
+          45,
+          58,
+          62,
+          52,
+          46,
+          37
+        ],
+        "CH02": [
+          62,
+          57,
+          46,
+          37,
+          40,
+          58
+        ],
+        "CH03": [
+          46,
+          37,
+          47,
+          58,
+          62,
+          50
+        ],
+        "CH04": [
+          43,
+          58,
+          62,
+          54,
+          46,
+          37
+        ],
+        "CH05": [
+          62,
+          53,
+          46,
+          37,
+          44,
+          58
+        ]
+      }
     },
     {
-      "code": "DEMO-MMT",
-      "name": "[DEMO] Mạng máy tính",
+      "code": "MMT301",
+      "name": "Mạng máy tính",
       "outcomes": [
         {
           "code": "CH01",
@@ -140,17 +266,59 @@
         }
       ],
       "questionFiles": [
-        "questions/DEMO-MMT-CH01.json",
-        "questions/DEMO-MMT-CH02.json",
-        "questions/DEMO-MMT-CH03.json",
-        "questions/DEMO-MMT-CH04.json",
-        "questions/DEMO-MMT-CH05.json"
+        "questions/MMT301-CH01.xlsx",
+        "questions/MMT301-CH02.xlsx",
+        "questions/MMT301-CH03.xlsx",
+        "questions/MMT301-CH04.xlsx",
+        "questions/MMT301-CH05.xlsx"
       ],
-      "matricesFile": "matrices/DEMO-MMT.json"
+      "matricesFile": "matrices/MMT301.xlsx",
+      "difficultyCounts": {
+        "CH01": [
+          57,
+          46,
+          37,
+          40,
+          58,
+          62
+        ],
+        "CH02": [
+          37,
+          47,
+          58,
+          62,
+          50,
+          46
+        ],
+        "CH03": [
+          58,
+          62,
+          54,
+          46,
+          37,
+          43
+        ],
+        "CH04": [
+          53,
+          46,
+          37,
+          44,
+          58,
+          62
+        ],
+        "CH05": [
+          37,
+          41,
+          58,
+          62,
+          56,
+          46
+        ]
+      }
     },
     {
-      "code": "DEMO-CNPM",
-      "name": "[DEMO] Công nghệ phần mềm",
+      "code": "CNPM301",
+      "name": "Công nghệ phần mềm",
       "outcomes": [
         {
           "code": "CH01",
@@ -174,13 +342,55 @@
         }
       ],
       "questionFiles": [
-        "questions/DEMO-CNPM-CH01.json",
-        "questions/DEMO-CNPM-CH02.json",
-        "questions/DEMO-CNPM-CH03.json",
-        "questions/DEMO-CNPM-CH04.json",
-        "questions/DEMO-CNPM-CH05.json"
+        "questions/CNPM301-CH01.xlsx",
+        "questions/CNPM301-CH02.xlsx",
+        "questions/CNPM301-CH03.xlsx",
+        "questions/CNPM301-CH04.xlsx",
+        "questions/CNPM301-CH05.xlsx"
       ],
-      "matricesFile": "matrices/DEMO-CNPM.json"
+      "matricesFile": "matrices/CNPM301.xlsx",
+      "difficultyCounts": {
+        "CH01": [
+          47,
+          58,
+          62,
+          50,
+          46,
+          37
+        ],
+        "CH02": [
+          62,
+          54,
+          46,
+          37,
+          43,
+          58
+        ],
+        "CH03": [
+          46,
+          37,
+          44,
+          58,
+          62,
+          53
+        ],
+        "CH04": [
+          41,
+          58,
+          62,
+          56,
+          46,
+          37
+        ],
+        "CH05": [
+          62,
+          51,
+          46,
+          37,
+          46,
+          58
+        ]
+      }
     }
   ]
 }

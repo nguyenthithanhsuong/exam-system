@@ -116,3 +116,7 @@ npm run db:status                                        # xem số bản ghi
 ```
 
 Xem [docs/TESTING_DB_SNAPSHOT_CLEAN_SEED.md](docs/TESTING_DB_SNAPSHOT_CLEAN_SEED.md) để biết lệnh chạy riêng từng app, cách cập nhật snapshot và cảnh báo dữ liệu nhạy cảm.
+
+## Cập nhật vận hành LAN và kỳ thi nhiều môn (24/11/2026)
+
+Tách giao diện theo vai trò sinh viên/giám thị/cán bộ vận hành/ADMIN **trên cùng một server Thi LAN**, giám sát tiến độ và heartbeat, hoàn thiện tiếp nhận sự cố, mỗi kỳ thi nhiều môn–đề, ma trận CĐR × mức độ và lựa chọn ngẫu nhiên. Đọc `docs/LAN_MONITORING_AND_MULTI_SUBJECT_EXAMS_2026-11-24.md` để cấu hình các máy khách kết nối LAN, cách phát hành PIN và các giới hạn an toàn. Bản vá này chưa bổ sung những ý chưa rõ trong file ghi âm tại các mốc 20:35, trước 30:40 và 34:00.

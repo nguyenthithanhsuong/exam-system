@@ -14,7 +14,7 @@ async function freePort(){const s=net.createServer();await new Promise(r=>s.list
 const run=(file,args,env)=>new Promise((resolve,reject)=>{
  const p=spawn(process.execPath,[join(root,'scripts',file),...args],{cwd:root,env,stdio:['ignore','pipe','pipe']});let log='';p.stdout.on('data',b=>log+=b);p.stderr.on('data',b=>log+=b);p.on('error',reject);p.on('close',code=>resolve({code,log}));
 });
-test('question import staged preview persists; selection/dedupe; version increments and history; five historical scheduled mock exams', {timeout:180000},async()=>{
+test('question import staged preview persists; selection/dedupe; version increments and history; five historical scheduled example exams', {timeout:180000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'uhs-version-historical-')),port=await freePort(),token=secret();
  const env={...process.env,KHAO_THI_DATA_DIR:dir,KHAO_THI_PORT:String(port),KHAO_THI_HOST:'127.0.0.1',OFFICE_ADMIN_TOKEN:token,EXAM_TRANSFER_KEY:secret()};
  let server;
@@ -50,7 +50,7 @@ test('question import staged preview persists; selection/dedupe; version increme
   const out=join(dir,'private-credentials.json');
   const history=await run('seed-historical-exams.mjs',['--apply','--confirm=SEED_HISTORICAL_UHS',`--output=${out}`],env);assert.equal(history.code,0,history.log.slice(-2500));
   const data=(await api('/state')).data;
-  const historical=data.campaigns.filter(x=>x.code.startsWith('MOCK-UHS-'));
+  const historical=data.campaigns.filter(x=>x.code.startsWith('KT-'));
   assert.equal(historical.length,5);assert.equal(historical.reduce((n,c)=>n+c.students.length,0),232);
   assert.equal(historical.reduce((n,c)=>n+c.rooms.length,0),11);assert.equal(historical.reduce((n,c)=>n+c.proctors.length,0),22);
   assert(historical.every(c=>c.rooms.every(r=>r.proctorCodes.length===2)));

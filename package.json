@@ -31,6 +31,8 @@
     "seed:system:apply": "npm --prefix exam-platform run seed:apply",
     "seed:system:admin": "npm --prefix exam-platform run seed:admin",
     "seed:system:admin:apply": "npm --prefix exam-platform run seed:admin:apply",
-    "repair:prototype:prisma": "npm --prefix prototype run db:repair:client"
+    "repair:prototype:prisma": "npm --prefix prototype run db:repair:client",
+    "predev:all": "node scripts/start-prisma-studios.cjs",
+    "predev:system": "node scripts/start-prisma-studios.cjs"
   }
 }

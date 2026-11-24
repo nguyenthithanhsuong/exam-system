@@ -45,7 +45,8 @@ test('LAN UI: one login, no role picker or role-specific login form, navigation 
   assert.match(script,/roleMeta\[activeRole\]/);
   assert.match(server,/code==='ADMIN'/);
   assert.match(server,/path==='\/api\/auth\/logout'/);
-  assert.match(script,/r\.students\.filter/);
+  assert.match(script,/r\.students\|\|\[\]/);
+  assert.match(script,/r\.summary/);
   assert.match(html,/data-page="help"/);
   assert.match(html,/Dữ liệu bài thi trong phòng sẽ bị xóa vĩnh viễn/);
 });

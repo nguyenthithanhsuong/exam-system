@@ -13,7 +13,12 @@ async function api(path,method='GET',body,auth){const response=await fetch('/api
 const download=(name,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);};
 const readSelectedFile=async id=>{const f=el(id).files[0];if(!f)throw Error('Chưa chọn file JSON');if(f.size>9_000_000)throw Error('File quá lớn');try{return JSON.parse(await f.text());}catch{throw Error('File JSON không đọc được');}};
 const date=s=>s?new Date(s).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'—';
-const formatStatus=s=>({NOT_STARTED:'Chưa mở',WAITING:'Chưa vào',IN_PROGRESS:'Đang làm',SUBMITTED:'Đã nộp',AUTO_SUBMITTED:'Tự nộp khi hết giờ',ABSENT:'Vắng thi'})[s]||s;
+const formatStatus=s=>({NOT_STARTED:'Chưa mở',WAITING:'Chưa vào',IN_PROGRESS:'Đang làm',SUBMITTED:'Đã nộp',AUTO_SUBMITTED:'Hết giờ - tự nộp',ABSENT:'Vắng thi'})[s]||s;
+const integer=n=>Number(n||0).toLocaleString('vi-VN');
+const countdown=seconds=>seconds===null||seconds===undefined?'—':`${Math.floor(Math.max(0,seconds)/60)}:${String(Math.max(0,seconds)%60).padStart(2,'0')}`;
+let examDeadline=null,serverClockOffset=0,hasQuestionsRendered=false;
+function updateExamClock(){const x=el('exam-countdown');if(!x||!examDeadline)return;const seconds=Math.max(0,Math.ceil((examDeadline-Date.now()-serverClockOffset)/1000));x.textContent=countdown(seconds);x.classList.toggle('time-critical',seconds<=300);}
+
 function renderNavigation(){
   const meta=roleMeta[activeRole];if(!meta)return;
   const incidentNav=['admin','proctor'].includes(activeRole)?`<button type="button" data-view="incidents"><svg class="icon" aria-hidden="true"><use href="/icons.svg#alert"></use></svg><span>Sự cố</span><span id="incident-nav-badge" class="incident-nav-badge hidden">0</span></button>`:'';
@@ -37,7 +42,7 @@ function enterAuthenticatedRole(result){
 }
 function resetAuthentication(){
   users={student:null,proctor:null,operator:null,admin:null};activeRole=null;selectedView='student';questionData=null;incidentCache=[];openedIncident=null;el('incident-detail-dialog').close();
-  el('student-exam').classList.add('hidden');el('notice').classList.add('hidden');el('app-shell').inert=true;el('app-shell').classList.add('is-locked');
+  el('student-exam').classList.add('hidden');hasQuestionsRendered=false;examDeadline=null;el('notice').classList.add('hidden');el('app-shell').inert=true;el('app-shell').classList.add('is-locked');
   el('role-nav').replaceChildren();document.querySelectorAll('[data-page] form').forEach(f=>f.reset());el('role-gate').classList.remove('hidden');
   el('room-login').reset();el('room-login-pin').type='password';el('toggle-pin').textContent='Hiện';el('toggle-pin').setAttribute('aria-pressed','false');el('toggle-pin').setAttribute('aria-label','Hiện mã truy cập');el('room-auth-error').classList.add('hidden');el('student-exam-status').textContent='Đang chờ trạng thái phiên thi.';closeNav();
   el('room-login-code').focus();
@@ -59,8 +64,9 @@ async function refreshAdminStatus(){
   const s=await api('/admin/status','GET',undefined,adminToken());
   const status=s.hasBundle?(s.finished?'Đã kết thúc':s.startedAt?'Đang thi':'Chưa mở'):'Chưa có gói thi';
   const transfer=s.acknowledged?'Đã nhận biên nhận':s.exported?'Chờ biên nhận':'Chưa xuất kết quả';
-  const items=[['Gói thi',s.hasBundle?`${s.room?.code||'Đã nhận'}`:'Chưa nhập'],['Phiên thi',status],['Bàn giao',transfer],['Dọn dữ liệu',s.lastPurge?date(s.lastPurge.at):'Chưa dọn'],['Hủy khẩn cấp',s.lastCancellation?date(s.lastCancellation.canceledAt):'Chưa hủy']];
+  const items=[['Gói thi',s.hasBundle?`${s.room?.code||'Đã nhận'}`:'Chưa nhập'],['Phiên thi',status],['Bàn giao',transfer],['Thí sinh',integer(s.monitor?.total||0)],['Đang kết nối',integer(s.monitor?.online||0)],['Đã nộp',integer((s.monitor?.submitted||0)+(s.monitor?.autoSubmitted||0))],['Dọn dữ liệu',s.lastPurge?date(s.lastPurge.at):'Chưa dọn'],['Hủy khẩn cấp',s.lastCancellation?date(s.lastCancellation.canceledAt):'Chưa hủy']];
   el('admin-info').innerHTML=items.map(([label,value])=>`<div class="stat"><small>${html(label)}</small><strong class="lan-status-value">${html(value)}</strong></div>`).join('');
+  el('admin-package-details').textContent=s.paper?`${s.campaign?.name||'Kỳ thi'} · ${s.paper.title} · ${s.paper.subjects.join(', ')} · ${s.paper.questionCount} câu`:'Chưa nhập gói thi. Chọn tệp JSON được xuất từ Khảo thí để tiếp tục.';
   el('import-package').disabled=Boolean(s.hasBundle);
   el('export-result').disabled=!s.hasBundle||!s.finished;
   el('import-receipt').disabled=!s.exported||Boolean(s.acknowledged);
@@ -68,17 +74,28 @@ async function refreshAdminStatus(){
   el('cancel-package').disabled=!s.hasBundle;
   el('cancel-confirm').placeholder=s.room?.code?`CANCEL_${s.room.code}`:'CANCEL_P1';
 }
-function renderRoom(r,id){el('room-headline').textContent=`${r.campaign.name} · ${r.room.code} · ${r.room.physicalCode}`;const total=r.students.length||1,done=r.students.filter(s=>['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(s.status)).length,active=r.students.filter(s=>s.status==='IN_PROGRESS').length;
-  const progress=`<div role="img" aria-label="${done} đã hoàn thành, ${active} đang làm, ${Math.max(0,r.students.length-done-active)} chưa thi" class="progress-track"><span class="done" style="width:${done/total*100}%"></span><span class="active" style="width:${active/total*100}%"></span><span class="waiting" style="width:${Math.max(0,r.students.length-done-active)/total*100}%"></span></div>`;
-  el(id).innerHTML=progress+`<div class="grid"><div class="stat"><small>Ngày bắt đầu</small><strong style="font-size:18px">${date(r.startedAt)}</strong></div><div class="stat"><small>Thí sinh</small><strong>${r.students.length}</strong></div><div class="stat"><small>Đã nộp / hoàn thành</small><strong>${r.students.filter(s=>['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(s.status)).length}</strong></div></div><div class="tablewrap"><table><thead><tr><th>Mã</th><th>Họ tên</th><th>Trạng thái</th><th>Hạn giờ cá nhân</th></tr></thead><tbody>${r.students.map(s=>`<tr><td>${html(s.code)}</td><td>${html(s.name)}</td><td>${formatStatus(s.status)}</td><td>${date(s.deadline)}</td></tr>`).join('')}</tbody></table></div><h3 style="margin-top:24px">Sự cố đã gửi</h3>${r.incidents.map(i=>`<div class="list-item"><b>${html(i.category)} · ${html(i.studentCode||'Toàn phòng')}</b><div>${html(i.message)}</div><small class="muted">${date(i.at)} · ${html(i.reportedBy)} · ${i.hasAttachment?'Có minh chứng':''}</small></div>`).join('')||'<p>Chưa có sự cố</p>'}`;}
+function renderRoom(r,id){
+  el('room-headline').textContent=`${r.campaign.name} · ${r.room.code} · ${r.room.physicalCode}`;
+  const m=r.summary||{},cards=[['Tổng thí sinh',m.total],['Đang kết nối',m.online],['Đang làm',m.active],['Chờ bắt đầu',m.waiting],['Đã nộp',m.submitted],['Tự nộp',m.autoSubmitted],['Vắng thi',m.absent],['Mất / chưa kết nối',m.notConnected],['Sự cố chưa nhận',m.newIncidents],['Câu đã trả lời',`${integer(m.answered)} / ${integer(m.totalAnswers)}`]];
+  const total=Math.max(1,m.total||0),done=(m.submitted||0)+(m.autoSubmitted||0)+(m.absent||0),active=m.active||0;
+  const progress=`<div role="img" aria-label="${done} hoàn thành, ${active} đang làm" class="progress-track"><span class="done" style="width:${done/total*100}%"></span><span class="active" style="width:${active/total*100}%"></span><span class="waiting" style="width:${Math.max(0,total-done-active)/total*100}%"></span></div>`;
+  const metrics=`<div class="lan-monitor-meta"><strong>${html(r.paper?.title||'Đề thi')}</strong><span>${html((r.paper?.subjects||[]).join(', '))} · ${r.paper?.questionCount||0} câu · ${r.startedAt?'Bắt đầu '+date(r.startedAt):'Chưa mở ca thi'}</span><span class="live-label">Tự cập nhật mỗi 10 giây</span></div><div class="lan-metric-grid">${cards.map(([label,value])=>`<article class="lan-metric"><strong>${html(value??0)}</strong><small>${html(label)}</small></article>`).join('')}</div>`;
+  const rows=(r.students||[]).map(s=>{
+    const connected=s.online?'<span class="connection-pill connected">Đang kết nối</span>':s.lastSeenAt?'<span class="connection-pill disconnected">Mất tín hiệu</span>':'<span class="connection-pill unknown">Chưa kết nối</span>';
+    const attention=s.visibilityChanges?`<span class="monitor-detail">${s.visibilityChanges} lần thay đổi hiển thị*</span>`:'—';
+    return `<tr><td><strong>${html(s.code)}</strong></td><td>${html(s.name)}</td><td><span class="status-pill">${html(formatStatus(s.status))}</span></td><td>${connected}<small class="table-subline">${s.lastSeenAt?'Lần cuối: '+date(s.lastSeenAt):'Chưa ghi nhận truy cập'}</small></td><td><strong>${s.answered}/${s.questionCount}</strong></td><td>${html(countdown(s.secondsLeft))}</td><td>${attention}</td></tr>`;
+  }).join('');
+  el(id).innerHTML=metrics+progress+`<div class="tablewrap"><table class="lan-monitor-table"><thead><tr><th>Mã SV</th><th>Họ tên</th><th>Bài thi</th><th>Kết nối</th><th>Đã làm</th><th>Còn lại</th><th>Tín hiệu tab</th></tr></thead><tbody>${rows}</tbody></table></div><p class="lan-disclaimer">* Tín hiệu thay đổi hiển thị chỉ để hỗ trợ giám thị kiểm tra, không phải bằng chứng gian lận. Trạng thái kết nối dựa trên heartbeat trong 35 giây gần nhất.</p>`;
+  if(id==='proctor-room')el('room-start').disabled=Boolean(r.startedAt);
+}
 async function refreshRoom(role){if(!users[role])throw Error('Hãy đăng nhập trước');const r=await api('/room','GET',undefined,users[role].token);renderRoom(r,role==='proctor'?'proctor-room':'operator-room');}
 function renderAttempt(result){
   const canReport=result.status==='IN_PROGRESS';
   el('student-report-submit').disabled=!canReport;el('student-report-availability').textContent=canReport?'Đang tiếp nhận':'Chỉ gửi khi đang làm bài';
   const section=el('student-exam');
   el('student-exam-status').textContent=result.status==='IN_PROGRESS'?'Bài thi đang diễn ra':formatStatus(result.status);
-  if(result.status!=='IN_PROGRESS'){section.classList.add('hidden');notice(result.status==='NOT_STARTED'?'Phòng thi chưa được giám thị mở.':`Bài thi: ${formatStatus(result.status)}. Không được xem lại nội dung.`);return;}
-  questionData=result;section.classList.remove('hidden');el('exam-deadline').textContent=`Kết thúc ${date(result.deadline)}`;el('exam-title').textContent=`Bài thi · ${result.questions.length} câu`;
+  if(result.status!=='IN_PROGRESS'){section.classList.add('hidden');hasQuestionsRendered=false;examDeadline=null;notice(result.status==='NOT_STARTED'?'Phòng thi chưa được giám thị mở.':`Bài thi: ${formatStatus(result.status)}. Không được xem lại nội dung.`);return;}
+  questionData=result;section.classList.remove('hidden');hasQuestionsRendered=true;examDeadline=Date.parse(result.deadline);el('exam-deadline').textContent=`Kết thúc ${date(result.deadline)}`;el('exam-title').textContent=`Bài thi · ${result.questions.length} câu`;updateExamClock();
   el('questions').innerHTML=result.questions.map((q,i)=>`<div class="list-item" style="margin:12px 0"><strong>${i+1}. ${html(q.stem)}</strong><small class="muted">${html(q.subjectName)} · ${html(q.outcomeCode)}</small>${q.choices.map((choice,j)=>`<label class="qchoice" style="font-size:14px"><input type="radio" name="ans_${q.id}" value="${j}" data-question="${q.id}" ${result.answers?.[q.id]===j?'checked':''}>${'ABCD'[j]}. ${html(choice)}</label>`).join('')}<span id="saved_${q.id}" class="notice"></span></div>`).join('');
   document.querySelectorAll('[data-question]').forEach(input=>input.onchange=()=>on(async()=>{const r=await api('/student/answer','POST',{questionId:input.dataset.question,choice:Number(input.value)},users.student.token);el(`saved_${input.dataset.question}`).textContent=r.saved?'Đã lưu':'Chưa lưu';}));
 }
@@ -143,7 +160,7 @@ async function updateIncident(status,resolution=''){
 
 el('admin-status').onclick=()=>on(refreshAdminStatus);
 el('import-package').onclick=()=>on(async()=>{const b=await readSelectedFile('package-file');if(!confirm('Nhập gói thi vào máy này? Phòng chỉ nhận một gói trước khi bàn giao.'))return;const s=await api('/admin/import','POST',b,adminToken());notice(`Đã nhận ${s.campaign.name} · ${s.room.code} với ${s.studentCount} sinh viên`);el('room-headline').textContent=`${s.campaign.name} · ${s.room.code}`;el('admin-status').click();});
-el('export-result').onclick=()=>on(async()=>{const r=await api('/admin/export-results','POST',{},adminToken());download(`ket-qua-${r.exportId}.json`,r.envelope);notice('Đã xuất file kết quả.');el('admin-status').click();});
+el('export-result').onclick=()=>on(async()=>{const r=await api('/admin/export-results','POST',{},adminToken());download(`ket-qua-${r.exportId}.ketqua`,r.envelope);notice('Đã xuất file kết quả.');el('admin-status').click();});
 el('import-receipt').onclick=()=>on(async()=>{const b=await readSelectedFile('receipt-file'),r=await api('/admin/receipt','POST',b,adminToken());notice(`Đã xác nhận biên nhận ${r.exportId}`);el('admin-status').click();});
 el('cancel-package').onclick=()=>on(async()=>{
  const reason=el('cancel-reason').value.trim(),confirmCode=el('cancel-confirm').value.trim();
@@ -160,5 +177,27 @@ el('refresh').onclick=()=>on(async()=>{if(selectedView==='proctor')await refresh
 async function checkServer(){try{const h=await api('/health');const ok=h.app==='thi'&&h.ok===true;el('connection-dot').classList.toggle('online',ok);el('connection-state').textContent=ok?'Máy chủ hoạt động':'Chưa xác định máy chủ';el('login-connection-dot').classList.toggle('online',ok);el('login-connection-state').textContent=ok?(h.hasBundle?'Sẵn sàng':'Chưa có gói thi'):'Máy chủ không xác định';}catch{el('connection-dot').classList.remove('online');el('connection-state').textContent='Mất kết nối máy chủ';el('login-connection-dot').classList.remove('online');el('login-connection-state').textContent='Mất kết nối máy chủ';}}
 void checkServer();
 window.setInterval(()=>{if(!document.hidden)void checkServer();},30_000);
-window.setInterval(()=>{if(document.hidden||pending>0)return;if(['proctor','admin'].includes(activeRole))void refreshIncidentBadge().catch(()=>{});else if(activeRole==='student')void refreshStudentIncidents().catch(()=>{});},12_000);
+window.setInterval(()=>{
+ if(!activeRole||pending>0)return;
+ if(activeRole==='student'){
+   const session=users.student;
+   if(!session)return;
+   void api('/student/heartbeat','POST',{visibility:document.visibilityState},session.token).then(r=>{
+     if(r.serverTime)serverClockOffset=Date.parse(r.serverTime)-Date.now();
+     if(r.status!=='IN_PROGRESS'&&r.status!=='WAITING'&&r.status!=='NOT_STARTED'){
+       if(hasQuestionsRendered)renderAttempt({status:r.status});
+     } else if(r.status==='IN_PROGRESS'&&!hasQuestionsRendered){
+       void api('/student/attempt','GET',undefined,session.token).then(renderAttempt).catch(()=>{});
+     }
+   }).catch(e=>{el('student-exam-status').textContent='Không kết nối được máy chủ — câu trả lời chưa lưu cần kiểm tra lại';});
+   void refreshStudentIncidents().catch(()=>{});
+ } else if(activeRole==='proctor'||activeRole==='operator'){
+   void refreshRoom(activeRole).catch(e=>notice('Không lấy được trạng thái phòng: '+e.message,true));
+   if(activeRole==='proctor')void refreshIncidentBadge().catch(()=>{});
+ } else if(activeRole==='admin'){
+   void refreshAdminStatus().catch(()=>{});void refreshIncidentBadge().catch(()=>{});
+ }
+},10_000);
+window.setInterval(updateExamClock,1000);
+document.addEventListener('visibilitychange',()=>{if(activeRole==='student'&&users.student)void api('/student/heartbeat','POST',{visibility:document.visibilityState},users.student.token).catch(()=>{});});
 

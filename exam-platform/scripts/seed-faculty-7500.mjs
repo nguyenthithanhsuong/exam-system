@@ -7,9 +7,24 @@
 import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {readOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 
 const root = resolve(fileURLToPath(new URL('../examples/faculty-7500/', import.meta.url)));
-const read = name => JSON.parse(readFileSync(join(root,name),'utf8'));
+const QUESTION_HEADERS=['Mã môn','CĐR','Độ khó','Nội dung câu hỏi','Phương án A','Phương án B','Phương án C','Phương án D','Đáp án đúng','Giảng viên'];
+const MATRIX_HEADERS=['Mã ma trận','Tên ma trận','Mã môn','CĐR','Độ khó','Số câu'];
+const read = name => {
+ if(name.endsWith('.json'))return JSON.parse(readFileSync(join(root,name),'utf8'));
+ if(name.startsWith('questions/')){
+  const rows=readOfficeWorkbook(readFileSync(join(root,name)),QUESTION_HEADERS),code=rows[0]?.[0];
+  return {kind:'question-import',subjectCode:code,questions:rows.map(r=>({subjectCode:r[0],outcomeCode:r[1],difficulty:Number(r[2]),stem:r[3],choices:r.slice(4,8),correctIndex:'ABCD'.indexOf(r[8]),author:r[9],type:'MCQ_SINGLE'}))};
+ }
+ if(name.startsWith('matrices/')){
+  const rows=readOfficeWorkbook(readFileSync(join(root,name)),MATRIX_HEADERS),grouped=new Map();
+  for(const r of rows){if(!grouped.has(r[0]))grouped.set(r[0],{code:r[0],name:r[1],rows:[]});grouped.get(r[0]).rows.push({subjectCode:r[2],outcomeCode:r[3],difficulty:Number(r[4]),count:Number(r[5])});}
+  return {subjectCode:rows[0]?.[2],matrices:[...grouped.values()]};
+ }
+ throw Error('Không hỗ trợ định dạng mẫu '+name);
+};
 const manifest=read('manifest.json');
 const args=process.argv.slice(2);
 const flag=s=>args.includes(s);
@@ -20,26 +35,26 @@ const subjectFilter=opt('subject');
 const chapterFilter=opt('chapter');
 const dryRun=flag('--preview')||(!applying&&!verifying);
 if(flag('--help')) {
-  console.log(`Import 7.500 câu DEMO (25 file) và 50 ma trận. Không xóa dữ liệu cũ.
+  console.log(`Import 7.500 câu học phần giả lập (25 file Excel) và 50 ma trận. Không xóa dữ liệu cũ.
   node --env-file=khao-thi/.env scripts/seed-faculty-7500.mjs --preview
   node --env-file=khao-thi/.env scripts/seed-faculty-7500.mjs --apply --confirm=SEED_FACULTY_7500
   node --env-file=khao-thi/.env scripts/seed-faculty-7500.mjs --verify
-  Thử riêng: --apply --confirm=SEED_FACULTY_7500 --subject=DEMO-LTP --chapter=CH01`);
+  Thử riêng: --apply --confirm=SEED_FACULTY_7500 --subject=LTP101 --chapter=CH01`);
   process.exit(0);
 }
 if ((applying?1:0)+(verifying?1:0)+(flag('--preview')?1:0)>1) throw Error('Chỉ chọn một chế độ preview/apply/verify');
 if(chapterFilter&&!subjectFilter) throw Error('--chapter yêu cầu --subject');
-const selected=manifest.subjects.filter(s=>!subjectFilter||s.code===subjectFilter||s.code===`DEMO-${subjectFilter}`);
+const selected=manifest.subjects.filter(s=>!subjectFilter||s.code===subjectFilter||s.code===subjectFilter);
 if(!selected.length) throw Error('Mã môn không nằm trong manifest');
 let selectedFiles=[];
-for(const s of selected) for(const file of s.questionFiles) if(!chapterFilter||file.endsWith(`-${chapterFilter}.json`))selectedFiles.push({subject:s,file});
+for(const s of selected) for(const file of s.questionFiles) if(!chapterFilter||file.endsWith(`-${chapterFilter}.xlsx`))selectedFiles.push({subject:s,file});
 if(!selectedFiles.length) throw Error('Không tìm thấy chương cần nhập');
 // Validate the entire source data before making even one write.
 const wantedCodes=new Set();
 for(const {subject,file} of selectedFiles) {
   const payload=read(file);
   if(payload.kind!=='question-import'||payload.subjectCode!==subject.code||!Array.isArray(payload.questions)||payload.questions.length!==300) throw Error(`File không đúng mẫu 300 câu: ${file}`);
-  const chapter=file.match(/-(CH\d\d)\.json$/)?.[1];
+  const chapter=file.match(/-(CH\d\d)\.xlsx$/)?.[1];
   if(!chapter||!subject.outcomes.some(x=>x.code===chapter))throw Error(`Sai mã chương: ${file}`);
   const levels=new Map();
   for(const q of payload.questions) {
@@ -49,7 +64,7 @@ for(const {subject,file} of selectedFiles) {
     wantedCodes.add(q.stem);
     levels.set(q.difficulty,(levels.get(q.difficulty)||0)+1);
   }
-  if([...levels.values()].length!==6||[1,2,3,4,5,6].some(level=>levels.get(level)!==50))throw Error(`Thiếu 50 câu/mức trong ${file}`);
+  if([...levels.values()].length!==6||[1,2,3,4,5,6].some(level=>(levels.get(level)||0)<5)||[...levels.values()].reduce((a,b)=>a+b,0)!==300)throw Error(`Phân bố độ khó không hợp lệ trong ${file}`);
 }
 for(const s of selected){
   const file=read(s.matricesFile);
@@ -58,7 +73,7 @@ for(const s of selected){
     if(!m.code||!m.name||!m.rows?.length||m.rows.length>100)throw Error('Ma trận không hợp lệ: '+m.code);
     const keys=new Set();
     for(const r of m.rows){
-      if(r.subjectCode!==s.code||!s.outcomes.some(o=>o.code===r.outcomeCode)||!Number.isInteger(r.difficulty)||r.difficulty<1||r.difficulty>6||!Number.isInteger(r.count)||r.count<1||r.count>50)throw Error('Ô ma trận không hợp lệ: '+m.code);
+      if(r.subjectCode!==s.code||!s.outcomes.some(o=>o.code===r.outcomeCode)||!Number.isInteger(r.difficulty)||r.difficulty<1||r.difficulty>6||!Number.isInteger(r.count)||r.count<5||r.count>50)throw Error('Ô ma trận không hợp lệ: '+m.code);
       const key=`${r.subjectCode}:${r.outcomeCode}:${r.difficulty}`;
       if(keys.has(key))throw Error('Trùng ô ma trận: '+key);
       keys.add(key);
@@ -66,7 +81,7 @@ for(const s of selected){
   }
 }
 console.log(`DATASET ${manifest.kind}: ${selected.length} môn, ${selectedFiles.length} file × 300 = ${selectedFiles.length*300} câu; 10 ma trận/môn.`);
-console.log('Chú ý: CÂU HỎI GIẢ LẬP để kiểm thử, không phải đề thi thật được thẩm định.');
+console.log('Chú ý: CÂU HỎI GIẢ LẬP (tên/mã hư cấu) để kiểm thử, không phải đề thi thật được thẩm định.');
 if(dryRun){console.log('PREVIEW ONLY — không ghi dữ liệu. Dùng --apply --confirm=SEED_FACULTY_7500 để nhập.');process.exit(0);}
 if(applying&&opt('confirm')!=='SEED_FACULTY_7500')throw Error('Thiếu --confirm=SEED_FACULTY_7500');
 const token=process.env.OFFICE_ADMIN_TOKEN;
@@ -89,8 +104,8 @@ async function main(){
   const subjects=new Map(state.subjects.map(s=>[s.code,s]));
   const existingQuestions=new Map();
   for(const q of state.questions){
-    if(!q.stem?.startsWith('[DEMO-'))continue;
-    if(existingQuestions.has(q.stem))throw Error(`Database đã có câu DEMO trùng: ${q.stem}. Không tự sửa dữ liệu này.`);
+    if(!wantedCodes.has(q.stem))continue;
+    if(existingQuestions.has(q.stem))throw Error(`Database đã có câu trùng: ${q.stem}. Không tự sửa dữ liệu này.`);
     existingQuestions.set(q.stem,q);
   }
   const matrices=new Map(state.matrices.map(m=>[m.code,m]));
@@ -115,7 +130,7 @@ async function main(){
     for(const q of payload.questions){
       const found=existingQuestions.get(q.stem);
       if(found){
-        if(found.subjectId!==current.id||found.outcomeCode!==q.outcomeCode||found.difficulty!==q.difficulty||JSON.stringify(found.choices)!==JSON.stringify(q.choices)||found.correctIndex!==q.correctIndex)throw Error(`Câu DEMO đã có nội dung khác: ${q.stem}`);
+        if(found.subjectId!==current.id||found.outcomeCode!==q.outcomeCode||found.difficulty!==q.difficulty||JSON.stringify(found.choices)!==JSON.stringify(q.choices)||found.correctIndex!==q.correctIndex)throw Error(`Câu thử nghiệm đã có nội dung khác: ${q.stem}`);
         skipped++;
       }else missing.push(q);
     }

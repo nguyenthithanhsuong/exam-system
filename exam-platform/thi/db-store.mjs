@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, openSync, closeSync, chmodSync, readFileSync } f
 import { dirname, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
-export const emptyRoomState=()=>({version:1,bundle:null,startedAt:null,attempts:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:null,lastCancellation:null});
+export const emptyRoomState=()=>({version:1,bundle:null,startedAt:null,attempts:{},presence:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:null,lastCancellation:null});
 const pack=JSON.stringify,parse=JSON.parse;
 const sql=`
 CREATE TABLE IF NOT EXISTS "RoomSession"("id" INTEGER PRIMARY KEY, "bundleId" TEXT, "campaignId" TEXT, "roomCode" TEXT, "startedAt" TEXT, "data" TEXT NOT NULL);

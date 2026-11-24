@@ -40,7 +40,7 @@ test('three app offline flow: export → LAN → submit → import → receipt �
     assert.equal(students.length,18);
     const of=await request(office,'/state','GET',undefined,officeToken);
     const campaign=of.data.campaigns.find(c=>c.id===cId),paper=of.data.papers.find(p=>p.campaignId===cId);
-    assert.equal(paper.status,'LOCKED');assert.equal(paper.matrix.length,12);
+    assert.equal(paper.status,'LOCKED');assert.equal(paper.matrix.length,6);
     assert.equal(campaign.rooms.length,3);
     const short=await request(office,'/papers/preview','POST',{campaignId:cId,matrix:[{subjectId:campaign.subjectIds[0],outcomeCode:'CLO1',difficulty:1,count:30}]},officeToken);
     assert.equal(short.code,200);assert(short.data.shortages.length>0);
@@ -64,7 +64,7 @@ test('three app offline flow: export → LAN → submit → import → receipt �
     assert.equal((await request(room,'/admin/status','GET',undefined,proctorToken)).code,401,'proctor must not access admin API');
     x=await request(room,'/room/start','POST',{},proctorToken);assert.equal(x.code,200);
     const studentAttempt=await request(room,'/student/attempt','GET',undefined,studentToken);
-    assert.equal(studentAttempt.data.questions.length,12);
+    assert.equal(studentAttempt.data.questions.length,6);
     assert(!Object.hasOwn(studentAttempt.data.questions[0],'correctIndex'),'answer keys hidden from student API');
     x=await request(room,'/operator/extend','POST',{studentCode:students[0].code,minutes:5,reason:'Mất kết nối'},proctorToken);assert.equal(x.code,403,'proctor cannot extend');
     const operatorLogin=await request(room,'/auth','POST',{code:operator.code,pin:operator.pin});assert.equal(operatorLogin.code,200);

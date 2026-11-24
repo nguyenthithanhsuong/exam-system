@@ -7,12 +7,19 @@ import { join, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import net from 'node:net';
 import { fileURLToPath } from 'node:url';
+import {readOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const samples=join(root,'examples/faculty-7500');
 const manifest=JSON.parse(readFileSync(join(samples,'manifest.json'),'utf8'));
 const uiHtml=readFileSync(join(root,'khao-thi/public/index.html'),'utf8');
 const uiJs=readFileSync(join(root,'khao-thi/public/app.js'),'utf8');
-const load=file=>JSON.parse(readFileSync(join(samples,file),'utf8'));
+const questionHeaders=['Mã môn','CĐR','Độ khó','Nội dung câu hỏi','Phương án A','Phương án B','Phương án C','Phương án D','Đáp án đúng','Giảng viên'];
+const matrixHeaders=['Mã ma trận','Tên ma trận','Mã môn','CĐR','Độ khó','Số câu'];
+const load=file=>{
+ const rows=readOfficeWorkbook(readFileSync(join(samples,file)),file.startsWith('questions/')?questionHeaders:matrixHeaders);
+ if(file.startsWith('questions/'))return {subjectCode:rows[0]?.[0],questions:rows.map(r=>({subjectCode:r[0],outcomeCode:r[1],difficulty:Number(r[2]),stem:r[3],choices:r.slice(4,8),correctIndex:'ABCD'.indexOf(r[8]),type:'MCQ_SINGLE'}))};
+ const grouped=new Map();for(const r of rows){if(!grouped.has(r[0]))grouped.set(r[0],{code:r[0],name:r[1],rows:[]});grouped.get(r[0]).rows.push({subjectCode:r[2],outcomeCode:r[3],difficulty:Number(r[4]),count:Number(r[5])});}return {matrices:[...grouped.values()]};
+};
 async function randomPort(){const s=net.createServer();await new Promise(r=>s.listen(0,'127.0.0.1',r));const port=s.address().port;await new Promise(r=>s.close(r));return port;}
 const rand=()=>randomBytes(36).toString('hex');
 function runScript(args,env){return new Promise((resolvePromise,reject)=>{
@@ -20,7 +27,7 @@ function runScript(args,env){return new Promise((resolvePromise,reject)=>{
   let output='';proc.stdout.on('data',b=>output+=b);proc.stderr.on('data',b=>output+=b);
   proc.on('error',reject);proc.on('close',code=>resolvePromise({code,output}));
 });}
-test('fixtures: 25 chapter files × 300 = 7500 MCQ_SINGLE; 6 × 50 in each; 50 valid reusable matrices',()=>{
+test('fixtures: 25 chapter files × 300 = 7500 MCQ_SINGLE; uneven 6 difficulty buckets; 50 valid reusable matrices',()=>{
   assert.equal(manifest.subjects.length,5);
   const stems=new Set(), matrixCodes=new Set();
   let questionFiles=0,questionCount=0,matrices=0;
@@ -31,7 +38,7 @@ test('fixtures: 25 chapter files × 300 = 7500 MCQ_SINGLE; 6 × 50 in each; 50 v
       const payload=load(file);questionFiles++;
       assert.equal(payload.questions.length,300);
       assert.equal(payload.subjectCode,subject.code);
-      for(const level of [1,2,3,4,5,6])assert.equal(payload.questions.filter(q=>q.difficulty===level).length,50);
+      for(const level of [1,2,3,4,5,6])assert.ok(payload.questions.filter(q=>q.difficulty===level).length>=5);
       for(const q of payload.questions){
         assert.equal(q.subjectCode,subject.code);
         assert.equal(q.type,'MCQ_SINGLE');
@@ -49,7 +56,7 @@ test('fixtures: 25 chapter files × 300 = 7500 MCQ_SINGLE; 6 × 50 in each; 50 v
       assert.ok(m.rows.length<=100);
       for(const row of m.rows){
         assert.ok(row.difficulty>=1&&row.difficulty<=6);
-        assert.ok(row.count<=50&&row.count>0);
+        assert.ok(row.count<=50&&row.count>=5);
         assert.ok(subject.outcomes.some(x=>x.code===row.outcomeCode));
       }
     }
@@ -91,7 +98,7 @@ test('full seed via actual HTTP API: 7500/50, idempotent rerun, invalid levels r
     for(const sub of state.subjects){
       assert.equal(sub.outcomes.length,5);
       for(const out of sub.outcomes)for(let level=1;level<=6;level++){
-        assert.equal(state.questions.filter(q=>q.subjectId===sub.id&&q.outcomeCode===out.code&&q.difficulty===level).length,50);
+        assert.ok(state.questions.filter(q=>q.subjectId===sub.id&&q.outcomeCode===out.code&&q.difficulty===level).length>=5);
       }
     }
     const second=await runScript(['--apply','--confirm=SEED_FACULTY_7500'],env);

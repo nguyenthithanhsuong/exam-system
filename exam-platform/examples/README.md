@@ -1,29 +1,36 @@
-# Examples — Khảo thí và Thi LAN UHS
+# Thư viện hồ sơ thử nghiệm — thao tác bằng Word / Excel
 
-**Tất cả là dữ liệu mô phỏng, không có thông tin cá nhân thật hay PIN cố định.** Các tệp ở đây chỉ dùng để demo và kiểm thử.
+Tất cả tên, mã sinh viên, giảng viên và học phần là **thông tin hư cấu theo định dạng thường gặp trong đào tạo đại học**. Nội dung câu hỏi không được thẩm định để thi thật. Không có PIN hoặc tài khoản thật trong thư mục này.
 
-## 1. Bộ mẫu đầy đủ (khuyên dùng)
+## 1. Tài liệu dễ dùng cho giảng viên
 
-[`operations-demo/README.md`](operations-demo/README.md) hướng dẫn đủ từ nhập **môn + CĐR → ngân hàng câu hỏi → ma trận → kỳ thi → danh sách 150 sinh viên + 10 giám thị → phân 5 phòng → Thi LAN → nhận kết quả**.
+- `cau-hoi-mau.xlsx` và `cau-hoi-mau.docx`: câu hỏi một đáp án, mở bằng Excel hoặc Word, nhập vào Ngân hàng câu hỏi.
+- `sinh-vien-mau.xlsx`, `giam-thi-mau.xlsx`: danh sách 1 phòng, có hàng tiêu đề, nhập trong Phân phòng.
+- `ma-tran-mau.xlsx`: ma trận của môn LTP101, nhập tại Thư viện ma trận.
+- `uhs-mau-mon-hoc-cdr.xlsx`: mẫu trống cho môn học và CĐR.
+- `faculty-7500/mon-hoc-va-cdr.xlsx`: danh sách có sẵn 5 môn, 25 CĐR.
 
-- `operations-demo/mon-hoc-5mon-25cdr.xlsx`: Excel có sẵn 25 dòng (5 môn × 5 CĐR), dùng trực tiếp với nút **Nhập Excel**.
-- `operations-demo/sinh-vien-{01phong,03phong,05phong}.csv`: 12/60/150 sinh viên, `Mã,Họ tên,Lớp`, **không header**.
-- `operations-demo/giam-thi-{01phong,03phong,05phong}.csv`: 2/6/10 giám thị, `Mã,Họ tên`, **không header**.
-- `operations-demo/phan-phong-*.json`, `ky-thi-05phong.json`, `su-co-minh-hoa.json`: file **tham khảo**, không hỗ trợ nhập trực tiếp vào UI.
+## 2. Bộ dữ liệu 7.500 câu
 
-## 2. Ngân hàng quy mô lớn
+Thư mục `faculty-7500/` có **25 file câu hỏi Excel (300 câu/file)** và **5 file ma trận Excel (50 ma trận)**. Phân bố câu hỏi giữa các độ khó và số câu mỗi ô ma trận không đồng đều. Xem `faculty-7500/README.md`.
 
-- [`faculty-7500/README.md`](faculty-7500/README.md): 5 môn × 5 chương × 6 độ khó × 50 câu = **7.500 câu**; 25 file JSON cho import câu hỏi và 50 ma trận trong 5 file JSON.
-- Chỉ CLI `seed:faculty:apply` mới nhập toàn bộ ma trận JSON, tránh trùng; nhập file câu hỏi thủ công phải kiểm tra để không import lặp.
+## 3. Tổ chức thi với danh sách 1, 3 hoặc 5 phòng
 
-## 3. Các mẫu nhỏ/legacy
+Thư mục `operations/` chứa hồ sơ tham khảo **định dạng Excel**:
 
-- `students.demo.csv`, `proctors.demo.csv`: bộ CSV nhỏ 1 phòng, đúng format form Phân phòng.
-- `questions.demo.json`: ví dụ trắc nghiệm một đáp án theo mã `DEMO-LTP/CH01`, cần có môn/CĐR trước khi import.
-- `matrix.demo.csv`: ví dụ bảng mô tả ô ma trận; **không có nút import CSV ma trận** ở thư viện hiện tại.
-- `uhs-mau-mon-hoc-cdr.xlsx`: Excel mẫu trống có sẵn giao diện chuẩn.
+- `mon-hoc-5mon-25cdr.xlsx`;
+- `sinh-vien-{01phong,03phong,05phong}.xlsx`: 24 / 78 / 150 người;
+- `giam-thi-{01phong,03phong,05phong}.xlsx`: 2 / 6 / 10 người;
+- `phan-phong-{01phong,03phong,05phong}.xlsx`: danh sách gán phòng tham khảo;
+- `tinh-huong-su-co.xlsx`: ba tình huống mẫu.
 
-## Lệnh nhanh
+`ky-thi-05phong.json` là **cấu hình riêng của script seed**, không phải file thao tác của người dùng. Tài khoản/PIN được tạo khi nhập và được xuất Excel riêng; không chia sẻ danh sách PIN cho cả lớp.
+
+## 4. Lịch thi giả lập trong quá khứ
+
+Thư mục `historical-exams/` có Excel danh sách sinh viên, giám thị, phân phòng cho năm kỳ thi có lịch cụ thể. Đây chỉ là dữ liệu lịch, **không có kết quả thi thực tế**.
+
+## 5. Lệnh seed dành cho kỹ thuật viên
 
 ```powershell
 npm --prefix exam-platform run seed:faculty:preview
@@ -34,8 +41,4 @@ npm --prefix exam-platform run seed:operations:apply
 npm --prefix exam-platform run seed:operations:verify
 ```
 
-**Không lưu PIN, gói thi mã hóa, đáp án thật, thông tin người dùng UHS thực hoặc file kết quả của phòng vào `examples/`.** PIN do server tạo khi import danh sách, lưu riêng tại `exam-platform/outputs/` và phải bảo vệ. Các kỳ thi demo không chứng minh hệ thống sẵn sàng tổ chức thi thực tế.
-
-## Lịch sử kỳ thi giả lập (thêm 20/11/2026)
-
-Xem [`historical-exams/README.md`](historical-exams/README.md) để dùng 5 kỳ thi có tên tự nhiên, danh sách sinh viên/giám thị, phân phòng và lệnh seed có xem trước/xác minh. Các dữ liệu này **chỉ mô phỏng**, không phải kết quả thi thật.
+**Lưu ý:** `manifest.json` và một số file cấu hình nội bộ dạng JSON vẫn tồn tại cho chương trình đọc; **giảng viên không phải mở chúng**. Gói thi LAN, kết quả và biên nhận phải giữ mã hóa/xác thực, không chuyển thành tài liệu Word/Excel có đáp án ở dạng rõ.

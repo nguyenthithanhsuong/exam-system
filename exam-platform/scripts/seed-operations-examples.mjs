@@ -6,19 +6,20 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {readOfficeWorkbook,writeOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 
 const args=process.argv.slice(2), has=x=>args.includes(x), option=k=>args.find(x=>x.startsWith(`--${k}=`))?.slice(k.length+3);
-const file=resolve(fileURLToPath(new URL('../examples/operations-demo/ky-thi-05phong.json',import.meta.url)));
+const file=resolve(fileURLToPath(new URL('../examples/operations/ky-thi-05phong.json',import.meta.url)));
 const root=dirname(file);
 const fixture=JSON.parse(readFileSync(file,'utf8'));
-const readCsv=filename=>readFileSync(join(root,filename),'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(Boolean).map(line=>line.split(',').map(x=>x.trim()));
-const students=readCsv(fixture.studentsFile).map(([code,name,className])=>({code,name,className}));
-const proctors=readCsv(fixture.proctorsFile).map(([code,name])=>({code,name}));
+const excel=(filename,headers)=>readOfficeWorkbook(readFileSync(join(root,filename)),headers);
+const students=excel(fixture.studentsFile,['Mã sinh viên','Họ tên','Lớp']).map(([code,name,className])=>({code,name,className}));
+const proctors=excel(fixture.proctorsFile,['Mã giám thị','Họ tên']).map(([code,name])=>({code,name}));
 const applying=has('--apply'),verifying=has('--verify');
 if(has('--help')) {console.log('Preview: npm run seed:operations:preview\nApply: npm run seed:operations:apply\nVerify: npm run seed:operations:verify\nYêu cầu Khảo thí chạy local và seed:faculty:apply thành công. PIN sinh mới, chỉ lưu ở exam-platform/outputs/ (không commit).');process.exit(0);}
 if(applying&&verifying)throw Error('Chọn --apply hoặc --verify');
 const rooms=fixture.roomCount;
-if(students.length!==150||proctors.length!==rooms*2||new Set(students.map(x=>x.code)).size!==students.length||new Set(proctors.map(x=>x.code)).size!==proctors.length)throw Error('CSV mẫu không hợp lệ');
+if(students.length!==150||proctors.length!==rooms*2||new Set(students.map(x=>x.code)).size!==students.length||new Set(proctors.map(x=>x.code)).size!==proctors.length)throw Error('Excel danh sách mẫu không hợp lệ');
 console.log(JSON.stringify({mode:applying?'APPLY':verifying?'VERIFY':'PREVIEW',campaignCode:fixture.code,students:students.length,proctors:proctors.length,rooms,proctorsPerRoom:2,matrix:fixture.templateCode,operator:fixture.operator.code},null,2));
 if(!applying&&!verifying){console.log('Chưa ghi dữ liệu. Dùng seed:operations:apply sau khi đã nhập 7.500 câu và 50 ma trận.');process.exit(0);}
 if(applying&&option('confirm')!=='SEED_OPERATIONS_EXAMPLES')throw Error('Thiếu --confirm=SEED_OPERATIONS_EXAMPLES');
@@ -41,7 +42,7 @@ async function main(){
   console.log('VERIFY PASS: 150 SV, 10 giám thị, 5 phòng × 30 SV × 2 giám thị, 1 đề đã khóa.');return;
  }
  if(existing)throw Error(`Đã có ${fixture.code}. Không tự chạy lại để tránh cấp lại PIN. Dùng seed:operations:verify.`);
- const subject=state.subjects.find(s=>s.code===fixture.subjectCodes[0]);if(!subject)throw Error('Chưa có môn DEMO-LTP. Chạy seed:faculty:apply trước');
+ const subject=state.subjects.find(s=>s.code===fixture.subjectCodes[0]);if(!subject)throw Error('Chưa có môn '+fixture.subjectCodes[0]+'. Chạy seed:faculty:apply trước');
  const matrix=state.matrices.find(m=>m.code===fixture.templateCode&&!m.archivedAt);if(!matrix)throw Error('Chưa có ma trận '+fixture.templateCode);
  for(const row of matrix.rows){const available=state.questions.filter(q=>q.subjectId===row.subjectId&&q.outcomeCode===row.outcomeCode&&q.difficulty===row.difficulty).length;if(available<row.count)throw Error('Ngân hàng chưa đủ cho ma trận '+fixture.templateCode);}
  const output=resolve(option('output')||'outputs/operations-05phong-credentials.json');
@@ -52,12 +53,15 @@ async function main(){
  const persist=()=>writeFileSync(output,JSON.stringify(data,null,2)+'\n',{mode:0o600});
  const c=await request('/campaigns','POST',{code:fixture.code,name:fixture.name,instructorName:fixture.instructorName,plannedStart:new Date(Date.now()+30*60_000).toISOString(),durationMinutes:fixture.durationMinutes,subjectIds:[subject.id]});
  data.campaignId=c.id;data.status='CAMPAIGN_CREATED';persist();
- const p=await request('/papers','POST',{campaignId:c.id,title:'[DEMO] Đề Kỹ thuật lập trình',templateId:matrix.id});
+ const p=await request('/papers','POST',{campaignId:c.id,title:'Đề thi Kỹ thuật lập trình – mã đề 01',templateId:matrix.id});
  await request(`/papers/${p.id}/lock`,'POST',{});data.paperId=p.id;data.status='PAPER_LOCKED';persist();
  const s=await request(`/campaigns/${c.id}/students`,'POST',{students});data.students=s.students;data.status='STUDENTS_CREATED';persist();
  const g=await request(`/campaigns/${c.id}/proctors`,'POST',{proctors});data.proctors=g.proctors;data.status='PROCTORS_CREATED';persist();
  const o=await request(`/campaigns/${c.id}/operator`,'POST',fixture.operator);data.operator=o;data.status='OPERATOR_CREATED';persist();
  const r=await request(`/campaigns/${c.id}/rooms/auto`,'POST',{count:rooms,proctorsPerRoom:2,physicalCodes:fixture.physicalCodes});data.rooms=r.rooms.map(x=>({code:x.code,physicalCode:x.physicalCode,studentCount:x.students.length,proctors:x.proctorCodes}));data.status='CREATED';persist();
- console.log(`TẠO XONG ${fixture.code}. PIN chỉ có trong file riêng: ${output}. Phải giữ kín và sao lưu bảo mật.`);
+ const workbook=output.replace(/\.json$/i,'.xlsx');
+ const people=[...data.students.map(x=>['Sinh viên',x.code,students.find(s=>s.code===x.code)?.name||'',x.pin]),...data.proctors.map(x=>['Giám thị',x.code,proctors.find(p=>p.code===x.code)?.name||'',x.pin]),['Cán bộ',data.operator.code,fixture.operator.name,data.operator.pin]];
+ writeFileSync(workbook,writeOfficeWorkbook(['Vai trò','Mã đăng nhập','Họ tên','Mã PIN mới cấp'],people,'Tai khoan thi'),{flag:'wx',mode:0o600});
+ console.log(`TẠO XONG ${fixture.code}. File cấp tài khoản Excel: ${workbook}. Giữ kín; file trạng thái nội bộ: ${output}.`);
 }
 main().catch(e=>{console.error('SEED ERROR:',e.message);process.exitCode=1;});

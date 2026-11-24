@@ -3,6 +3,7 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {readOfficeWorkbook,writeOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url)),examples=resolve(here,'../examples/historical-exams');
 const {scenarios}=JSON.parse(readFileSync(join(examples,'manifest.json'),'utf8'));
@@ -12,10 +13,10 @@ if(apply&&verify)throw Error('Chỉ chọn --apply hoặc --verify');
 const target=option('campaign');
 const selected=target?scenarios.filter(x=>x.code===target):scenarios;
 if(!selected.length)throw Error(`Không có mã kỳ thi ${target}`);
-const parseCsv=file=>readFileSync(join(examples,file),'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(Boolean).map(line=>line.split(',').map(x=>x.trim()));
+const parseCsv=file=>readOfficeWorkbook(readFileSync(join(examples,file)),file.includes('-students.')?['Mã sinh viên','Họ tên','Lớp']:['Mã giám thị','Họ tên']);
 for(const f of selected){
  const students=parseCsv(f.studentsFile),proctors=parseCsv(f.proctorsFile);
- if(students.length!==f.studentCount||proctors.length!==f.roomCount*2||new Set(students.map(s=>s[0])).size!==students.length||new Set(proctors.map(p=>p[0])).size!==proctors.length)throw Error('Bộ CSV không hợp lệ: '+f.code);
+ if(students.length!==f.studentCount||proctors.length!==f.roomCount*2||new Set(students.map(s=>s[0])).size!==students.length||new Set(proctors.map(p=>p[0])).size!==proctors.length)throw Error('Excel danh sách không hợp lệ: '+f.code);
  if(new Date(f.plannedStart).getTime()>=Date.parse('2026-11-20T00:00:00+07:00'))throw Error('Kỳ thi lịch sử phải có ngày trong quá khứ: '+f.code);
 }
 console.log(JSON.stringify({mode:apply?'APPLY':verify?'VERIFY':'PREVIEW',scenarios:selected.map(({code,name,plannedStart,roomCount,studentCount})=>({code,name,plannedStart,rooms:roomCount,students:studentCount,proctors:roomCount*2}))},null,2));
@@ -74,6 +75,11 @@ async function main(){
   item.rooms=rooms.rooms.map(({code,physicalCode,students,proctorCodes})=>({code,physicalCode,studentCount:students.length,proctorCodes}));item.status='CREATED';persist();
   console.log(`CREATED ${f.code}: ${students.length} sinh viên, ${rooms.rooms.length} phòng`);
  }
- console.log('HOÀN TẤT. PIN chỉ lưu tại '+output+'; dữ liệu chỉ là lịch trong quá khứ, không có biên bản kết quả.');
+ const rows=record.entries.flatMap(entry=>[
+  ...(entry.students||[]).map(s=>['Sinh viên',entry.code,s.code,s.pin]),
+  ...(entry.proctors||[]).map(s=>['Giám thị',entry.code,s.code,s.pin]),
+  ...(entry.operator?[['Cán bộ',entry.code,entry.operator.code,entry.operator.pin]]:[])]);
+ const workbook=output.replace(/\.json$/i,'.xlsx');writeFileSync(workbook,writeOfficeWorkbook(['Vai trò','Kỳ thi','Mã đăng nhập','Mã PIN mới cấp'],rows,'Tai khoan thi'),{flag:'wx',mode:0o600});
+ console.log('HOÀN TẤT. File Excel tài khoản: '+workbook+'; không có kết quả thi giả.');
 }
 main().catch(error=>{console.error('SEED HISTORICAL ERROR:',error.message);process.exitCode=1;});

@@ -282,3 +282,55 @@ input:focus,select:focus,textarea:focus {border-color:#668dba;box-shadow:0 0 0 3
  .uhs-lockup small {font-size:8.5px}
 }
 @media(prefers-reduced-motion:reduce){.lan-visual-core,.lan-visual-orb,.lan-visual-ring{animation:none!important}}
+
+/* LAN operations: readable, static, high-contrast workstation dashboard. */
+:root {--canvas:#f1f4f8;--line:#d2dbe5;--muted:#42546b}
+body,button,input,select,textarea {font-size:16px;line-height:1.55}
+.panel {border-radius:10px;box-shadow:0 2px 9px #263b5510}
+.panel h2 {font-size:clamp(23px,2.1vw,29px);letter-spacing:-.02em}
+.topbar h1 {font-size:clamp(25px,2.5vw,34px)}
+.btn {min-height:43px;font-size:15px}
+.field label,.tablewrap th {font-size:14px;font-weight:700}
+.lan-monitor-meta {display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin:22px 0 16px;font-size:15px;color:#4c5b70}
+.lan-monitor-meta strong {font-size:19px;color:#16254a}
+.live-label {margin-left:auto;color:#185e4c;background:#e3f3ed;padding:5px 10px;border-radius:5px;font-size:13px;font-weight:700}
+.lan-metric-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.lan-metric {display:flex;flex-direction:column;gap:7px;background:white;border:1px solid #d3dce7;padding:17px;border-radius:9px}
+.lan-metric strong {font-size:clamp(28px,2.7vw,39px);line-height:1.08;color:#1e325e;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.lan-metric small {font-size:14px;color:#42536d;font-weight:650}
+.lan-monitor-table th {white-space:nowrap}
+.lan-monitor-table td {vertical-align:middle;font-size:15px;padding:15px 12px}
+.table-subline {display:block;color:#526178;font-size:12px;margin-top:5px}
+.connection-pill,.status-pill {display:inline-block;border:1px solid #cfd8e5;padding:5px 9px;border-radius:5px;background:#f5f7fb;font-weight:700;font-size:12px;white-space:nowrap}
+.connection-pill.connected {background:#e6f5eb;color:#116139;border-color:#b4d7c2}
+.connection-pill.disconnected {background:#fff0e9;color:#9a482a;border-color:#f2c6b3}
+.connection-pill.unknown {background:#f1f3f7;color:#526278}
+.monitor-detail {font-size:12px;font-weight:600;color:#8b4c23}
+.lan-disclaimer {color:#53637c;font-size:13px;margin:13px 0 3px;line-height:1.6}
+.lan-synopsis {padding:12px 14px;background:#f1f4f8;border:1px solid #d9e2ea;font-size:15px;border-radius:6px}
+.lan-exam-timer {border-radius:7px;padding:7px 13px;background:#1d356b;color:#fff;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.lan-exam-timer.time-critical {background:#a73d26}
+.lan-visual-ring,.lan-visual-orb,.lan-visual-core,.lan-login-card {animation:none!important}
+.lan-visual-orb {display:none}
+.lan-auth .lan-hero-visual {opacity:.7;transform:scale(.8);transform-origin:left center}
+.lan-login-subtitle,.uhs-hero-lead {font-size:16px!important}
+.incident-mini strong,.incident-row strong {font-size:16px}
+.incident-mini small,.incident-row small,.incident-status {font-size:13px}
+.incident-summary span {font-size:14px}
+.incident-summary strong {font-size:24px}
+@media(max-width:1200px){.lan-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.lan-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lan-metric{padding:12px}.lan-metric strong{font-size:27px}.live-label{margin-left:0}.lan-monitor-table td{font-size:14px}}
+
+/* Maintain comfortable reading sizes on student and proctor workstations. */
+.lan-monitor-table th{font-size:14px;background:#edf1f6}
+.lan-monitor-table td strong{font-size:16px}
+.lan-metric:first-child{border-top:4px solid #1d5573}
+.lan-metric:nth-child(2){border-top:4px solid #1b7555}
+.lan-metric:nth-child(7){border-top:4px solid #ac5b32}
+#student-exam .qchoice{font-size:16px!important;min-height:42px;border-top:1px solid #e1e7ee;padding:10px 7px}
+#student-exam .list-item>strong{font-size:18px;line-height:1.52}
+#student-exam .list-item{padding:20px 22px;margin:18px 0!important}
+#student-exam input[type=radio]{width:20px;height:20px;flex-shrink:0}
+#student-exam .list-item .muted{font-size:14px}
+#room-login-code,#room-login-pin{font-size:18px;min-height:52px}
+@media(max-width:600px){#student-exam .list-item{padding:15px}#student-exam .list-item>strong{font-size:17px}}

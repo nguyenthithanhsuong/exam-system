@@ -35,15 +35,16 @@ function render(){
   el('difficulty-chart').innerHTML=bars(difficulties);
   el('paper-chart').innerHTML=bars(paperGroups);
   el('stats').innerHTML=[['Môn học',state.subjects.length],['Câu hỏi',state.questions.length],['Ma trận đề',state.matrices.filter(m=>!m.archivedAt).length],['Đề thi',state.papers.length],['Kỳ thi',state.campaigns.length],['Phòng',state.campaigns.reduce((n,c)=>n+c.rooms.length,0)],['Phòng đã nhận kết quả',state.imports.length]].map(([name,n])=>`<div class="stat"><strong>${n}</strong><small>${name}</small></div>`).join('');
-  el('dash-campaigns').innerHTML=table(['Kỳ thi','Đề','Phòng','Giờ dự kiến'],state.campaigns.slice(-8).reverse().map(c=>row([html(c.code+' · '+c.name),html(state.papers.find(p=>p.campaignId===c.id)?.status||'Chưa có'),c.rooms.length,fmt(c.plannedStart)])));renderDashboardExtras();
+  el('dash-campaigns').innerHTML=table(['Kỳ thi','Đề / môn','Phòng','Giờ dự kiến'],state.campaigns.slice(-8).reverse().map(c=>row([html(c.code+' · '+c.name),`${state.papers.filter(p=>p.campaignId===c.id).length} / ${c.subjectIds.length}`,c.rooms.length,fmt(c.plannedStart)])));renderDashboardExtras();
   el('list-subjects').innerHTML=table(['Mã','Tên môn','CĐR / Chương','Số câu','Ma trận','Thao tác'],state.subjects.map(s=>row([`<strong>${html(s.code)}</strong>`,html(s.name),`<span class="tag">${s.outcomes.length} CĐR</span>`,formattedNumber(state.questions.filter(q=>q.subjectId===s.id).length),state.matrices.filter(m=>m.rows.some(r=>r.subjectId===s.id)).length,`<span class="subject-row-actions"><button class="btn secondary" data-subject-detail="${html(s.id)}">Chi tiết</button><button class="btn secondary" data-subject-edit="${html(s.id)}">Sửa</button></span>`])));
   putSelect('question-subject',state.subjects,s=>`${s.code} · ${s.name}`,val('question-subject'));
   renderOutcomes();
   putSelect('qfilter',[{id:'ALL',name:'Tất cả'},...state.subjects],s=>s.name,el('qfilter').value||'ALL');
   drawOutcomeFilter();renderMatrixLibrary();drawQuestions();
   if(!activeCampaign) el('campaign-subjects').innerHTML=options(state.subjects,s=>`${s.code} · ${s.name}`);
-  el('list-campaigns').innerHTML=table(['Mã kỳ thi','Tên','Môn','Đề','Phòng','Trạng thái','Thao tác'],state.campaigns.map(c=>row([html(c.code),html(c.name),c.subjectIds.map(nameOf).map(html).join(', '),html(state.papers.find(p=>p.campaignId===c.id)?.status||'Chưa có'),c.rooms.length,c.exportedAt?'Đã xuất':'Đang chuẩn bị',c.exportedAt?'Đã khóa':`<button class="btn secondary" data-campaign-edit="${html(c.id)}">Sửa</button>`])));
+  el('list-campaigns').innerHTML=table(['Mã kỳ thi','Tên','Môn','Đề','Phòng','Trạng thái','Thao tác'],[...state.campaigns].reverse().map(c=>row([html(c.code),html(c.name),c.subjectIds.map(nameOf).map(html).join(', '),`${state.papers.filter(p=>p.campaignId===c.id).length} / ${c.subjectIds.length} đề`,c.rooms.length,c.exportedAt?'Đã xuất':'Đang chuẩn bị',`<button class="btn secondary" data-campaign-view="${html(c.id)}">Xem môn thi</button> `+(c.exportedAt?'Đã khóa':`<button class="btn secondary" data-campaign-edit="${html(c.id)}">Sửa</button>`)])));
   putSelect('paper-campaign',state.campaigns,c=>`${c.code} · ${c.name}`,val('paper-campaign'));
+  renderPaperSubjectChoices();
   putSelect('room-campaign',state.campaigns,c=>`${c.code} · ${c.name}`,val('room-campaign'));
   putSelect('result-campaign',[...state.campaigns,...(state.archivedCampaigns||[]).filter(c=>!state.campaigns.some(x=>x.id===c.id))],c=>`${c.code} · ${c.name}`,val('result-campaign'));
   renderCampaignSubjectChoices();renderMatrixSelect();drawPapers();drawRoom();drawExport();drawManual();
@@ -52,8 +53,9 @@ function renderOutcomes(){const subject=byId(state.subjects,val('question-subjec
 const collator=new Intl.Collator('vi',{numeric:true,sensitivity:'base'});
 function drawQuestions(){
   const q=val('qsearch').toLocaleLowerCase('vi'),filter=val('qfilter'),outcome=val('qoutcome-filter'),difficulty=val('qdifficulty-filter');
+  const newer=new Map(state.questions.map((x,i)=>[x.id,i]));
   const items=state.questions.filter(x=>(filter==='ALL'||x.subjectId===filter)&&(outcome==='ALL'||x.outcomeCode===outcome)&&(difficulty==='ALL'||String(x.difficulty)===difficulty)&&`${x.stem} ${x.outcomeCode}`.toLocaleLowerCase('vi').includes(q))
-    .sort((a,b)=>collator.compare(state.subjects.find(s=>s.id===a.subjectId)?.code||'',state.subjects.find(s=>s.id===b.subjectId)?.code||'')||collator.compare(a.outcomeCode,b.outcomeCode)||a.difficulty-b.difficulty||collator.compare(a.stem,b.stem));
+    .sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))||newer.get(b.id)-newer.get(a.id)||collator.compare(a.stem,b.stem));
   const pageCount=Math.max(1,Math.ceil(items.length/questionPageSize));
   questionPage=Math.max(0,Math.min(questionPage,pageCount-1));
   const start=questionPage*questionPageSize,end=Math.min(start+questionPageSize,items.length);
@@ -66,6 +68,10 @@ const matrixFormat=rows=>rows.map(r=>[state.subjects.find(s=>s.id===r.subjectId)
 function renderMatrixOutcome(){
   const subject=byId(state.subjects,val('matrix-subject'));
   el('matrix-outcome').innerHTML=(subject?.outcomes||[]).map(o=>`<option value="${html(o.code)}">${html(o.code)} · ${html(o.title)}</option>`).join('');
+  const selected=val('matrix-barem');
+  const applicable=state.matrices.filter(m=>!m.archivedAt&&m.rows.length&&m.rows.every(r=>r.subjectId===subject?.id));
+  el('matrix-barem').innerHTML='<option value="">Chọn barem / mẫu ma trận của môn</option>'+options(applicable,m=>`${m.code} · ${m.name} (${m.rows.reduce((n,r)=>n+r.count,0)} câu)`);
+  el('matrix-barem').value=applicable.some(m=>m.id===selected)?selected:'';
 }
 function matrixAvailability(row){return state.questions.filter(q=>q.subjectId===row.subjectId&&q.outcomeCode===row.outcomeCode&&Number(q.difficulty)===Number(row.difficulty)).length;}
 function renderMatrixLibrary(){
@@ -75,28 +81,35 @@ function renderMatrixLibrary(){
   const items=state.matrices.filter(m=>`${m.code} ${m.name}`.toLocaleLowerCase('vi').includes(keyword)&&(filter==='ALL'||(filter==='ARCHIVED'?!!m.archivedAt:!m.archivedAt))&&(subjectFilter==='ALL'||m.rows.some(r=>r.subjectId===subjectFilter)))
     .sort((a,b)=>collator.compare(a.code,b.code));
   el('matrix-library-count').textContent=`${items.length} ma trận`;
-  el('list-matrices').innerHTML=items.map(m=>`<div class="matrix-card"><div class="matrix-card-header"><div><strong>${html(m.code)} · ${html(m.name)}</strong><div class="matrix-card-meta">${m.rows.reduce((n,r)=>n+r.count,0)} câu · ${m.rows.length} ô · ${m.archivedAt?'Đã lưu trữ':'Đang sử dụng'}</div></div><div class="actions"><button class="btn secondary" data-matrix-view="${html(m.id)}">Xem</button>${m.archivedAt?'':`<button class="btn secondary" data-matrix-edit="${html(m.id)}">Sửa</button><button class="btn secondary" data-matrix-apply="${html(m.id)}">Áp dụng</button><button class="btn secondary" data-matrix-clone="${html(m.id)}">Nhân bản</button><button class="btn secondary" data-matrix-archive="${html(m.id)}">Lưu trữ</button>`}</div></div><div class="matrix-card-body" id="matrix-detail-${html(m.id)}" hidden>${matrixRowsDisplay(m.rows)}</div></div>`).join('')||'<div class="chart-empty">Chưa có ma trận đề.</div>';
+  el('list-matrices').innerHTML=[...items].sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))).map(m=>`<div class="matrix-card"><div class="matrix-card-header"><div><strong>${html(m.code)} · ${html(m.name)}</strong><div class="matrix-card-meta">${m.rows.reduce((n,r)=>n+r.count,0)} câu · ${m.rows.length} ô · ${m.archivedAt?'Đã lưu trữ':'Đang sử dụng'}</div></div><div class="actions"><button class="btn secondary" data-matrix-view="${html(m.id)}">Xem</button>${m.archivedAt?'':`<button class="btn secondary" data-matrix-edit="${html(m.id)}">Sửa</button><button class="btn secondary" data-matrix-apply="${html(m.id)}">Áp dụng</button><button class="btn secondary" data-matrix-clone="${html(m.id)}">Nhân bản</button><button class="btn secondary" data-matrix-archive="${html(m.id)}">Lưu trữ</button>`}</div></div><div class="matrix-card-body" id="matrix-detail-${html(m.id)}" hidden>${matrixRowsDisplay(m.rows)}</div></div>`).join('')||'<div class="chart-empty">Chưa có ma trận đề.</div>';
   renderMatrixEditor();
 }
-function drawPapers(){const q=val('paper-search').toLocaleLowerCase('vi'),status=val('paper-status');el('list-papers').innerHTML=table(['Đề thi','Kỳ thi','Trạng thái','Số câu','Thao tác'],state.papers.filter(p=>(status==='ALL'||p.status===status)&&`${p.title} ${state.campaigns.find(c=>c.id===p.campaignId)?.name}`.toLocaleLowerCase('vi').includes(q)).map(p=>row([html(p.title),html(state.campaigns.find(c=>c.id===p.campaignId)?.name||''),`<span class="tag">${p.status}</span>`,p.selectedIds.length,`<button class="btn secondary" data-paper="${p.id}">Xem / chỉnh</button> ${p.status==='DRAFT'?`<button class="btn" data-lock="${p.id}">Khóa đề</button>`:''}`])));
+function drawPapers(){
+ const q=val('paper-search').toLocaleLowerCase('vi'),status=val('paper-status');
+ const papers=state.papers.map((p,i)=>({...p,_order:i})).filter(p=>(status==='ALL'||p.status===status)&&`${p.title} ${state.campaigns.find(c=>c.id===p.campaignId)?.name}`.toLocaleLowerCase('vi').includes(q))
+ .sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))||b._order-a._order);
+ el('list-papers').innerHTML=table(['Đề thi','Kỳ thi','Môn','Trạng thái','Số câu','Thao tác'],papers.map(p=>row([html(p.title),html(state.campaigns.find(c=>c.id===p.campaignId)?.name||''),html(p.subjectId?nameOf(p.subjectId):'Đề tổng hợp cũ'),`<span class="tag">${p.status}</span>`,p.selectedIds.length,`<button class="btn secondary" data-paper="${p.id}">Xem / chỉnh</button> <button class="btn secondary" data-paper-word="${p.id}">Tải đề Word</button> ${p.status==='DRAFT'?`<button class="btn" data-lock="${p.id}">Khóa đề</button>`:''}`])));
 }
-function drawRoom(){const c=byId(state.campaigns,val('room-campaign'));el('list-rooms').innerHTML=c?(c.rooms.map(r=>`<article class="room-card"><div class="room-card-head"><span class="tag">${html(r.code)}</span><span class="tag">${r.exports?.length?'Đã xuất gói':r.lockedAt?'Đã khóa phân công':'Đang phân phòng'}</span></div><h3>${html(r.physicalCode)}</h3><div class="room-card-stats"><span><strong>${r.students.length}</strong> sinh viên</span><span><strong>${r.proctorCodes.length}</strong> giám thị</span></div><div class="room-card-proctors">${r.proctorCodes.map(code=>`<span>${html(c.proctors.find(p=>p.code===code)?.name||code)}</span>`).join('')}</div><button type="button" class="btn secondary" data-room-detail="${html(c.id)}:${html(r.id)}">${r.lockedAt||r.exports?.length?'Xem phòng thi':'Xem / hiệu chỉnh'}</button></article>`).join('')||'<div class="chart-empty">Chưa phân phòng cho kỳ thi này.</div>'):'Chưa có kỳ thi';}
+function drawRoom(){const c=byId(state.campaigns,val('room-campaign'));el('list-rooms').innerHTML=c?(c.rooms.map(r=>`<article class="room-card"><div class="room-card-head"><span class="tag">${html(r.code)}</span><span class="tag">${r.exports?.length?'Đã xuất gói':r.lockedAt?'Đã khóa phân công':'Đang phân phòng'}</span></div><h3>${html(r.physicalCode)}</h3><p class="room-paper-caption">Đề: ${html(state.papers.find(p=>p.id===r.paperId)?.title||((state.papers.filter(p=>p.campaignId===c.id).length===1)?state.papers.find(p=>p.campaignId===c.id)?.title:'Chưa gán đề'))}</p><div class="room-card-stats"><span><strong>${r.students.length}</strong> sinh viên</span><span><strong>${r.proctorCodes.length}</strong> giám thị</span></div><div class="room-card-proctors">${r.proctorCodes.map(code=>`<span>${html(c.proctors.find(p=>p.code===code)?.name||code)}</span>`).join('')}</div><button type="button" class="btn secondary" data-room-detail="${html(c.id)}:${html(r.id)}">${r.lockedAt||r.exports?.length?'Xem phòng thi':'Xem / hiệu chỉnh'}</button></article>`).join('')||'<div class="chart-empty">Chưa phân phòng cho kỳ thi này.</div>'):'Chưa có kỳ thi';}
 function drawExport(){el('export-rooms').innerHTML=state.campaigns.map(c=>`<div class="list-item"><strong>${html(c.code)} — ${html(c.name)}</strong><div class="actions">${c.rooms.map(r=>`<button class="btn secondary" data-export="${c.id}:${r.id}" ${r.exports?.length?'disabled':''}>Xuất ${html(r.code)} · ${html(r.physicalCode)}</button>`).join('')||'<small>Chưa phân phòng</small>'}</div></div>`).join('')||'Chưa có kỳ thi';}
 async function refresh(){state=await api('/state');render();authenticated(true);if(!draftLoaded){await restoreDrafts();await loadQuestionImportStage();draftLoaded=true;}}
 function matrixFromInput(){
   const c=byId(state.campaigns,val('paper-campaign'));if(!c)throw Error('Chưa chọn kỳ thi');
-  const templateId=val('paper-template');if(templateId)return {campaignId:c.id,templateId};
+  const templateId=val('paper-template'),subjectId=val('paper-subject');const selection={campaignId:c.id,...(subjectId&&subjectId!=='LEGACY'?{subjectId}:{})};if(templateId)return {...selection,templateId};
   if(!activePaper || !byId(state.papers,activePaper)?.matrix?.length)throw Error('Chọn một ma trận đề thi đã lưu');
   const lines=val('matrix').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   if(!lines.length)throw Error('Chọn ma trận đề đã lưu hoặc nhập ma trận riêng');
-  const matrix=lines.map(line=>{const [code,outcomeCode,difficulty,count]=line.split(',').map(x=>x?.trim());const subject=state.subjects.find(s=>s.code===code);if(!subject)throw Error(`Không tìm thấy môn ${code}`);return {subjectId:subject.id,outcomeCode,difficulty:Number(difficulty),count:Number(count)};});return {campaignId:c.id,matrix};
+  const matrix=lines.map(line=>{const [code,outcomeCode,difficulty,count]=line.split(',').map(x=>x?.trim());const subject=state.subjects.find(s=>s.code===code);if(!subject)throw Error(`Không tìm thấy môn ${code}`);return {subjectId:subject.id,outcomeCode,difficulty:Number(difficulty),count:Number(count)};});return {...selection,matrix};
 }
 async function onForm(id,fn){el(id).addEventListener('submit',e=>{e.preventDefault();run(()=>fn(new FormData(e.currentTarget)));});}
 onForm('form-subject',async f=>{const outcomes=readSubjectRows();await api(editingSubject?`/subjects/${editingSubject}`:'/subjects',editingSubject?'PATCH':'POST',{code:f.get('code'),name:f.get('name'),outcomes});notice(editingSubject?'Đã cập nhật môn/CĐR':'Đã tạo môn học');await clearDraft('subjects');editingSubject=null;el('form-subject').reset();renderSubjectRows([{code:'',title:''}]);el('subject-form-title').textContent='Tạo môn học';await refresh();});
 el('subject-new').onclick=()=>{editingSubject=null;el('form-subject').reset();renderSubjectRows([{code:'',title:''}]);el('subject-form-title').textContent='Tạo môn học';document.querySelector('[data-page=subjects] .editor-fold').open=true;};
 onForm('form-matrix',async f=>{
   if(!matrixRows.length)throw Error('Cần ít nhất một ô ma trận');
-  const body={code:f.get('code'),name:f.get('name'),rows:matrixRows};
+  if(!editingMatrix&&new Set(matrixRows.map(r=>r.subjectId)).size!==1)throw Error('Mỗi ma trận mới chỉ dành cho một môn. Chọn một môn và nhập chỉ tiêu của môn đó.');
+  if([...document.querySelectorAll('#matrix-edit-rows .matrix-cell')].some(input=>{const n=Number(input.value);return !Number.isInteger(n)||n<0||n>200||(n>0&&n<5);} ))throw Error('Ô phân bổ phải bằng 0 hoặc ít nhất 5 câu, tối đa 200 câu.');
+  if(matrixRows.some(r=>r.count<5))throw Error('Mỗi ô tiêu chí có câu hỏi phải có ít nhất 5 câu. Ô không dùng để 0.');
+  const body={code:f.get('code'),name:f.get('name'),rows:matrixRows,minCriterion:5};
   await api(editingMatrix?`/matrices/${editingMatrix}`:'/matrices',editingMatrix?'PATCH':'POST',body);
   notice(editingMatrix?'Đã cập nhật ma trận đề':'Đã lưu ma trận đề');await clearDraft('matrices');editingMatrix=null;matrixRows=[];el('form-matrix').reset();el('matrix-form-title').textContent='Tạo ma trận đề';await refresh();
 });
@@ -104,13 +117,13 @@ el('matrix-new').onclick=()=>{editingMatrix=null;matrixRows=[];el('form-matrix')
 el('matrix-subject').onchange=renderMatrixOutcome;
 el('matrix-add-row').onclick=()=>{
   const subjectId=val('matrix-subject'),outcomeCode=val('matrix-outcome'),difficulty=Number(val('matrix-difficulty')),count=Number(val('matrix-count'));
-  if(!subjectId||!outcomeCode||!Number.isInteger(count)||count<1||count>200){notice('Chọn môn, CĐR và số câu hợp lệ',true);return;}
+  if(!subjectId||!outcomeCode||!Number.isInteger(count)||count<5||count>200){notice('Chọn môn, CĐR và số câu hợp lệ',true);return;}
   if(matrixRows.some(r=>r.subjectId===subjectId&&r.outcomeCode===outcomeCode&&r.difficulty===difficulty)){notice('Ô ma trận đã tồn tại. Xóa dòng cũ để thay số câu.',true);return;}
   matrixRows.push({subjectId,outcomeCode,difficulty,count});renderMatrixEditor();
 };
 
 onForm('form-question',async f=>{const body={subjectId:f.get('subjectId'),outcomeCode:f.get('outcomeCode'),difficulty:Number(f.get('difficulty')),stem:f.get('stem'),choices:['a','b','c','d'].map(x=>f.get(x)),correctIndex:Number(f.get('correctIndex')),author:f.get('author')};await api(editingQuestion?`/questions/${editingQuestion}`:'/questions',editingQuestion?'PATCH':'POST',body);notice(editingQuestion?'Đã sửa câu hỏi':'Đã thêm câu hỏi');await clearDraft('questions');editingQuestion=null;el('form-question').reset();await refresh();});
-onForm('form-campaign',async f=>{const subjectIds=[...el('campaign-subjects').selectedOptions].map(x=>x.value);const body={code:f.get('code'),name:f.get('name'),instructorName:f.get('instructorName'),plannedStart:f.get('plannedStart')?new Date(f.get('plannedStart')).toISOString():null,durationMinutes:Number(f.get('durationMinutes')),subjectIds};await api(activeCampaign?`/campaigns/${activeCampaign}`:'/campaigns',activeCampaign?'PATCH':'POST',body);notice(activeCampaign?'Đã cập nhật kỳ thi':'Đã tạo kỳ thi');await clearDraft('campaigns');activeCampaign=null;el('form-campaign').reset();el('campaign-planned-end').value='';el('campaign-form-heading').textContent='Tạo kỳ thi';el('form-campaign').elements.code.disabled=false;el('campaign-subjects').disabled=false;await refresh();});
+onForm('form-campaign',async f=>{const subjectIds=[...el('campaign-subjects').selectedOptions].map(x=>x.value);const subjectExams=subjectIds.map(subjectId=>{const entry=[...document.querySelectorAll('[data-session-subject]')].find(x=>x.dataset.sessionSubject===subjectId);if(!entry)throw Error('Thiếu lịch môn thi');const start=entry.querySelector('[data-session-start]').value;return {subjectId,plannedStart:start?new Date(start).toISOString():null,durationMinutes:Number(entry.querySelector('[data-session-duration]').value)};});const body={code:f.get('code'),name:f.get('name'),instructorName:f.get('instructorName'),plannedStart:f.get('plannedStart')?new Date(f.get('plannedStart')).toISOString():null,durationMinutes:Number(f.get('durationMinutes')),subjectIds,subjectExams};await api(activeCampaign?`/campaigns/${activeCampaign}`:'/campaigns',activeCampaign?'PATCH':'POST',body);notice(activeCampaign?'Đã cập nhật kỳ thi':'Đã tạo kỳ thi');await clearDraft('campaigns');activeCampaign=null;el('form-campaign').reset();el('campaign-session-rows').innerHTML='';el('campaign-planned-end').value='';el('campaign-form-heading').textContent='Tạo kỳ thi';el('form-campaign').elements.code.disabled=false;el('campaign-subjects').disabled=false;await refresh();});
 async function persistPaper(lock=false){
  const input=matrixFromInput(),ids=[...paperChosen];
  const rows=matrixForPaper(),actual=rows.map(r=>({...r,countActual:ids.filter(id=>{const q=byId(state.questions,id);return q?.subjectId===r.subjectId&&q?.outcomeCode===r.outcomeCode&&Number(q?.difficulty)===Number(r.difficulty)}).length}));
@@ -168,12 +181,11 @@ function renderImportStatus(){el('question-import-status').textContent=`${import
 async function saveImportDraft(){if(!importDirty)return;const result=await api('/questions/import/draft','PUT',{items:importRows});importRows=result.items;importUpdatedAt=result.updatedAt;importDirty=false;renderQuestionImport();}
 async function loadQuestionImportStage(){const stage=await api('/questions/import/draft');importRows=stage.items||[];importUpdatedAt=stage.updatedAt;importDirty=false;renderQuestionImport();}
 el('question-import').onclick=()=>run(async()=>{
- const file=el('question-import-file').files[0];if(!file)throw Error('Chưa chọn file JSON');if(file.size>2_000_000)throw Error('File JSON tối đa 2 MB');
+ const file=el('question-import-file').files[0];if(!file)throw Error('Hãy chọn Excel .xlsx hoặc Word .docx');
  if(importRows.length&&!confirm('Thay bản nháp nhập hiện có bằng file mới?'))return;
- const payload=JSON.parse(await file.text()),arr=Array.isArray(payload)?payload:payload.questions;
- if(!Array.isArray(arr)||!arr.length||arr.length>300)throw Error('File cần 1–300 câu hỏi');
- importRows=arr.map((q,i)=>({rowId:`row-${i+1}`,selected:true,question:{...q,subjectId:q.subjectId||state.subjects.find(s=>s.code===q.subjectCode)?.id}}));
- importDirty=true;await saveImportDraft();importPage=0;renderQuestionImport();importDialog.showModal();
+ const isWord=file.name.toLowerCase().endsWith('.docx');
+ const result=await uploadOfficeFile(isWord?'/questions/import/word':'/questions/import/excel',file,isWord?'word':'excel');
+ importRows=result.items;importUpdatedAt=result.updatedAt;importDirty=false;importPage=0;renderQuestionImport();importDialog.showModal();
 });
 el('question-import-resume').onclick=()=>{if(importRows.length){renderQuestionImport();importDialog.showModal();}};
 el('question-import-close').onclick=()=>run(async()=>{await saveImportDraft();importDialog.close();});
@@ -210,15 +222,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-question-h
 });
 el('question-history-close').onclick=()=>el('question-history-dialog').close();
 el('cancel-question-edit').onclick=()=>{editingQuestion=null;el('form-question').reset();renderOutcomes();void clearDraft('questions');};
+el('campaign-detail-close').onclick=()=>el('campaign-detail-dialog').close();
+function showCampaignDetail(c){
+ el('campaign-detail-heading').textContent=`${c.code} · ${c.name}`;
+ const sessions=c.subjectExams||c.subjectIds.map(subjectId=>({subjectId,plannedStart:c.plannedStart,durationMinutes:c.durationMinutes}));
+ el('campaign-detail-body').innerHTML=`<p class="field-note">Mỗi môn có một đề riêng, thời gian riêng. Mỗi phòng được gán đúng một môn/đề trước khi xuất LAN.</p>`+table(['Môn thi','Bắt đầu','Phút','Đề thi','Trạng thái'],sessions.map(x=>{
+ const paper=state.papers.find(p=>p.campaignId===c.id&&p.subjectId===x.subjectId);
+ return row([html(nameOf(x.subjectId)),fmt(x.plannedStart),`${x.durationMinutes}`,html(paper?.title||'Chưa có đề'),html(paper?.status==='LOCKED'?'Đã khóa':paper?'Đang soạn':'Chưa soạn')]);
+ }));el('campaign-detail-dialog').showModal();
+}
 el('campaign-new').onclick=()=>{activeCampaign=null;el('form-campaign').reset();el('campaign-form-heading').textContent='Tạo kỳ thi';el('form-campaign').elements.code.disabled=false;el('campaign-subjects').disabled=false;refresh().catch(e=>notice(e.message,true));};
 el('download-roster').onclick=()=>run(async()=>{
   const c=byId(state.campaigns,val('room-campaign'));if(!c)throw Error('Chưa chọn kỳ thi');
-  const data=await api(`/campaigns/${c.id}/roster`);
-  const escapeCsv=v=>'"'+String(v??'').replaceAll('"','""')+'"';
-  const rows=[data.columns.map(escapeCsv).join(','),...data.rows.map(r=>[r.campaignCode,r.roomCode,r.physicalCode,r.studentCode,r.studentName,r.className,r.proctors].map(escapeCsv).join(','))];
-  const blob=new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=`danh-sach-thi-${c.code}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-  notice(`Đã xuất danh sách ${data.rows.length} sinh viên.`);
+  await downloadOfficeWorkbook(`/campaigns/${c.id}/roster.xlsx`,`danh-sach-thi-${c.code}.xlsx`);notice('Đã tải danh sách thi Excel.');
 });
 el('reset-rooms').onclick=()=>run(async()=>{const c=val('room-campaign');if(!c||!confirm('Hủy toàn bộ phân phòng chưa xuất gói để nhập/chỉnh danh sách?'))return;await api(`/campaigns/${c}/rooms/reset`,'POST',{});notice('Đã hủy phân phòng. Có thể nhập lại danh sách và chia lại.');await refresh();});
 el('archive-campaign').onclick=()=>run(async()=>{const c=byId(state.campaigns,val('result-campaign'));if(!c)throw Error('Kỳ thi đã lưu trữ hoặc chưa chọn');if(!confirm(`Chỉ lưu kết quả, xóa thông tin đăng nhập tạm của ${c.code}?`))return;await api(`/campaigns/${c.id}/archive`,'POST',{confirm:`ARCHIVE_${c.code}`});notice('Đã lưu trữ kết quả và dọn hồ sơ kỳ thi tạm');await refresh();});
@@ -226,7 +242,8 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.questionEdit){const q=byId(state.questions,b.dataset.questionEdit);if(!q)return;editingQuestion=q.id;view='questions';showView();el('question-create-fold').open=true;const f=el('form-question').elements;el('question-subject').value=q.subjectId;renderOutcomes();el('question-outcome').value=q.outcomeCode;f.difficulty.value=q.difficulty;f.author.value=q.author||'';f.stem.value=q.stem;['a','b','c','d'].forEach((x,i)=>f[x].value=q.choices[i]);f.correctIndex.value=q.correctIndex;window.scrollTo({top:0,behavior:'smooth'});}
   if(b.dataset.questionDelete)run(async()=>{if(!confirm('Xóa câu hỏi chưa được dùng trong đề?'))return;await api(`/questions/${b.dataset.questionDelete}`,'DELETE');notice('Đã xóa câu hỏi');await refresh();});
-  if(b.dataset.campaignEdit){const c=byId(state.campaigns,b.dataset.campaignEdit);activeCampaign=c.id;view='campaigns';showView();const f=el('form-campaign').elements;f.code.value=c.code;f.code.disabled=true;f.name.value=c.name;f.instructorName.value=c.instructorName||'';f.durationMinutes.value=c.durationMinutes;f.plannedStart.value=c.plannedStart?new Date(new Date(c.plannedStart).getTime()-new Date().getTimezoneOffset()*60_000).toISOString().slice(0,16):'';Array.from(el('campaign-subjects').options).forEach(o=>o.selected=c.subjectIds.includes(o.value));el('campaign-subjects').disabled=true;el('campaign-form-heading').textContent=`Chỉnh kỳ thi ${c.code}`;window.scrollTo({top:0,behavior:'smooth'});}
+  if(b.dataset.campaignView){showCampaignDetail(byId(state.campaigns,b.dataset.campaignView));}
+  if(b.dataset.campaignEdit){const c=byId(state.campaigns,b.dataset.campaignEdit);el('campaign-session-rows').innerHTML='';activeCampaign=c.id;view='campaigns';showView();const f=el('form-campaign').elements;f.code.value=c.code;f.code.disabled=true;f.name.value=c.name;f.instructorName.value=c.instructorName||'';f.durationMinutes.value=c.durationMinutes;f.plannedStart.value=c.plannedStart?new Date(new Date(c.plannedStart).getTime()-new Date().getTimezoneOffset()*60_000).toISOString().slice(0,16):'';Array.from(el('campaign-subjects').options).forEach(o=>o.selected=c.subjectIds.includes(o.value));el('campaign-subjects').disabled=true;el('campaign-form-heading').textContent=`Chỉnh kỳ thi ${c.code}`;renderCampaignSubjectChoices();window.scrollTo({top:0,behavior:'smooth'});}
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -234,7 +251,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.matrixRowRemove!==undefined){matrixRows.splice(Number(b.dataset.matrixRowRemove),1);renderMatrixEditor();}
   if(b.dataset.matrixView){const detail=el('matrix-detail-'+b.dataset.matrixView);detail.hidden=!detail.hidden;}
   if(b.dataset.matrixEdit){const m=byId(state.matrices,b.dataset.matrixEdit);editingMatrix=m.id;matrixRows=m.rows.map(r=>({...r}));const f=el('form-matrix').elements;f.code.value=m.code;f.name.value=m.name;el('matrix-form-title').textContent=`Sửa ma trận ${m.code}`;renderMatrixEditor();window.scrollTo(0,0);}
-  if(b.dataset.matrixApply){const m=byId(state.matrices,b.dataset.matrixApply);const compatible=state.campaigns.filter(c=>m.rows.every(r=>c.subjectIds.includes(r.subjectId)));if(!compatible.length){notice(`Chưa có kỳ thi chứa tất cả các môn trong ma trận ${m.code}. Tạo kỳ thi trước khi áp dụng.`,true);return;}view='papers';showView();if(!compatible.some(c=>c.id===val('paper-campaign')))el('paper-campaign').value=compatible[0].id;renderMatrixSelect();el('paper-template').value=m.id;el('matrix').value=matrixFormat(m.rows);el('paper-manual-matrix').open=false;suggested=[];drawManual();window.scrollTo(0,0);notice(`Đã chọn ${m.code}. Xem gợi ý câu trước khi lưu đề.`);}
+  if(b.dataset.matrixApply){const m=byId(state.matrices,b.dataset.matrixApply);const compatible=state.campaigns.filter(c=>m.rows.every(r=>c.subjectIds.includes(r.subjectId)));if(!compatible.length){notice(`Chưa có kỳ thi chứa tất cả các môn trong ma trận ${m.code}. Tạo kỳ thi trước khi áp dụng.`,true);return;}view='papers';showView();if(!compatible.some(c=>c.id===val('paper-campaign')))el('paper-campaign').value=compatible[0].id;renderPaperSubjectChoices(m.rows.every(r=>r.subjectId===m.rows[0].subjectId)?m.rows[0].subjectId:'LEGACY');renderMatrixSelect();el('paper-template').value=m.id;el('matrix').value=matrixFormat(m.rows);el('paper-manual-matrix').open=false;suggested=[];drawManual();window.scrollTo(0,0);notice(`Đã chọn ${m.code}. Xem gợi ý câu trước khi lưu đề.`);}
   if(b.dataset.matrixClone)run(async()=>{const m=byId(state.matrices,b.dataset.matrixClone);const code=prompt('Mã ma trận mới',m.code+'-COPY');if(!code)return;await api(`/matrices/${m.id}/clone`,'POST',{code,name:m.name+' (bản sao)'});notice('Đã nhân bản ma trận');await refresh();});
   if(b.dataset.matrixArchive)run(async()=>{if(!confirm('Lưu trữ ma trận? Đề đã soạn vẫn giữ nguyên bản chụp.'))return;await api(`/matrices/${b.dataset.matrixArchive}/archive`,'POST',{});notice('Đã lưu trữ ma trận');await refresh();});
 });
@@ -245,9 +262,9 @@ el('question-prev').onclick=()=>{questionPage=Math.max(0,questionPage-1);drawQue
 el('question-next').onclick=()=>{questionPage++;drawQuestions();};
 ['matrix-search','matrix-filter','matrix-subject-filter'].forEach(id=>el(id).addEventListener('input',renderMatrixLibrary));
 ['paper-search','paper-status'].forEach(id=>el(id).addEventListener('input',drawPapers));
-el('paper-campaign').onchange=()=>{activePaper=null;suggested=[];renderMatrixSelect();drawManual();};
+el('paper-campaign').onchange=()=>{activePaper=null;suggested=[];renderPaperSubjectChoices();renderMatrixSelect();drawManual();};
 el('paper-template').onchange=()=>{const m=byId(state.matrices,val('paper-template'));suggested=[];if(m){el('matrix').value=matrixFormat(m.rows);el('paper-manual-matrix').open=false;}else{el('paper-manual-matrix').open=true;}drawManual();};el('room-campaign').onchange=drawRoom;
-document.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;const p=btn.dataset.paper,lock=btn.dataset.lock,x=btn.dataset.export;if(p)return openPaper(p);if(lock)return run(async()=>{if(!confirm('Khóa đề? Sau khi khóa không thể sửa.'))return;await api(`/papers/${lock}/lock`,'POST',{});notice('Đã khóa đề');await refresh();});if(x)return run(()=>prepareExport(x));});
+document.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;const p=btn.dataset.paper,lock=btn.dataset.lock,x=btn.dataset.export;if(btn.dataset.paperWord)return run(()=>downloadOfficeWorkbook(`/papers/${btn.dataset.paperWord}.docx`,`de-thi-${btn.dataset.paperWord}.docx`));if(p)return openPaper(p);if(lock)return run(async()=>{if(!confirm('Khóa đề? Sau khi khóa không thể sửa.'))return;await api(`/papers/${lock}/lock`,'POST',{});notice('Đã khóa đề');await refresh();});if(x)return run(()=>prepareExport(x));});
 function csvLines(source){
   const s=source.replace(/^\uFEFF/,''); const delimiter=s.split(/\r?\n/,1)[0].includes(';')?';':',';
   const result=[];let row=[],cell='',quoted=false;
@@ -260,10 +277,24 @@ function csvLines(source){
   if(quoted)throw Error('CSV có dấu nháy kép chưa đóng');row.push(cell.trim());if(row.some(Boolean))result.push(row);
   return result.filter((r,i)=>!(i===0&&/^(mã|ma|code|student)/i.test(r[0])));
 }
-async function rosterInput(textarea,fileId){const file=el(fileId).files[0];if(!file)return csvLines(val(textarea));if(file.size>1_000_000)throw Error('CSV tối đa 1MB');return csvLines(await file.text());}
-el('load-csv').onclick=()=>run(async()=>{const c=val('room-campaign'),rows=await rosterInput('students-csv','students-file');if(!rows.length)throw Error('Cần danh sách sinh viên');const students=rows.map(([code,name,className])=>({code,name,className}));const r=await api(`/campaigns/${c}/students`,'POST',{students});if(r.students?.length)download('ma-thi-sinh-moi.json',r);el('roster-output').innerHTML=`<p>Đã lưu ${r.count} sinh viên; chỉ cấp PIN mới cho ${r.students?.length||0} sinh viên mới. PIN cũ giữ nguyên.</p>`;await refresh();});
-el('load-proctors').onclick=()=>run(async()=>{const c=val('room-campaign'),rows=await rosterInput('proctors-csv','proctors-file'),proctors=rows.map(([code,name])=>({code,name}));const r=await api(`/campaigns/${c}/proctors`,'POST',{proctors});if(r.proctors?.length)download('ma-giam-thi-moi.json',r);notice(`Đã lưu ${r.count} giám thị; ${r.proctors?.length||0} PIN mới, PIN cũ giữ nguyên.`);await refresh();});
-el('save-operator').onclick=()=>run(async()=>{const r=await api(`/campaigns/${val('room-campaign')}/operator`,'POST',{code:val('operator-code'),name:val('operator-name')});if(r.pin)download('ma-can-bo-van-hanh.json',r);notice(r.pin?'Đã cấp tài khoản vận hành mới; mã được tải xuống.':'Đã cập nhật tên cán bộ, mã truy cập cũ giữ nguyên.');await refresh();});
+async function uploadOfficeFile(path,file,kind='excel'){
+ if(!file)throw Error('Chọn file Excel hoặc Word trước khi nhập');
+ const lower=file.name.toLowerCase(),mime=kind==='word'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+ if(!lower.endsWith(kind==='word'?'.docx':'.xlsx')||file.size>8_000_000)throw Error('Chỉ hỗ trợ file .xlsx/.docx tối đa 8 MB');
+ const response=await fetch('/api'+path,{method:'POST',headers:{Authorization:`Bearer ${token()}`,'Content-Type':mime},body:await file.arrayBuffer()});
+ const result=await response.json();if(!response.ok)throw Error(result.error||`HTTP ${response.status}`);return result;
+}
+async function downloadCredentials(role,entries,people){
+ if(!entries?.length)return;const rows=entries.map(entry=>({...entry,name:people.find(x=>x.code===entry.code)?.name||''}));
+ const res=await fetch('/api/credentials/export.xlsx',{method:'POST',headers:{Authorization:`Bearer ${token()}`,'Content-Type':'application/json'},body:JSON.stringify({role,items:rows})});
+ if(!res.ok){const r=await res.json().catch(()=>({}));throw Error(r.error||'Không xuất được Excel mã đăng nhập');}
+ const a=document.createElement('a'),url=URL.createObjectURL(await res.blob());a.href=url;a.download=`tai-khoan-${role==='SINH VIÊN'?'sinh-vien':role==='GIÁM THỊ'?'giam-thi':'van-hanh'}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+el('students-template').onclick=()=>run(()=>downloadOfficeWorkbook('/students/template.xlsx','mau-sinh-vien.xlsx'));
+el('proctors-template').onclick=()=>run(()=>downloadOfficeWorkbook('/proctors/template.xlsx','mau-giam-thi.xlsx'));
+el('load-csv').onclick=()=>run(async()=>{const c=val('room-campaign'),{students}=await uploadOfficeFile('/roster/import/excel?role=students',el('students-file').files[0]);const r=await api(`/campaigns/${c}/students`,'POST',{students});if(r.students?.length)await downloadCredentials('SINH VIÊN',r.students,students);el('roster-output').innerHTML=`<p>Đã lưu ${r.count} sinh viên · ${r.students?.length||0} PIN mới tải thành Excel. Mã cũ được giữ nguyên.</p>`;await refresh();});
+el('load-proctors').onclick=()=>run(async()=>{const c=val('room-campaign'),{proctors}=await uploadOfficeFile('/roster/import/excel?role=proctors',el('proctors-file').files[0]);const r=await api(`/campaigns/${c}/proctors`,'POST',{proctors});if(r.proctors?.length)await downloadCredentials('GIÁM THỊ',r.proctors,proctors);notice(`Đã nhập ${r.count} giám thị; ${r.proctors?.length||0} PIN mới ở Excel.`);await refresh();});
+el('save-operator').onclick=()=>run(async()=>{const r=await api(`/campaigns/${val('room-campaign')}/operator`,'POST',{code:val('operator-code'),name:val('operator-name')});if(r.pin)await downloadCredentials('CÁN BỘ',[{code:r.code,pin:r.pin}],[{code:r.code,name:val('operator-name')}]);notice(r.pin?'Đã tải Excel tài khoản cán bộ.':'Đã cập nhật tên cán bộ; mã cũ giữ nguyên.');await refresh();});
 el('auto-rooms').onclick=()=>run(async()=>{const c=val('room-campaign'),physicalCodes=val('physical-codes').split(',').map(x=>x.trim()).filter(Boolean);const r=await api(`/campaigns/${c}/rooms/auto`,'POST',{count:Number(val('room-count')),proctorsPerRoom:Number(val('proctors-per-room')),physicalCodes});notice(`Đã phân ${r.rooms.length} phòng`);await clearDraft('rooms');await refresh();});
 el('import-results').onclick=()=>run(prepareResultImport);
 el('show-results').onclick=()=>run(async()=>{
@@ -316,10 +347,10 @@ function renderDashboardExtras(){
  }
  upcoming.sort((a,b)=>Date.parse(a.plannedStart)-Date.parse(b.plannedStart));
  const card=c=>{
-  const p=state.papers.find(p=>p.campaignId===c.id);
+  const papers=state.papers.filter(p=>p.campaignId===c.id);
   const exported=c.rooms.filter(r=>r.exports?.length).length;
   const imported=c.rooms.filter(r=>r.exports?.length&&r.exports.every(e=>e.importedAt)).length;
-  return `<article class="live-campaign"><div><strong>${html(c.name)}</strong><div class="field-help">${html(c.code)} · ${fmt(c.plannedStart)} · ${c.durationMinutes} phút</div><div class="live-meta"><span class="tag">Đề: ${html(p?.status||'Chưa có')}</span><span class="tag">${exported}/${c.rooms.length} phòng đã xuất</span><span class="tag">${imported}/${c.rooms.length} phòng trả kết quả</span></div></div><button type="button" class="btn secondary" data-dashboard-campaign="${html(c.id)}">Xem kỳ thi</button></article>`;
+  return `<article class="live-campaign"><div><strong>${html(c.name)}</strong><div class="field-help">${html(c.code)} · ${fmt(c.plannedStart)} · ${c.durationMinutes} phút</div><div class="live-meta"><span class="tag">${papers.length}/${c.subjectIds.length} đề · ${papers.filter(p=>p.status==='LOCKED').length} đã khóa</span><span class="tag">${exported}/${c.rooms.length} phòng đã xuất</span><span class="tag">${imported}/${c.rooms.length} phòng trả kết quả</span></div></div><button type="button" class="btn secondary" data-dashboard-campaign="${html(c.id)}">Xem kỳ thi</button></article>`;
  };
  el('live-campaigns').innerHTML=underway.length?`<div class="live-caption">Đang trong khung giờ dự kiến · ${underway.length} kỳ thi</div>${underway.map(card).join('')}`: '<div class="chart-empty">Không có kỳ thi trong khung giờ dự kiến.</div>';
  if(upcoming.length)el('live-campaigns').innerHTML+=`<div class="live-caption">Sắp diễn ra</div>${upcoming.slice(0,3).map(card).join('')}`;
@@ -364,13 +395,32 @@ el('matrix-edit-rows').addEventListener('input',e=>{
  const input=e.target.closest('.matrix-cell');if(!input)return;
  const count=Number(input.value),sid=val('matrix-subject'),code=input.dataset.outcome,difficulty=Number(input.dataset.difficulty);
  if(!Number.isInteger(count)||count<0||count>200){input.setCustomValidity('Nhập từ 0 đến 200');input.reportValidity();return;}
+ if(count>0&&count<5){input.setCustomValidity('Mỗi ô có câu phải có ít nhất 5 câu');input.reportValidity();return;}
  input.setCustomValidity('');matrixRows=matrixRows.filter(r=>!(r.subjectId===sid&&r.outcomeCode===code&&r.difficulty===difficulty));
  if(count>0)matrixRows.push({subjectId:sid,outcomeCode:code,difficulty,count});
  const available=matrixAvailability({subjectId:sid,outcomeCode:code,difficulty,count});
  const subline=input.nextElementSibling;subline.className=count>available?'matrix-shortage':'field-help';
  updateMatrixTotals();markDraft('matrices');
 });
-el('matrix-subject').onchange=()=>{if(editingMatrix && matrixRows.length && matrixRows.some(r=>r.subjectId!==val('matrix-subject')))notice('Ma trận hiện có ô thuộc môn khác; các ô đó vẫn được giữ khi lưu.');renderMatrixEditor();markDraft('matrices');};
+el('matrix-subject').onchange=()=>{
+ if(!editingMatrix&&matrixRows.length&&matrixRows.some(r=>r.subjectId!==val('matrix-subject'))){
+   if(!confirm('Đổi môn sẽ bỏ phân bổ của môn trước đang nhập. Tiếp tục?')){el('matrix-subject').value=matrixRows[0].subjectId;return;}
+   matrixRows=[];
+ }
+ if(editingMatrix&&matrixRows.some(r=>r.subjectId!==val('matrix-subject')))notice('Ma trận lịch sử có nhiều môn; các ô khác vẫn được giữ lại để bảo toàn dữ liệu cũ.');
+ renderMatrixOutcome();renderMatrixEditor();markDraft('matrices');
+};
+// Apply only the chosen subject allocation. Other subjects remain unchanged for historic combined matrices.
+el('matrix-barem').onchange=()=>{
+ const template=byId(state.matrices,val('matrix-barem'));
+ if(!template)return;
+ const sid=val('matrix-subject');
+ if(template.rows.some(r=>r.subjectId!==sid)){notice('Barem không thuộc môn đã chọn',true);return;}
+ if(matrixRows.some(r=>r.subjectId===sid)&&!confirm('Thay phân bổ hiện tại của môn này bằng barem đã lưu?'))return;
+ matrixRows=matrixRows.filter(r=>r.subjectId!==sid).concat(template.rows.map(r=>({...r})));
+ if(!editingMatrix){el('form-matrix').elements.name.value ||= template.name+' (bản mới)';}
+ renderMatrixEditor();markDraft('matrices');notice('Đã đưa các chỉ tiêu từ barem vào bảng. Hãy kiểm tra và lưu ma trận.');
+};
 function drawOutcomeFilter(){
  const subject=byId(state.subjects,val('qfilter')),input=el('qoutcome-filter'),previous=input.value;
  el('qoutcome-field').classList.toggle('hidden',!subject);input.disabled=!subject;
@@ -383,25 +433,48 @@ function renderCampaignSubjectChoices(){
  const choices=[...select.options];
  wrap.innerHTML=choices.map(o=>`<label class="subject-option"><input type="checkbox" value="${html(o.value)}" ${o.selected?'checked':''} ${select.disabled?'disabled':''}/><span>${html(o.textContent)}</span></label>`).join('');
  const count=choices.filter(x=>x.selected).length;
- el('campaign-subject-summary').textContent=count?`${count} môn đã chọn`:'Chọn môn trong kỳ thi';
+ el('campaign-subject-summary').textContent=count?`${count} môn đã chọn`:'Chọn môn trong kỳ thi';renderCampaignSessionRows();
+}
+function renderCampaignSessionRows(){
+ const root=el('campaign-session-rows');if(!root)return;
+ const old=new Map([...root.querySelectorAll('[data-session-subject]')].map(r=>[r.dataset.sessionSubject,{plannedStart:r.querySelector('[data-session-start]').value,durationMinutes:r.querySelector('[data-session-duration]').value}]));
+ const campaign=byId(state.campaigns,activeCampaign);
+ const ids=[...el('campaign-subjects').selectedOptions].map(o=>o.value);
+ root.innerHTML=ids.length?`<table class="campaign-subject-time-table"><thead><tr><th>Môn thi</th><th>Ngày, giờ bắt đầu</th><th>Thời lượng (phút)</th></tr></thead><tbody>${ids.map(id=>{
+ const session=old.get(id)||campaign?.subjectExams?.find(s=>s.subjectId===id);
+ const start=session?.plannedStart??el('campaign-planned-start').value;
+ const startLocal=start?(String(start).length===16?start:localDatetime(Date.parse(start))):'';
+ const duration=session?.durationMinutes||el('form-campaign').elements.durationMinutes.value||45;
+ return `<tr data-session-subject="${html(id)}"><th>${html(nameOf(id))}</th><td><input aria-label="Bắt đầu ${html(nameOf(id))}" data-session-start type="datetime-local" value="${html(startLocal)}"/></td><td><input aria-label="Thời lượng ${html(nameOf(id))}" data-session-duration type="number" min="1" max="240" value="${html(duration)}" required/></td></tr>`;
+ }).join('')}</tbody></table>`:'<p class="field-note">Chọn ít nhất một môn để lập lịch riêng.</p>';
 }
 el('campaign-subject-checkboxes').addEventListener('change',e=>{
  if(!e.target.matches('input[type="checkbox"]'))return;
  const opt=[...el('campaign-subjects').options].find(o=>o.value===e.target.value);
  if(opt)opt.selected=e.target.checked;
  el('campaign-subject-summary').textContent=`${[...el('campaign-subjects').selectedOptions].length} môn đã chọn`;
- markDraft('campaigns');
+ markDraft('campaigns');renderCampaignSessionRows();
 });
+el('campaign-session-rows').addEventListener('change',()=>markDraft('campaigns'));
 const dateForm=el('form-campaign').elements,plannedEnd=el('campaign-planned-end');
 function localDatetime(ms){const d=new Date(ms);if(!Number.isFinite(d.getTime()))return '';return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
 function syncEndFromStart(){plannedEnd.setCustomValidity('');if(dateForm.plannedStart.value){const start=new Date(dateForm.plannedStart.value);plannedEnd.value=localDatetime(start.getTime()+Number(dateForm.durationMinutes.value||45)*60_000);}else plannedEnd.value='';}
 function syncDurationFromEnd(){if(!plannedEnd.value||!dateForm.plannedStart.value)return;const mins=Math.round((new Date(plannedEnd.value)-new Date(dateForm.plannedStart.value))/60_000);if(mins<1||mins>240){notice('Thời gian kỳ thi cần trong khoảng 1–240 phút',true);plannedEnd.setCustomValidity('Thời lượng 1–240 phút');return;}plannedEnd.setCustomValidity('');dateForm.durationMinutes.value=mins;markDraft('campaigns');}
 dateForm.plannedStart.addEventListener('change',()=>{syncEndFromStart();markDraft('campaigns');});dateForm.durationMinutes.addEventListener('change',()=>{syncEndFromStart();markDraft('campaigns');});plannedEnd.addEventListener('change',syncDurationFromEnd);
 const originalCampaignNew=el('campaign-new').onclick;el('campaign-new').onclick=()=>{originalCampaignNew();plannedEnd.value='';renderCampaignSubjectChoices();document.querySelector('[data-page=campaigns] .editor-fold').open=true;};
-// Search the 50 stored matrices without changing their source records.
+// A campaign may contain several subjects; each new paper is tied to exactly one subject.
+function renderPaperSubjectChoices(selected=null){
+ const c=byId(state.campaigns,val('paper-campaign')),elSubject=el('paper-subject');
+ const old=selected??elSubject.value;
+ const subjects=(c?.subjectIds||[]).map(id=>byId(state.subjects,id)).filter(Boolean);
+ elSubject.innerHTML=options(subjects,x=>`${x.code} · ${x.name}`)+(activePaper&&!byId(state.papers,activePaper)?.subjectId?'<option value="LEGACY">Đề tổng hợp cũ</option>':'');
+ elSubject.value=subjects.some(x=>x.id===old)||old==='LEGACY'?old:(subjects[0]?.id||'');
+ elSubject.disabled=!!activePaper;
+}
+// Search the stored matrices, restricted to the selected subject.
 function renderMatrixSelect(){
- const selected=val('paper-template'),keyword=val('paper-template-search').toLocaleLowerCase('vi').trim(),campaign=byId(state.campaigns,val('paper-campaign'));
- const allowed=state.matrices.filter(m=>!m.archivedAt&&(!campaign||m.rows.every(r=>campaign.subjectIds.includes(r.subjectId)))&&`${m.code} ${m.name}`.toLocaleLowerCase('vi').includes(keyword));
+ const selected=val('paper-template'),keyword=val('paper-template-search').toLocaleLowerCase('vi').trim(),campaign=byId(state.campaigns,val('paper-campaign')),subjectId=val('paper-subject');
+ const allowed=state.matrices.filter(m=>!m.archivedAt&&(!campaign||m.rows.every(r=>campaign.subjectIds.includes(r.subjectId)))&&(subjectId==='LEGACY'||!subjectId||m.rows.every(r=>r.subjectId===subjectId))&&`${m.code} ${m.name}`.toLocaleLowerCase('vi').includes(keyword));
  el('paper-template').innerHTML='<option value="">Chọn ma trận đã lưu</option>'+options(allowed,m=>`${m.code} · ${m.name} (${m.rows.reduce((n,r)=>n+r.count,0)} câu)`);
  el('paper-template').value=allowed.some(x=>x.id===selected)?selected:'';
 }
@@ -409,25 +482,32 @@ function matrixForPaper(){const m=byId(state.matrices,val('paper-template'));ret
 function renderPaperComparison(){
  const rows=matrixForPaper(),sel=[...paperChosen].map(id=>byId(state.questions,id)).filter(Boolean);
  el('paper-basket-count').textContent=`${formattedNumber(sel.length)} câu`;
+ el('paper-commit-count').textContent=`${formattedNumber(sel.length)} câu đã chọn`;
  const sum=rows.reduce((n,r)=>n+r.count,0);let matches=0;
  if(!rows.length){el('paper-matrix-comparison').innerHTML='<div class="chart-empty">Chọn ma trận đề thi để xem chỉ tiêu.</div>';}
  else{
-  const grouped=new Map();
-  for(const r of rows){const key=`${r.subjectId}:${r.outcomeCode}`;if(!grouped.has(key))grouped.set(key,{sid:r.subjectId,code:r.outcomeCode,cells:[]});grouped.get(key).cells.push(r);}
-  const items=[...grouped.values()].map(g=>{
-    const cells=g.cells.map(r=>{const actual=sel.filter(q=>q.subjectId===r.subjectId&&q.outcomeCode===r.outcomeCode&&q.difficulty===r.difficulty).length;if(actual===r.count)matches++;return `<span class="compare-cell ${actual===r.count?'match':'mismatch'}" title="Mức ${r.difficulty}">M${r.difficulty} ${actual}/${r.count}</span>`;}).join('');
-    return `<div class="compare-row"><strong>${html(nameOf(g.sid))} · ${html(g.code)}</strong><div class="compare-cells">${cells}</div></div>`;
-  });
-  el('paper-matrix-comparison').innerHTML=`<div class="paper-progress"><strong>${sel.length}/${sum} câu</strong><span>${matches}/${rows.length} ô khớp</span></div><div class="bar-track"><div class="bar-fill" style="--percent:${sum?Math.min(100,sel.length/sum*100):0}%"></div></div>${items.join('')}`;
+  const subjects=[...new Set(rows.map(r=>r.subjectId))];
+  let matrixTables='';
+  for(const sid of subjects){
+    const outcomeCodes=[...new Set(rows.filter(r=>r.subjectId===sid).map(r=>r.outcomeCode))];
+    matrixTables+=`<h4>${html(nameOf(sid))}</h4><div class="tablewrap"><table class="matrix-grid-table paper-compare-grid"><thead><tr><th>CĐR / Chương</th>${[1,2,3,4,5,6].map(n=>`<th>M${n}</th>`).join('')}<th>Tổng</th></tr></thead><tbody>${outcomeCodes.map(code=>{
+      let rowTotal=0;
+      const cells=[1,2,3,4,5,6].map(d=>{const r=rows.find(x=>x.subjectId===sid&&x.outcomeCode===code&&x.difficulty===d);if(!r)return '<td class="matrix-unused">—</td>';
+        const actual=sel.filter(q=>q.subjectId===sid&&q.outcomeCode===code&&q.difficulty===d).length;rowTotal+=actual;if(actual===r.count)matches++;
+        return `<td class="${actual===r.count?'matrix-ok':'matrix-shortage'}">${actual} / ${r.count}</td>`;
+      });return `<tr><th scope="row">${html(code)}</th>${cells.join('')}<td><strong>${rowTotal}</strong></td></tr>`;
+    }).join('')}</tbody></table></div>`;
+  }
+  el('paper-matrix-comparison').innerHTML=`<div class="paper-progress"><strong>${sel.length}/${sum} câu</strong><span>${matches}/${rows.length} ô khớp</span></div><div class="bar-track"><div class="bar-fill" style="--percent:${sum?Math.min(100,sel.length/sum*100):0}%"></div></div>${matrixTables}`;
  }
  const basket=sel.slice(0,80);
  el('paper-basket').innerHTML=basket.length?basket.map((q,i)=>`<div class="basket-entry"><span>${i+1}. ${html(q.stem)}</span><button class="basket-remove" type="button" data-basket-remove="${html(q.id)}" aria-label="Bỏ câu khỏi giỏ">×</button></div>`).join('')+(sel.length>80?`<small>+ ${sel.length-80} câu khác · Mở Rà soát để xem toàn bộ</small>`:''):'<div class="chart-empty">Chưa chọn câu nào.</div>';
 }
 function drawManual(){
  const c=byId(state.campaigns,val('paper-campaign'));
- const available=c?state.questions.filter(q=>c.subjectIds.includes(q.subjectId)):[];
+ const currentSubject=val('paper-subject');const available=c?state.questions.filter(q=>c.subjectIds.includes(q.subjectId)&&(currentSubject==='LEGACY'||!currentSubject||q.subjectId===currentSubject)):[];
  const subjectSel=el('manual-subject'),old=subjectSel.value;
- subjectSel.innerHTML='<option value="ALL">Tất cả môn</option>'+(c?options(state.subjects.filter(s=>c.subjectIds.includes(s.id)),s=>`${s.code} · ${s.name}`):'');
+ subjectSel.innerHTML='<option value="ALL">Tất cả môn</option>'+(c?options(state.subjects.filter(s=>c.subjectIds.includes(s.id)&&(currentSubject==='LEGACY'||!currentSubject||s.id===currentSubject)),s=>`${s.code} · ${s.name}`):'');
  subjectSel.value=[...subjectSel.options].some(x=>x.value===old)?old:'ALL';
  const outcomeSelect=el('manual-outcome'),prior=outcomeSelect.value,selectedSub=subjectSel.value;
  const out=[...new Set(available.filter(q=>selectedSub==='ALL'||q.subjectId===selectedSub).map(q=>q.outcomeCode))].sort(collator.compare);
@@ -435,7 +515,8 @@ function drawManual(){
  outcomeSelect.value=out.includes(prior)?prior:'ALL';
  const keyword=val('manual-search').toLocaleLowerCase('vi').trim(),level=val('manual-difficulty'),outcome=outcomeSelect.value;
  const filtered=available.filter(q=>(selectedSub==='ALL'||q.subjectId===selectedSub)&&(outcome==='ALL'||q.outcomeCode===outcome)&&(level==='ALL'||String(q.difficulty)===level)&&`${q.stem} ${q.outcomeCode}`.toLocaleLowerCase('vi').includes(keyword));
- filtered.sort((a,b)=>collator.compare(nameOf(a.subjectId),nameOf(b.subjectId))||collator.compare(a.outcomeCode,b.outcomeCode)||a.difficulty-b.difficulty||collator.compare(a.stem,b.stem));
+ const newer=new Map(state.questions.map((x,i)=>[x.id,i]));
+ filtered.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))||newer.get(b.id)-newer.get(a.id)||collator.compare(a.stem,b.stem));
  const pageCount=Math.max(1,Math.ceil(filtered.length/manualPageSize));manualPage=Math.min(Math.max(0,manualPage),pageCount-1);
  const subset=filtered.slice(manualPage*manualPageSize,(manualPage+1)*manualPageSize);
  el('paper-bank-count').textContent=`${formattedNumber(filtered.length)} câu`;
@@ -446,7 +527,7 @@ function drawManual(){
  renderPaperComparison();
 }
 function openPaper(id){
- const p=byId(state.papers,id);if(!p)return;activePaper=id;view='papers';showView();el('paper-campaign').value=p.campaignId;el('form-paper').elements.title.value=p.title;el('paper-template-search').value='';renderMatrixSelect();
+ const p=byId(state.papers,id);if(!p)return;activePaper=id;view='papers';showView();el('paper-campaign').value=p.campaignId;renderPaperSubjectChoices(p.subjectId||'LEGACY');el('form-paper').elements.title.value=p.title;el('paper-template-search').value='';renderMatrixSelect();
  el('paper-template').value=p.templateId&&state.matrices.some(m=>m.id===p.templateId&&!m.archivedAt)?p.templateId:'';
  el('matrix').value=matrixFormat(p.matrix);paperChosen=new Set(p.selectedIds);suggested=[...p.selectedIds];manualPage=0;drawManual();
  el('save-paper').disabled=p.status!=='DRAFT';el('finalize-paper').disabled=p.status!=='DRAFT';el('preview').disabled=p.status!=='DRAFT';
@@ -461,8 +542,9 @@ el('manual-questions').addEventListener('change',e=>{
 });
 el('paper-basket').addEventListener('click',e=>{const b=e.target.closest('[data-basket-remove]');if(!b)return;if(byId(state.papers,activePaper)?.status==='LOCKED')return;paperChosen.delete(b.dataset.basketRemove);markDraft('papers');drawManual();});
 el('paper-template-search').addEventListener('input',()=>renderMatrixSelect());
+el('paper-subject').addEventListener('change',()=>{activePaper=null;paperChosen.clear();suggested=[];renderPaperSubjectChoices(val('paper-subject'));renderMatrixSelect();drawManual();markDraft('papers');});
 el('paper-template').onchange=()=>{suggested=[];paperChosen.clear();renderPaperComparison();markDraft('papers');};
-el('paper-campaign').onchange=()=>{activePaper=null;suggested=[];paperChosen.clear();manualPage=0;el('save-paper').disabled=false;el('finalize-paper').disabled=false;el('preview').disabled=false;renderMatrixSelect();drawManual();markDraft('papers');};
+el('paper-campaign').onchange=()=>{activePaper=null;suggested=[];paperChosen.clear();manualPage=0;el('save-paper').disabled=false;el('finalize-paper').disabled=false;el('preview').disabled=false;renderPaperSubjectChoices();renderMatrixSelect();drawManual();markDraft('papers');};
 el('paper-review-open').onclick=()=>{
  const rows=matrixForPaper(),chosen=[...paperChosen].map(id=>byId(state.questions,id)).filter(Boolean),stats=rows.map(r=>({...r,actual:chosen.filter(q=>q.subjectId===r.subjectId&&q.outcomeCode===r.outcomeCode&&q.difficulty===r.difficulty).length}));
  const total=rows.reduce((n,r)=>n+r.count,0),matched=stats.every(r=>r.count===r.actual)&&chosen.length===total;
@@ -508,7 +590,7 @@ async function restoreDrafts(){
  const m=sections.matrices?.payload;if(m){applyDraftForm('form-matrix',m.form);matrixRows=m.matrixRows||[];editingMatrix=m.editingMatrix||null;el('matrix-subject').value=m.subjectId||'';renderMatrixEditor();}
  const q=sections.questions?.payload;if(q){applyDraftForm('form-question',q.form);renderOutcomes();if(q.form?.outcomeCode)el('question-outcome').value=q.form.outcomeCode;editingQuestion=q.editingQuestion||null;}
  const c=sections.campaigns?.payload;if(c){applyDraftForm('form-campaign',c.form);activeCampaign=c.activeCampaign||null;for(const o of el('campaign-subjects').options)o.selected=(c.subjectIds||[]).includes(o.value);plannedEnd.value=c.plannedEnd||'';renderCampaignSubjectChoices();}
- const paper=sections.papers?.payload;if(paper){applyDraftForm('form-paper',paper.form);activePaper=paper.activePaper||null;el('paper-campaign').value=paper.paperCampaign||'';renderMatrixSelect();el('paper-template').value=paper.templateId||'';paperChosen=new Set(paper.selectedIds||[]);drawManual();}
+ const paper=sections.papers?.payload;if(paper){applyDraftForm('form-paper',paper.form);activePaper=paper.activePaper||null;el('paper-campaign').value=paper.paperCampaign||'';renderPaperSubjectChoices(paper.form?.subjectId);renderMatrixSelect();el('paper-template').value=paper.templateId||'';paperChosen=new Set(paper.selectedIds||[]);drawManual();}
  const r=sections.rooms?.payload;if(r)for(const [id,key] of [['room-campaign','roomCampaign'],['room-count','roomCount'],['physical-codes','physicalCodes'],['proctors-per-room','proctorsPerRoom']])if(r[key]!==undefined)el(id).value=r[key];
  el('draft-indicator').textContent=`Đã khôi phục ${active.length} bản nháp`;
  }catch(e){el('draft-indicator').textContent='Không tải được bản nháp';}
@@ -565,7 +647,7 @@ function showSubjectDetail(id){
  const questions=state.questions.filter(q=>q.subjectId===id),matrices=state.matrices.filter(m=>m.rows.some(r=>r.subjectId===id));
  const counts=[1,2,3,4,5,6].map(level=>questions.filter(q=>q.difficulty===level).length);
  el('subject-detail-heading').textContent=`${subject.code} · ${subject.name}`;
- el('subject-detail-body').innerHTML=`<div class="detail-intro"><span class="tag">${html(subject.code)}</span><h3>${html(subject.name)}</h3><p>${subject.outcomes.length} chuẩn đầu ra · ${formattedNumber(questions.length)} câu hỏi · ${matrices.length} ma trận đề</p></div><h3>Phân bố độ khó</h3><div class="subject-difficulty-grid">${counts.map((n,i)=>`<div><span>Mức ${i+1}</span><strong>${formattedNumber(n)}</strong></div>`).join('')}</div><h3>Chuẩn đầu ra / Chương (${subject.outcomes.length})</h3>${table(['Mã CĐR','Tên CĐR','Số câu'],subject.outcomes.map(o=>row([html(o.code),html(o.title),questions.filter(q=>q.outcomeCode===o.code).length])))}<h3>Ma trận đề của môn (${matrices.length})</h3>${matrices.map(m=>`<article class="drawer-matrix"><div class="section-inline"><strong>${html(m.code)}</strong><span class="tag">${m.archivedAt?'Đã lưu trữ':'Đang sử dụng'}</span></div><div>${html(m.name)}</div><div class="field-note">${m.rows.filter(r=>r.subjectId===id).reduce((n,r)=>n+r.count,0)} câu của môn · ${m.rows.filter(r=>r.subjectId===id).length} ô phân bổ</div><details><summary>Xem phân bổ ma trận</summary>${matrixRowsDisplay(m.rows.filter(r=>r.subjectId===id))}</details></article>`).join('')||'<div class="chart-empty">Chưa có ma trận đề cho môn này.</div>'}`;
+ el('subject-detail-body').innerHTML=`<div class="detail-intro"><span class="tag">${html(subject.code)}</span><h3>${html(subject.name)}</h3><p>${subject.outcomes.length} chuẩn đầu ra · ${formattedNumber(questions.length)} câu hỏi · ${matrices.length} ma trận đề</p></div><h3>Phân bố độ khó</h3><div class="subject-difficulty-grid">${counts.map((n,i)=>`<div><span>Mức ${i+1}</span><strong>${formattedNumber(n)}</strong></div>`).join('')}</div><h3>Hồ sơ CĐR theo mức độ 1–6</h3><p class="field-note">Mỗi hàng là một CĐR, các cột thể hiện số câu hiện có trong ngân hàng. Có thể mở từng ma trận bên dưới để xem chỉ tiêu giảng viên đã quy định.</p><div class="tablewrap"><table class="matrix-grid-table"><thead><tr><th>CĐR / Chương</th>${[1,2,3,4,5,6].map(n=>`<th>M${n}</th>`).join('')}<th>Tổng</th></tr></thead><tbody>${subject.outcomes.map(o=>`<tr><th scope="row"><strong>${html(o.code)}</strong><small>${html(o.title)}</small></th>${[1,2,3,4,5,6].map(d=>`<td>${questions.filter(q=>q.outcomeCode===o.code&&q.difficulty===d).length}</td>`).join('')}<td><strong>${questions.filter(q=>q.outcomeCode===o.code).length}</strong></td></tr>`).join('')}</tbody></table></div><h3>Ma trận đề của môn (${matrices.length})</h3>${matrices.map(m=>`<article class="drawer-matrix"><div class="section-inline"><strong>${html(m.code)}</strong><span class="tag">${m.archivedAt?'Đã lưu trữ':'Đang sử dụng'}</span></div><div>${html(m.name)}</div><div class="field-note">${m.rows.filter(r=>r.subjectId===id).reduce((n,r)=>n+r.count,0)} câu của môn · ${m.rows.filter(r=>r.subjectId===id).length} ô phân bổ</div><details><summary>Xem phân bổ ma trận</summary>${matrixRowsDisplay(m.rows.filter(r=>r.subjectId===id))}</details></article>`).join('')||'<div class="chart-empty">Chưa có ma trận đề cho môn này.</div>'}`;
  el('subject-detail-dialog').showModal();
 }
 el('subject-detail-close').onclick=()=>el('subject-detail-dialog').close();
@@ -574,14 +656,17 @@ function showRoomDetail(campaignId,roomId){
  const proctors=room.proctorCodes.map(code=>campaign.proctors.find(p=>p.code===code)||{code,name:'Chưa có thông tin'});
  const students=room.students.map(code=>campaign.students.find(s=>s.code===code)||{code,name:'Chưa có thông tin'});
  const editable=!room.lockedAt&&!room.exports?.length;
+ const campaignPapers=state.papers.filter(p=>p.campaignId===campaignId);
+ const roomPaper=campaignPapers.find(p=>p.id===room.paperId)||(campaignPapers.length===1?campaignPapers[0]:null);
+ const roomPaperSelect=`<div class="field"><label for="room-paper-edit">Đề thi áp dụng cho phòng (mỗi môn một đề)</label><select id="room-paper-edit"><option value="">${campaignPapers.length===1?'Tự động chọn đề duy nhất':'Chọn đề của môn thi'}</option>${campaignPapers.map(p=>`<option value="${html(p.id)}" ${room.paperId===p.id?'selected':''}>${html(nameOf(p.subjectId)+' · '+p.title+' · '+p.status)}</option>`).join('')}</select></div>`;
  const proctorSelect=(id,value)=>`<div class="field"><label for="${id}">${id==='room-proctor-1'?'Giám thị 1':'Giám thị 2'}</label><select id="${id}"><option value="">Chưa phân</option>${campaign.proctors.map(p=>`<option value="${html(p.code)}" ${p.code===value?'selected':''}>${html(p.code+' · '+p.name)}</option>`).join('')}</select></div>`;
  el('room-detail-heading').textContent=`${room.code} · ${room.physicalCode}`;
- el('room-detail-body').innerHTML=`<div class="detail-intro"><span class="tag">${html(campaign.code)}</span><h3>${html(campaign.name)}</h3><p>${students.length} sinh viên · ${proctors.length}/2 giám thị · ${room.exports?.length?'Đã xuất gói':room.lockedAt?'Đã khóa phân công':'Đang phân phòng'}</p></div>${editable?`<form id="room-edit-form"><h3>Hiệu chỉnh phân phòng</h3><div class="field"><label for="room-physical-edit">Mã phòng máy</label><input id="room-physical-edit" value="${html(room.physicalCode)}" required maxlength="80"/></div><div class="fields">${proctorSelect('room-proctor-1',room.proctorCodes[0])}${proctorSelect('room-proctor-2',room.proctorCodes[1])}</div><div class="field"><label for="room-students-edit">Mã sinh viên, mỗi dòng một mã</label><textarea id="room-students-edit" rows="8">${html(room.students.join('\n'))}</textarea><small>Giữ mã đang thuộc phòng; chuyển người sang phòng khác bằng cách gỡ khỏi phòng cũ rồi thêm vào phòng mới.</small></div><div class="actions"><button type="submit" class="btn secondary">Lưu phân công (chưa khóa)</button><button id="room-lock" type="button" class="btn">Khóa phân công phòng này</button></div><p class="field-note">Chỉ xuất gói sau khi đã kiểm tra phòng máy, danh sách và đủ 2 giám thị. Phòng đã khóa/xuất gói không được chỉnh.</p></form>`:''}<h3>Giám thị phòng thi</h3><div class="room-detail-proctors">${proctors.map(p=>`<div class="proctor-item"><strong>${html(p.code)}</strong><span>${html(p.name)}</span></div>`).join('')||'Chưa phân công giám thị'}</div>${proctors.length===2?'':'<p class="room-warning">Phòng cần đúng hai giám thị trước khi xuất gói.</p>'}<h3>Danh sách sinh viên (${students.length})</h3>${table(['Mã sinh viên','Họ tên','Lớp'],students.map(s=>row([html(s.code),html(s.name),html(s.className||'—')])))}`;
+ el('room-detail-body').innerHTML=`<div class="detail-intro"><span class="tag">${html(campaign.code)}</span><h3>${html(campaign.name)}</h3><p>${students.length} sinh viên · ${proctors.length}/2 giám thị · ${room.exports?.length?'Đã xuất gói':room.lockedAt?'Đã khóa phân công':'Đang phân phòng'}</p></div>${editable?`<form id="room-edit-form"><h3>Hiệu chỉnh phân phòng</h3><div class="field"><label for="room-physical-edit">Mã phòng máy</label><input id="room-physical-edit" value="${html(room.physicalCode)}" required maxlength="80"/></div>${roomPaperSelect}<div class="fields">${proctorSelect('room-proctor-1',room.proctorCodes[0])}${proctorSelect('room-proctor-2',room.proctorCodes[1])}</div><div class="field"><label for="room-students-edit">Mã sinh viên, mỗi dòng một mã</label><textarea id="room-students-edit" rows="8">${html(room.students.join('\n'))}</textarea><small>Giữ mã đang thuộc phòng; chuyển người sang phòng khác bằng cách gỡ khỏi phòng cũ rồi thêm vào phòng mới.</small></div><div class="actions"><button type="submit" class="btn secondary">Lưu phân công (chưa khóa)</button><button id="room-lock" type="button" class="btn">Khóa phân công phòng này</button></div><p class="field-note">Chỉ xuất gói sau khi đã kiểm tra phòng máy, danh sách và đủ 2 giám thị. Phòng đã khóa/xuất gói không được chỉnh.</p></form>`:''}<p class="room-paper-caption">Đề phòng: <strong>${html(roomPaper?.title||'Chưa gán đề')}</strong> · ${html(roomPaper?.subjectId?nameOf(roomPaper.subjectId):'Chưa chọn môn')}</p><h3>Giám thị phòng thi</h3><div class="room-detail-proctors">${proctors.map(p=>`<div class="proctor-item"><strong>${html(p.code)}</strong><span>${html(p.name)}</span></div>`).join('')||'Chưa phân công giám thị'}</div>${proctors.length===2?'':'<p class="room-warning">Phòng cần đúng hai giám thị trước khi xuất gói.</p>'}<h3>Danh sách sinh viên (${students.length})</h3>${table(['Mã sinh viên','Họ tên','Lớp'],students.map(s=>row([html(s.code),html(s.name),html(s.className||'—')])))}`;
  const form=el('room-edit-form');
  if(form)form.onsubmit=e=>{e.preventDefault();void run(async()=>{
    const codes=el('room-students-edit').value.split(/[\s,;]+/).map(x=>x.trim().toUpperCase()).filter(Boolean);
    const proctorCodes=['room-proctor-1','room-proctor-2'].map(id=>val(id)).filter(Boolean);
-   await api(`/campaigns/${campaignId}/rooms/${roomId}`,'PATCH',{physicalCode:val('room-physical-edit'),students:codes,proctorCodes});
+   await api(`/campaigns/${campaignId}/rooms/${roomId}`,'PATCH',{physicalCode:val('room-physical-edit'),students:codes,proctorCodes,paperId:val('room-paper-edit')});
    notice('Đã lưu phân công, vẫn có thể sửa trước khi khóa');await refresh();showRoomDetail(campaignId,roomId);
  });};
  const lock=el('room-lock');if(lock)lock.onclick=()=>void run(async()=>{
@@ -607,15 +692,15 @@ function confirmHandoff(title,content,action){
 const detailLine=(label,value)=>`<div class="confirm-detail-line"><span>${html(label)}</span><strong>${html(value)}</strong></div>`;
 async function prepareExport(id){
  const [campaignId,roomId]=id.split(':'),detail=await api(`/export/${campaignId}/${roomId}/preview`),c=detail.campaign,r=detail.room,p=detail.paper;
- const body=`<div class="confirm-preview">${detailLine('Kỳ thi',`${c.code} · ${c.name}`)}${detailLine('Thời gian dự kiến',fmt(c.plannedStart))}${detailLine('Thời lượng',`${c.durationMinutes} phút`)}${detailLine('Phòng thi',`${r.code} · ${r.physicalCode}`)}${detailLine('Đề thi',`${p.title} (${p.status})`)}${detailLine('Câu hỏi',`${p.questions} câu · ${p.matrixCells} ô ma trận`)}${detailLine('Ma trận',p.templateCode||'Ma trận bản chụp')}${detailLine('Cán bộ vận hành',`${detail.operator.code} · ${detail.operator.name}`)}<h3>Giám thị (${r.proctors.length})</h3>${table(['Mã','Tên'],r.proctors.map(x=>row([html(x.code),html(x.name)])))}<h3>Thí sinh (${r.students.length})</h3><div class="confirm-roster">${table(['MSSV','Họ tên'],r.students.map(x=>row([html(x.code),html(x.name)])))}</div><h3>Danh sách câu hỏi (${p.questions})</h3><div class="confirm-roster">${table(['STT','CĐR','Độ khó','Nội dung'],p.questionsPreview.map(q=>row([q.order,html(q.outcomeCode),q.difficulty,html(q.stem)])))}</div>${detail.warning?`<p class="room-warning">${html(detail.warning)}</p>`:''}<p class="confirm-warning">Sau khi xuất, phân công phòng này sẽ bị khóa. Các phòng chưa khóa/chưa xuất vẫn hiệu chỉnh được; danh sách chung và thông tin kỳ thi sẽ không được thay đổi. Hãy kiểm tra kỹ trước khi xác nhận.</p></div>`;
+ const body=`<div class="confirm-preview">${detailLine('Kỳ thi',`${c.code} · ${c.name}`)}${detailLine('Môn thi',c.subjectName||'—')}${detailLine('Thời gian dự kiến',fmt(c.plannedStart))}${detailLine('Thời lượng',`${c.durationMinutes} phút`)}${detailLine('Phòng thi',`${r.code} · ${r.physicalCode}`)}${detailLine('Đề thi',`${p.title} (${p.status})`)}${detailLine('Câu hỏi',`${p.questions} câu · ${p.matrixCells} ô ma trận`)}${detailLine('Ma trận',p.templateCode||'Ma trận bản chụp')}${detailLine('Cán bộ vận hành',`${detail.operator.code} · ${detail.operator.name}`)}<h3>Giám thị (${r.proctors.length})</h3>${table(['Mã','Tên'],r.proctors.map(x=>row([html(x.code),html(x.name)])))}<h3>Thí sinh (${r.students.length})</h3><div class="confirm-roster">${table(['MSSV','Họ tên'],r.students.map(x=>row([html(x.code),html(x.name)])))}</div><p class="field-note">Nội dung câu hỏi đã được khóa ở bước Soạn đề; khi xuất gói chỉ xác nhận môn, số câu và phân công phòng.</p>${detail.warning?`<p class="room-warning">${html(detail.warning)}</p>`:''}<p class="confirm-warning">Sau khi xuất, phân công phòng này sẽ bị khóa. Các phòng chưa khóa/chưa xuất vẫn hiệu chỉnh được; danh sách chung và thông tin kỳ thi sẽ không được thay đổi. Hãy kiểm tra kỹ trước khi xác nhận.</p></div>`;
  if(!await confirmHandoff('Xác nhận xuất gói thi',body,'Xuất gói thi'))return;
- const result=await api(`/export/${campaignId}/${roomId}`,'POST',{});download(`exam-${result.campaignCode}-${result.roomCode}-${result.bundleId}.json`,result.envelope);
+ const result=await api(`/export/${campaignId}/${roomId}`,'POST',{});download(`goi-thi-${result.campaignCode}-${result.roomCode}-${result.bundleId}.goithi`,result.envelope);
  notice(`Đã xuất gói ${result.roomCode}; vui lòng lưu file an toàn để chuyển sang máy chủ Thi LAN`);await refresh();
 }
 async function prepareResultImport(){
- const file=el('result-file').files[0];if(!file)throw Error('Hãy chọn file kết quả .json');if(file.size>6_000_000)throw Error('File kết quả tối đa 6 MB');
+ const file=el('result-file').files[0];if(!file)throw Error('Hãy chọn gói kết quả bảo mật .ketqua');if(file.size>6_000_000)throw Error('File kết quả tối đa 6 MB');
  const payload=JSON.parse(await file.text());const inspection=await api('/results/import/preview','POST',payload);
  const body=`<div class="confirm-preview">${detailLine('Kỳ thi',`${inspection.campaignCode} · ${inspection.campaignName}`)}${detailLine('Phòng',`${inspection.roomCode} · ${inspection.physicalCode}`)}${detailLine('Mã lượt xuất',inspection.exportId)}${detailLine('Tổng thí sinh',inspection.studentCount)}${detailLine('Kết quả nhận',inspection.received)}${detailLine('Đã thi',inspection.submitted)}${detailLine('Vắng thi',inspection.absent)}${detailLine('Báo cáo sự cố',inspection.incidents)}<h3>Giám thị</h3>${table(['Mã','Tên'],inspection.proctors.map(x=>row([html(x.code),html(x.name)])))}<h3>Bảng kết quả (${inspection.received})</h3><div class="confirm-roster">${table(['Sinh viên','Trạng thái','Đã trả lời','Đúng','Sai','Tổng'],inspection.results.map(x=>row([html(x.studentCode),html(x.status),x.answered,x.correct,x.wrong,x.total])))}</div><h3>Chi tiết sự cố (${inspection.incidents})</h3><div class="confirm-roster">${table(['Thời gian','Sinh viên','Loại','Nội dung','Trạng thái','Người xử lý','Kết quả'],inspection.incidentDetails.map(x=>row([fmt(x.at),html(x.studentCode||'—'),html(x.category),html(x.message),html(x.status),html(x.handledBy||'—'),html(x.resolution||'—')])))}</div><h3>Nhật ký vận hành (${inspection.auditEvents?.length||0})</h3><div class="confirm-roster">${table(['Thời gian','Thao tác','Người thực hiện'],(inspection.auditEvents||[]).map(x=>row([fmt(x.at),html(x.action),html(x.actor||'—')])))}</div></div><p class="confirm-warning">File đã được máy chủ kiểm tra chữ ký/mã hóa, thuộc kỳ thi và phòng tương ứng. Xác nhận sẽ ghi kết quả, không thể nhập trùng gói.</p></div>`;
  if(!await confirmHandoff('Xác nhận nhập kết quả thi',body,'Nhập và tạo biên nhận'))return;
- const result=await api('/results/import','POST',payload);download(`xac-nhan-${result.summary.exportId}.json`,result.receipt);notice(`Đã nhận ${result.summary.received} bài của phòng ${result.summary.room}. Tệp biên nhận đã tải xuống.`);await refresh();
+ const result=await api('/results/import','POST',payload);download(`bien-nhan-${result.summary.exportId}.biennhan`,result.receipt);notice(`Đã nhận ${result.summary.received} bài của phòng ${result.summary.room}. Tệp biên nhận đã tải xuống.`);await refresh();
 }

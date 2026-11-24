@@ -18,6 +18,8 @@ const roomStore = openSqliteRoomStore(storage);
 let state = roomStore.state;
 const save = () => { roomStore.state = state; roomStore.save(); };
 const sessions=new Map(), failedLogins=new Map();
+const ONLINE_WINDOW_MS=35_000; // heartbeat every 10s; allow network jitter
+
 const text=(x,n=400)=>String(x??'').trim().slice(0,n);
 const error=(message,status=400)=>fail(message,status);
 const fullPin=(candidate, expected)=>verifyPin(candidate, expected);
@@ -29,6 +31,7 @@ const asUser=(req,roles)=>{
   if(!s || s.bundleId!==state.bundle?.bundleId || s.exp<now() || !roles.includes(s.role))error('Phiên đăng nhập hết hạn hoặc không đủ quyền',403);
   return s;
 };
+const asUserOrAdmin=req=>{try{return asAdmin(req);}catch{}return asUser(req,['STUDENT','PROCTOR','OPERATOR']);};
 const ensureBundle=()=>state.bundle||error('Chưa nhập gói thi');
 const persist=()=>save();
 const event=(action,details={})=>state.audit.push({at:new Date().toISOString(),action,...details});
@@ -37,6 +40,39 @@ const deadlineFor=code=>{
   return new Date(Date.parse(state.startedAt)+(state.bundle.campaign.durationMinutes+(state.extensions[code]||0))*60_000).toISOString();
 };
 const isPast=code=>{const d=deadlineFor(code);return d&&now()>=Date.parse(d);};
+function finishExpired() {
+  if(!state.bundle||!state.startedAt)return;
+  let dirty=false;
+  for(const [code,a] of Object.entries(state.attempts)){
+    if(a.status==='IN_PROGRESS' && isPast(code)) {
+      a.status='AUTO_SUBMITTED';a.submittedAt=deadlineFor(code);
+      event('ATTEMPT_AUTO_SUBMITTED',{studentCode:code});dirty=true;
+    }
+  }
+  if(dirty)persist();
+}
+function touchStudent(code,visibility='unknown') {
+  if(!state.bundle)return;
+  const at=new Date().toISOString();
+  const prior=state.presence?.[code];
+  state.presence||={};
+  const valid=['visible','hidden','unknown'].includes(visibility)?visibility:'unknown';
+  state.presence[code]={lastSeenAt:at,firstSeenAt:prior?.firstSeenAt||at,visibility:valid==='unknown'?(prior?.visibility||'unknown'):valid,visibilityChanges:(prior?.visibilityChanges||0)+(prior&&prior.visibility!=='unknown'&&valid!=='unknown'&&prior.visibility!==valid?1:0)};
+  persist();
+}
+function studentMetrics(s) {
+  const p=state.presence?.[s.code],a=state.attempts[s.code],status=currentStatus(s.code);
+  const lastMs=Date.parse(p?.lastSeenAt||'');
+  const online=Number.isFinite(lastMs)&&now()-lastMs<=ONLINE_WINDOW_MS&&!['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(status);
+  const secondsLeft=deadlineFor(s.code)?Math.max(0,Math.ceil((Date.parse(deadlineFor(s.code))-now())/1000)):null;
+  return {code:s.code,name:s.name,status,deadline:deadlineFor(s.code),enteredAt:a?.enteredAt||null,submittedAt:a?.submittedAt||null,lastSeenAt:p?.lastSeenAt||null,online,visibility:p?.visibility||'unknown',visibilityChanges:p?.visibilityChanges||0,answered:Object.keys(a?.answers||{}).length,questionCount:state.bundle?.paper.questions.length||0,secondsLeft,extensions:state.extensions[s.code]||0};
+}
+function monitorData() {
+  const students=state.bundle.students.map(studentMetrics);
+  const count=status=>students.filter(s=>s.status===status).length;
+  const summary={total:students.length,online:students.filter(s=>s.online).length,active:count('IN_PROGRESS'),waiting:count('WAITING')+count('NOT_STARTED'),submitted:count('SUBMITTED'),autoSubmitted:count('AUTO_SUBMITTED'),absent:count('ABSENT'),notConnected:students.filter(s=>!s.online&&!['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(s.status)).length,answered:students.reduce((n,s)=>n+s.answered,0),totalAnswers:students.reduce((n,s)=>n+s.questionCount,0),newIncidents:state.incidents.filter(i=>i.status==='NEW'||!i.status).length};
+  return {students,summary};
+}
 const currentStatus=code=>{
   const a=state.attempts[code];
   if(!state.startedAt)return 'NOT_STARTED';
@@ -46,7 +82,7 @@ const currentStatus=code=>{
 };
 function publicRoom() {
   const b=ensureBundle();
-  return {campaign:b.campaign,room:b.room,startedAt:state.startedAt,students:b.students.map(s=>({code:s.code,name:s.name,status:currentStatus(s.code),deadline:deadlineFor(s.code)})),incidents:state.incidents.map(i=>({id:i.id,at:i.at,category:i.category,message:i.message,studentCode:i.studentCode,reportedBy:i.reportedBy,hasAttachment:!!i.attachment}))};
+  const monitor=monitorData();return {campaign:b.campaign,room:b.room,paper:{title:b.paper.title,questionCount:b.paper.questions.length,subjects:[...new Set(b.paper.questions.map(q=>q.subjectName))]},startedAt:state.startedAt,...monitor,incidents:state.incidents.map(i=>({id:i.id,at:i.at,category:i.category,message:i.message,studentCode:i.studentCode,reportedBy:i.reportedBy,status:i.status||'NEW',hasAttachment:!!i.attachment}))};
 }
 function getAttempt(student) {
   const b=ensureBundle();
@@ -79,7 +115,7 @@ function importBundle(container) {
   b.students=b.students.map(onlyRuntimeIdentity);
   b.proctors=b.proctors.map(({code,name,pinHash})=>({code,name,pinHash}));
   b.operator={code:b.operator.code,name:b.operator.name,pinHash:b.operator.pinHash};
-  state={version:1,bundle:b,startedAt:null,attempts:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:state.lastPurge||null,lastCancellation:state.lastCancellation||null};
+  state={...emptyRoomState(),bundle:b,lastPurge:state.lastPurge||null,lastCancellation:state.lastCancellation||null};
   for(const [token,session] of sessions)if(session.role!=='ADMIN')sessions.delete(token);event('PACKAGE_IMPORTED',{bundleId:b.bundleId});save();
   return {bundleId:b.bundleId,room:b.room,campaign:b.campaign,studentCount:b.students.length,questionCount:b.paper.questions.length,proctorCount:b.proctors.length};
 }
@@ -94,7 +130,7 @@ async function handle(req,res) {
   const path=new URL(req.url,`http://${req.headers.host||'localhost'}`).pathname;
   if(req.method==='GET'&&path==='/api/health')return respond(res,200,{ok:true,app:'thi',independent:true,hasBundle:!!state.bundle});
   if(path.startsWith('/api/')) {
-    roomStore.refresh(); state = roomStore.state;
+    roomStore.refresh(); state = roomStore.state;finishExpired();
     if(req.method==='POST'&&path==='/api/auth') {
       const ip=String(req.socket.remoteAddress),x=failedLogins.get(ip)||{count:0,until:0};
       if(x.count>=5&&now()<x.until)error('Quá nhiều lần đăng nhập sai; thử lại sau 15 phút',429);
@@ -119,15 +155,54 @@ async function handle(req,res) {
     if(req.method==='GET'&&path==='/api/me') {const u=asUser(req,['STUDENT','PROCTOR','OPERATOR']);return respond(res,200,{role:u.role,code:u.code});}
     if(req.method==='GET'&&path==='/api/room') {asUser(req,['PROCTOR','OPERATOR']);return respond(res,200,publicRoom());}
     if(req.method==='GET'&&path==='/api/student/attempt') {
-      const u=asUser(req,['STUDENT']);const result=getAttempt(u.code); if(result.status==='IN_PROGRESS')persist();return respond(res,200,result);
+      const u=asUser(req,['STUDENT']);touchStudent(u.code);const result=getAttempt(u.code); if(result.status==='IN_PROGRESS')persist();return respond(res,200,result);
+    }
+    if(req.method==='GET'&&path==='/api/student/incidents') {
+      const u=asUser(req,['STUDENT']);return respond(res,200,{incidents:state.incidents.filter(i=>i.reporterRole==='STUDENT'&&i.reportedBy===u.code).map(({id,at,category,status,updatedAt})=>({id,at,category,status:status||'NEW',updatedAt:updatedAt||at}))});
+    }
+    if(req.method==='GET'&&(path==='/api/proctor/incidents'||path==='/api/admin/incidents')) {
+      if(path.startsWith('/api/admin'))asAdmin(req);else asUser(req,['PROCTOR']);
+      return respond(res,200,{incidents:state.incidents.map(({attachment,...i})=>({...i,status:i.status||'NEW',reporterRole:i.reporterRole||'PROCTOR'})).sort((a,b)=>b.at.localeCompare(a.at))});
+    }
+    if(req.method==='GET'&&path.startsWith('/api/incidents/')) {
+      const u=asUserOrAdmin(req);
+      const id=decodeURIComponent(path.slice('/api/incidents/'.length));const i=state.incidents.find(x=>x.id===id);
+      if(!i)error('Không tìm thấy sự cố',404);
+      if(u.role==='STUDENT'&&!(i.reporterRole==='STUDENT'&&i.reportedBy===u.code))error('Không được xem sự cố của người khác',403);
+      return respond(res,200,{...i,reporterRole:i.reporterRole||'PROCTOR',status:i.status||'NEW',updatedAt:i.updatedAt||i.at,history:i.history||[]});
     }
     if(req.method==='GET'&&path==='/api/admin/status') {
-      asAdmin(req);return respond(res,200,{hasBundle:!!state.bundle,bundleId:state.bundle?.bundleId,room:state.bundle?.room,startedAt:state.startedAt,exported:state.exports.length>0,acknowledged:!!state.acknowledged,finished:state.bundle?state.bundle.students.every(s=>['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(s.code))):false,lastPurge:state.lastPurge,lastCancellation:state.lastCancellation});
+      asAdmin(req);return respond(res,200,{hasBundle:!!state.bundle,bundleId:state.bundle?.bundleId,room:state.bundle?.room,campaign:state.bundle?.campaign,paper:state.bundle?.paper?{title:state.bundle.paper.title,questionCount:state.bundle.paper.questions.length,subjects:[...new Set(state.bundle.paper.questions.map(q=>q.subjectName))]}:null,monitor:state.bundle?monitorData().summary:null,startedAt:state.startedAt,exported:state.exports.length>0,acknowledged:!!state.acknowledged,finished:state.bundle?state.bundle.students.every(s=>['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(s.code))):false,lastPurge:state.lastPurge,lastCancellation:state.lastCancellation});
     }
     if(req.method==='POST') {
       const body=await readJson(req,3_000_000);
+      if(path==='/api/student/heartbeat') {
+        const u=asUser(req,['STUDENT']);
+        touchStudent(u.code,text(body.visibility,20));
+        return respond(res,200,{status:currentStatus(u.code),deadline:deadlineFor(u.code),serverTime:new Date().toISOString()});
+      }
+      if(path==='/api/student/incidents') {
+        const u=asUser(req,['STUDENT']);ensureBundle();
+        if(currentStatus(u.code)!=='IN_PROGRESS')error('Chỉ báo sự cố khi phòng đã mở và bài thi còn hiệu lực');
+        const category=text(body.category,70),message=text(body.message,1000);
+        if(!category||message.length<8)error('Chọn loại sự cố và mô tả ít nhất 8 ký tự');
+        const at=new Date().toISOString();const i={id:createId(),at,updatedAt:at,category,message,studentCode:u.code,reportedBy:u.code,reporterRole:'STUDENT',status:'NEW',history:[{at,by:u.code,status:'NEW'}]};
+        state.incidents.push(i);event('INCIDENT_REPORTED',{incidentId:i.id,by:u.code,reporterRole:'STUDENT'});persist();return respond(res,200,{id:i.id,status:i.status});
+      }
+      if(path==='/api/incidents/status') {
+        const u=asUserOrAdmin(req);
+        if(!['PROCTOR','ADMIN'].includes(u.role))error('Không đủ quyền xử lý sự cố',403);
+        const i=state.incidents.find(x=>x.id===body.incidentId);if(!i)error('Không tìm thấy sự cố',404);
+        i.status||='NEW';i.history||=[{at:i.at,status:'NEW',by:i.reportedBy}];
+        const requested=text(body.status,30),resolution=text(body.resolution,600);
+        if(!((i.status==='NEW'&&requested==='ACKNOWLEDGED')||(i.status==='ACKNOWLEDGED'&&requested==='RESOLVED')))error('Chỉ được tiếp nhận sự cố mới, sau đó mới đánh dấu đã xử lý',409);
+        if(requested==='RESOLVED'&&resolution.length<8)error('Cần kết quả xử lý ít nhất 8 ký tự');
+        i.status=requested;i.updatedAt=new Date().toISOString();i.handledBy=u.code;i.resolution=requested==='RESOLVED'?resolution:i.resolution||null;
+        i.history.push({at:i.updatedAt,by:u.code,status:requested,note:resolution||null});
+        event('INCIDENT_STATUS_CHANGED',{incidentId:i.id,status:requested,by:u.code});persist();return respond(res,200,{id:i.id,status:i.status});
+      }
       if(path==='/api/admin/import') {asAdmin(req);return respond(res,200,importBundle(body));}
-    if(path==='/api/admin/export-results') {
+      if(path==='/api/admin/export-results') {
       asAdmin(req);
       if(state.exports.length) return respond(res,200,{exportId:state.exports[0].exportId,envelope:state.exports[0].envelope,checksum:state.exports[0].checksum});
       const results=buildResult(),envelope=seal('exam-result',results),checksum=digestEnvelope(envelope);
@@ -160,12 +235,14 @@ async function handle(req,res) {
       if(path==='/api/student/answer') {
         const u=asUser(req,['STUDENT']);const b=ensureBundle(),q=b.paper.questions.find(x=>x.id===body.questionId);
         if(!q||!Number.isInteger(body.choice)||body.choice<0||body.choice>3)error('Đáp án không hợp lệ');
+        if(state.exports.length)error('Gói kết quả đã xuất; không thể sửa câu trả lời');
         const a=getAttempt(u.code);
         if(a.status!=='IN_PROGRESS')error('Bài thi chưa mở hoặc đã hết giờ');
         state.attempts[u.code].answers[q.id]=body.choice;event('ANSWER_SAVED',{studentCode:u.code,questionId:q.id});persist();return respond(res,200,{saved:true});
       }
       if(path==='/api/student/submit') {
         const u=asUser(req,['STUDENT']);ensureBundle();const a=state.attempts[u.code];
+        if(state.exports.length)error('Đã xuất kết quả');
         if(!a||a.status!=='IN_PROGRESS')error('Chưa bắt đầu bài thi hoặc bài đã được nộp');
         a.status=isPast(u.code)?'AUTO_SUBMITTED':'SUBMITTED';a.submittedAt=new Date().toISOString();event('STUDENT_SUBMITTED',{studentCode:u.code,status:a.status});persist();return respond(res,200,{status:a.status});
       }
@@ -187,7 +264,7 @@ async function handle(req,res) {
           if(mime==='image/jpeg'&&signature.slice(0,4)!=='ffd8')error('Không phải JPEG');
           attachment={name,mime,data};
         }
-        const incident={id:createId(),at:new Date().toISOString(),category,message,studentCode:studentCode||null,reportedBy:u.code,attachment};state.incidents.push(incident);
+        const at=new Date().toISOString();const incident={id:createId(),at,updatedAt:at,category,message,studentCode:studentCode||null,reportedBy:u.code,reporterRole:'PROCTOR',status:'NEW',history:[{at,by:u.code,status:'NEW'}],attachment};state.incidents.push(incident);
         event('INCIDENT_REPORTED',{incidentId:incident.id,by:u.code});persist();return respond(res,200,{id:incident.id,status:'NEW'});
       }
       if(path==='/api/operator/extend') {
