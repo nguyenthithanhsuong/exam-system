@@ -380,6 +380,14 @@ input:focus,select:focus,textarea:focus {border-color:#668dba;box-shadow:0 0 0 3
 .question-import-dialog{width:min(980px,calc(100vw - 28px));max-width:980px;max-height:min(90vh,960px);overflow:auto}
 .question-import-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
 .question-import-toolbar span{margin-left:auto;color:var(--text-muted);font-size:.9rem}
+/* Per-file review: horizontally scrollable tabs, large enough for long lecturer filenames. */
+.question-import-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 10px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.import-file-tab{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:10px;max-width:300px;min-width:135px;white-space:nowrap;text-align:left;font-size:.95rem;flex-shrink:0}
+.import-file-tab:hover,.import-file-tab:focus-visible{border-color:#277894}
+.import-file-tab.active{background:#e8f4f8;border-color:#277894;box-shadow:inset 0 -3px #277894;font-weight:720}
+.import-file-name{overflow:hidden;text-overflow:ellipsis;max-width:215px}
+.import-file-count{font-variant-numeric:tabular-nums;font-size:.82rem;white-space:nowrap;border-radius:6px;background:var(--surface-soft,#f2f6f8);padding:3px 6px}
+.question-import-file-summary{font-size:.9rem;color:var(--text-muted);padding:10px 0 0;overflow-wrap:anywhere}
 .question-import-list{display:grid;gap:12px;padding:16px 0}
 .import-question-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);min-width:0}
 .import-question-head{display:flex;gap:11px;align-items:start;min-width:0;flex:1;line-height:1.5}
@@ -466,3 +474,30 @@ input:not([type=radio]):not([type=checkbox]),select,textarea{min-height:46px;fon
 .campaign-subject-time-table input{font:inherit;font-size:1rem;min-height:44px;width:100%;max-width:270px;padding:8px 12px}
 .campaign-subject-time-table [data-session-duration]{max-width:125px}
 @media(max-width:650px){.campaign-subject-time-table{min-width:580px}}
+/* Gán đề rõ ràng tại từng phòng và ngay màn hình xuất gói. */
+.room-paper-picker{display:grid;grid-template-columns:minmax(180px,1fr) auto;align-items:end;gap:8px 12px;padding:12px;margin:10px 0;border:1px solid #bdd6e1;border-radius:10px;background:#f2f8fb}
+.room-paper-picker label{grid-column:1/-1;font-size:14px;font-weight:700;color:#163e53}
+.room-paper-picker select{min-width:0;width:100%;min-height:40px;background:white}
+.room-paper-picker button{white-space:nowrap}
+.room-paper-picker .room-warning{grid-column:1/-1;display:block;font-weight:700;color:#a83723}
+.room-export-entry{padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
+.room-export-entry>p{margin:0 0 6px}
+.room-export-entry>button{margin-top:8px}
+@media(max-width:650px){.room-paper-picker{grid-template-columns:1fr}.room-paper-picker label,.room-paper-picker .room-warning{grid-column:1}}
+
+/* Nhóm phòng theo môn/ca; mỗi nhóm chiếm toàn chiều ngang. */
+.room-session-group{grid-column:1/-1;width:100%;margin:14px 0 20px}.room-session-group>h3{font-size:1.1rem;margin:0 0 12px}.room-session-group .room-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+
+/* Independent section folds keep the paper workspace usable for long banks. */
+.paper-workspace > .paper-section-fold {min-width:0; border:1px solid var(--line, #d7dfe8);border-radius:12px;padding:9px;align-self:start;}
+.paper-section-fold > summary,.handoff-section-fold > summary {cursor:pointer;font-size:1rem;font-weight:750;padding:10px 12px;list-style:revert;}
+.paper-section-fold > .paper-side,.paper-section-fold > .paper-bank {width:100%;max-width:100%;}
+.paper-section-fold:not([open]),.handoff-section-fold:not([open]) {min-height:45px;}
+.handoff-section-fold {margin-bottom:14px;border:1px solid var(--line,#d7dfe8);border-radius:12px;padding:6px;}
+.handoff-section-fold > .panel {margin:0;box-shadow:none;border:0;}
+.paper-commit-bar #preview {margin-right:6px;}
+@media(max-width:1050px){.paper-workspace {grid-template-columns:1fr!important;}}
+
+.sort-toolbar{display:flex;justify-content:flex-end;align-items:center;gap:11px;margin:12px 0 15px;flex-wrap:wrap}
+.sort-toolbar label{font-weight:700;font-size:14px;color:#40627c}
+.sort-toolbar select{max-width:230px;min-height:42px;font-size:15px}

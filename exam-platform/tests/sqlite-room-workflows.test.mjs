@@ -62,7 +62,7 @@ test('edit room while assigning; lock freezes; cancel running LAN package and im
   r=await ask(office,`/campaigns/${id}/rooms/${room1.id}`,'PATCH',{physicalCode:'LAB-EDIT',proctorCodes:['GT1'],students:room1.students});
   assert.equal(r.status,200,JSON.stringify(r.body));assert.equal(r.body.physicalCode,'LAB-EDIT');
   assert.equal((await ask(office,`/campaigns/${id}/rooms/${room1.id}/lock`,'POST',{})).status,400,'need two proctors');
-  assert.equal((await ask(office,`/campaigns/${id}/rooms/${room1.id}`,'PATCH',{proctorCodes:['GT1','GT3']})).status,400,'cannot duplicate proctor in another room');
+  assert.equal((await ask(office,`/campaigns/${id}/rooms/${room1.id}`,'PATCH',{proctorCodes:['GT1','GT5']})).status,400,'cannot duplicate proctor in a different room of the same subject');
   assert.equal((await ask(office,`/campaigns/${id}/rooms/${room1.id}`,'PATCH',{proctorCodes:['GT1','GT2']})).status,200);
   assert.equal((await ask(office,`/campaigns/${id}/rooms/${room1.id}/lock`,'POST',{})).status,200);
   assert.equal((await ask(office,`/campaigns/${id}/rooms/${room1.id}`,'PATCH',{physicalCode:'LAB-OOPS'})).status,409);
@@ -74,10 +74,11 @@ test('edit room while assigning; lock freezes; cancel running LAN package and im
   assert.equal((await ask(lan,'/admin/import','POST',pkg1.body.envelope)).status,200);
   assert.equal((await ask(lan,'/admin/cancel-package','POST',{reason:'Dữ liệu bị kẹt',confirm:'CANCEL_P1'},'invalid')).status,401);
   assert.equal((await ask(lan,'/admin/cancel-package','POST',{reason:'Dữ liệu bị kẹt',confirm:'WRONG'})).status,400);
-  const proctor=seed.body.proctors.find(p=>p.code==='GT1');
-  const login=await ask(lan,'/auth','POST',{code:proctor.code,pin:proctor.pin},null);
-  assert.equal(login.status,200,JSON.stringify(login.body));
-  assert.equal((await ask(lan,'/room/start','POST',{},login.body.token)).status,200);
+  const noProctor=await ask(lan,'/auth','POST',{code:'GT1',pin:'legacy-pin'},null);
+  assert.equal(noProctor.status,401,'giám thị không có tài khoản');
+  const removedOperator=await ask(lan,'/auth','POST',{code:'NVKT01',pin:'pin-local-test'},null);
+  assert.equal(removedOperator.status,401,'old operator credential is no longer accepted');
+  assert.equal((await ask(lan,'/room/start','POST',{},adminToken)).status,200);
   const student=seed.body.students.find(s=>s.code===room1.students[0]);
   const auth=await ask(lan,'/auth','POST',{code:student.code,pin:student.pin},null);
   assert.equal(auth.status,200);

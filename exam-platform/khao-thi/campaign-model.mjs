@@ -15,6 +15,7 @@ export function upgradeCampaignModel(data,createId){
   const ids=Array.isArray(c.subjectIds)?c.subjectIds:[];
   if(!Array.isArray(c.subjectExams)||c.subjectExams.length!==ids.length){c.subjectExams=normalizeSessions(ids,null,c);changed=true;}
   const papers=data.papers.filter(p=>p.campaignId===c.id);
+  for(const r of c.rooms||[]){const sid=data.papers.find(p=>p.id===(r.paperId||r.exports?.[0]?.paperId))?.subjectId||(ids.length===1?ids[0]:null);if(sid&&!r.subjectId){r.subjectId=sid;changed=true;}}
   for(const p of [...papers]){
    const subjects=[...new Set((p.matrix||[]).map(r=>r.subjectId))];
    if(subjects.length===1&&!p.subjectId){p.subjectId=subjects[0];changed=true;}

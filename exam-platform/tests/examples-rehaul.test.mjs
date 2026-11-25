@@ -18,14 +18,14 @@ async function freePort(){const server=createServer();await new Promise(r=>serve
 async function ready(base,p){for(let i=0;i<100;i++){if(p.exitCode!==null)throw Error(`Server unexpectedly exited ${p.exitCode}`);try{if((await fetch(base+'/api/health')).ok)return;}catch{}await new Promise(r=>setTimeout(r,80));}throw Error(`Server timed out: ${base}`);}
 async function api(base,path,method='GET',body,token,asBytes=false){const response=await fetch(`${base}/api${path}`,{method,headers:{...(token?{Authorization:`Bearer ${token}`}:{ }),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body)});const value=asBytes?Buffer.from(await response.arrayBuffer()):await response.json();return {status:response.status,data:value};}
 
-test('seven lecturer templates, 8,992 McMIX questions without visible question codes, and fictional sample data',()=>{
+test('seven document templates, 8,992 McMIX questions without visible question codes, and fictional sample data',()=>{
  const top=readdirSync(examples).sort();assert.deepEqual(top,['HuongDanSuDung.txt','Mock Data','Mẫu Tài liệu'].sort());
  const template=readdirSync(join(examples,'Mẫu Tài liệu')).sort();assert.equal(template.length,7);assert.deepEqual(template.map(x=>Number(x.slice(0,2))),[1,2,3,4,5,7,9]);
  const subjects=readSubjectsWorkbook(readFileSync(join(examples,'Mock Data','MonHoc_CDR.xlsx')));assert.equal(subjects.length,25);assert.equal(new Set(subjects.map(x=>x[0])).size,5);
  let count=0;const levels=new Map(),codes=new Map();
  for(const code of new Set(subjects.map(x=>x[0]))){const d=join(examples,'Mock Data','CauHoi',code);const docs=readdirSync(d).filter(x=>x.endsWith('.docx'));assert.equal(docs.length,30);
   for(const file of docs){const rows=readQuestionsWord(readFileSync(join(d,file)));count+=rows.length;assert(rows.every(x=>x[0]===code));codes.set(code,(codes.get(code)||0)+rows.length);
-   for(const q of rows){assert(q[3].length>20);assert(!q[3].includes('DEMO-'));assert(!/^\[[A-Z0-9-]+-Q\d+\]/.test(q[3]));assert.equal(q.length,10);assert('ABCD'.includes(q[8]));}
+   for(const q of rows){assert(q[3].length>20);assert(!q[3].includes('DEMO-'));assert(!/^\[[A-Z0-9-]+-Q\d+\]/.test(q[3]));assert.equal(q.length,9);assert('ABCD'.includes(q[8]));}
    levels.set(file,rows.length);
   }
  }
@@ -62,23 +62,32 @@ test('public Word exports, complete profile records and JSON LAN exchange preser
   r=await office('/matrices','POST',{code:'MT-LTP101-01',name:'Ma trận',rows:[{subjectId:sub.id,outcomeCode:'CH01',difficulty:1,count:5}]});assert.equal(r.status,200);const matrix=r.data;
   r=await office('/campaigns','POST',{code:'KT-KIEM-THU',name:'Kiểm thử kết nối',subjectIds:[sub.id],plannedStart:'2026-12-20T08:00:00+07:00',durationMinutes:10,subjectExams:[{subjectId:sub.id,plannedStart:'2026-12-20T08:00:00+07:00',durationMinutes:10}]});assert.equal(r.status,200);const c=r.data;
   r=await office('/papers','POST',{campaignId:c.id,title:'Đề LTP',subjectId:sub.id,templateId:matrix.id});assert.equal(r.status,200);assert.equal((await office(`/papers/${r.data.id}/lock`,'POST',{})).status,200);
-  r=await office(`/campaigns/${c.id}/students`,'POST',{students:studentImport.data.students});assert.equal(r.status,200);const st=r.data.students[0];
-  r=await office(`/campaigns/${c.id}/proctors`,'POST',{proctors:proctorImport.data.proctors});assert.equal(r.status,200);const gt=r.data.proctors[0];
+  r=await office(`/campaigns/${c.id}/students`,'POST',{students:studentImport.data.students});assert.equal(r.status,200);assert.equal(r.data.students.length,0,'roster import must defer PIN');const st=studentImport.data.students[0];
+  r=await office(`/campaigns/${c.id}/proctors`,'POST',{proctors:proctorImport.data.proctors});assert.equal(r.status,200);assert.deepEqual(r.data.proctors,[],'không cấp PIN/tài khoản giám thị');
   assert.equal((await office(`/campaigns/${c.id}/operator`,'POST',{code:'NVKT01',name:'Cán bộ'})).status,404);
   r=await office(`/campaigns/${c.id}/rooms/auto`,'POST',{count:1,proctorsPerRoom:2,physicalCodes:['PM101']});assert.equal(r.status,200);const room=r.data.rooms[0];
+  const pinResp=await api(a,`/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,'POST',undefined,officeToken,true);assert.equal(pinResp.status,200);const oldPin=readOfficeWorkbook(pinResp.data,['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập'])[0][8];
+  const reissuePath=`/campaigns/${c.id}/students/${st.code}/reissue-pin`;
+  assert.equal((await office(reissuePath,'POST',{confirm:'WRONG'})).status,400,'explicit reset confirmation is required');
+  const reset=await office(reissuePath,'POST',{confirm:`REISSUE_${st.code}`});
+  assert.equal(reset.status,200);assert.equal(reset.data.students.length,1);
+  const replacementPin=reset.data.students[0].pin;assert.notEqual(replacementPin,oldPin,'reissue changes PIN');
   const internal=await api(a,`/campaigns/${c.id}/roster.xlsx`,'GET',undefined,officeToken,true);
   const publicRoster=await api(a,`/campaigns/${c.id}/public-roster.docx`,'GET',undefined,officeToken,true);
   assert.equal(internal.status,200);assert.equal(publicRoster.status,200);
   const privateHeaders=['Kỳ thi','Phòng','Phòng máy','MSSV','Họ','Tên','Ngày sinh','Lớp','SĐT','Email','Giám thị 1','SĐT GT1','Email GT1','Giám thị 2','SĐT GT2','Email GT2','Môn thi'];const privateRow=readOfficeWorkbook(internal.data,privateHeaders)[0];assert.match(privateRow[10],/GT01/);assert.equal(privateRow[11],'0912345678');assert.equal(privateRow[6],'15/06/2005');
   const publicXml=publicRoster.data.toString('latin1');assert.equal(publicRoster.data.subarray(0,2).toString(),'PK');const rosterDocXml=unzipOffice(publicRoster.data).get('word/document.xml');assert(rosterDocXml.includes('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM'));assert(rosterDocXml.includes('sv001@example.org'));assert(rosterDocXml.includes('15/06/2005'));assert(rosterDocXml.includes('w:gridSpan'));assert(!rosterDocXml.includes('GT01'));assert(!publicXml.includes('GT01'));assert(!publicXml.includes('Trần Thị Hương'));
-  assert(!publicRoster.data.includes(Buffer.from(st.pin)));
+  assert(!publicRoster.data.includes(Buffer.from(oldPin)));
   const word=await api(a,'/questions/export.docx','GET',undefined,officeToken,true);assert.equal(word.status,200);
   assert.equal(readQuestionsWord(word.data).length,6);
   r=await office(`/export/${c.id}/${room.id}`,'POST',{});assert.equal(r.status,200);const envelope=r.data.envelope;
+  const repeatedPins=await api(a,`/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,'POST',undefined,officeToken,true);assert.equal(repeatedPins.status,200);assert.equal(readOfficeWorkbook(repeatedPins.data,['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập'])[0][8],replacementPin);
+  assert.equal((await office(reissuePath,'POST',{confirm:`REISSUE_${st.code}`})).status,409,'must not rotate PIN after a LAN package was exported');
   r=await lan('/admin/import','POST',envelope);assert.equal(r.status,200,JSON.stringify(r.data));
-  const operator=await api(b,'/auth','POST',{code:'NVKT01',pin:'secureTestPin'});assert.equal(operator.status,200);
-  const proctor=await api(b,'/auth','POST',{code:gt.code,pin:gt.pin});assert.equal(proctor.status,200);assert.equal((await api(b,'/room/start','POST',{},proctor.data.token)).status,200);
-  const student=await api(b,'/auth','POST',{code:st.code,pin:st.pin});assert.equal(student.status,200);const attempt=await api(b,'/student/attempt','GET',undefined,student.data.token);assert.equal(attempt.status,200);
+  const removedOperator=await api(b,'/auth','POST',{code:'NVKT01',pin:'secureTestPin'});assert.equal(removedOperator.status,401);
+  const proctorDenied=await api(b,'/auth','POST',{code:'GT01',pin:'old-pin'});assert.equal(proctorDenied.status,401,'giám thị không có quyền đăng nhập');assert.equal((await api(b,'/room/start','POST',{},adminToken)).status,200);
+  assert.equal((await api(b,'/auth','POST',{code:st.code,pin:st.pin})).status,401,'old PIN must be invalid');
+  const student=await api(b,'/auth','POST',{code:st.code,pin:replacementPin});assert.equal(student.status,200);const attempt=await api(b,'/student/attempt','GET',undefined,student.data.token);assert.equal(attempt.status,200);
   for(const q of attempt.data.questions)assert.equal((await api(b,'/student/answer','POST',{questionId:q.id,choice:0},student.data.token)).status,200);
   assert.equal((await api(b,'/student/submit','POST',{},student.data.token)).status,200);
   const result=await lan('/admin/export-results','POST',{});assert.equal(result.status,200);

@@ -16,7 +16,7 @@ const read = name => {
  if(name.endsWith('.json'))return JSON.parse(readFileSync(join(root,name),'utf8'));
  if(name.startsWith('questions/')){
   const rows=readOfficeWorkbook(readFileSync(join(root,name)),QUESTION_HEADERS),code=rows[0]?.[0];
-  return {kind:'question-import',subjectCode:code,questions:rows.map(r=>({subjectCode:r[0],outcomeCode:r[1],difficulty:Number(r[2]),stem:r[3],choices:r.slice(4,8),correctIndex:'ABCD'.indexOf(r[8]),author:r[9],type:'MCQ_SINGLE'}))};
+  return {kind:'question-import',subjectCode:code,questions:rows.map(r=>({subjectCode:r[0],outcomeCode:r[1],difficulty:Number(r[2]),stem:r[3],choices:r.slice(4,8),correctIndex:'ABCD'.indexOf(r[8]),type:'MCQ_SINGLE'}))};
  }
  if(name.startsWith('matrices/')){
   const rows=readOfficeWorkbook(readFileSync(join(root,name)),MATRIX_HEADERS),grouped=new Map();
