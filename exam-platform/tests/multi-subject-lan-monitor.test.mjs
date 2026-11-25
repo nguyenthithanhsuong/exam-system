@@ -1,7 +1,9 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
+import {pinHash} from '../thi/secure.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {randomBytes} from 'node:crypto';
@@ -21,7 +23,7 @@ test('two subjects, criterion threshold, room paper assignments, LAN live metric
  try{
    await Promise.all([
     ready(a,start('khao-thi/server.mjs',{KHAO_THI_DATA_DIR:join(folder,'office'),KHAO_THI_PORT:String(officePort),EXAM_TRANSFER_KEY:key,OFFICE_ADMIN_TOKEN:officeToken})),
-    ready(b,start('thi/server.mjs',{THI_DATA_DIR:join(folder,'lan'),THI_PORT:String(lanPort),EXAM_TRANSFER_KEY:key,ROOM_ADMIN_TOKEN:adminToken}))
+    ready(b,start('thi/server.mjs',{THI_DATA_DIR:join(folder,'lan'),THI_PORT:String(lanPort),EXAM_TRANSFER_KEY:key,ROOM_ADMIN_TOKEN:adminToken,ROOM_OPERATOR_CODE:'NVKT01',ROOM_OPERATOR_PIN_HASH:pinHash('pin-local-test')}))
    ]);
    const subjects=[];
    for(const code of ['LTP','CSDL']){
@@ -46,7 +48,7 @@ test('two subjects, criterion threshold, room paper assignments, LAN live metric
    const list=(await office('/state')).result;assert.equal(list.papers.filter(p=>p.campaignId===campaignId).length,2);
    x=await office(`/campaigns/${campaignId}/students`,'POST',{students:Array.from({length:4},(_,i)=>({code:`SV0${i+1}`,name:`Sinh viên ${i+1}`}))});assert.equal(x.status,200);const students=x.result.students;
    x=await office(`/campaigns/${campaignId}/proctors`,'POST',{proctors:Array.from({length:4},(_,i)=>({code:`GT0${i+1}`,name:`Giám thị ${i+1}`}))});assert.equal(x.status,200);const proctors=x.result.proctors;
-   x=await office(`/campaigns/${campaignId}/operator`,'POST',{code:'OP01',name:'Kỹ thuật viên'});assert.equal(x.status,200);
+   assert.equal((await office(`/campaigns/${campaignId}/operator`,'POST',{code:'OP01',name:'Kỹ thuật viên'})).status,404,'Khảo thí không được cấp tài khoản vận hành LAN');
    x=await office(`/campaigns/${campaignId}/rooms/auto`,'POST',{count:2,proctorsPerRoom:2,physicalCodes:['LAB1','LAB2']});assert.equal(x.status,200);const rooms=x.result.rooms;
    x=await office(`/export/${campaignId}/${rooms[0].id}/preview`);assert.equal(x.status,400,'multi-subject campaign requires room paper selection');
    for(let i=0;i<rooms.length;i++){
@@ -89,5 +91,5 @@ test('two subjects, criterion threshold, room paper assignments, LAN live metric
    x=await call(b,'/incidents/status','POST',{incidentId,status:'RESOLVED',resolution:'Đã thay bàn phím và kiểm tra kết nối'},proctor);assert.equal(x.status,200);
    x=await call(b,'/room','GET',undefined,proctor);assert.equal(x.result.summary.newIncidents,0);
    x=await call(b,`/incidents/${incidentId}`,'GET',undefined,proctor);assert.equal(x.result.history.length,3);
- }finally{for(const p of ps)p.kill();rmSync(folder,{recursive:true,force:true});}
+ }finally{await stopTestServersAndRemoveTemp(ps,folder);}
 });

@@ -1,7 +1,8 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import net from 'node:net';
@@ -33,5 +34,5 @@ test('office scoped seed and cleanup: preview, delete, export protection', {time
   const protectedPreview=await req(`/demo/cleanup/preview?campaignId=${id2}`);
   assert.equal(protectedPreview.data.canDelete,false);
   assert.equal((await req('/demo/cleanup','POST',{campaignId:id2,confirm:'DELETE_OFFICE_DEMO'})).status,400);
- }finally {child.kill();rmSync(dir,{recursive:true,force:true});}
+ }finally {await stopTestServersAndRemoveTemp(child,dir);}
 });

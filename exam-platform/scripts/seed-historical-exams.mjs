@@ -5,7 +5,7 @@ import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readOfficeWorkbook,writeOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 
-const here=dirname(fileURLToPath(import.meta.url)),examples=resolve(here,'../examples/historical-exams');
+const here=dirname(fileURLToPath(import.meta.url)),examples=resolve(here,'../scripts/legacy-fixtures/historical-exams');
 const {scenarios}=JSON.parse(readFileSync(join(examples,'manifest.json'),'utf8'));
 const args=process.argv.slice(2),flag=s=>args.includes(s),option=k=>args.find(s=>s.startsWith(`--${k}=`))?.split('=').slice(1).join('=');
 const apply=flag('--apply'),verify=flag('--verify');
@@ -70,7 +70,6 @@ async function main(){
   const proctors=parseCsv(f.proctorsFile).map(([code,name])=>({code,name}));
   const studs=await api(`/campaigns/${c.id}/students`,'POST',{students});item.students=studs.students;item.status='STUDENTS_ISSUED';persist();
   const proc=await api(`/campaigns/${c.id}/proctors`,'POST',{proctors});item.proctors=proc.proctors;item.status='PROCTORS_ISSUED';persist();
-  item.operator=await api(`/campaigns/${c.id}/operator`,'POST',f.operator);item.status='OPERATOR_ISSUED';persist();
   const rooms=await api(`/campaigns/${c.id}/rooms/auto`,'POST',{count:f.roomCount,proctorsPerRoom:2,physicalCodes:f.physicalCodes});
   item.rooms=rooms.rooms.map(({code,physicalCode,students,proctorCodes})=>({code,physicalCode,studentCount:students.length,proctorCodes}));item.status='CREATED';persist();
   console.log(`CREATED ${f.code}: ${students.length} sinh viên, ${rooms.rooms.length} phòng`);
@@ -78,7 +77,7 @@ async function main(){
  const rows=record.entries.flatMap(entry=>[
   ...(entry.students||[]).map(s=>['Sinh viên',entry.code,s.code,s.pin]),
   ...(entry.proctors||[]).map(s=>['Giám thị',entry.code,s.code,s.pin]),
-  ...(entry.operator?[['Cán bộ',entry.code,entry.operator.code,entry.operator.pin]]:[])]);
+  ...[]]);
  const workbook=output.replace(/\.json$/i,'.xlsx');writeFileSync(workbook,writeOfficeWorkbook(['Vai trò','Kỳ thi','Mã đăng nhập','Mã PIN mới cấp'],rows,'Tai khoan thi'),{flag:'wx',mode:0o600});
  console.log('HOÀN TẤT. File Excel tài khoản: '+workbook+'; không có kết quả thi giả.');
 }

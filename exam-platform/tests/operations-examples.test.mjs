@@ -1,6 +1,7 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, mkdtempSync, rmSync, existsSync} from 'node:fs';
+import {readFileSync, mkdtempSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {spawn, spawnSync} from 'node:child_process';
@@ -8,7 +9,7 @@ import {createServer} from 'node:net';
 import {randomBytes} from 'node:crypto';
 import {readSubjectsWorkbook,readOfficeWorkbook,planSubjectsImport} from '../khao-thi/subject-xlsx.mjs';
 const root=resolve(import.meta.dirname,'..');
-const folder=resolve(root,'examples/operations');
+const folder=resolve(root,'scripts/legacy-fixtures/operations');
 const load=f=>JSON.parse(readFileSync(join(folder,f),'utf8'));
 const csv=(f,h)=>readOfficeWorkbook(readFileSync(join(folder,f)),h);
 const token=randomBytes(32).toString('hex');
@@ -52,5 +53,5 @@ test('operations CLI seeds complete campaign + generated PINs only in ignored pr
   let state;try{state=await request('/state');}catch(e){throw Error(`Server failed after CLI apply (exit=${proc.exitCode}, signal=${proc.signalCode}): ${serverErrors.slice(-3000)}; original: ${e.message}`); }assert.equal(state.campaigns.length,1);assert(!JSON.stringify(state).includes(privateResult.students[0].pin));
   const verify=call(['--verify']);assert.equal(verify.status,0,verify.stderr);
   const rerun=call(['--apply','--confirm=SEED_OPERATIONS_EXAMPLES',`--output=${join(dir,'do-not-create.json')}`]);assert.notEqual(rerun.status,0);assert(!existsSync(join(dir,'do-not-create.json')));
- } finally {proc.kill();rmSync(dir,{recursive:true,force:true});}
+ } finally {await stopTestServersAndRemoveTemp(proc,dir);}
 });

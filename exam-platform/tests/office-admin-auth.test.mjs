@@ -1,3 +1,4 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -66,5 +67,5 @@ test('live office login supports seeded user session and legacy private CLI toke
   assert.equal((await req('/state','GET',null,auth.body.token)).status,200);
   assert.equal((await req('/state','GET',null,secret)).status,200);
   assert.equal((await req('/state','GET',null,auth.body.token+'wrong')).status,401);
- }finally{child.kill('SIGTERM');rmSync(temp,{force:true,recursive:true});}
+ }finally{await stopTestServersAndRemoveTemp(child,temp);}
 });

@@ -1,3 +1,5 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
+import {pinHash} from '../thi/secure.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -47,7 +49,7 @@ test('edit room while assigning; lock freezes; cancel running LAN package and im
  const ask=(where,path,method='GET',body,token=where===office?offToken:adminToken)=>req(where,path,method,body,token);
  try{
   const a=start('khao-thi/server.mjs',{KHAO_THI_PORT:String(oport),KHAO_THI_DATA_DIR:join(directory,'office'),OFFICE_ADMIN_TOKEN:offToken,EXAM_TRANSFER_KEY:secret});
-  const b=start('thi/server.mjs',{THI_PORT:String(lport),THI_DATA_DIR:join(directory,'lan'),ROOM_ADMIN_TOKEN:adminToken,EXAM_TRANSFER_KEY:secret});
+  const b=start('thi/server.mjs',{THI_PORT:String(lport),THI_DATA_DIR:join(directory,'lan'),ROOM_ADMIN_TOKEN:adminToken,EXAM_TRANSFER_KEY:secret,ROOM_OPERATOR_CODE:'NVKT01',ROOM_OPERATOR_PIN_HASH:pinHash('pin-local-test')});
   await Promise.all([ready(office,a),ready(lan,b)]);
   const seed=await ask(office,'/demo/seed','POST',{});assert.equal(seed.status,200,JSON.stringify(seed.body));
   const id=seed.body.campaignId;
@@ -92,5 +94,5 @@ test('edit room while assigning; lock freezes; cancel running LAN package and im
   const pkg3=await ask(office,`/export/${id}/${room3.id}`,'POST',{});assert.equal(pkg3.status,200);
   assert.equal((await ask(lan,'/admin/import','POST',pkg3.body.envelope)).status,200,'new package accepted after emergency cancel');
   assert.equal((await ask(lan,'/admin/status')).body.room.code,'P3');
- }finally{for(const p of children)p.kill();rmSync(directory,{recursive:true,force:true});}
+ }finally{await stopTestServersAndRemoveTemp(children,directory);}
 });

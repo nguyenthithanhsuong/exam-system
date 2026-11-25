@@ -1,7 +1,9 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
+import {pinHash} from '../thi/secure.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -20,7 +22,7 @@ test('three app offline flow: export → LAN → submit → import → receipt �
   const office=`http://127.0.0.1:${aPort}`,room=`http://127.0.0.1:${bPort}`;
   try {
     const p1=start('khao-thi/server.mjs',{KHAO_THI_PORT:String(aPort),KHAO_THI_DATA_DIR:join(tmp,'office'),EXAM_TRANSFER_KEY:secret,OFFICE_ADMIN_TOKEN:officeToken});
-    const p2=start('thi/server.mjs',{THI_PORT:String(bPort),THI_DATA_DIR:join(tmp,'room'),EXAM_TRANSFER_KEY:secret,ROOM_ADMIN_TOKEN:adminToken});
+    const p2=start('thi/server.mjs',{THI_PORT:String(bPort),THI_DATA_DIR:join(tmp,'room'),EXAM_TRANSFER_KEY:secret,ROOM_ADMIN_TOKEN:adminToken,ROOM_OPERATOR_CODE:'NVKT01',ROOM_OPERATOR_PIN_HASH:pinHash('pin-local-test')});
     await Promise.all([wait(office,p1),wait(room,p2)]);
     const invalidAdmin=await request(room,'/auth','POST',{code:'ADMIN',pin:'not-the-secret'});
     assert.equal(invalidAdmin.code,401,'wrong admin code must not unlock UI');
@@ -36,7 +38,7 @@ test('three app offline flow: export → LAN → submit → import → receipt �
     const adminSession=again.data.token;
     let x=await request(office,'/state');assert.equal(x.code,401,'office rejects anonymous access');
     const d=await request(office,'/demo/seed','POST',{},officeToken);assert.equal(d.code,200,JSON.stringify(d));
-    const cId=d.data.campaignId,students=d.data.students,proctor=d.data.proctors[0],operator=d.data.operator;
+    const cId=d.data.campaignId,students=d.data.students,proctor=d.data.proctors[0],operator={code:'NVKT01',pin:'pin-local-test'};
     assert.equal(students.length,18);
     const of=await request(office,'/state','GET',undefined,officeToken);
     const campaign=of.data.campaigns.find(c=>c.id===cId),paper=of.data.papers.find(p=>p.campaignId===cId);
@@ -98,7 +100,6 @@ test('three app offline flow: export → LAN → submit → import → receipt �
     x=await request(room,'/admin/status','GET',undefined,adminSession);assert.equal(x.code,200,'admin remains signed in after controlled purge');assert.equal(x.data.hasBundle,false);
     x=await request(office,'/state','GET',undefined,officeToken);assert.equal(x.data.imports.length,1);
   } finally {
-    for(const p of processes)p.kill('SIGTERM');
-    rmSync(tmp,{recursive:true,force:true});
+    await stopTestServersAndRemoveTemp(processes,tmp);
   }
 });

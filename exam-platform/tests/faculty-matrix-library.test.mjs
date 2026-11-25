@@ -1,8 +1,9 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -52,5 +53,5 @@ test('faculty matrix library: CDR/chapter + difficulty, CRUD, reusable snapshot,
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM "Question"').get().n,1);
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM "Subject"').get().n,2);
     db.close();
-  }finally{child.kill();rmSync(dir,{recursive:true,force:true});}
+  }finally{await stopTestServersAndRemoveTemp(child,dir);}
 });

@@ -9,7 +9,7 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {readOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 
-const root = resolve(fileURLToPath(new URL('../examples/faculty-7500/', import.meta.url)));
+const root = resolve(fileURLToPath(new URL('../scripts/legacy-fixtures/faculty-7500/', import.meta.url)));
 const QUESTION_HEADERS=['Mã môn','CĐR','Độ khó','Nội dung câu hỏi','Phương án A','Phương án B','Phương án C','Phương án D','Đáp án đúng','Giảng viên'];
 const MATRIX_HEADERS=['Mã ma trận','Tên ma trận','Mã môn','CĐR','Độ khó','Số câu'];
 const read = name => {

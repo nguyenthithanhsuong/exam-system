@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createId, verifyPin, isToken, seal, unseal, digestEnvelope } from './secure.mjs';
 import { readJson, respond, fail } from './io.mjs';
 import { openSqliteRoomStore, emptyRoomState } from './db-store.mjs';
+import {encodeExchangeXlsx,decodeExchangeXlsx} from '../shared/exchange-xlsx.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const storage = resolve(process.env.THI_DATA_DIR || join(here, 'data'));
 const port = Number(process.env.THI_PORT || 3001);
@@ -104,17 +105,18 @@ function buildResult() {
 function importBundle(container) {
   if(state.bundle)error('Phòng đã có gói thi; phải bàn giao và dọn trước khi nhập gói khác');
   const b=unseal('exam-package',container);
-  if(b.version!==1 || !b.bundleId || !b.campaign?.id || !b.room?.id || !b.paper?.questions?.length || !b.students?.length || !b.proctors?.length || !b.operator)error('Gói thi thiếu thông tin bắt buộc');
-  const allCodes=[...b.students.map(s=>s.code),...b.proctors.map(p=>p.code),b.operator.code];
+  if(b.version!==1 || !b.bundleId || !b.campaign?.id || !b.room?.id || !b.paper?.questions?.length || !b.students?.length || !b.proctors?.length)error('Gói thi thiếu thông tin bắt buộc');
+  if(!process.env.ROOM_OPERATOR_PIN_HASH&&!b.operator)error('Máy LAN chưa có tài khoản vận hành. Chạy npm run seed:lan-operator:apply trước khi nhập gói');
+  const allCodes=[...b.students.map(s=>s.code),...b.proctors.map(p=>p.code),...(b.operator?[b.operator.code]:[]),...(process.env.ROOM_OPERATOR_PIN_HASH?[process.env.ROOM_OPERATOR_CODE||'NVKT01']:[])];
   if(new Set(allCodes.map(code=>String(code).toUpperCase())).size!==allCodes.length || allCodes.some(code=>String(code).toUpperCase()==='ADMIN'))error('Trùng mã người dùng hoặc mã ADMIN được dành riêng cho quản trị phòng');
   if(new Set(b.paper.questions.map(q=>q.id)).size!==b.paper.questions.length)error('Trùng câu hỏi');
   if(b.paper.questions.some(q=>!Array.isArray(q.choices)||q.choices.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3))error('Đề không hỗ trợ câu hỏi ngoài trắc nghiệm một đáp án');
-  for(const p of [...b.students,...b.proctors,b.operator]) if(!p.pinHash) error('Thiếu xác thực của người dùng');
+  for(const p of [...b.students,...b.proctors,...(b.operator?[b.operator]:[])]) if(!p.pinHash) error('Thiếu xác thực của người dùng');
   // Accept historical packages but never retain email/SSO or plaintext PIN in LAN storage.
   const onlyRuntimeIdentity=({code,name,className,pinHash})=>({code,name,className,pinHash});
   b.students=b.students.map(onlyRuntimeIdentity);
   b.proctors=b.proctors.map(({code,name,pinHash})=>({code,name,pinHash}));
-  b.operator={code:b.operator.code,name:b.operator.name,pinHash:b.operator.pinHash};
+  b.operator=process.env.ROOM_OPERATOR_PIN_HASH?{code:process.env.ROOM_OPERATOR_CODE||'NVKT01',name:process.env.ROOM_OPERATOR_NAME||'Cán bộ vận hành',pinHash:process.env.ROOM_OPERATOR_PIN_HASH}:b.operator;
   state={...emptyRoomState(),bundle:b,lastPurge:state.lastPurge||null,lastCancellation:state.lastCancellation||null};
   for(const [token,session] of sessions)if(session.role!=='ADMIN')sessions.delete(token);event('PACKAGE_IMPORTED',{bundleId:b.bundleId});save();
   return {bundleId:b.bundleId,room:b.room,campaign:b.campaign,studentCount:b.students.length,questionCount:b.paper.questions.length,proctorCount:b.proctors.length};
@@ -139,7 +141,7 @@ async function handle(req,res) {
       let role=null,target=null;
       if(code==='ADMIN' && isToken(pin,process.env.ROOM_ADMIN_TOKEN))role='ADMIN';
       else if(state.bundle){
-        const b=state.bundle,person=b.students.find(s=>s.code===code),proctor=b.proctors.find(s=>s.code===code),operator=b.operator.code===code?b.operator:null;
+        const b=state.bundle,person=b.students.find(s=>s.code===code),proctor=b.proctors.find(s=>s.code===code),operator=b.operator?.code===code?b.operator:null;
         target=operator||proctor||person;role=operator?'OPERATOR':proctor?'PROCTOR':person?'STUDENT':null;
       }
       if(!role || (role!=='ADMIN'&&!fullPin(pin,target.pinHash))){x.count++;failedLogins.set(ip,x);error('Thông tin đăng nhập không hợp lệ',401);}
@@ -202,6 +204,8 @@ async function handle(req,res) {
         event('INCIDENT_STATUS_CHANGED',{incidentId:i.id,status:requested,by:u.code});persist();return respond(res,200,{id:i.id,status:i.status});
       }
       if(path==='/api/admin/import') {asAdmin(req);return respond(res,200,importBundle(body));}
+      if(path==='/api/admin/import-xlsx'){asAdmin(req);const bytes=Buffer.from(body.base64||'','base64');if(bytes.length>6_000_000)error('File Excel quá lớn');return respond(res,200,importBundle(decodeExchangeXlsx('package',bytes)));}
+      if(path==='/api/admin/export-results-xlsx'){asAdmin(req);if(!state.exports.length){const results=buildResult(),envelope=seal('exam-result',results),checksum=digestEnvelope(envelope);state.exports.push({exportId:results.exportId,envelope,checksum,createdAt:results.exportedAt});event('RESULT_EXPORTED',{exportId:results.exportId});persist();}const e=state.exports[0];return respond(res,200,{exportId:e.exportId,base64:encodeExchangeXlsx('result',e.envelope).toString('base64')});}
       if(path==='/api/admin/export-results') {
       asAdmin(req);
       if(state.exports.length) return respond(res,200,{exportId:state.exports[0].exportId,envelope:state.exports[0].envelope,checksum:state.exports[0].checksum});
@@ -211,6 +215,7 @@ async function handle(req,res) {
       return respond(res,200,{exportId:results.exportId,envelope,checksum});
     }
 
+      if(path==='/api/admin/receipt-xlsx'){asAdmin(req);const bytes=Buffer.from(body.base64||'','base64');if(bytes.length>6_000_000)error('File biên nhận quá lớn');return respond(res,200,verifyReceipt(decodeExchangeXlsx('receipt',bytes)));}
       if(path==='/api/admin/receipt') {asAdmin(req);return respond(res,200,verifyReceipt(body));}
       if(path==='/api/admin/cancel-package') {
         asAdmin(req);

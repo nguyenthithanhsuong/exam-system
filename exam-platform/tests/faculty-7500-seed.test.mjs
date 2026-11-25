@@ -1,7 +1,8 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -9,7 +10,7 @@ import net from 'node:net';
 import { fileURLToPath } from 'node:url';
 import {readOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
-const samples=join(root,'examples/faculty-7500');
+const samples=join(root,'scripts/legacy-fixtures/faculty-7500');
 const manifest=JSON.parse(readFileSync(join(samples,'manifest.json'),'utf8'));
 const uiHtml=readFileSync(join(root,'khao-thi/public/index.html'),'utf8');
 const uiJs=readFileSync(join(root,'khao-thi/public/app.js'),'utf8');
@@ -122,7 +123,6 @@ test('full seed via actual HTTP API: 7500/50, idempotent rerun, invalid levels r
     assert.equal(final.questions,7500);
     assert.equal(final.matrices,50);
   } finally{
-    server.kill('SIGTERM');
-    rmSync(dir,{recursive:true,force:true});
+    await stopTestServersAndRemoveTemp(server,dir);
   }
 });

@@ -11,6 +11,8 @@ const on=async fn=>{loading(true);try{await fn();}catch(e){notice(e.message,true
 const adminToken=()=>users.admin?.token||'';
 async function api(path,method='GET',body,auth){const response=await fetch('/api'+path,{method,headers:{...(auth?{Authorization:`Bearer ${auth}`} :{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body!==undefined?JSON.stringify(body):undefined});const r=await response.json();if(!response.ok)throw Error(r.error||`HTTP ${response.status}`);return r;}
 const download=(name,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);};
+async function fileToBase64(file){const bytes=new Uint8Array(await file.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw);}
+function downloadBase64Excel(name,base64){const raw=atob(base64),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)),blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 const readSelectedFile=async id=>{const f=el(id).files[0];if(!f)throw Error('Chưa chọn file JSON');if(f.size>9_000_000)throw Error('File quá lớn');try{return JSON.parse(await f.text());}catch{throw Error('File JSON không đọc được');}};
 const date=s=>s?new Date(s).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'—';
 const formatStatus=s=>({NOT_STARTED:'Chưa mở',WAITING:'Chưa vào',IN_PROGRESS:'Đang làm',SUBMITTED:'Đã nộp',AUTO_SUBMITTED:'Hết giờ - tự nộp',ABSENT:'Vắng thi'})[s]||s;
@@ -66,7 +68,7 @@ async function refreshAdminStatus(){
   const transfer=s.acknowledged?'Đã nhận biên nhận':s.exported?'Chờ biên nhận':'Chưa xuất kết quả';
   const items=[['Gói thi',s.hasBundle?`${s.room?.code||'Đã nhận'}`:'Chưa nhập'],['Phiên thi',status],['Bàn giao',transfer],['Thí sinh',integer(s.monitor?.total||0)],['Đang kết nối',integer(s.monitor?.online||0)],['Đã nộp',integer((s.monitor?.submitted||0)+(s.monitor?.autoSubmitted||0))],['Dọn dữ liệu',s.lastPurge?date(s.lastPurge.at):'Chưa dọn'],['Hủy khẩn cấp',s.lastCancellation?date(s.lastCancellation.canceledAt):'Chưa hủy']];
   el('admin-info').innerHTML=items.map(([label,value])=>`<div class="stat"><small>${html(label)}</small><strong class="lan-status-value">${html(value)}</strong></div>`).join('');
-  el('admin-package-details').textContent=s.paper?`${s.campaign?.name||'Kỳ thi'} · ${s.paper.title} · ${s.paper.subjects.join(', ')} · ${s.paper.questionCount} câu`:'Chưa nhập gói thi. Chọn tệp JSON được xuất từ Khảo thí để tiếp tục.';
+  el('admin-package-details').textContent=s.paper?`${s.campaign?.name||'Kỳ thi'} · ${s.paper.title} · ${s.paper.subjects.join(', ')} · ${s.paper.questionCount} câu`:'Chưa nhập gói thi. Chọn file Excel bảo mật được xuất từ Khảo thí để tiếp tục.';
   el('import-package').disabled=Boolean(s.hasBundle);
   el('export-result').disabled=!s.hasBundle||!s.finished;
   el('import-receipt').disabled=!s.exported||Boolean(s.acknowledged);
@@ -159,9 +161,9 @@ async function updateIncident(status,resolution=''){
 }
 
 el('admin-status').onclick=()=>on(refreshAdminStatus);
-el('import-package').onclick=()=>on(async()=>{const b=await readSelectedFile('package-file');if(!confirm('Nhập gói thi vào máy này? Phòng chỉ nhận một gói trước khi bàn giao.'))return;const s=await api('/admin/import','POST',b,adminToken());notice(`Đã nhận ${s.campaign.name} · ${s.room.code} với ${s.studentCount} sinh viên`);el('room-headline').textContent=`${s.campaign.name} · ${s.room.code}`;el('admin-status').click();});
-el('export-result').onclick=()=>on(async()=>{const r=await api('/admin/export-results','POST',{},adminToken());download(`ket-qua-${r.exportId}.ketqua`,r.envelope);notice('Đã xuất file kết quả.');el('admin-status').click();});
-el('import-receipt').onclick=()=>on(async()=>{const b=await readSelectedFile('receipt-file'),r=await api('/admin/receipt','POST',b,adminToken());notice(`Đã xác nhận biên nhận ${r.exportId}`);el('admin-status').click();});
+el('import-package').onclick=()=>on(async()=>{const file=el('package-file').files[0];if(!file)throw Error('Chọn gói thi');if(!confirm('Nhập gói thi vào máy này? Phòng chỉ nhận một gói trước khi bàn giao.'))return;const s=file.name.toLowerCase().endsWith('.xlsx')?await api('/admin/import-xlsx','POST',{base64:await fileToBase64(file)},adminToken()):await api('/admin/import','POST',JSON.parse(await file.text()),adminToken());notice(`Đã nhận ${s.campaign.name} · ${s.room.code} với ${s.studentCount} sinh viên`);el('room-headline').textContent=`${s.campaign.name} · ${s.room.code}`;el('admin-status').click();});
+el('export-result').onclick=()=>on(async()=>{const r=await api('/admin/export-results','POST',{},adminToken());download(`ket-qua-${r.exportId}.ketqua.json`,r.envelope);notice('Đã xuất file kết quả.');el('admin-status').click();});
+el('import-receipt').onclick=()=>on(async()=>{const file=el('receipt-file').files[0];if(!file)throw Error('Chọn file biên nhận');const isExcel=file.name.toLowerCase().endsWith('.xlsx');const r=isExcel?await api('/admin/receipt-xlsx','POST',{base64:await fileToBase64(file)},adminToken()):await api('/admin/receipt','POST',JSON.parse(await file.text()),adminToken());notice(`Đã xác nhận biên nhận ${r.exportId}`);el('admin-status').click();});
 el('cancel-package').onclick=()=>on(async()=>{
  const reason=el('cancel-reason').value.trim(),confirmCode=el('cancel-confirm').value.trim();
  if(reason.length<8)throw Error('Cần lý do cụ thể, ít nhất 8 ký tự');

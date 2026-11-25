@@ -1,3 +1,5 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
+import {pinHash} from '../thi/secure.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,11 +34,11 @@ test('legacy office.json migrates without retaining cleartext user data',()=>{
 test('question bank → editable exam → USB/port → result → archive', {timeout:60_000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'office-lifecycle-'));const officeToken=rand(),roomToken=rand(),key=rand();
  const officePort=await freePort(),lanPort=await freePort(),a=`http://127.0.0.1:${officePort}`,b=`http://127.0.0.1:${lanPort}`;
- const ps=[],env={OFFICE_ADMIN_TOKEN:officeToken,ROOM_ADMIN_TOKEN:roomToken};
+ const ps=[],env={OFFICE_ADMIN_TOKEN:officeToken,ROOM_ADMIN_TOKEN:roomToken,ROOM_OPERATOR_CODE:'NVKT01',ROOM_OPERATOR_PIN_HASH:pinHash('pin-local-test')};
  const req=async(base,path,method='GET',body,token=officeToken)=>{const r=await fetch(base+'/api'+path,{method,headers:{...(token?{Authorization:`Bearer ${token}`}:{ }),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body!==undefined?JSON.stringify(body):undefined});return {code:r.status,body:await r.json()};};
  const start=(file,variables)=>{const p=spawn(process.execPath,[resolve(root,file)],{env:{...process.env,...variables},cwd:root,stdio:'ignore'});ps.push(p);return p;};
  try{
-  await Promise.all([ready(a,start('khao-thi/server.mjs',{KHAO_THI_PORT:String(officePort),KHAO_THI_DATA_DIR:join(dir,'office'),EXAM_TRANSFER_KEY:key,OFFICE_ADMIN_TOKEN:officeToken})),ready(b,start('thi/server.mjs',{THI_PORT:String(lanPort),THI_DATA_DIR:join(dir,'lan'),EXAM_TRANSFER_KEY:key,ROOM_ADMIN_TOKEN:roomToken}))]);
+  await Promise.all([ready(a,start('khao-thi/server.mjs',{KHAO_THI_PORT:String(officePort),KHAO_THI_DATA_DIR:join(dir,'office'),EXAM_TRANSFER_KEY:key,OFFICE_ADMIN_TOKEN:officeToken})),ready(b,start('thi/server.mjs',{THI_PORT:String(lanPort),THI_DATA_DIR:join(dir,'lan'),EXAM_TRANSFER_KEY:key,ROOM_ADMIN_TOKEN:roomToken,ROOM_OPERATOR_CODE:'NVKT01',ROOM_OPERATOR_PIN_HASH:pinHash('pin-local-test')}))]);
   let x=await req(a,'/subjects','POST',{code:'LTP',name:'Lập trình',outcomes:[{code:'CLO1',title:'Đọc code'}]});assert.equal(x.code,200);const subject=x.body;
   x=await req(a,'/questions','POST',{subjectId:subject.id,outcomeCode:'CLO1',difficulty:2,stem:'2+2=?',choices:['3','4','5','6'],correctIndex:1,author:'GV'});assert.equal(x.code,200);const q=x.body;
   x=await req(a,`/questions/${q.id}`,'PATCH',{stem:'2 + 2 = ?'});assert.equal(x.code,200);assert.equal(x.body.stem,'2 + 2 = ?');
@@ -52,7 +54,7 @@ test('question bank → editable exam → USB/port → result → archive', {tim
   assert.equal((await req(a,`/papers/${x.body.id}/lock`,'POST',{})).code,200);
   x=await req(a,`/campaigns/${id}/students`,'POST',{students:[{code:'SV01',name:'Nguyễn An',className:'SE1',email:'ignored@example.test'},{code:'SV02',name:'Trần Bình',className:'SE1'}]});assert.equal(x.code,200);const students=x.body.students;
   x=await req(a,`/campaigns/${id}/proctors`,'POST',{proctors:[{code:'GT01',name:'Giám thị A'},{code:'GT02',name:'Giám thị B'}]});const proctor=x.body.proctors[0];
-  x=await req(a,`/campaigns/${id}/operator`,'POST',{code:'KT01',name:'Kỹ thuật'});const operator=x.body;
+  const operator={code:'NVKT01',pin:'pin-local-test'};
   x=await req(a,`/campaigns/${id}/rooms/auto`,'POST',{count:1,proctorsPerRoom:2,physicalCodes:['PC101']});assert.equal(x.code,200);
   assert.equal((await req(a,`/campaigns/${id}/rooms/reset`,'POST',{})).code,200);
   x=await req(a,`/campaigns/${id}/rooms/auto`,'POST',{count:1,proctorsPerRoom:2,physicalCodes:['PC102']});const room=x.body.rooms[0];
@@ -94,5 +96,5 @@ test('question bank → editable exam → USB/port → result → archive', {tim
   assert(!db.prepare('SELECT data FROM "ResultImport"').get().data.includes('ignored@example.test'));
   db.close();
   assert.equal((await req(b,'/admin/purge','POST',{confirm:'PURGE_P1'},roomToken)).code,200);
- }finally{for(const p of ps)p.kill();rmSync(dir,{recursive:true,force:true});}
+ }finally{await stopTestServersAndRemoveTemp(ps,dir);}
 });

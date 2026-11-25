@@ -1,6 +1,7 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawn} from 'node:child_process';
@@ -12,7 +13,7 @@ const token=randomBytes(32).toString('hex');
 const freePort=()=>new Promise(resolvePort=>{const s=createServer();s.listen(0,'127.0.0.1',()=>{const n=s.address().port;s.close(()=>resolvePort(n));});});
 const wait=async(url,proc)=>{for(let i=0;i<80;i++){if(proc.exitCode!==null)throw Error('server terminated');try{const r=await fetch(url);if(r.ok)return;}catch{}await new Promise(r=>setTimeout(r,40));}throw Error('server startup timeout');};
 test('XLSX export/import: atomic preview, conflicts, idempotence, 4-column template',async()=>{
- const tpl=readFileSync(resolve(root,'examples/uhs-mau-mon-hoc-cdr.xlsx'));
+ const tpl=readFileSync(resolve(root,'scripts/legacy-fixtures/uhs-mau-mon-hoc-cdr.xlsx'));
  assert.ok(readSubjectsWorkbook(tpl).every(row=>Array.isArray(row)&&row.length===4&&row.every(value=>typeof value==='string'&&value.trim())), 'Example file must be empty or contain complete subject/CĐR rows');
  const rows=[['LTP','Kỹ thuật lập trình','CH01','Nhập môn'],['LTP','Kỹ thuật lập trình','CH02','Biến và kiểu dữ liệu'],['CSDL','Cơ sở dữ liệu','CLO1','Thiết kế dữ liệu']];
  const file=writeSubjectsWorkbook(rows);assert.deepEqual(readSubjectsWorkbook(file),rows);
@@ -38,5 +39,5 @@ test('XLSX export/import: atomic preview, conflicts, idempotence, 4-column templ
   a=await request('/subjects/template.xlsx');assert.equal(a.status,200);assert.deepEqual(readSubjectsWorkbook(a.body),[]);
   assert.equal((await request('/subjects/export.xlsx','GET',null,'')).status,200);
   const unauth=await fetch(base+'/api/subjects/export.xlsx');assert.equal(unauth.status,401);
- }finally{proc.kill();rmSync(dir,{recursive:true,force:true});}
+ }finally{await stopTestServersAndRemoveTemp(proc,dir);}
 });

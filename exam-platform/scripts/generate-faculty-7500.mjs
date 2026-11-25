@@ -5,7 +5,7 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demoSubjects, difficultyLevels, makeChapterQuestions, makeSubjectMatrices } from './faculty-7500-fixtures.mjs';
 import { writeOfficeWorkbook, writeSubjectsWorkbook } from '../khao-thi/subject-xlsx.mjs';
-const root=resolve(fileURLToPath(new URL('../examples/faculty-7500/',import.meta.url)));
+const root=resolve(fileURLToPath(new URL('../scripts/legacy-fixtures/faculty-7500/',import.meta.url)));
 const questionDir=join(root,'questions'), matrixDir=join(root,'matrices');
 for(const dir of [questionDir,matrixDir]){mkdirSync(dir,{recursive:true});for(const name of readdirSync(dir))if(/\.(json|xlsx)$/i.test(name))rmSync(join(dir,name));}
 const QUESTIONS=['Mã môn','CĐR','Độ khó','Nội dung câu hỏi','Phương án A','Phương án B','Phương án C','Phương án D','Đáp án đúng','Giảng viên'];

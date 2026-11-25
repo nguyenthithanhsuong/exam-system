@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import {readOfficeWorkbook,writeOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 
 const args=process.argv.slice(2), has=x=>args.includes(x), option=k=>args.find(x=>x.startsWith(`--${k}=`))?.slice(k.length+3);
-const file=resolve(fileURLToPath(new URL('../examples/operations/ky-thi-05phong.json',import.meta.url)));
+const file=resolve(fileURLToPath(new URL('../scripts/legacy-fixtures/operations/ky-thi-05phong.json',import.meta.url)));
 const root=dirname(file);
 const fixture=JSON.parse(readFileSync(file,'utf8'));
 const excel=(filename,headers)=>readOfficeWorkbook(readFileSync(join(root,filename)),headers);
@@ -20,7 +20,7 @@ if(has('--help')) {console.log('Preview: npm run seed:operations:preview\nApply:
 if(applying&&verifying)throw Error('Chọn --apply hoặc --verify');
 const rooms=fixture.roomCount;
 if(students.length!==150||proctors.length!==rooms*2||new Set(students.map(x=>x.code)).size!==students.length||new Set(proctors.map(x=>x.code)).size!==proctors.length)throw Error('Excel danh sách mẫu không hợp lệ');
-console.log(JSON.stringify({mode:applying?'APPLY':verifying?'VERIFY':'PREVIEW',campaignCode:fixture.code,students:students.length,proctors:proctors.length,rooms,proctorsPerRoom:2,matrix:fixture.templateCode,operator:fixture.operator.code},null,2));
+console.log(JSON.stringify({mode:applying?'APPLY':verifying?'VERIFY':'PREVIEW',campaignCode:fixture.code,students:students.length,proctors:proctors.length,rooms,proctorsPerRoom:2,matrix:fixture.templateCode},null,2));
 if(!applying&&!verifying){console.log('Chưa ghi dữ liệu. Dùng seed:operations:apply sau khi đã nhập 7.500 câu và 50 ma trận.');process.exit(0);}
 if(applying&&option('confirm')!=='SEED_OPERATIONS_EXAMPLES')throw Error('Thiếu --confirm=SEED_OPERATIONS_EXAMPLES');
 const token=process.env.OFFICE_ADMIN_TOKEN;
@@ -38,7 +38,7 @@ async function main(){
  if(verifying){
   if(!existing)throw Error('Chưa có kỳ thi mẫu '+fixture.code);
   const paper=state.papers.find(p=>p.campaignId===existing.id);
-  if(existing.students.length!==150||existing.proctors.length!==10||existing.rooms.length!==5||existing.rooms.some(r=>r.proctorCodes.length!==2||r.students.length!==30)||existing.operator?.code!==fixture.operator.code||paper?.status!=='LOCKED')throw Error('Kỳ thi mẫu chưa đầy đủ/không đúng cấu trúc, cần kiểm tra thủ công; không tự ghi đè');
+  if(existing.students.length!==150||existing.proctors.length!==10||existing.rooms.length!==5||existing.rooms.some(r=>r.proctorCodes.length!==2||r.students.length!==30)||paper?.status!=='LOCKED')throw Error('Kỳ thi mẫu chưa đầy đủ/không đúng cấu trúc, cần kiểm tra thủ công; không tự ghi đè');
   console.log('VERIFY PASS: 150 SV, 10 giám thị, 5 phòng × 30 SV × 2 giám thị, 1 đề đã khóa.');return;
  }
  if(existing)throw Error(`Đã có ${fixture.code}. Không tự chạy lại để tránh cấp lại PIN. Dùng seed:operations:verify.`);
@@ -57,10 +57,9 @@ async function main(){
  await request(`/papers/${p.id}/lock`,'POST',{});data.paperId=p.id;data.status='PAPER_LOCKED';persist();
  const s=await request(`/campaigns/${c.id}/students`,'POST',{students});data.students=s.students;data.status='STUDENTS_CREATED';persist();
  const g=await request(`/campaigns/${c.id}/proctors`,'POST',{proctors});data.proctors=g.proctors;data.status='PROCTORS_CREATED';persist();
- const o=await request(`/campaigns/${c.id}/operator`,'POST',fixture.operator);data.operator=o;data.status='OPERATOR_CREATED';persist();
  const r=await request(`/campaigns/${c.id}/rooms/auto`,'POST',{count:rooms,proctorsPerRoom:2,physicalCodes:fixture.physicalCodes});data.rooms=r.rooms.map(x=>({code:x.code,physicalCode:x.physicalCode,studentCount:x.students.length,proctors:x.proctorCodes}));data.status='CREATED';persist();
  const workbook=output.replace(/\.json$/i,'.xlsx');
- const people=[...data.students.map(x=>['Sinh viên',x.code,students.find(s=>s.code===x.code)?.name||'',x.pin]),...data.proctors.map(x=>['Giám thị',x.code,proctors.find(p=>p.code===x.code)?.name||'',x.pin]),['Cán bộ',data.operator.code,fixture.operator.name,data.operator.pin]];
+ const people=[...data.students.map(x=>['Sinh viên',x.code,students.find(s=>s.code===x.code)?.name||'',x.pin]),...data.proctors.map(x=>['Giám thị',x.code,proctors.find(p=>p.code===x.code)?.name||'',x.pin])];
  writeFileSync(workbook,writeOfficeWorkbook(['Vai trò','Mã đăng nhập','Họ tên','Mã PIN mới cấp'],people,'Tai khoan thi'),{flag:'wx',mode:0o600});
  console.log(`TẠO XONG ${fixture.code}. File cấp tài khoản Excel: ${workbook}. Giữ kín; file trạng thái nội bộ: ${output}.`);
 }

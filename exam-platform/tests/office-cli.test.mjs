@@ -1,7 +1,8 @@
+import { stopTestServersAndRemoveTemp } from './process-cleanup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import net from 'node:net';
@@ -30,5 +31,5 @@ test('command line demo workflow: preview -> seed -> cleanup preview -> cleanup'
   run=await cli('--cleanup',`--campaign-id=${credentials.campaignId}`);assert.equal(run.exit,0,run.error);assert.match(run.output,/CLEANUP PREVIEW/);
   run=await cli('--cleanup',`--campaign-id=${credentials.campaignId}`,'--apply','--confirm=DELETE_OFFICE_DEMO');assert.equal(run.exit,0,run.error);assert.match(run.output,/DELETED/);
   run=await cli('--list');assert.equal(run.exit,0);assert.doesNotMatch(run.output,/DEMO-OFFLINE-/);
- }finally{server.kill();rmSync(dir,{recursive:true,force:true});}
+ }finally{await stopTestServersAndRemoveTemp(server,dir);}
 });

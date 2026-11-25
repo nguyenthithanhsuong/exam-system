@@ -1,0 +1,121 @@
+HƯỚNG DẪN SỬ DỤNG BIỂU MẪU KHẢO THÍ / THI LAN
+Cập nhật: 25/11/2026
+
+I. CẤU TRÚC
+examples/
+  Mẫu Tài liệu/
+    01_NapMonHoc.xlsx
+    02_NapCauHoi_McMIX.docx
+    03_NapMaTran.xlsx
+    04_NapDanhSachSinhVien.xlsx
+    05_NapDanhSachGiamThi.xlsx
+    07_DanhSachDuThiCongKhai.docx
+    09_KetQuaCongKhai.docx
+  Mock Data/
+    MonHoc_CDR.xlsx
+    CauHoi/<mã môn>/*.docx
+    MaTran/*.xlsx
+    DanhSach/SinhVien_01Phong.xlsx, SinhVien_03Phong.xlsx, SinhVien_05Phong.xlsx
+    DanhSach/GiamThi_01Phong.xlsx, GiamThi_03Phong.xlsx, GiamThi_05Phong.xlsx
+    PhanBoCauHoi.xlsx, PhanBoMaTran.xlsx
+  HuongDanSuDung.txt
+
+Chỉ có 7 biểu mẫu người dùng. Không phát hành mẫu phân phòng số 06
+hoặc mẫu kết quả bàn giao số 08: đây là hai GÓI MÃ HÓA JSON do ứng dụng
+xuất tự động, không phải tài liệu để người dùng điền tay.
+
+II. CHI TIẾT CÁC MẪU
+
+01. NẠP MÔN HỌC (Excel)
+    Cột: Mã | Tên Môn | CDR | Tên CDR.
+    Một dòng là một CĐR của một môn; nhiều dòng có thể dùng chung mã môn.
+    Vào Khảo thí > Môn học > Chọn Excel > Xem trước > Xác nhận.
+
+02. NẠP CÂU HỎI (Word theo cách trình bày McMIX)
+    Đầu file: Mã môn, CĐR, Độ khó (1–6), Giảng viên.
+    Câu 1. Nội dung câu hỏi
+    A. Lựa chọn
+    B. Lựa chọn (gạch chân phương án đúng bằng chức năng Underline của Word)
+    C. Lựa chọn
+    D. Lựa chọn
+    []
+    Mỗi file chỉ thuộc MỘT môn, MỘT CĐR và MỘT mức khó.
+    KHÔNG thêm mã [CNPM301-CH01-D1-Q001] vào đầu nội dung câu hỏi.
+    Hệ thống tự có ID nội bộ. Không gạch chân bằng dấu gạch dưới '_'.
+    Mỗi file có thể có số câu khác nhau; bản mẫu 50–70 câu/ô.
+    Vào Khảo thí > Ngân hàng câu hỏi > Nhập Word > Xem trước > Xác nhận.
+
+03. NẠP MA TRẬN (Excel)
+    Cột: Mã ma trận | Tên ma trận | Mã môn | CĐR | Độ khó | Số câu.
+    Một mã ma trận chỉ thuộc một môn; mỗi ô được dùng tối thiểu 5 câu.
+    Không vượt lượng câu hỏi hiện có theo CĐR/độ khó.
+    Vào Khảo thí > Ma trận > Nhập Excel; dùng barem khi soạn đề.
+
+04. NẠP SINH VIÊN (Excel)
+    ĐÚNG thứ tự cột: STT | MSSV | Họ | Tên | Ngày sinh | Lớp | SĐT | Email.
+    Ví dụ Họ: Nguyễn Văn; Tên: An. Ngày sinh dạng DD/MM/YYYY.
+    MSSV không trùng. Họ và tên phải đủ; SĐT và email có thể để trống
+    khi đơn vị chưa thu thập thông tin, nhưng mẫu có đủ các cột.
+    Vào Khảo thí > Phân phòng > Chọn kỳ thi > Nhập Excel sinh viên.
+    File PIN sinh viên CHỈ tải xuống khi tạo tài khoản mới, phải cấp riêng.
+
+05. NẠP GIÁM THỊ (Excel)
+    ĐÚNG thứ tự cột: STT | Mã GV | Họ | Tên | SĐT | Email.
+    Người lập danh sách nhập đúng mã giảng viên, tên và thông tin liên hệ.
+    Quy trình phân phòng cần đúng 2 giám thị/phòng.
+    Vào Khảo thí > Phân phòng > Nhập Excel giám thị.
+
+06. BÀN GIAO GÓI THI CHO LAN (JSON mã hóa, KHÔNG CÓ MẪU)
+    Khảo thí > Xuất gói thi theo phòng: tệp .goithi.json được tạo tự động.
+    Mang tệp qua máy chủ LAN > đăng nhập ADMIN > Nhập gói thi.
+    Không sửa nội dung trong file; không chuyển sang Word/Excel.
+    Dữ liệu đề thi, đáp án và PIN dạng băm nằm trong nội dung mã hóa.
+    PIN gốc chỉ được cấp riêng cho từng người khi tạo tài khoản.
+
+07. DANH SÁCH DỰ THI CÔNG KHAI (Word)
+    Ví dụ: Mẫu Tài liệu/07_DanhSachDuThiCongKhai.docx.
+    Quốc hiệu, tiêu ngữ và tên đơn vị ở đầu. Các khung:
+    Kỳ thi (gộp hết hàng), Môn thi (gộp hết hàng),
+    Phòng thi (ô rộng bên trái) / Ngày thi + Giờ bắt đầu + Giờ kết thúc
+    (ô bên phải) cùng một hàng, lấy theo lịch riêng của môn thi.
+    Bảng: STT | MSSV | Họ | Tên | Ngày sinh | Lớp | SĐT | Email.
+    Không hiển thị tên/mã giám thị hoặc PIN.
+    Khảo thí > Phân phòng > Xuất danh sách dự thi Word.
+    Khi một kỳ thi có nhiều môn/phòng, mỗi nhóm được xuất thành mục riêng,
+    dùng đúng lịch của môn được gán cho phòng.
+    Chú ý: ngày sinh, SĐT và email là thông tin cá nhân. Trước khi công bố
+    rộng rãi, phải được đơn vị có thẩm quyền duyệt phạm vi phát hành.
+
+08. BÀN GIAO KẾT QUẢ VỀ KHẢO THÍ (JSON mã hóa, KHÔNG CÓ MẪU)
+    Thi LAN > ADMIN > Xuất kết quả: tệp .ketqua.json.
+    Khảo thí > Nhận kết quả > Chọn tệp JSON > Xem trước > Xác nhận.
+    Khảo thí trả về tệp .biennhan.json; đưa trở lại Thi LAN để xác nhận.
+    Chỉ dọn dữ liệu LAN khi có biên nhận hợp lệ hoặc theo thủ tục hủy khẩn cấp.
+
+09. KẾT QUẢ CÔNG KHAI (Word)
+    Ví dụ: Mẫu Tài liệu/09_KetQuaCongKhai.docx.
+    Đầu trang theo mẫu 07, có ngày thi và giờ bắt đầu/kết thúc theo môn;
+    bổ sung các cột Trạng thái, Số câu đúng, Tổng câu.
+    Không có PIN, giám thị, đáp án chi tiết hoặc nhật ký sự cố.
+    Khảo thí > Kết quả thi > Xuất kết quả công khai Word.
+    Số câu đúng chưa tự động được quy đổi thành điểm thang 10.
+    Chú ý: phê duyệt phạm vi thông tin cá nhân trước khi phát hành.
+
+III. NHẬP DỮ LIỆU THỬ NGHIỆM
+
+Bộ "Mock Data" có tên, lớp, mã số và liên hệ mô phỏng hồ sơ thực tế,
+nhưng toàn bộ đều là DỮ LIỆU HƯ CẤU, email dùng miền example.org.
+Ngân hàng gồm 8.992 câu Word ở 5 môn/25 CĐR/6 mức độ,
+mỗi ô có 50–70 câu, 50 ma trận/barem.
+Không có tiền tố kỹ thuật [MÃ-MÔN-CHƯƠNG-MỨC-CÂU] trong câu hỏi.
+
+Thao tác: mở Khảo thí > nhập 01 môn > 02 Word câu hỏi > 03 ma trận >
+04 danh sách sinh viên > 05 giám thị > tạo kỳ thi và phân phòng.
+Hoặc tại exam-platform đã cấu hình khao-thi/.env và khởi động server:
+  npm run seed:examples:preview
+  npm run seed:examples:apply
+  npm run seed:examples:verify
+
+Quan trọng: seed không ghi đè câu hỏi đã tồn tại khác nội dung.
+Nếu database đã chứa bộ câu hỏi cũ kèm tiền tố, cần dùng database
+thử nghiệm mới hoặc sao lưu/reset có kiểm soát; không seed chồng.
