@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Independent office application; no imports from Prototype or the LAN exam application.
 import http from 'node:http';
+import { serveUiAsset, uiPolicy } from '../shared/ui-static.mjs';
+import { createFileRequestLimiter } from '../shared/request-limits.mjs';
 import { randomInt } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -18,6 +20,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const storage = resolve(process.env.KHAO_THI_DATA_DIR || join(here, 'data'));
 const port = Number(process.env.KHAO_THI_PORT || 3000);
 const host = process.env.KHAO_THI_HOST || '127.0.0.1';
+const limitFileRequest=createFileRequestLimiter({limit:Number(process.env.FILE_REQUESTS_PER_MINUTE||240)});
 if (!process.env.OFFICE_ADMIN_TOKEN || process.env.OFFICE_ADMIN_TOKEN.length < 24) throw Error('Cần OFFICE_ADMIN_TOKEN bí mật ít nhất 24 ký tự');
 if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32) throw Error('Cần EXAM_TRANSFER_KEY ít nhất 32 ký tự');
 const officeStore = openSqliteOfficeStore(storage);
@@ -382,6 +385,7 @@ function cleanupDemo(campaignId, confirmation) {
 
 async function handle(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`), path = url.pathname;
+  if(limitFileRequest(path,req,res))return;
   if (req.method === 'GET' && path === '/api/health') return respond(res, 200, { ok: true, app: 'khao-thi', independent: true });
   if (req.method === 'POST' && path === '/api/auth/login') {
     if (!process.env.OFFICE_ADMIN_USERNAME || !process.env.OFFICE_ADMIN_PASSWORD_HASH)
@@ -862,10 +866,11 @@ async function handle(req, res) {
     }
     fail('API không tồn tại',404);
   }
+  if (serveUiAsset(path, req, res)) return;
   const asset = path === '/' ? 'index.html' : path.slice(1);
   if(!['index.html','app.js','styles.css','icons.svg','favicon.svg'].includes(asset)) return respond(res,404,{error:'Not found'});
   const content=readFileSync(join(here,'public',asset));
-  res.writeHead(200,{'Content-Type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':asset.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self' blob:",'X-Content-Type-Options':'nosniff'});res.end(content);
+  res.writeHead(200,{'Content-Type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':asset.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':uiPolicy,'X-Content-Type-Options':'nosniff'});res.end(content);
 }
 const server=http.createServer((req,res)=>{Promise.resolve(handle(req,res)).catch(e=>{const status=Number(e.status)||400;respond(res,status>=400&&status<600?status:500,{error:status===500?'Lỗi nội bộ':e.message});if(status===500) console.error(e);});});
 server.listen(port,host,()=>console.log(`Khảo thí: http://${host}:${port} (storage ${storage})`));

@@ -53,7 +53,7 @@ test('LAN UI: one login, no role picker or role-specific login form, navigation 
 
 test('shared UI is responsive, motion-aware, local-first and server-served as SVG', () => {
   for (const app of ['khao-thi', 'thi']) {
-    const css = read(`${app}/public/styles.css`);
+    const css = read('ui/components.css') + read(`${app}/public/styles.css`);
     const server = read(`${app}/server.mjs`);
     assert.match(css, /prefers-reduced-motion/);
     assert.match(css, /@media\(max-width:600px\)/);

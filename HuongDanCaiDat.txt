@@ -1,5 +1,63 @@
 HƯỚNG DẪN CÀI ĐẶT HỆ THỐNG THI — TỪ MÁY MỚI / TỪ SOURCE MỚI
-Ngày cập nhật: 25/11/2026 | Dành cho máy Windows 10/11 + PowerShell.
+Ngày cập nhật: 26/11/2026 | Dành cho máy Windows 10/11 + PowerShell.
+
+ĐỌC TRƯỚC — CHẠY FRONTEND TRÊN BẢN CLONE HIỆN TẠI (25/11/2026)
+  Phạm vi chị nhóm trưởng giao: exam-platform/khao-thi và exam-platform/thi.
+  Đã áp dụng giao diện UHS; xem KiemThuVaNghiemThuFrontend.txt để nghiệm thu bản mới.
+  Không cần khởi chạy prototype, PostgreSQL hoặc Prisma Studio để xem hai app này.
+
+  1. Mở terminal PowerShell tại thư mục chứa file này rồi chạy:
+       powershell -NoProfile -ExecutionPolicy Bypass -File .\ChayFrontend.ps1
+     Script tìm Node 24 đã cài hoặc có trong npm cache, chỉ chạy hai app exam-platform.
+     Nếu cả hai app đã chạy, script thông báo địa chỉ và không tạo tiến trình trùng.
+     Giữ terminal khởi chạy mở; Ctrl+C tại terminal đó để dừng cả hai app.
+
+  2. Mở trình duyệt:
+       http://localhost:3000   — Khảo thí
+       http://localhost:3001   — Thi LAN
+     Tài khoản local mới nằm trong exam-platform/outputs/TaiKhoanLocal.txt.
+     Đây là file riêng trên máy này, không có trong Git; không cần chia sẻ mật khẩu.
+     Không dùng tài khoản/PostgreSQL của bản prototype cũ để đăng nhập hai app này.
+
+  3. Khảo sát Khảo thí theo thứ tự menu bên trái:
+     Tổng quan → Môn học & CĐR → Ngân hàng câu hỏi → Ma trận đề thi → Kỳ thi
+     → Soạn đề thi → Phân phòng → Xuất/nhận dữ liệu thi → Kết quả thi → Trợ giúp.
+     Mở Chi tiết môn học, Xem ma trận, Xem/chỉnh đề và Chi tiết phòng để xem
+     thêm các dialog/drawer. Cây ngân hàng nằm ngay đầu trang Ngân hàng câu hỏi;
+     cây thứ hai nằm trong vùng chọn câu của Soạn đề. Kéo vạch giữa hai vùng
+     để chỉnh độ rộng; có thể dùng phím mũi tên khi vạch được chọn bằng Tab.
+     Đề mẫu đã khóa chỉ xem được. Mỗi môn chỉ có một đề trong một kỳ thi;
+     để thử tạo đề mới khi kỳ thi mẫu đã đủ đề, tạo kỳ thi thử riêng trước.
+
+  4. Thi LAN có tài khoản ADMIN, vận hành, giám thị và sinh viên trong file trên.
+     Dùng tab/cửa sổ riêng cho mỗi vai trò. Giám thị chọn “Bắt đầu thi” rồi sinh viên
+     chọn “Vào bài thi”. Thời gian thi bắt đầu tính từ thao tác của giám thị.
+     Không chọn “Nộp bài” nếu còn muốn xem màn hình làm bài bằng tài khoản đó.
+     Kết quả Khảo thí chỉ có dữ liệu sau khi xuất kết quả LAN và nhập trở lại;
+     chưa có kết quả ngay sau khi seed là trạng thái bình thường.
+
+  5. Khi làm frontend: sửa public/index.html, public/styles.css, public/app.js
+     của app tương ứng hoặc module/CSS chung trong exam-platform/ui, rồi tải
+     lại trang (Ctrl+F5). Hiện chưa có hot reload. Logo và font được phục vụ local.
+     Khi sửa server/module backend hoặc .env: Ctrl+C và chạy lại ChayFrontend.ps1.
+     Giữ cửa sổ desktop và thử F12 → chế độ thiết bị để kiểm tra responsive.
+
+  Môi trường cũ đã kiểm tra: container exam-prototype-db (5432),
+  exam-prototype-pgadmin (5050), thuộc C:\Users\WIN10PRO\Project\exam-system-prototype.
+  Chúng dùng PostgreSQL và volume riêng; giữ nguyên, không tái sử dụng làm SQLite.
+  Docker Desktop dùng được nhưng không bắt buộc cho cách chạy FE ở trên.
+  Chưa chạy Docker exam-platform đồng thời với Node local vì cùng cổng 3000/3001.
+  Dữ liệu local mới ở exam-platform/khao-thi/data và exam-platform/thi/data.
+  File .env, SQLite, PIN và ảnh khảo sát trong outputs đều không được commit.
+  Ảnh giao diện trước sửa: exam-platform/outputs/ui-baseline/.
+  Ảnh và báo cáo kiểm thử bản mới: exam-platform/outputs/ui-verified/ và
+  exam-platform/outputs/ui-exam-flow/. Đây là dữ liệu kiểm thử giả lập riêng.
+  Các thanh biểu đồ đã chuyển khỏi style inline bị CSP chặn.
+  Module xuất Word và 7 biểu mẫu đã được bổ sung từ API/serializer hiện có;
+  bố cục tài liệu xuất cần được đối chiếu lại với mẫu gốc của đơn vị khi có mẫu.
+
+  Nếu clone lại lần nữa, file outputs và .env không tự có: làm bước setup/cấp
+  tài khoản ở phần C/D bên dưới trước. Không chạy seed/rotate lại tài khoản đã có.
 
 A. KIẾN TRÚC THỰC TẾ (KHÔNG GỘP NHẦM)
   prototype/       : ứng dụng mẫu Next.js + NestJS + Prisma/PostgreSQL (độc lập).
@@ -7,10 +65,10 @@ A. KIẾN TRÚC THỰC TẾ (KHÔNG GỘP NHẦM)
                      mỗi server có SQLite riêng. Prisma Studio chỉ để xem/sửa DB.
   HuongDanCaiDat.txt: file bạn đang đọc.
 
-Với ZIP source được cung cấp ở đây, KHÔNG có package.json/scripts ở cấp root.
-Do đó phải chạy lệnh từ đúng thư mục prototype hoặc exam-platform.
-Nếu máy bạn có thư mục root exam-system từ một dự án khác kèm dev:all/dev:system,
-có thể dùng lệnh đó SAU khi kiểm tra npm run tại root; không giả định ZIP này có.
+Checkout hiện tại CÓ package.json/scripts ở root, cùng các package riêng ở
+prototype và exam-platform. Khi chỉ làm frontend exam-platform, dùng
+ChayFrontend.ps1 ở root hoặc các lệnh dev:khao-thi/dev:thi tại exam-platform.
+Lệnh dev:all ở root còn khởi chạy Prototype, không cần cho phạm vi công việc này.
 
 B. PHẦN MỀM PHẢI CÀI
   1. Node.js 24 LTS (prototype yêu cầu >=24.15.0 và <25). npm kèm theo Node.

@@ -10,17 +10,20 @@ const read=(app,file)=>readFileSync(join(root,app,'public',file),'utf8');
 for(const app of ['khao-thi','thi']){
   test(`UHS visual identity stays local and keeps the ${app} authentication contract`,()=>{
     const html=read(app,'index.html');
-    const css=read(app,'styles.css');
-    const favicon=read(app,'favicon.svg');
+    const css=readFileSync(join(root,'ui/tokens.css'),'utf8');
+    const components=readFileSync(join(root,'ui/components.css'),'utf8');
+    const emblem=readFileSync(join(root,'ui/assets/uhs-emblem.png'));
     assert.match(html, /ĐẠI HỌC KHOA HỌC SỨC KHỎE · ĐHQG-HCM/);
     assert.match(html, /UHS · ĐHQG-HCM/);
-    assert.match(html, /src="\/favicon\.svg"/);
-    assert.match(css, /--uhs-navy:#242e6d/);
-    assert.match(css, /--uhs-green:#008c57/);
-    assert.match(css, /prefers-reduced-motion:reduce/);
-    assert.doesNotMatch(css.slice(-9500), /@import|https?:\/\//);
-    assert.match(favicon, /<svg[^>]+xmlns=/);
-    assert.match(favicon,/UHS/);
+    assert.match(html, /src="\/ui\/assets\/uhs-emblem\.png"/);
+    assert.match(html, /href="\/ui\/design-system\.css"/);
+    assert.match(css, /--uhs-navy:#272f69/);
+    assert.match(css, /--uhs-green:#00a758/);
+    assert.match(css, /--radius:8px/);
+    assert.match(components, /prefers-reduced-motion:reduce/);
+    assert.doesNotMatch(css+components, /https?:\/\//);
+    assert.deepEqual([...emblem.subarray(0,8)],[137,80,78,71,13,10,26,10]);
+    assert.equal(readFileSync(join(root,'ui/assets/InterVariable.woff2')).toString('ascii',0,4),'wOF2');
     assert.match(html,/class="brand-copy"/);
     assert.match(html,/class="topbar"/);
     if(app==='thi'){

@@ -7,13 +7,14 @@
   },
   "scripts": {
     "setup": "node scripts/setup-env.mjs",
+    "examples:templates:generate": "node scripts/generate-templates.mjs",
     "dev:khao-thi": "node --env-file=khao-thi/.env khao-thi/server.mjs",
     "dev:thi": "node --env-file=thi/.env thi/server.mjs",
     "seed:list": "node --env-file=khao-thi/.env scripts/demo-office.mjs --list",
     "seed:preview": "node --env-file=khao-thi/.env scripts/demo-office.mjs --preview",
     "seed:apply": "node --env-file=khao-thi/.env scripts/demo-office.mjs --apply --confirm=SEED_OFFICE_DEMO",
     "test": "node --test --test-concurrency=2 tests/*.test.mjs",
-    "check": "node --check khao-thi/server.mjs && node --check khao-thi/campaign-model.mjs && node --check khao-thi/office-word.mjs && node --check khao-thi/official-word.mjs && node --check shared/exchange-xlsx.mjs && node --check scripts/seed-examples.mjs && node --check scripts/seed-lan-operator.mjs && node --check khao-thi/subject-xlsx.mjs && node --check khao-thi/store.mjs && node --check khao-thi/db-store.mjs && node --check thi/db-store.mjs && node --check khao-thi/office-auth.mjs && node --check scripts/seed-office-admin.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --check scripts/transfer.mjs && node --check scripts/faculty-7500-fixtures.mjs && node --check scripts/generate-faculty-7500.mjs && node --check scripts/seed-faculty-7500.mjs && node --check scripts/generate-operations-examples.mjs && node --check scripts/seed-operations-examples.mjs && node --check scripts/seed-historical-exams.mjs && node --check scripts/testing-db.mjs && node --test --test-concurrency=2 tests/*.test.mjs",
+    "check": "node --check shared/ui-static.mjs && node --check shared/request-limits.mjs && node --check ui/components.js && node --check ui/question-tree.js && node --check khao-thi/server.mjs && node --check khao-thi/campaign-model.mjs && node --check khao-thi/office-word.mjs && node --check khao-thi/official-word.mjs && node --check shared/exchange-xlsx.mjs && node --check scripts/seed-examples.mjs && node --check scripts/seed-lan-operator.mjs && node --check khao-thi/subject-xlsx.mjs && node --check khao-thi/store.mjs && node --check khao-thi/db-store.mjs && node --check thi/db-store.mjs && node --check khao-thi/office-auth.mjs && node --check scripts/seed-office-admin.mjs && node --check thi/server.mjs && node --check khao-thi/public/app.js && node --check thi/public/app.js && node --check scripts/transfer.mjs && node --check scripts/faculty-7500-fixtures.mjs && node --check scripts/generate-faculty-7500.mjs && node --check scripts/seed-faculty-7500.mjs && node --check scripts/generate-operations-examples.mjs && node --check scripts/seed-operations-examples.mjs && node --check scripts/seed-historical-exams.mjs && node --check scripts/testing-db.mjs && node --test --test-concurrency=2 tests/*.test.mjs",
     "transfer": "node scripts/transfer.mjs",
     "seed:admin": "node scripts/seed-office-admin.mjs",
     "seed:admin:apply": "node scripts/seed-office-admin.mjs --apply --confirm=SEED_OFFICE_ADMIN",
@@ -45,9 +46,18 @@
     "seed:examples:preview": "node scripts/seed-examples.mjs --preview",
     "seed:examples:apply": "node --env-file=khao-thi/.env scripts/seed-examples.mjs --apply --confirm=IMPORT_EXAMPLES",
     "seed:examples:verify": "node --env-file=khao-thi/.env scripts/seed-examples.mjs --verify",
-    "examples:varied:generate": "node scripts/generate-varied-examples.mjs"
+    "examples:varied:generate": "node scripts/generate-varied-examples.mjs",
+    "test:ui": "node tests/browser-ui.cjs && node tests/browser-ux.cjs && node tests/browser-feedback.cjs && node tests/browser-lan-layout.cjs && node tests/browser-exam.cjs",
+    "test:security": "node --test tests/security-api-regression.test.mjs tests/request-limits.test.mjs",
+    "test:database": "node --test tests/database-integrity.test.mjs tests/sqlite-room-workflows.test.mjs tests/testing-db-reset.test.mjs"
   },
   "devDependencies": {
+    "playwright-core": "1.57.0",
     "prisma": "^7.10.0"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
   }
 }
