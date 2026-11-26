@@ -3,6 +3,7 @@ import { QuestionTree, indexQuestionBank, mountBankExplorer, showQuestionPreview
 const el=id=>document.getElementById(id), html=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={subjects:[],questions:[],matrices:[],campaigns:[],papers:[],imports:[],archivedCampaigns:[]};
 let suggested=[],view='dashboard',activePaper=null,activeCampaign=null,editingSubject=null,editingMatrix=null,editingQuestion=null,matrixRows=[],activeAttachment=null,attachmentUrl=null;
+let paperMatrixOverride=false;
 let questionPage=0;const questionPageSize=100;
 let indexedQuestions=null,indexedSubjects=null,bankGroups=[];
 const bankIndex=()=>{if(indexedQuestions!==state.questions||indexedSubjects!==state.subjects){indexedQuestions=state.questions;indexedSubjects=state.subjects;bankGroups=indexQuestionBank(state.subjects,state.questions);}return bankGroups;};
@@ -21,6 +22,9 @@ const manualBankTree=new QuestionTree(manualTreeHost,{label:'Chọn nhóm câu h
 let manualGroupsCache=[],manualGroupSource=null,manualGroupKey='';
 mountSplitter(document.querySelector('.paper-workspace'),{key:'paper-composer',initial:55,label:'Độ rộng vùng ma trận đối chiếu'});
 const token=()=>sessionStorage.getItem('office_token')||'';
+const paperMatrixPicker=mountSearchableSelect(el('paper-template'));
+mountSearchableSelect(el('matrix-barem'));
+mountActionBar(document.querySelector('.paper-commit-bar'));
 // Keep the paper basket outside animated page containers: their transform would trap position:fixed.
 const floatingPaperCart=el('paper-review-open');
 const randomButton=el('preview'),savePaperButton=el('save-paper');
@@ -385,6 +389,7 @@ el('reset-rooms').onclick=()=>run(async()=>{const c=val('room-campaign'),subject
 el('archive-campaign').onclick=()=>run(async()=>{const c=byId(state.campaigns,val('result-campaign'));if(!c)throw Error('Kỳ thi đã lưu trữ hoặc chưa chọn');if(!confirm(`Chỉ lưu kết quả, xóa thông tin đăng nhập tạm của ${c.code}?`))return;await api(`/campaigns/${c.id}/archive`,'POST',{confirm:`ARCHIVE_${c.code}`});notice('Đã lưu trữ kết quả và dọn hồ sơ kỳ thi tạm');await refresh();});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.questionView){const q=byId(state.questions,b.dataset.questionView);if(q)showQuestionPreview(q,nameOf(q.subjectId));}
   if(b.dataset.questionEdit){const q=byId(state.questions,b.dataset.questionEdit);if(!q)return;editingQuestion=q.id;view='questions';showView();el('question-create-fold').open=true;const f=el('form-question').elements;el('question-subject').value=q.subjectId;renderOutcomes();el('question-outcome').value=q.outcomeCode;f.difficulty.value=q.difficulty;f.stem.value=q.stem;['a','b','c','d'].forEach((x,i)=>f[x].value=q.choices[i]);f.correctIndex.value=q.correctIndex;window.scrollTo({top:0,behavior:'smooth'});}
   if(b.dataset.questionDelete)run(async()=>{if(!confirm('Xóa câu hỏi chưa được dùng trong đề?'))return;await api(`/questions/${b.dataset.questionDelete}`,'DELETE');notice('Đã xóa câu hỏi');await refresh();});
   if(b.dataset.campaignView){showCampaignDetail(byId(state.campaigns,b.dataset.campaignView));}
