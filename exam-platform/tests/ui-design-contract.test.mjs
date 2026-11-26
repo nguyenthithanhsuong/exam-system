@@ -47,8 +47,9 @@ test('LAN UI: one login, no role picker or role-specific login form, navigation 
   assert.match(server,/path==='\/api\/auth\/logout'/);
   assert.match(script,/r\.students\|\|\[\]/);
   assert.match(script,/r\.summary/);
-  assert.match(html,/data-page="help"/);
-  assert.match(html,/Dữ liệu bài thi trong phòng sẽ bị xóa vĩnh viễn/);
+  assert.doesNotMatch(html,/data-page="help"/);
+  for(const view of ['exam','incidents','timeline','incident-actions','results'])assert.match(html,new RegExp(`data-page="${view}"`));
+  for(const id of ['student-question-grid','close-package','package-detail-dialog','urgent-incident-toast'])assert.match(html,new RegExp(`id="${id}"`));
 });
 
 test('shared UI is responsive, motion-aware, local-first and server-served as SVG', () => {

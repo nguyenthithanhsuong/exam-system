@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+const root=resolve(import.meta.dirname,'..');
+const source=path=>readFileSync(resolve(root,path),'utf8');
+test('room and export panels expose paper selection; ADMIN owns operation role',()=>{
+ const office=source('khao-thi/public/app.js');
+ assert.match(office,/function paperPicker\(c,r,place\)/);
+ assert.match(office,/\$\{paperPicker\(c,r,'room'\)\}/);
+ assert.match(office,/\$\{paperPicker\(c,r,'export'\)\}/);
+ assert.match(office,/data-room-paper-save/);
+ assert.match(office,/await api\(`\/campaigns\/\$\{cid\}\/rooms\/\$\{rid\}`,'PATCH',\{paperId\}\)/);
+ assert.doesNotMatch(office,/kind==='students'&&r.students\?\.length/);
+ assert.match(office,/data-export-pins/);
+ assert.match(office,/Xuất PIN \(Excel\)/);
+ assert.doesNotMatch(office,/downloadCredentials\('GIÁM THỊ'/);
+ const thi=source('thi/public/app.js'),markup=source('thi/public/index.html');
+ assert.doesNotMatch(markup,/data-page="proctor"/);
+ assert.match(markup,/data-page="monitor"/);
+ assert.doesNotMatch(thi,/users\.operator\.token/);
+ assert.match(thi,/Điều hành ca thi/);
+ assert.match(thi,/admin\/incident/);
+ const backend=source('thi/server.mjs');
+ assert.doesNotMatch(backend,/target=operator\|\|proctor\|\|person/);
+ assert.match(backend,/target=person;role=person\?'STUDENT':null/);
+});

@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, openSync, closeSync, chmodSync, readFileSync } f
 import { dirname, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
-export const emptyRoomState=()=>({version:1,bundle:null,startedAt:null,attempts:{},presence:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:null,lastCancellation:null});
+export const emptyRoomState=()=>({version:1,bundle:null,startedAt:null,attempts:{},presence:{},incidents:[],extensions:{},audit:[],exports:[],acknowledged:null,lastPurge:null,lastCancellation:null,queue:[]});
 const pack=JSON.stringify,parse=JSON.parse;
 const sql=`
 CREATE TABLE IF NOT EXISTS "RoomSession"("id" INTEGER PRIMARY KEY, "bundleId" TEXT, "campaignId" TEXT, "roomCode" TEXT, "startedAt" TEXT, "data" TEXT NOT NULL);
@@ -87,12 +87,27 @@ export function openSqliteRoomStore(directory){
     if(typeof reason!=='string'||reason.trim().length<8||reason.trim().length>500)throw Object.assign(Error('Cần ghi lý do hủy từ 8 đến 500 ký tự'),{status:400});
     const at=new Date().toISOString();
     const record={id:randomUUID(),bundleId:previous.bundle.bundleId,campaignId:previous.bundle.campaign.id,roomCode:code,canceledAt:at,reason:reason.trim(),startedAt:previous.startedAt,attemptCount:Object.keys(previous.attempts).length,resultExportCount:previous.exports.length};
-    state={...emptyRoomState(),lastPurge:previous.lastPurge,lastCancellation:{...record,data:undefined}};
+    state={...emptyRoomState(),lastPurge:previous.lastPurge,queue:previous.queue||[],lastCancellation:{...record,data:undefined}};
     try{transaction(db,()=>{
       cancelled.run(record.id,record.bundleId,record.campaignId,record.roomCode,record.canceledAt,record.reason,record.startedAt,record.attemptCount,record.resultExportCount,pack(previous));
       saveInTransaction();
     });}catch(e){state=previous;throw e;}
     return {canceled:true,...record};
   }
-  return {get state(){return state;},set state(next){state=next;},save,refresh,cancelBundle,dbPath:file,close:()=>db.close()};
+  function closeBundle(reason,confirmation,force=false){
+    const previous=state;if(!previous.bundle)throw Object.assign(Error('Không có ca thi đang hoạt động'),{status:409});
+    const code=previous.bundle.room.code;
+    if(confirmation!==`CLOSE_${code}`)throw Object.assign(Error(`Cần xác nhận CLOSE_${code}`),{status:400});
+    if(!previous.exports.length&&!force)throw Object.assign(Error('Chưa xuất kết quả'),{status:409});
+    const at=new Date().toISOString();
+    const record={id:randomUUID(),bundleId:previous.bundle.bundleId,campaignId:previous.bundle.campaign.id,roomCode:code,canceledAt:at,reason:`CLOSED: ${reason}`,startedAt:previous.startedAt,attemptCount:Object.keys(previous.attempts).length,resultExportCount:previous.exports.length};
+    state={...emptyRoomState(),queue:previous.queue||[],lastPurge:previous.lastPurge,lastCancellation:previous.lastCancellation,lastClosure:{at,roomCode:code,bundleId:record.bundleId,exported:previous.exports.length>0,emergency:force}};
+    try{transaction(db,()=>{
+      previous.audit.push({at,action:'ROOM_CLOSED',reason,emergency:force,exported:previous.exports.length>0});
+      cancelled.run(record.id,record.bundleId,record.campaignId,record.roomCode,record.canceledAt,record.reason,record.startedAt,record.attemptCount,record.resultExportCount,pack(previous));
+      saveInTransaction();
+    });}catch(e){state=previous;throw e;}
+    return {closed:true,roomCode:code,archived:true,exported:previous.exports.length>0};
+  }
+  return {get state(){return state;},set state(next){state=next;},save,refresh,cancelBundle,closeBundle,dbPath:file,close:()=>db.close()};
 }

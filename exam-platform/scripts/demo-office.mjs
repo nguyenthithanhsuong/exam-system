@@ -43,6 +43,6 @@ async function main(){
  const result=await request('/demo/seed','POST',{});
  await writeFile(output,JSON.stringify({status:'CREATED',createdAt:new Date().toISOString(),...result},null,2)+'\n',{mode:0o600});
  console.log('CREATED:',result.campaignId,result.code,'| saved private credentials to:',output);
- console.log('GIỮ FILE OUTPUT RIÊNG TƯ: có PIN sinh viên và giám thị.');
+ console.log('GIỮ FILE OUTPUT RIÊNG TƯ: chỉ có PIN sinh viên; giám thị không được cấp tài khoản.');
 }
 try{await main();}catch(e){console.error('ERROR:',e.message);process.exitCode=1;}

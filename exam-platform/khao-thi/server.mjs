@@ -1,13 +1,11 @@
 #!/usr/bin/env node
 // Independent office application; no imports from Prototype or the LAN exam application.
 import http from 'node:http';
-import { serveUiAsset, uiPolicy } from '../shared/ui-static.mjs';
-import { createFileRequestLimiter } from '../shared/request-limits.mjs';
-import { randomInt } from 'node:crypto';
+import { randomInt, createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createId, makePin, pinHash, isToken, seal, unseal, digestEnvelope } from './secure.mjs';
+import { createId, makePin, pinHash, verifyPin, isToken, seal, unseal, digestEnvelope } from './secure.mjs';
 import { readJson, respond, fail } from './io.mjs';
 import { openSqliteOfficeStore, officePublicState } from './db-store.mjs';
 import { readSubjectsWorkbook, writeSubjectsWorkbook, readOfficeWorkbook, writeOfficeWorkbook, planSubjectsImport, subjectsSha256 } from './subject-xlsx.mjs';
@@ -26,15 +24,46 @@ if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32)
 const officeStore = openSqliteOfficeStore(storage);
 const { data, save: persist } = officeStore;
 const upgraded=upgradeCampaignModel(data,createId);
-if(upgraded.changed){persist();console.info('Khảo thí: chuyển mô hình kỳ thi/môn thi; '+upgraded.warnings.join(' | '));}
+// One-time, lossless-to-exam-logic migration: attribution is no longer part
+// of the question or exam model. Do not touch questions, answers, schedules or PINs.
+function removeLegacyAttribution(){
+  let changed=false;
+  const discard=(record,key)=>{if(record&&Object.hasOwn(record,key)){delete record[key];changed=true;}};
+  for(const q of data.questions){discard(q,'author');for(const r of q.revisionHistory||[])discard(r.question,'author');}
+  for(const c of data.campaigns)discard(c,'instructorName');
+  for(const c of data.archivedCampaigns||[])discard(c,'instructorName');
+  for(const result of data.imports||[])for(const q of result.paperSnapshot?.questions||[])discard(q,'author');
+  return changed;
+}
+const attributionMigrated=removeLegacyAttribution();
+// Giám thị chỉ còn là thông tin phân công; bỏ mọi hash đăng nhập cũ.
+let proctorAccountsRemoved=false;
+for(const c of data.campaigns){for(const p of c.proctors||[])if(Object.hasOwn(p,'pinHash')){delete p.pinHash;proctorAccountsRemoved=true;}}
+if(upgraded.changed||attributionMigrated||proctorAccountsRemoved){
+  persist();
+  if(upgraded.changed)console.info('Khảo thí: chuyển mô hình kỳ thi/môn thi; '+upgraded.warnings.join(' | '));
+  if(attributionMigrated)console.info('Khảo thí: đã bỏ trường tác giả câu hỏi/giảng viên phụ trách khỏi dữ liệu nghiệp vụ cũ.');
+  if(proctorAccountsRemoved)console.info('Khảo thí: đã loại bỏ mã PIN đăng nhập giám thị cũ; giữ hồ sơ phân công.');
+}
 // Short-lived editing drafts are separate from the durable question bank and exam records.
 // Drafts never publish a paper, assign students or change room allocation.
 const uiDrafts = officeStore.metaRead('ui-drafts', {version:1, sections:{}});
 // Independently persisted, operator-controlled question import staging (no database migration).
 let questionImportStage = officeStore.metaRead('question-import-stage', {version:1, items:[], updatedAt:null});
+// Existing draft rows may predate the change. Preserve edits and selection.
+let legacyStageChanged=false;
+for(const item of questionImportStage.items||[])if(item.question&&Object.hasOwn(item.question,'author')){delete item.question.author;legacyStageChanged=true;}
+if(legacyStageChanged)officeStore.metaWrite('question-import-stage',questionImportStage);
+let oldUiDraftChanged=false;
+for(const section of ['questions','campaigns']){
+  const form=uiDrafts.sections?.[section]?.payload?.form;
+  const key=section==='questions'?'author':'instructorName';
+  if(form&&Object.hasOwn(form,key)){delete form[key];oldUiDraftChanged=true;}
+}
+if(oldUiDraftChanged)officeStore.metaWrite('ui-drafts',uiDrafts);
 
 const editableSections = new Set(['questions','subjects','matrices','campaigns','papers','rooms']);
-const sensitiveFields = new Set(['pin','password','email','ssotoken','ssold','accesstoken','refreshtoken','students','proctors','operator','studentscsv','proctorscsv']);
+const sensitiveFields = new Set(['pin','password','email','ssotoken','ssold','accesstoken','refreshtoken','students','proctors','operator','studentscsv','proctorscsv','pinvault','pinhash']);
 function validateDraftSection(section, value) {
   if (!editableSections.has(section)) fail('Mục bản nháp không hợp lệ');
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail('Bản nháp không hợp lệ');
@@ -69,7 +98,13 @@ function sendExcel(res,name,buffer){res.writeHead(200,{'Content-Type':'applicati
 async function readWord(req){if(!String(req.headers['content-type']||'').includes('application/vnd.openxmlformats-officedocument.wordprocessingml.document'))fail('Chỉ nhận file Word .docx');const parts=[];let bytes=0;for await(const chunk of req){bytes+=chunk.length;if(bytes>8_000_000)fail('File Word quá 8MB',413);parts.push(chunk);}return Buffer.concat(parts);}
 function sendWord(res,name,buffer){res.writeHead(200,{'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition':`attachment; filename="${name}"`,'Content-Length':buffer.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(buffer);}
 function subjectsExcelRows(){return data.subjects.flatMap(s=>s.outcomes.map(o=>[s.code,s.name,o.code,o.title]));}
-const QUESTION_HEADERS=['Mã môn','CĐR','Độ khó','Nội dung câu hỏi','Phương án A','Phương án B','Phương án C','Phương án D','Đáp án đúng','Giảng viên'];
+const QUESTION_HEADERS=['Mã môn','CĐR','Độ khó','Nội dung câu hỏi','Phương án A','Phương án B','Phương án C','Phương án D','Đáp án đúng'];
+// Legacy 10-column Excel workbooks remain readable, but authorship is not retained.
+const LEGACY_QUESTION_HEADERS=[...QUESTION_HEADERS,'Giảng viên'];
+function readQuestionWorkbook(bytes){
+  try{return readOfficeWorkbook(bytes,QUESTION_HEADERS);}
+  catch(error){if(!/cột Excel phải đúng thứ tự/i.test(error.message))throw error;return readOfficeWorkbook(bytes,LEGACY_QUESTION_HEADERS).map(row=>row.slice(0,9));}
+}
 const MATRIX_HEADERS=['Mã ma trận','Tên ma trận','Mã môn','CĐR','Độ khó','Số câu'];
 const STUDENT_HEADERS=['STT','MSSV','Họ','Tên','Ngày sinh','Lớp','SĐT','Email'];
 const PROCTOR_HEADERS=['STT','Mã GV','Họ','Tên','SĐT','Email'];
@@ -102,14 +137,48 @@ function readRosterExcel(bytes,role){
 }
 
 const CREDENTIAL_HEADERS=['Vai trò','Mã đăng nhập','Họ tên','Mã PIN mới cấp'];
+const ROOM_PIN_HEADERS=['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập'];
+// PIN rõ chỉ tồn tại trong Excel được tải và phong bì mã hóa tại SQLite.
+// PIN theo sinh viên/kỳ thi, tái sử dụng cho nhiều môn và nhiều phòng ở các ngày khác.
+function prepareStudentPin(student,campaign,room,preserveLegacy=false){
+  if(student.pinVault){
+    let stored;
+    try{stored=unseal('student-pin-vault',student.pinVault);}catch{fail('Không mở được dữ liệu PIN mã hóa. Hãy kiểm tra EXAM_TRANSFER_KEY cũ; không tự cấp lại PIN.',409);}
+    if(stored.campaignId!==campaign.id||stored.studentCode!==student.code||!stored.pin)fail('Dữ liệu PIN lưu trữ không khớp sinh viên/kỳ thi',409);
+    if(!student.pinHash||!verifyPin(stored.pin,student.pinHash))fail('PIN mã hóa không khớp mã xác thực; cần kiểm tra database trước khi xuất.',409);
+    return stored.pin;
+  }
+  // Gói cũ/test đã cấp PIN trước phân phòng: giữ nguyên hash nếu chỉ xuất gói.
+  if(preserveLegacy&&student.pinHash)return null;
+  // Chỉ xuất PIN Excel mới nếu chưa hề phát hành gói sử dụng hash đời cũ.
+  if(campaign.rooms.some(r=>r.exports?.length && r.students.includes(student.code))){
+    fail(`MSSV ${student.code} đã được phát hành trong gói cũ, không thể lấy lại PIN từ hash. Dùng bảng PIN cũ hoặc xử lý thu hồi gói; không tự đổi PIN.`,409);
+  }
+  const pin=makePin();
+  student.pinHash=pinHash(pin);
+  student.pinVault=seal('student-pin-vault',{campaignId:campaign.id,studentCode:student.code,pin});
+  return pin;
+}
+function prepareRoomPins(campaign,room,preserveLegacy=false){
+  if(!room.students?.length)fail('Phòng chưa có sinh viên; hãy phân phòng trước khi xuất PIN',409);
+  const students=room.students.map(code=>campaign.students.find(s=>s.code===code)||fail('Sinh viên chưa có trong kỳ thi',409));
+  // Validate everything first to avoid a partial PIN rotation when old packages exist.
+  for(const student of students){
+    if(!preserveLegacy&&!student.pinVault&&campaign.rooms.some(r=>r.exports?.length&&r.students.includes(student.code)))
+      fail(`MSSV ${student.code} đã nằm trong gói cũ; không thể tải lại PIN từ dữ liệu một chiều.`,409);
+    if(student.pinVault){const record=unseal('student-pin-vault',student.pinVault);if(record.campaignId!==campaign.id||record.studentCode!==student.code||!record.pin||!student.pinHash||!verifyPin(record.pin,student.pinHash))fail('Dữ liệu PIN lưu trữ không hợp lệ',409);}
+  }
+  return students.map(s=>({student:s,pin:prepareStudentPin(s,campaign,room,preserveLegacy)}));
+}
+
 const answerIndex=v=>{const i=['A','B','C','D'].indexOf(String(v).trim().toUpperCase());if(i<0)fail('Đáp án phải là A, B, C hoặc D');return i;};
-const excelQuestionRows=()=>data.questions.map(q=>[data.subjects.find(s=>s.id===q.subjectId)?.code||'',q.outcomeCode,q.difficulty,q.stem,...q.choices,'ABCD'[q.correctIndex],q.author]);
+const excelQuestionRows=()=>data.questions.map(q=>[data.subjects.find(s=>s.id===q.subjectId)?.code||'',q.outcomeCode,q.difficulty,q.stem,...q.choices,'ABCD'[q.correctIndex]]);
 function normalizeExcelQuestionRows(rows){
  if(rows.length<1||rows.length>300)fail('Một lần nhập từ 1 đến 300 câu hỏi. Hãy chia thành nhiều file Excel.',400);
  return rows.map((r,i)=>{
   const subject=data.subjects.find(s=>s.code===String(r[0]).trim().toUpperCase());
   if(!subject)fail(`Dòng ${i+2}: mã môn ${r[0]} không tồn tại`);
-  try{return {subjectId:subject.id,outcomeCode:String(r[1]).trim().toUpperCase(),difficulty:Number(r[2]),stem:r[3],choices:r.slice(4,8),correctIndex:answerIndex(r[8]),author:r[9]};}
+  try{return {subjectId:subject.id,outcomeCode:String(r[1]).trim().toUpperCase(),difficulty:Number(r[2]),stem:r[3],choices:r.slice(4,8),correctIndex:answerIndex(r[8])};}
   catch(e){fail(`Dòng ${i+2}: ${e.message}`);}
  });
 }
@@ -138,7 +207,7 @@ function previewRoomExport(c,room){
 function previewResultImport(body){
   const plain=unseal('exam-result',body);const {c,room,matching,results}=validateResult(plain);
   if(matching.importedAt||data.imports.some(i=>i.exportId===plain.exportId))fail('Gói kết quả đã được nhập trước đó');
-  return {exportId:plain.exportId,campaignCode:c.code,campaignName:c.name,roomCode:room.code,physicalCode:room.physicalCode,studentCount:room.students.length,received:results.length,submitted:results.filter(r=>r.status!=='ABSENT').length,absent:results.filter(r=>r.status==='ABSENT').length,incidents:(plain.incidents||[]).length,proctors:room.proctorCodes.map(code=>({code,name:c.proctors.find(p=>p.code===code)?.name||'—'})),results:results.map(({studentCode,status,answered,correct,wrong,total})=>({studentCode,status,answered,correct,wrong,total})),incidentDetails:(plain.incidents||[]).map(({id,at,category,message,studentCode,status,reportedBy,handledBy,resolution,updatedAt})=>({id,at,category,message,studentCode,status,reportedBy,handledBy,resolution,updatedAt})),auditEvents:(plain.audit||[]).slice(-150).map(x=>({at:x.at||x.timestamp||null,action:x.action||x.type||'—',actor:x.actor||x.by||null})),checksum:digestEnvelope(body)};
+  return {exportId:plain.exportId,campaignCode:c.code,campaignName:c.name,roomCode:room.code,physicalCode:room.physicalCode,studentCount:room.students.length,received:results.length,submitted:results.filter(r=>r.status!=='ABSENT').length,absent:results.filter(r=>r.status==='ABSENT').length,incidents:(plain.incidents||[]).length,proctors:room.proctorCodes.map(code=>({code,name:c.proctors.find(p=>p.code===code)?.name||'—'})),results:results.map(({studentCode,status,answered,correct,wrong,total})=>({studentCode,status,answered,correct,wrong,total})),incidentDetails:(plain.incidents||[]).map(({id,at,category,message,studentCode,status,reportedBy,handledBy,resolution,updatedAt})=>({id,at,category,message,studentCode,status,reportedBy,handledBy,resolution,updatedAt})),auditEvents:(plain.audit||[]).slice(-150).map(x=>({at:x.at||x.timestamp||null,action:x.action||x.type||'—',actor:x.actor||x.by||null,studentCode:x.studentCode||null,studentCodes:x.studentCodes||null,minutes:x.minutes||null,reason:x.reason||null})),checksum:digestEnvelope(body)};
 }
 
 // Permanent bank is separate from editable exam workspace and retained results.
@@ -153,12 +222,12 @@ function normalizeQuestion(body) {
   if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex > 3) fail('Đáp án đúng không hợp lệ');
   return { subjectId: subject.id, outcomeCode: body.outcomeCode, difficulty, type: 'MCQ_SINGLE',
     stem: required(body.stem, 'nội dung câu hỏi', 1600), choices: body.choices.map(x => text(x, 500)),
-    correctIndex, author: text(body.author, 120) };
+    correctIndex };
 }
 
 const questionSignature = q => JSON.stringify([q.subjectId,q.outcomeCode,q.difficulty,q.stem.trim().toLocaleLowerCase('vi'),q.choices.map(x=>x.trim()),q.correctIndex]);
 function checkImportItems(items) {
-  if (!Array.isArray(items) || items.length > 300) fail('Tối đa 300 câu trong bản nháp nhập');
+  if (!Array.isArray(items) || items.length > 12_000) fail('Tối đa 12.000 câu trong bản nháp nhập');
   const ids = new Set();
   return items.map((item,index) => {
     const rowId=text(item.rowId,64) || `row-${index+1}`;
@@ -166,7 +235,7 @@ function checkImportItems(items) {
     const raw=item.question||{};
     const subjectId=raw.subjectId||data.subjects.find(s=>s.code===raw.subjectCode)?.id;
     const question=normalizeQuestion({...raw,subjectId});
-    return {rowId,selected:item.selected!==false,question};
+    return {rowId,selected:item.selected!==false,question,sourceId:text(item.sourceId,48)||'legacy',sourceFile:text(item.sourceFile,180)||'Bản nháp trước đây'};
   });
 }
 function saveQuestionImportStage(items){
@@ -258,35 +327,77 @@ function validateSelected(c, matrix, selectedIds, strict, subjectId=null) {
   return stats;
 }
 function getCampaign(id) { return find(data.campaigns, id, 'Kỳ thi'); }
+// Một bản ghi phòng tương ứng đúng một môn/ca; các phòng vật lý có thể được tái sử dụng ở ngày khác.
+function roomSubject(c,room){
+  return room.subjectId || data.papers.find(p=>p.id===room.paperId&&p.campaignId===c.id)?.subjectId
+    || data.papers.find(p=>p.id===room.exports?.[0]?.paperId&&p.campaignId===c.id)?.subjectId
+    || (c.subjectIds.length===1?c.subjectIds[0]:null);
+}
+function sameSitting(c,a,b){return roomSubject(c,a)&&roomSubject(c,a)===roomSubject(c,b);}
+function sessionsOverlap(c,left,right){
+  if(!left||!right)return false;
+  const a=sessionFor(c,left),b=sessionFor(c,right);
+  const startA=Date.parse(a?.plannedStart||''),startB=Date.parse(b?.plannedStart||'');
+  if(!Number.isFinite(startA)||!Number.isFinite(startB))return false;
+  return startA<startB+b.durationMinutes*60000&&startB<startA+a.durationMinutes*60000;
+}
+function roomsConflict(c,room,other,subjectId=roomSubject(c,room)){
+  const otherSubject=roomSubject(c,other);
+  return subjectId&&otherSubject&&(subjectId===otherSubject||sessionsOverlap(c,subjectId,otherSubject));
+}
+function assertNoSessionClash(c,room){
+  const subjectId=roomSubject(c,room);
+  if(!subjectId)return;
+  for(const other of c.rooms){
+    if(other.id===room.id||!roomsConflict(c,room,other,subjectId))continue;
+    if(other.physicalCode.toUpperCase()===room.physicalCode.toUpperCase())fail('Phòng máy đã được sử dụng ở ca thi trùng thời gian',409);
+    for(const [kind,label] of [['students','Sinh viên'],['proctorCodes','Giám thị']]){
+      if(room[kind].some(code=>other[kind].includes(code)))fail(`${label} đã được phân vào ca thi trùng thời gian`,409);
+    }
+  }
+}
+
 function getPaper(c,room=null,matching=null) {
   const items=data.papers.filter(p=>p.campaignId===c.id);
   const selectedId=matching?.paperId||room?.paperId;
-  if(selectedId)return items.find(p=>p.id===selectedId)||fail('Đề được gán cho phòng không còn tồn tại');
-  if(items.length===1)return items[0];
-  if(items.length>1)fail('Kỳ thi có nhiều đề. Hãy chọn đề cho từng phòng trước khi khóa/xuất gói');
+  if(selectedId){
+    const p=items.find(p=>p.id===selectedId)||fail('Đề được gán cho phòng không còn tồn tại');
+    if(roomSubject(c,room)&&p.subjectId!==roomSubject(c,room))fail('Đề không thuộc môn/ca thi đã phân cho phòng',409);
+    return p;
+  }
+  const subjectId=room&&roomSubject(c,room);
+  if(subjectId){const candidates=items.filter(p=>p.subjectId===subjectId&&!p.legacyMultiSubject);
+    if(candidates.length===1)return candidates[0];
+    fail('Môn của phòng chưa có đề thi riêng. Hãy tạo và khóa đề cho môn này trước khi xuất',409);
+  }
+  if(items.length===1&&c.subjectIds.length===1)return items[0];
+  if(items.length>1||c.subjectIds.length>1)fail(`Phòng ${room?.code||'này'} chưa chọn đề thi. Vào Phân phòng hoặc Xuất gói, chọn đề theo môn và bấm Lưu đề cho phòng trước khi khóa/xuất gói`,409);
   return null;
 }
 function roomBundle(c, room) {
   const paper = getPaper(c,room);
   if (!paper || paper.status !== 'LOCKED') fail('Cần khóa đề trước khi xuất gói thi');
   if (!room.students.length || room.proctorCodes.length !== 2) fail('Phòng cần sinh viên và đúng 2 giám thị');
+  assertNoSessionClash(c,room);
+  prepareRoomPins(c,room,true); // Không đổi PIN cũ đã cấp. PIN mới có vault để tải Excel trước/sau gói.
   const proctors = room.proctorCodes.map(code => c.proctors.find(p => p.code === code) || fail('Giám thị không thuộc kỳ thi'));
   const session=sessionFor(c,paper.subjectId)||fail('Đề chưa được gán vào lịch môn thi');
+  if(c.subjectIds.length>1&&!session.plannedStart)fail('Cần đặt ngày và giờ thi của môn trước khi xuất gói',409);
   if(paper.legacyMultiSubject||new Set(paper.matrix.map(r=>r.subjectId)).size!==1)fail('Đề tổng hợp cũ không thể xuất; hãy tạo đề riêng cho từng môn');
   const bundleId = createId();
   const content = {
     version: 1, bundleId, exportedAt: new Date().toISOString(),
-    campaign: { id: c.id, code: c.code, name: c.name, instructorName: c.instructorName, plannedStart: session.plannedStart, durationMinutes: session.durationMinutes, subjectId:paper.subjectId, subjectName:data.subjects.find(s=>s.id===paper.subjectId)?.name||'—' },
+    campaign: { id: c.id, code: c.code, name: c.name, plannedStart: session.plannedStart, durationMinutes: session.durationMinutes, subjectId:paper.subjectId, subjectName:data.subjects.find(s=>s.id===paper.subjectId)?.name||'—' },
     room: { id: room.id, code: room.code, physicalCode: room.physicalCode, subjectId:paper.subjectId||null },
     paper: { id: paper.id, title: paper.title, matrix: paper.matrix, questions: paper.selectedIds.map(id => {
       const q = find(data.questions, id, 'Câu hỏi');
-      return { id: q.id, subjectId: q.subjectId, subjectName: find(data.subjects, q.subjectId, 'Môn').name, outcomeCode: q.outcomeCode, difficulty: q.difficulty, stem: q.stem, choices: q.choices, correctIndex: q.correctIndex, author: q.author };
+      return { id: q.id, subjectId: q.subjectId, subjectName: find(data.subjects, q.subjectId, 'Môn').name, outcomeCode: q.outcomeCode, difficulty: q.difficulty, stem: q.stem, choices: q.choices, correctIndex: q.correctIndex };
     }) },
     students: room.students.map(code => {
       const s = c.students.find(x => x.code === code) || fail('Sinh viên không thuộc kỳ thi');
       return { code: s.code, name: s.name, className: s.className, birthDate:s.birthDate||'', phone:s.phone||'', email:s.email||'', pinHash: s.pinHash };
     }),
-    proctors: proctors.map(p => ({ code: p.code, name: p.name, phone:p.phone||'', email:p.email||'', pinHash: p.pinHash })),
+    proctors: proctors.map(p => ({ code: p.code, name: p.name, phone:p.phone||'', email:p.email||'' })),
   };
   return { bundleId, envelope: seal('exam-package', content) };
 }
@@ -327,15 +438,15 @@ function seedDemo() {
   for (const sub of [a, b]) for (const o of sub.outcomes) for (const difficulty of [1, 3, 5]) {
     matrix.push({ subjectId: sub.id, outcomeCode: o.code, difficulty, count: 1 });
     for (let j = 0; j < 3; j++) {
-      data.questions.push({ id: createId(), subjectId: sub.id, outcomeCode: o.code, difficulty, type: 'MCQ_SINGLE', stem: `${sub.name} · ${o.title} · mức ${difficulty} · câu ${j+1}?`, choices: ['Phương án A', 'Phương án B', 'Phương án C', 'Phương án D'], correctIndex: j % 4, author: 'Giảng viên demo' });
+      data.questions.push({ id: createId(), subjectId: sub.id, outcomeCode: o.code, difficulty, type: 'MCQ_SINGLE', stem: `${sub.name} · ${o.title} · mức ${difficulty} · câu ${j+1}?`, choices: ['Phương án A', 'Phương án B', 'Phương án C', 'Phương án D'], correctIndex: j % 4 });
     }
   }
-  const c = { id: createId(), demoOwned: true, code: `DEMO-OFFLINE-${Date.now().toString(36).toUpperCase()}`, name: 'Kỳ thi offline mẫu', instructorName: 'Giảng viên demo', plannedStart: new Date(Date.now()+5*60_000).toISOString(), durationMinutes: 15, subjectIds: [a.id, b.id], subjectExams:[{subjectId:a.id,plannedStart:new Date(Date.now()+5*60_000).toISOString(),durationMinutes:15},{subjectId:b.id,plannedStart:new Date(Date.now()+75*60_000).toISOString(),durationMinutes:30}], students: [], proctors: [], rooms: [], operator: null, createdAt: new Date().toISOString(), exportedAt: null };
+  const c = { id: createId(), demoOwned: true, code: `DEMO-OFFLINE-${Date.now().toString(36).toUpperCase()}`, name: 'Kỳ thi offline mẫu', plannedStart: new Date(Date.now()+5*60_000).toISOString(), durationMinutes: 15, subjectIds: [a.id, b.id], subjectExams:[{subjectId:a.id,plannedStart:new Date(Date.now()+5*60_000).toISOString(),durationMinutes:15},{subjectId:b.id,plannedStart:new Date(Date.now()+75*60_000).toISOString(),durationMinutes:30}], students: [], proctors: [], rooms: [], operator: null, createdAt: new Date().toISOString(), exportedAt: null };
   for (const subject of [a,b]) subject.demoOwner=c.id;
   for (const question of data.questions) if ([a.id,b.id].includes(question.subjectId)) question.demoOwner=c.id;
-  const studentCredentials = [], proctorCredentials = [];
+  const studentCredentials = [];
   for (let i = 1; i <= 18; i++) { const pin = makePin(), code = `SV${String(i).padStart(3,'0')}`; c.students.push({ code, name: `Sinh viên thử ${i}`, className:'SE-TEST', pinHash: pinHash(pin) }); studentCredentials.push({ code, pin }); }
-  for (let i = 1; i <= 6; i++) { const pin = makePin(), code = `GT${i}`; c.proctors.push({ code, name: `Giám thị ${i}`, pinHash: pinHash(pin) }); proctorCredentials.push({ code, pin }); }
+  for (let i = 1; i <= 6; i++) { const code = `GT${i}`; c.proctors.push({ code, name: `Giám thị ${i}` }); }
   // Tài khoản vận hành chỉ tạo cục bộ trên máy Thi LAN; không xuất từ Khảo thí.
   for (let i = 0; i < 3; i++) c.rooms.push({ id:createId(), code:`P${i+1}`, physicalCode:`LAB${101+i}`, students:c.students.slice(i*6,i*6+6).map(s=>s.code), proctorCodes:c.proctors.slice(i*2,i*2+2).map(p=>p.code), exports:[] });
   data.campaigns.push(c);
@@ -349,7 +460,7 @@ function seedDemo() {
   }
   c.rooms.forEach((r,i)=>r.paperId=perSubjectPapers[i%perSubjectPapers.length].id);
   data.audits.push({ at:new Date().toISOString(), action:'DEMO_SEEDED', campaignId:c.id });
-  return { campaignId:c.id, code:c.code, students:studentCredentials, proctors:proctorCredentials };
+  return { campaignId:c.id, code:c.code, students:studentCredentials, proctors:[] };
 }
 
 
@@ -443,9 +554,21 @@ async function handle(req, res) {
       const bytes=Buffer.from(payload.base64||'','base64');if(bytes.length>6_000_000)fail('Excel quá lớn');
       return respond(res,200,{envelope:decodeExchangeXlsx(payload.kind,bytes)});
     }
+    const roomPins=req.method==='POST'&&path.match(/^\/api\/campaigns\/([^/]+)\/rooms\/([^/]+)\/pins\.xlsx$/);
+    if(roomPins){
+      const campaign=getCampaign(roomPins[1]),room=findRoom(campaign,roomPins[2]);
+      const entries=prepareRoomPins(campaign,room);
+      const subjectId=roomSubject(campaign,room),subject=data.subjects.find(s=>s.id===subjectId);
+      const rows=entries.map(({student,pin},i)=>[i+1,campaign.code,subject?.name||'—',room.physicalCode,student.code,student.ho||splitFullName(student.name).ho,student.ten||splitFullName(student.name).ten,student.className||'',pin]);
+      const bytes=sheet(ROOM_PIN_HEADERS,rows,'PIN sinh vien theo phong');
+      data.audits.push({at:new Date().toISOString(),action:'ROOM_STUDENT_PINS_EXPORTED',campaignId:campaign.id,roomId:room.id,count:rows.length});
+      persist();
+      const safeName=[campaign.code,subject?.code||'MON',room.physicalCode].map(x=>String(x).replace(/[^A-Za-z0-9_-]/g,'_')).join('-');
+      return sendExcel(res,`PIN-${safeName}.xlsx`,bytes);
+    }
     if(req.method==='POST'&&path==='/api/credentials/export.xlsx'){
       const body=await readJson(req,120_000);
-      const role=['SINH VIÊN','GIÁM THỊ'].includes(body.role)?body.role:null;
+      const role=body.role==='SINH VIÊN'?body.role:null;
       if(!role||!Array.isArray(body.items)||body.items.length>1000)fail('Yêu cầu in danh sách PIN không hợp lệ');
       const rows=body.items.map(x=>[role,required(x.code,'mã đăng nhập'),text(x.name),required(x.pin,'mã PIN')]);
       return sendExcel(res,'phieu-cap-ma-dang-nhap.xlsx',sheet(CREDENTIAL_HEADERS,rows,'Ma dang nhap'));
@@ -459,9 +582,51 @@ async function handle(req, res) {
       const rows=all.filter(r=>r[0]===sample[0]&&r[1]===sample[1]&&String(r[2])===String(sample[2])).slice(0,300);
       return sendWord(res,`ngan-hang-${sample[0]}-${sample[1]}-M${sample[2]}.docx`,writeQuestionsWord(rows));
     }
+    // Batch preview: validate every file before replacing/appending the persisted draft.
+    // Each sourceId is stable across edits/restarts; file content is not published yet.
+    if(req.method==='POST'&&path==='/api/questions/import/batch'){
+      const body=await readJson(req,40_000_000);
+      if(!Array.isArray(body.files)||!body.files.length||body.files.length>200)fail('Chọn 1–200 file Word/Excel mỗi lượt');
+      if(!['append','replace'].includes(body.mode))fail('Chọn chế độ nhập hợp lệ');
+      if((body.updatedAt??null)!==(questionImportStage.updatedAt??null))fail('Bản nháp đã được cập nhật ở nơi khác. Hãy tải lại trước khi nhập',409);
+      const previous=body.mode==='append'?questionImportStage.items:[];
+      let totalBytes=0;
+      let nextId=0;
+      const occupied=new Set(previous.map(item=>item.sourceId));
+      const rows=[];
+      const summaries=[];
+      for(const file of body.files){
+        const name=text(file?.name,180);
+        if(!name||/[\/\\]/.test(name))fail('Tên file không hợp lệ');
+        const isWord=/\.docx$/i.test(name),isExcel=/\.xlsx$/i.test(name);
+        if(!isWord&&!isExcel)fail(`${name}: chỉ nhận .docx hoặc .xlsx`);
+        const base64=file?.data;
+        if(typeof base64!=='string'||base64.length<4||base64.length>11_000_000||!/^([A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(base64))fail(`${name}: nội dung không hợp lệ`);
+        const bytes=Buffer.from(base64,'base64');
+        if(!bytes.length||bytes.length>8_000_000)fail(`${name}: tệp rỗng hoặc lớn hơn 8 MB`);
+        totalBytes+=bytes.length;
+        if(totalBytes>24_000_000)fail('Tổng dung lượng các file tối đa 24 MB',413);
+        let questions;
+        try{
+          const fromName=data.subjects.find(subject=>name.toUpperCase()===subject.code+'.DOCX'||name.toUpperCase().startsWith(subject.code+'_')||name.toUpperCase().startsWith(subject.code+'-'))?.code;
+          const subjectCode=isWord?(file.subjectCode||body.subjectCode||fromName||''):'';
+          const excelRows=isWord?readQuestionsWord(bytes,{subjectCode}):readQuestionWorkbook(bytes);
+          questions=normalizeExcelQuestionRows(excelRows);
+        }catch(error){fail(`File ${name}: ${error.message}`,error.status||400);}
+        let sourceId;
+        do {sourceId=`upload-${Date.now().toString(36)}-${++nextId}`;} while(occupied.has(sourceId));
+        occupied.add(sourceId);
+        summaries.push({sourceId,name,count:questions.length});
+        for(const [i,question] of questions.entries())rows.push({rowId:`${sourceId}-${i+1}`,sourceId,sourceFile:name,selected:true,question});
+      }
+      const items=[...previous,...rows];
+      if(items.length>12_000)fail('Bản nháp chỉ chứa tối đa 12.000 câu. Hãy nhập bớt câu rồi tiếp tục');
+      const stage=saveQuestionImportStage(items);
+      return respond(res,200,{...stage,files:summaries,added:rows.length});
+    }
     if(req.method==='POST'&&path==='/api/questions/import/word'){
-      const questions=normalizeExcelQuestionRows(readQuestionsWord(await readWord(req)));
-      return respond(res,200,saveQuestionImportStage(questions.map((question,i)=>({rowId:`word-${i+1}`,selected:true,question}))));
+      const questions=normalizeExcelQuestionRows(readQuestionsWord(await readWord(req),{subjectCode:url.searchParams.get('subject')||''}));
+      return respond(res,200,saveQuestionImportStage(questions.map((question,i)=>({rowId:`word-${i+1}`,sourceId:'legacy',sourceFile:'Tệp Word đã chọn',selected:true,question}))));
     }
     const paperWord=req.method==='GET'&&path.match(/^\/api\/papers\/([^/]+)\.docx$/);
     if(paperWord){const p=find(data.papers,paperWord[1],'Đề thi');const c=getCampaign(p.campaignId);const s=data.subjects.find(x=>x.id===p.subjectId);return sendWord(res,`de-thi-${c.code}-${s?.code||'mon'}.docx`,writePaperWord(c,p,s,p.selectedIds.map(id=>find(data.questions,id,'Câu hỏi'))));}
@@ -472,8 +637,8 @@ async function handle(req, res) {
     if(req.method==='GET'&&path==='/api/students/template.xlsx')return sendExcel(res,'mau-sinh-vien.xlsx',sheet(STUDENT_HEADERS,[],'Sinh vien'));
     if(req.method==='GET'&&path==='/api/proctors/template.xlsx')return sendExcel(res,'mau-giam-thi.xlsx',sheet(PROCTOR_HEADERS,[],'Giam thi'));
     if(req.method==='POST'&&path==='/api/questions/import/excel'){
-      const rows=readOfficeWorkbook(await readExcel(req),QUESTION_HEADERS),questions=normalizeExcelQuestionRows(rows);
-      return respond(res,200,saveQuestionImportStage(questions.map((question,i)=>({rowId:`excel-${i+1}`,selected:true,question}))));
+      const rows=readQuestionWorkbook(await readExcel(req)),questions=normalizeExcelQuestionRows(rows);
+      return respond(res,200,saveQuestionImportStage(questions.map((question,i)=>({rowId:`excel-${i+1}`,sourceId:'legacy',sourceFile:'Tệp Excel đã chọn',selected:true,question}))));
     }
     if(req.method==='POST'&&path==='/api/matrices/import/excel'){
       const items=normalizeExcelMatrices(readOfficeWorkbook(await readExcel(req),MATRIX_HEADERS));
@@ -481,6 +646,73 @@ async function handle(req, res) {
       for(const m of items){const old=data.matrices.find(x=>x.code===m.code);if(old&&JSON.stringify(old.rows)!==JSON.stringify(m.rows))fail(`Ma trận ${m.code} đã tồn tại với nội dung khác`,409);}
       const created=[];for(const m of items)if(!data.matrices.some(x=>x.code===m.code)){const record={id:createId(),...m,minCriterion:5,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),archivedAt:null};data.matrices.push(record);created.push(record);}
       persist();return respond(res,200,{imported:created.length,unchanged:items.length-created.length});
+    }
+    // Excel multi-file preview/commit for subject catalogues, matrix banks and rosters.
+    // Preview never changes business records. Subject/matrix commit is atomic across files.
+    if(req.method==='POST'&&path==='/api/excel/import/batch'){
+      const body=await readJson(req,40_000_000),kind=body.kind;
+      if(!['subjects','matrices','students','proctors'].includes(kind))fail('Nhóm nhập Excel không hợp lệ');
+      if(!Array.isArray(body.files)||!body.files.length||body.files.length>200)fail('Chọn 1–200 file Excel');
+      const reports=[],allRows=[];let totalBytes=0;
+      const digest=createHash('sha256');
+      for(const input of body.files){
+        const name=text(input?.name,180);if(!name||/[\/\\]/.test(name)||!name.toLowerCase().endsWith('.xlsx'))fail('Tên file Excel không hợp lệ');
+        if(typeof input.data!=='string'||input.data.length<4||input.data.length>11_000_000||!/^([A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(input.data))fail(`${name}: dữ liệu file không hợp lệ`);
+        const bytes=Buffer.from(input.data,'base64');
+        if(!bytes.length||bytes.length>8_000_000)fail(`${name}: file quá lớn hoặc rỗng`);
+        totalBytes+=bytes.length;if(totalBytes>24_000_000)fail('Tổng dung lượng không quá 24 MB',413);
+        digest.update(Buffer.from(name));digest.update(bytes);
+        let parsed;
+        try{
+          if(kind==='subjects')parsed=readSubjectsWorkbook(bytes);
+          else if(kind==='matrices')parsed=readOfficeWorkbook(bytes,MATRIX_HEADERS);
+          else parsed=readRosterExcel(bytes,kind);
+        }catch(error){fail(`File ${name}: ${error.message}`,error.status||400);}
+        if(!parsed.length)fail(`File ${name}: không có dữ liệu`);
+        allRows.push(...parsed);
+        if(allRows.length>20_000)fail('Một lượt Excel tối đa 20.000 dòng dữ liệu');
+        reports.push({name,count:parsed.length,preview:parsed});
+      }
+      const checksum=digest.digest('hex');
+      let canApply=true,errors=[],summary={},items=[];
+      if(kind==='subjects'){
+        const plan=planSubjectsImport(allRows,data.subjects);errors=plan.errors;canApply=!errors.length;
+        summary=plan.summary;items=plan.subjects;
+      }else if(kind==='matrices'){
+        try{
+          items=normalizeExcelMatrices(allRows);
+          for(const item of items){const old=data.matrices.find(x=>x.code===item.code);
+            if(old&&JSON.stringify(old.rows)!==JSON.stringify(item.rows))fail(`Ma trận ${item.code} đã tồn tại với nội dung khác`,409);
+          }
+          summary={rows:allRows.length,newMatrices:items.filter(m=>!data.matrices.some(x=>x.code===m.code)).length,unchanged:items.filter(m=>data.matrices.some(x=>x.code===m.code)).length};
+        }catch(error){errors=[error.message];canApply=false;}
+      }else{
+        const codes=new Map();items=[];
+        for(const person of allRows){
+          const old=codes.get(person.code);
+          if(old){if(JSON.stringify(old)!==JSON.stringify(person))errors.push(`Mã ${person.code} trùng nhưng thông tin khác nhau`);continue;}
+          codes.set(person.code,person);items.push(person);
+        }
+        if(items.length>(kind==='students'?1000:100))errors.push(`Danh sách ${kind==='students'?'sinh viên':'giám thị'} vượt giới hạn`);
+        canApply=!errors.length;summary={rows:allRows.length,unique:items.length,duplicates:allRows.length-items.length};
+      }
+      if(body.apply){
+        if(kind==='students'||kind==='proctors')fail('Danh sách sinh viên/giám thị phải xác nhận tại kỳ thi');
+        if(body.checksum!==checksum)fail('File đã thay đổi sau khi xem trước',409);
+        if(!canApply)fail(errors.slice(0,5).join(' | '));
+        if(kind==='subjects'){
+          const applied={newSubjects:0,newOutcomes:0};
+          for(const item of items){let subject=data.subjects.find(s=>s.code===item.code);
+            if(!subject){subject={id:createId(),code:item.code,name:item.name,outcomes:[]};data.subjects.push(subject);applied.newSubjects++;}
+            for(const o of item.outcomes)if(!subject.outcomes.some(x=>x.code===o.code)){subject.outcomes.push(o);applied.newOutcomes++;}
+          }
+          persist();return respond(res,200,{...applied,skipped:summary.unchanged});
+        }
+        let imported=0;
+        for(const m of items)if(!data.matrices.some(x=>x.code===m.code)){data.matrices.push({id:createId(),...m,minCriterion:5,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),archivedAt:null});imported++;}
+        persist();return respond(res,200,{imported,unchanged:items.length-imported});
+      }
+      return respond(res,200,{kind,files:reports,canApply,errors,summary,checksum,items:kind==='students'||kind==='proctors'?items:undefined});
     }
     if(req.method==='POST'&&path==='/api/roster/import/excel'){
       const role=url.searchParams.get('role');if(!['students','proctors'].includes(role))fail('Chọn sinh viên hoặc giám thị');
@@ -492,7 +724,8 @@ async function handle(req, res) {
     if (path === '/api/questions/import/draft') {
       if(req.method==='GET')return respond(res,200,questionImportStage);
       if(req.method==='PUT'){
-        const body=await readJson(req,1_000_000);
+        const body=await readJson(req,40_000_000);
+        if((body.updatedAt??null)!==(questionImportStage.updatedAt??null))fail('Bản nháp đã thay đổi. Hãy tải lại trước khi lưu',409);
         return respond(res,200,saveQuestionImportStage(body.items));
       }
       if(req.method==='DELETE')return respond(res,200,saveQuestionImportStage([]));
@@ -513,8 +746,10 @@ async function handle(req, res) {
       }
       data.questions.push(...incoming);
       persist();
-      saveQuestionImportStage([]);
-      return respond(res,200,{imported:incoming.length,duplicates,selected:selected.length});
+      // Return the revision of the emptied draft. The next batch must use this
+      // revision, not null, or an immediate second import is rejected with 409.
+      const cleared=saveQuestionImportStage([]);
+      return respond(res,200,{imported:incoming.length,duplicates,selected:selected.length,updatedAt:cleared.updatedAt});
     }
     if(req.method==='GET' && (path==='/api/subjects/template.xlsx'||path==='/api/subjects/export.xlsx')) {
       return sendExcel(res,path.includes('template')?'uhs-mon-hoc-cdr-mau.xlsx':'uhs-mon-hoc-cdr.xlsx',writeSubjectsWorkbook(path.includes('template')?[]:subjectsExcelRows()));
@@ -589,20 +824,24 @@ async function handle(req, res) {
         const code=required(body.code,'mã kỳ thi').toUpperCase();
         if(data.campaigns.some(c=>c.code===code)) fail('Mã kỳ thi bị trùng');
         const subjectExams=normalizeSessions(subjectIds,body.subjectExams,{plannedStart:body.plannedStart,durationMinutes});
-        const c={id:createId(),code,name:required(body.name,'tên kỳ thi'),instructorName:text(body.instructorName),plannedStart:body.plannedStart||null,durationMinutes,subjectIds,subjectExams,students:[],proctors:[],rooms:[],operator:null,createdAt:new Date().toISOString(),exportedAt:null};data.campaigns.push(c);return c;
+        const c={id:createId(),code,name:required(body.name,'tên kỳ thi'),plannedStart:body.plannedStart||null,durationMinutes,subjectIds,subjectExams,students:[],proctors:[],rooms:[],operator:null,createdAt:new Date().toISOString(),exportedAt:null};data.campaigns.push(c);return c;
       });
       const resetRooms = path.match(/^\/api\/campaigns\/([^/]+)\/rooms\/reset$/);
       if (resetRooms) return jsonRoute(res, () => {
-        const c = getCampaign(resetRooms[1]); mustBeDraft(c);
-        if (c.rooms.some(r => r.lockedAt || r.exports?.length)) fail('Có phòng đã khóa hoặc xuất gói; không được hủy phân phòng',409);
-        const removed = c.rooms.length; c.rooms = [];
-        return { reset: true, removed };
+        const c = getCampaign(resetRooms[1]);
+        const subjectId=body.subjectId||(c.subjectIds.length===1?c.subjectIds[0]:null);
+        if(!subjectId&&c.rooms.some(r=>r.lockedAt||r.exports?.length))fail('Đã có phòng khóa/xuất gói; chọn môn cụ thể để chỉ hủy phòng chưa khóa của môn khác',409);
+        if(!subjectId||!c.subjectIds.includes(subjectId))fail('Chọn môn thi cần hủy phân phòng',400);
+        const target=c.rooms.filter(r=>roomSubject(c,r)===subjectId);
+        if(target.some(r=>r.lockedAt||r.exports?.length))fail('Môn đã có phòng khóa/xuất gói; không được hủy phân phòng',409);
+        c.rooms=c.rooms.filter(r=>!target.includes(r));
+        return {reset:true,removed:target.length,subjectId};
       });
       const archive = path.match(/^\/api\/campaigns\/([^/]+)\/archive$/);
       if (archive) return jsonRoute(res, () => {
         const c = getCampaign(archive[1]);
         if (body.confirm !== `ARCHIVE_${c.code}`) fail(`Cần xác nhận ARCHIVE_${c.code}`);
-        if (!c.rooms.length || c.rooms.some(r => !r.exports?.length || r.exports.some(e => !e.importedAt))) fail('Cần nhận đầy đủ kết quả mọi phòng trước khi lưu trữ kỳ thi');
+        if (!c.rooms.length || c.subjectIds.some(id=>!c.rooms.some(r=>roomSubject(c,r)===id)) || c.rooms.some(r => !r.exports?.length || r.exports.some(e => !e.importedAt))) fail('Cần phân phòng và nhận đủ kết quả tất cả môn/phòng trước khi lưu trữ kỳ thi');
         // Results already include a minimal immutable campaign and room snapshot.
         data.campaigns = data.campaigns.filter(x => x.id !== c.id);
         data.papers = data.papers.filter(p => p.campaignId !== c.id);
@@ -614,8 +853,9 @@ async function handle(req, res) {
         return respond(res,200,{...pickMatrix(matrix),matrix,templateId,subjectId});
       }
       if(path==='/api/papers') return jsonRoute(res,()=>{
-        const c=getCampaign(body.campaignId);mustBeDraft(c);
+        const c=getCampaign(body.campaignId);
         const {matrix,templateId,subjectId}=resolvePaperMatrix(c,body);
+        if(c.rooms.some(r=>roomSubject(c,r)===subjectId&&(r.lockedAt||r.exports?.length)))fail('Môn đã khóa hoặc xuất gói, không thể tạo đề mới',409);
         const peers=data.papers.filter(p=>p.campaignId===c.id);
         if(peers.some(p=>p.legacyMultiSubject))fail('Kỳ thi còn đề tổng hợp lịch sử, cần xử lý trước khi tạo đề mới');
         if(peers.some(p=>p.subjectId===subjectId))fail('Môn này đã có đề; hãy chỉnh đề hiện tại hoặc chọn môn khác');
@@ -625,7 +865,8 @@ async function handle(req, res) {
       });
       const pLock=path.match(/^\/api\/papers\/([^/]+)\/lock$/);
       if(pLock) return jsonRoute(res,()=>{
-        const p=find(data.papers,pLock[1],'Đề');const c=getCampaign(p.campaignId);mustBeDraft(c);
+        const p=find(data.papers,pLock[1],'Đề');const c=getCampaign(p.campaignId);
+        if(c.rooms.some(r=>roomSubject(c,r)===p.subjectId&&(r.exports?.length)))fail('Môn đã xuất gói không thể khóa lại đề',409);
         if(p.status!=='DRAFT') fail('Chỉ khóa đề đang soạn');
         validateSelected(c,p.matrix,p.selectedIds,true,p.subjectId||null);p.status='LOCKED';p.lockedAt=new Date().toISOString();return p;
       });
@@ -637,45 +878,76 @@ async function handle(req, res) {
         data.audits.push({at:room.lockedAt,action:'ROOM_ASSIGNMENT_LOCKED',campaignId:c.id,roomId:room.id});
         return {id:room.id,lockedAt:room.lockedAt};
       });
+      const reissueStudentPin=path.match(/^\/api\/campaigns\/([^/]+)\/students\/([^/]+)\/reissue-pin$/);
+      if(reissueStudentPin)return jsonRoute(res,()=>{
+        const c=getCampaign(reissueStudentPin[1]);
+        const code=decodeURIComponent(reissueStudentPin[2]).trim().toUpperCase();
+        const person=c.students.find(s=>s.code===code);
+        if(!person)fail('Không tìm thấy sinh viên trong kỳ thi',404);
+        if(body.confirm!==`REISSUE_${code}`)fail(`Cần xác nhận REISSUE_${code}`);
+        if(!c.rooms.some(r=>r.students.includes(code)))fail('Chỉ cấp lại PIN sau khi đã phân sinh viên vào phòng',409);
+        if(c.rooms.some(r=>r.students.includes(code)&&(r.exports?.length)))fail('Sinh viên có gói thi đã phát hành. Không được đổi PIN vì máy LAN đang giữ PIN cũ; cần xử lý gói đã phát hành theo quy trình riêng.',409);
+        const pin=makePin();person.pinHash=pinHash(pin);person.pinVault=seal('student-pin-vault',{campaignId:c.id,studentCode:code,pin});
+        data.audits.push({at:new Date().toISOString(),action:'STUDENT_PIN_REISSUED',campaignId:c.id,studentCode:code});
+        return {count:1,students:[{code,pin}],newPinsOnly:true};
+      });
       const add=path.match(/^\/api\/campaigns\/([^/]+)\/(students|proctors|rooms\/auto)$/);
       if(add) return jsonRoute(res,()=>{
-        const c=getCampaign(add[1]);mustBeDraft(c);const action=add[2];
+        const c=getCampaign(add[1]);const action=add[2];
+        if(action!=='rooms/auto')mustBeDraft(c);
         if(action==='students') {
           if(!Array.isArray(body.students)||body.students.length>1000) fail('Danh sách sinh viên không hợp lệ');
           rosterIsEditable(c);
-          const codes=new Set(), issuedPins=[];const existing=new Map(c.students.map(s=>[s.code,s]));
+          const codes=new Set();const existing=new Map(c.students.map(s=>[s.code,s]));
           const incoming=body.students.map(x=>{
             const code=required(x.code,'mã sinh viên').toUpperCase();if(codes.has(code)||c.proctors.some(p=>p.code===code)||c.operator?.code===code)fail('Trùng mã người dùng giữa các vai trò');codes.add(code);
-            const prior=existing.get(code),pin=prior?null:makePin();if(pin)issuedPins.push({code,pin});
-            return {...normalizePerson(x,'student'),pinHash:prior?.pinHash||pinHash(pin)};
+            const prior=existing.get(code);
+            return {...normalizePerson(x,'student'),pinHash:prior?.pinHash||null,...(prior?.pinVault?{pinVault:prior.pinVault}:{})};
           });
           const assigned=new Set(c.rooms.flatMap(r=>r.students));
           if([...assigned].some(code=>!codes.has(code)))fail('Phải gỡ sinh viên khỏi phòng trước khi xóa khỏi danh sách',409);
-          c.students=incoming;return {count:c.students.length,students:issuedPins,newPinsOnly:true};
+          c.students=incoming;return {count:c.students.length,students:[],pinsIssued:false};
         }
         if(action==='proctors') {
           if(!Array.isArray(body.proctors)||body.proctors.length>100) fail('Danh sách giám thị không hợp lệ');
           rosterIsEditable(c);
-          const codes=new Set(), issuedPins=[];const existing=new Map(c.proctors.map(p=>[p.code,p]));
+          const codes=new Set();
           const incoming=body.proctors.map(x=>{
             const code=required(x.code,'mã giám thị').toUpperCase();if(codes.has(code)||c.students.some(s=>s.code===code)||c.operator?.code===code)fail('Trùng mã người dùng giữa các vai trò');codes.add(code);
-            const prior=existing.get(code),pin=prior?null:makePin();if(pin)issuedPins.push({code,pin});
-            return {...normalizePerson(x,'proctor'),pinHash:prior?.pinHash||pinHash(pin)};
+            // Giám thị là thông tin phân công, không có tài khoản/PIN đăng nhập.
+            return normalizePerson(x,'proctor');
           });
           const assigned=new Set(c.rooms.flatMap(r=>r.proctorCodes));
           if([...assigned].some(code=>!codes.has(code)))fail('Phải gỡ giám thị khỏi phòng trước khi xóa khỏi danh sách',409);
-          c.proctors=incoming;return {count:c.proctors.length,proctors:issuedPins,newPinsOnly:true};
+          c.proctors=incoming;return {count:c.proctors.length,proctors:[]};
         }
-        if(c.rooms.length) fail('Đã phân phòng; không được tạo lại');
+        const subjectId=body.subjectId||(c.subjectIds.length===1?c.subjectIds[0]:null);
+        if(!subjectId||!c.subjectIds.includes(subjectId))fail('Hãy chọn môn thi/ca thi trước khi phân phòng',400);
+        const session=sessionFor(c,subjectId);
+        if(!session)fail('Môn chưa được lên lịch thi');
+        if(c.subjectIds.length>1&&!session.plannedStart)fail('Cần đặt ngày giờ thi riêng cho môn trước khi phân phòng',409);
+        if(c.rooms.some(r=>roomSubject(c,r)===subjectId))fail('Môn này đã phân phòng; chỉ được tạo lại khi hủy các phòng chưa khóa của môn',409);
         const count=Number(body.count),proctorsPerRoom=Number(body.proctorsPerRoom||2);
-        if(!Number.isInteger(count)||count<1||count>50||proctorsPerRoom!==2) fail('Mỗi phòng phải có đúng 2 giám thị; số phòng từ 1 đến 50');
-        if(!c.students.length||c.proctors.length<count*proctorsPerRoom) fail('Thiếu sinh viên hoặc giám thị cho các phòng');
+        if(!Number.isInteger(count)||count<1||count>50||proctorsPerRoom!==2)fail('Mỗi phòng cần đúng 2 giám thị; số phòng 1–50');
+        if(!c.students.length||c.proctors.length<count*proctorsPerRoom)fail('Thiếu sinh viên hoặc giám thị cho các phòng');
         const names=Array.isArray(body.physicalCodes)?body.physicalCodes:[];
-        for(let i=0;i<count;i++) {
+        const existing=c.rooms;
+        const newRooms=[];
+        const paper=data.papers.find(p=>p.campaignId===c.id&&p.subjectId===subjectId&&!p.legacyMultiSubject);
+        for(let i=0;i<count;i++){
           const begin=Math.floor(i*c.students.length/count),end=Math.floor((i+1)*c.students.length/count);
-          c.rooms.push({id:createId(),code:`P${i+1}`,physicalCode:text(names[i]||`LAB${i+1}`),students:c.students.slice(begin,end).map(s=>s.code),proctorCodes:c.proctors.slice(i*proctorsPerRoom,(i+1)*proctorsPerRoom).map(p=>p.code),lockedAt:null,exports:[]});
+          const candidate={id:createId(),subjectId,code:`P${i+1}`,physicalCode:required(names[i]||`LAB${i+1}`,'mã phòng máy'),students:c.students.slice(begin,end).map(s=>s.code),proctorCodes:c.proctors.slice(i*2,i*2+2).map(p=>p.code),paperId:paper?.id||null,lockedAt:null,exports:[]};
+          if(newRooms.some(r=>r.physicalCode.toUpperCase()===candidate.physicalCode.toUpperCase()))fail('Trùng mã phòng máy trong cùng môn');
+          for(const room of existing){
+            if(!roomsConflict(c,candidate,room,subjectId))continue;
+            if(room.physicalCode.toUpperCase()===candidate.physicalCode.toUpperCase())fail('Phòng máy đang trùng ca với môn khác',409);
+            if(candidate.students.some(code=>room.students.includes(code)))fail('Sinh viên đang thi môn khác vào cùng thời điểm',409);
+            if(candidate.proctorCodes.some(code=>room.proctorCodes.includes(code)))fail('Giám thị đang coi môn khác vào cùng thời điểm',409);
+          }
+          newRooms.push(candidate);
         }
-        return {rooms:c.rooms};
+        c.rooms.push(...newRooms);
+        return {rooms:newRooms,subjectId,allRoomCount:c.rooms.length};
       });
       const exp=path.match(/^\/api\/export\/([^/]+)\/([^/]+)$/);
       if(exp) return jsonRoute(res,()=>{
@@ -707,10 +979,14 @@ async function handle(req, res) {
       const body=await readJson(req);
       const roomEdit=path.match(/^\/api\/campaigns\/([^/]+)\/rooms\/([^/]+)$/);
       if(roomEdit)return jsonRoute(res,()=>{
-        const c=getCampaign(roomEdit[1]),room=findRoom(c,roomEdit[2]);mustBeRoomDraft(room);
+        const c=getCampaign(roomEdit[1]),room=findRoom(c,roomEdit[2]);
+        // Phục hồi phòng cũ đã khóa nhưng chưa hề gán đề: chỉ cho gán một lần,
+        // không được đổi danh sách sinh viên/giám thị, đề đã gán, hay gói đã xuất.
+        const legacyPaperCorrection=Boolean(room.lockedAt&&!room.paperId&&!room.exports?.length&&body.paperId&&Object.keys(body).length===1);
+        if(!legacyPaperCorrection)mustBeRoomDraft(room);
         if(!['physicalCode','students','proctorCodes','paperId'].some(key=>Object.hasOwn(body,key)))fail('Chưa có nội dung cần chỉnh');
         const physicalCode=body.physicalCode===undefined?room.physicalCode:required(body.physicalCode,'mã phòng máy');
-        if(c.rooms.some(r=>r.id!==room.id&&r.physicalCode.toUpperCase()===physicalCode.toUpperCase()))fail('Mã phòng máy đã được sử dụng');
+        if(c.rooms.some(r=>r.id!==room.id&&roomsConflict(c,room,r)&&r.physicalCode.toUpperCase()===physicalCode.toUpperCase()))fail('Mã phòng máy đã được sử dụng ở ca thi trùng thời gian');
         const validateCodes=(input,current,people,key,max)=>{
           if(input===undefined)return current;
           if(!Array.isArray(input)||input.length>max)fail('Danh sách phân phòng không hợp lệ');
@@ -718,16 +994,22 @@ async function handle(req, res) {
           if(new Set(codes).size!==codes.length)fail('Mã bị trùng trong cùng phòng');
           const known=new Set(people.map(p=>p.code));
           if(codes.some(code=>!known.has(code)))fail('Có mã chưa tồn tại trong danh sách kỳ thi');
-          const elsewhere=new Set(c.rooms.filter(r=>r.id!==room.id).flatMap(r=>r[key]));
+          const elsewhere=new Set(c.rooms.filter(r=>r.id!==room.id&&roomsConflict(c,room,r)).flatMap(r=>r[key]));
           if(codes.some(code=>elsewhere.has(code)))fail('Có người đã được phân sang phòng khác');
           return codes;
         };
         const students=validateCodes(body.students,room.students,c.students,'students',1000);
         const proctorCodes=validateCodes(body.proctorCodes,room.proctorCodes,c.proctors,'proctorCodes',2);
         const paperId=body.paperId===undefined?(room.paperId||null):(body.paperId||null);
-        if(paperId){const p=find(data.papers,paperId,'Đề thi');if(p.campaignId!==c.id)fail('Đề không thuộc kỳ thi này');}
-        Object.assign(room,{physicalCode,students,proctorCodes,paperId});
-        data.audits.push({at:new Date().toISOString(),action:'ROOM_ASSIGNMENT_UPDATED',campaignId:c.id,roomId:room.id});
+        let subjectId=roomSubject(c,room);
+        if(paperId){const p=find(data.papers,paperId,'Đề thi');if(p.campaignId!==c.id)fail('Đề không thuộc kỳ thi này');
+          if(subjectId&&p.subjectId!==subjectId)fail('Không thể gán đề của môn khác cho phòng đã phân theo môn',409);
+          if(legacyPaperCorrection&&p.status!=='LOCKED')fail('Phòng đã khóa chỉ được gán đề đã khóa');
+          subjectId||=p.subjectId;
+        }
+        Object.assign(room,{subjectId:subjectId||null,physicalCode,students,proctorCodes,paperId});
+        assertNoSessionClash(c,room);
+        data.audits.push({at:new Date().toISOString(),action:legacyPaperCorrection?'LEGACY_ROOM_PAPER_FIXED':'ROOM_ASSIGNMENT_UPDATED',campaignId:c.id,roomId:room.id});
         return room;
       });
       const questionEdit=path.match(/^\/api\/questions\/([^/]+)$/);
@@ -735,9 +1017,9 @@ async function handle(req, res) {
         const q=find(data.questions,questionEdit[1],'Câu hỏi');
         if(questionIsReferenced(q.id)) fail('Câu hỏi đã nằm trong đề; không sửa để bảo toàn đáp án');
         const updated=normalizeQuestion({...q,...body});
-        const changed=questionSignature(updated)!==questionSignature(q)||updated.author!==q.author;
+        const changed=questionSignature(updated)!==questionSignature(q);
         if(changed){
-          const before={subjectId:q.subjectId,outcomeCode:q.outcomeCode,difficulty:q.difficulty,stem:q.stem,choices:q.choices,correctIndex:q.correctIndex,author:q.author};
+          const before={subjectId:q.subjectId,outcomeCode:q.outcomeCode,difficulty:q.difficulty,stem:q.stem,choices:q.choices,correctIndex:q.correctIndex};
           q.revisionHistory=[...(q.revisionHistory||[]),{version:q.version||1,at:q.updatedAt||q.createdAt||null,question:before}].slice(-50);
           Object.assign(q,updated,{version:(Number(q.version)||1)+1,updatedAt:new Date().toISOString()});
         }
@@ -770,13 +1052,18 @@ async function handle(req, res) {
       });
       const campaignEdit=path.match(/^\/api\/campaigns\/([^/]+)$/);
       if(campaignEdit) return jsonRoute(res,()=>{
-        const c=getCampaign(campaignEdit[1]);mustBeDraft(c);
+        const c=getCampaign(campaignEdit[1]);
+        if(c.exportedAt&&((body.name!==undefined&&body.name!==c.name)
+            ||(body.plannedStart!==undefined&&((body.plannedStart||null)!==(c.plannedStart||null)))
+            ||(body.durationMinutes!==undefined&&Number(body.durationMinutes)!==Number(c.durationMinutes))))fail('Thông tin chung của kỳ thi đã phát hành, không thể đổi',409);
         if(body.name!==undefined)c.name=required(body.name,'tên kỳ thi');
-        if(body.instructorName!==undefined)c.instructorName=text(body.instructorName);
-        if(body.plannedStart!==undefined)c.plannedStart=body.plannedStart||null;
+                if(body.plannedStart!==undefined)c.plannedStart=body.plannedStart||null;
         if(body.durationMinutes!==undefined){const minutes=Number(body.durationMinutes);if(!Number.isInteger(minutes)||minutes<1||minutes>240)fail('Thời lượng 1–240 phút');c.durationMinutes=minutes;}
         if(body.subjectExams!==undefined){
-          if(c.rooms.some(r=>r.lockedAt||r.exports?.length))fail('Đã khóa phân phòng, không thể đổi lịch môn thi',409);
+          const lockedSubjects=new Set(c.rooms.filter(r=>r.lockedAt||r.exports?.length).map(r=>roomSubject(c,r)));
+          for(const id of lockedSubjects){const old=sessionFor(c,id),incoming=body.subjectExams.find(s=>s.subjectId===id);
+            if(!incoming||String(new Date(incoming.plannedStart).getTime())!==String(new Date(old?.plannedStart).getTime())||Number(incoming.durationMinutes)!==Number(old?.durationMinutes))fail('Không được đổi lịch của môn có phòng đã khóa/xuất',409);
+          }
           const ids=body.subjectExams.map(s=>s.subjectId);
           for(const id of ids)find(data.subjects,id,'Môn');
           if(data.papers.some(p=>p.campaignId===c.id&&!ids.includes(p.subjectId)))fail('Không được xóa môn đã có đề thi');
@@ -786,7 +1073,8 @@ async function handle(req, res) {
       });
       const edit=path.match(/^\/api\/papers\/([^/]+)$/); if(!edit) fail('API không tồn tại',404);
       return jsonRoute(res,()=>{
-        const p=find(data.papers,edit[1],'Đề');const c=getCampaign(p.campaignId);mustBeDraft(c);
+        const p=find(data.papers,edit[1],'Đề');const c=getCampaign(p.campaignId);
+        if(c.rooms.some(r=>roomSubject(c,r)===p.subjectId&&(r.lockedAt||r.exports?.length)))fail('Môn đã có phòng khóa/xuất gói, không thể sửa đề',409);
         if(p.status!=='DRAFT') fail('Đề đã khóa không thể chỉnh sửa');
         const {matrix,templateId,subjectId}=resolvePaperMatrix(c,body,p);
         const selectedIds=body.selectedIds || (body.templateId && body.templateId!==p.templateId ? pickMatrix(matrix).selectedIds : p.selectedIds);
@@ -855,7 +1143,7 @@ async function handle(req, res) {
         const imported=data.imports.filter(i=>i.campaignId===report[1]);
         if(!c&&!imported.length)fail('Không tìm thấy kỳ thi',404);
         const rooms=c?.rooms || [...new Map(imported.map(i=>[i.roomId,i.roomSnapshot])).values()];
-        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,rooms:rooms.map(room=>({code:room.code,physicalCode:room.physicalCode,proctors:room.proctors||room.proctorCodes?.map(code=>({code,name:c?.proctors.find(p=>p.code===code)?.name||'—'}))||[],expectedStudents:room.students?.length||imported.find(i=>i.roomId===room.id)?.results?.length||0,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,reporterRole,status,updatedAt,handledBy,resolution,attachment})=>({id,at,category,message,studentCode,reportedBy,reporterRole:reporterRole||'PROCTOR',status:status||'NEW',updatedAt:updatedAt||at,handledBy:handledBy||null,resolution:resolution||null,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null}))})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
+        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,rooms:rooms.map(room=>({code:room.code,physicalCode:room.physicalCode,proctors:room.proctors||room.proctorCodes?.map(code=>({code,name:c?.proctors.find(p=>p.code===code)?.name||'—'}))||[],expectedStudents:room.students?.length||imported.find(i=>i.roomId===room.id)?.results?.length||0,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,reporterRole,status,updatedAt,handledBy,resolution,attachment})=>({id,at,category,message,studentCode,reportedBy,reporterRole:reporterRole||'PROCTOR',status:status||'NEW',updatedAt:updatedAt||at,handledBy:handledBy||null,resolution:resolution||null,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null})),audit:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.audit||[]).filter(e=>['ROOM_STARTED','TIME_EXTENDED','ROOM_TIME_EXTENDED','ROOM_FORCE_STOPPED','RESULT_EXPORTED','INCIDENT_REPORTED','INCIDENT_STATUS_CHANGED'].includes(e.action)).reverse()})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
       }
       const evidence=path.match(/^\/api\/incidents\/([^/]+)\/attachment$/);
       if(evidence) {

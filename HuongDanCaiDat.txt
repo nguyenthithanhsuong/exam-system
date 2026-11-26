@@ -1,250 +1,143 @@
-HƯỚNG DẪN CÀI ĐẶT HỆ THỐNG THI — TỪ MÁY MỚI / TỪ SOURCE MỚI
-Ngày cập nhật: 26/11/2026 | Dành cho máy Windows 10/11 + PowerShell.
+HƯỚNG DẪN CÀI ĐẶT NHANH — EXAM-SYSTEM
+Hệ thống Khảo thí và Thi LAN
+Trường Đại học Khoa học Sức khỏe — ĐHQG TP.HCM
+Cập nhật: 26/11/2026
+Dành cho Windows 10/11 (PowerShell)
 
-ĐỌC TRƯỚC — CHẠY FRONTEND TRÊN BẢN CLONE HIỆN TẠI (25/11/2026)
-  Phạm vi chị nhóm trưởng giao: exam-platform/khao-thi và exam-platform/thi.
-  Đã áp dụng giao diện UHS; xem KiemThuVaNghiemThuFrontend.txt để nghiệm thu bản mới.
-  Không cần khởi chạy prototype, PostgreSQL hoặc Prisma Studio để xem hai app này.
+MỤC TIÊU
+Cài một bản exam-system mới và sử dụng được:
+- Khảo thí: quản lý môn, câu hỏi, đề thi, kỳ thi, phân phòng.
+- Thi LAN: nhập gói thi, giám thị theo dõi, sinh viên làm bài.
+Không cần cài Prototype, PostgreSQL hoặc Docker theo hướng dẫn này.
 
-  1. Mở terminal PowerShell tại thư mục chứa file này rồi chạy:
-       powershell -NoProfile -ExecutionPolicy Bypass -File .\ChayFrontend.ps1
-     Script tìm Node 24 đã cài hoặc có trong npm cache, chỉ chạy hai app exam-platform.
-     Nếu cả hai app đã chạy, script thông báo địa chỉ và không tạo tiến trình trùng.
-     Giữ terminal khởi chạy mở; Ctrl+C tại terminal đó để dừng cả hai app.
+1. CHUẨN BỊ (CHỈ LÀM MỘT LẦN)
+- Cài Node.js 24 LTS từ https://nodejs.org
+- Cài Git nếu lấy dự án bằng git clone; không cần Git nếu nhận file ZIP.
+- Cài Word/Excel trên máy cần soạn biểu mẫu (không bắt buộc trên máy chủ).
 
-  2. Mở trình duyệt:
-       http://localhost:3000   — Khảo thí
-       http://localhost:3001   — Thi LAN
-     Tài khoản local mới nằm trong exam-platform/outputs/TaiKhoanLocal.txt.
-     Đây là file riêng trên máy này, không có trong Git; không cần chia sẻ mật khẩu.
-     Không dùng tài khoản/PostgreSQL của bản prototype cũ để đăng nhập hai app này.
+Mở PowerShell mới và kiểm tra:
+    node -v
+    npm -v
 
-  3. Khảo sát Khảo thí theo thứ tự menu bên trái:
-     Tổng quan → Môn học & CĐR → Ngân hàng câu hỏi → Ma trận đề thi → Kỳ thi
-     → Soạn đề thi → Phân phòng → Xuất/nhận dữ liệu thi → Kết quả thi → Trợ giúp.
-     Mở Chi tiết môn học, Xem ma trận, Xem/chỉnh đề và Chi tiết phòng để xem
-     thêm các dialog/drawer. Cây ngân hàng nằm ngay đầu trang Ngân hàng câu hỏi;
-     cây thứ hai nằm trong vùng chọn câu của Soạn đề. Kéo vạch giữa hai vùng
-     để chỉnh độ rộng; có thể dùng phím mũi tên khi vạch được chọn bằng Tab.
-     Đề mẫu đã khóa chỉ xem được. Mỗi môn chỉ có một đề trong một kỳ thi;
-     để thử tạo đề mới khi kỳ thi mẫu đã đủ đề, tạo kỳ thi thử riêng trước.
+2. LẤY SOURCE VÀ CÀI THƯ VIỆN
+- Nếu nhận ZIP: giải nén thành thư mục exam-system.
+- Nếu dùng Git: clone theo URL repository do nhóm cung cấp.
+- Bảo đảm có file exam-system\exam-platform\package.json.
 
-  4. Thi LAN có tài khoản ADMIN, vận hành, giám thị và sinh viên trong file trên.
-     Dùng tab/cửa sổ riêng cho mỗi vai trò. Giám thị chọn “Bắt đầu thi” rồi sinh viên
-     chọn “Vào bài thi”. Thời gian thi bắt đầu tính từ thao tác của giám thị.
-     Không chọn “Nộp bài” nếu còn muốn xem màn hình làm bài bằng tài khoản đó.
-     Kết quả Khảo thí chỉ có dữ liệu sau khi xuất kết quả LAN và nhập trở lại;
-     chưa có kết quả ngay sau khi seed là trạng thái bình thường.
+Mở PowerShell ở thư mục exam-system, chạy:
+    cd .\exam-platform
+    npm ci
+    npm run setup
 
-  5. Khi làm frontend: sửa public/index.html, public/styles.css, public/app.js
-     của app tương ứng hoặc module/CSS chung trong exam-platform/ui, rồi tải
-     lại trang (Ctrl+F5). Hiện chưa có hot reload. Logo và font được phục vụ local.
-     Khi sửa server/module backend hoặc .env: Ctrl+C và chạy lại ChayFrontend.ps1.
-     Giữ cửa sổ desktop và thử F12 → chế độ thiết bị để kiểm tra responsive.
+Lệnh setup tạo hai file cấu hình nếu chưa tồn tại:
+    khao-thi\.env
+    thi\.env
 
-  Môi trường cũ đã kiểm tra: container exam-prototype-db (5432),
-  exam-prototype-pgadmin (5050), thuộc C:\Users\WIN10PRO\Project\exam-system-prototype.
-  Chúng dùng PostgreSQL và volume riêng; giữ nguyên, không tái sử dụng làm SQLite.
-  Docker Desktop dùng được nhưng không bắt buộc cho cách chạy FE ở trên.
-  Chưa chạy Docker exam-platform đồng thời với Node local vì cùng cổng 3000/3001.
-  Dữ liệu local mới ở exam-platform/khao-thi/data và exam-platform/thi/data.
-  File .env, SQLite, PIN và ảnh khảo sát trong outputs đều không được commit.
-  Ảnh giao diện trước sửa: exam-platform/outputs/ui-baseline/.
-  Ảnh và báo cáo kiểm thử bản mới: exam-platform/outputs/ui-verified/ và
-  exam-platform/outputs/ui-exam-flow/. Đây là dữ liệu kiểm thử giả lập riêng.
-  Các thanh biểu đồ đã chuyển khỏi style inline bị CSP chặn.
-  Module xuất Word và 7 biểu mẫu đã được bổ sung từ API/serializer hiện có;
-  bố cục tài liệu xuất cần được đối chiếu lại với mẫu gốc của đơn vị khi có mẫu.
+LƯU Ý: Giữ kín hai file .env. Khóa EXAM_TRANSFER_KEY trong cả hai file
+phải giống nhau để Khảo thí và Thi LAN bàn giao gói thi.
 
-  Nếu clone lại lần nữa, file outputs và .env không tự có: làm bước setup/cấp
-  tài khoản ở phần C/D bên dưới trước. Không chạy seed/rotate lại tài khoản đã có.
+3. TẠO TÀI KHOẢN LẦN ĐẦU
+Vẫn ở thư mục exam-platform, chạy:
 
-A. KIẾN TRÚC THỰC TẾ (KHÔNG GỘP NHẦM)
-  prototype/       : ứng dụng mẫu Next.js + NestJS + Prisma/PostgreSQL (độc lập).
-  exam-platform/   : sản phẩm Khảo thí và Thi LAN, hai server Node độc lập,
-                     mỗi server có SQLite riêng. Prisma Studio chỉ để xem/sửa DB.
-  HuongDanCaiDat.txt: file bạn đang đọc.
+Quản trị Khảo thí:
+    npm run seed:admin:apply
+    Mã đăng nhập: khaothi
+    Mật khẩu: hiển thị một lần trên PowerShell khi tạo.
 
-Checkout hiện tại CÓ package.json/scripts ở root, cùng các package riêng ở
-prototype và exam-platform. Khi chỉ làm frontend exam-platform, dùng
-ChayFrontend.ps1 ở root hoặc các lệnh dev:khao-thi/dev:thi tại exam-platform.
-Lệnh dev:all ở root còn khởi chạy Prototype, không cần cho phạm vi công việc này.
+ADMIN Thi LAN (kiêm cán bộ điều hành):
+    Mã: ADMIN
+    PIN/token: ROOM_ADMIN_TOKEN trong thi\.env.
 
-B. PHẦN MỀM PHẢI CÀI
-  1. Node.js 24 LTS (prototype yêu cầu >=24.15.0 và <25). npm kèm theo Node.
-     Kiểm tra: node -v ; npm -v
-  2. Microsoft Word/Excel hoặc phần mềm đọc DOCX/XLSX để điền mẫu.
-     Không cần cài Office vào máy chủ Node.
-  3. Docker Desktop (chỉ bắt buộc nếu cần PostgreSQL của Prototype hoặc chọn
-     phương thức chạy exam-platform bằng Docker). Kiểm tra: docker version.
-  4. Git (nếu clone repo): git --version.
-  5. Cổng local mặc định: Khảo thí 3000, Thi LAN 3001, Prototype WEB 4000,
-     Prototype API 4001, PostgreSQL 5432, pgAdmin theo compose.
-  6. Windows Firewall: Thi LAN chỉ nên mở cổng 3001 trong mạng LAN nội bộ cách ly.
+HÃY LƯU NGAY các mật khẩu/PIN ở nơi an toàn. Không gửi file .env,
+mã quản trị hoặc toàn bộ danh sách PIN cho sinh viên.
+Nếu tài khoản đã được tạo trước đó, KHÔNG chạy lại lệnh tạo lần đầu.
 
-C. CHUẨN BỊ SOURCE / CÀI PHỤ THUỘC
-  Nếu tải ZIP: giải nén vào ví dụ F:\2026-2027\Internship\exam-system\
-  Nếu clone: git clone <URL-REPO-DO-TRUONG-CAP> rồi cd đến thư mục chứa
-  prototype và exam-platform; không sử dụng URL giả định của hướng dẫn.
+4. CHẠY PHẦN MỀM
+Mở HAI cửa sổ PowerShell, đều ở exam-system\exam-platform:
 
-  cd F:\2026-2027\Internship\exam-system\exam-platform
-  npm ci
-  npm run setup
-
-  npm ci dùng package-lock.json, cài Prisma CLI cho Studio. Backend thuần Node
-  không phụ thuộc Prisma Client, nhưng cần Node 24. Sau npm ci, KIỂM TRA cảnh
-  báo từ npm audit, không tự chạy npm audit fix --force.
-  `npm run setup` tạo khao-thi/.env và thi/.env NẾU CHƯA TỒN TẠI; không ghi đè
-  khóa đã có. Hai file phải dùng chung EXAM_TRANSFER_KEY.
-
-D. TẠO TÀI KHOẢN (LÀM MỘT LẦN TRÊN MÁY THỬ / MÁY MỚI)
-
-  1. ADMIN KHẢO THÍ (trong thư mục exam-platform):
-       npm run seed:admin
-       npm run seed:admin:apply
-     Chọn lệnh apply chỉ nếu chưa có tài khoản. Script in mật khẩu một lần;
-     lưu trong trình quản lý mật khẩu/bàn giao riêng cho cán bộ quản trị.
-     Tài khoản mặc định từ script là khaothi (không dùng OFFICE_ADMIN_TOKEN
-     làm mật khẩu đăng nhập). Nếu đã có, không tự cấp lại.
-
-  2. ADMIN MÁY CHỦ THI LAN:
-     ROOM_ADMIN_TOKEN có sẵn trong thi/.env do npm run setup tạo.
-     Mã quản trị mặc định tại màn hình đăng nhập LAN là ADMIN, PIN là
-     giá trị ROOM_ADMIN_TOKEN trong thi/.env (chỉ cấp cho người quản trị).
-     Tách biệt token quản trị kỹ thuật này với PIN giám thị/sinh viên.
-
-  3. CÁN BỘ VẬN HÀNH THI LAN:
-       npm run seed:lan-operator
-       npm run seed:lan-operator:apply
-     Script thiết lập NVKT01 và PIN một lần, lưu hàm băm trong thi/.env.
-     Cấp lại khi cần: npm run seed:lan-operator:rotate
-     Phải khởi động lại Thi LAN sau khi tạo/đổi PIN.
-     KHÔNG tạo tài khoản vận hành ở Khảo thí hoặc nhập tài khoản vận hành
-     qua file bàn giao; chỉ máy chủ LAN tự quản lý thông tin này.
-
-  4. TÀI KHOẢN GIÁM THỊ / SINH VIÊN:
-     Được cấp khi Khảo thí nhập danh sách Excel cho từng kỳ thi.
-     Mã và PIN mới cấp sẽ tải về thành Excel riêng; sau khi nhập gói bảo mật
-     vào LAN, họ đăng nhập bằng mã/PIN đó. Không có mật khẩu mặc định dùng chung.
-     Giữ an toàn Excel PIN mới cấp; database chỉ giữ hàm băm, không đọc lại.
-
-E. CHẠY KHẢO THÍ VÀ THI LAN TỪ SOURCE
-  Mở PowerShell terminal 1:
-    cd F:\2026-2027\Internship\exam-system\exam-platform
+Cửa sổ 1 — Khảo thí:
     npm run dev:khao-thi
-    Mở http://localhost:3000 trên máy Khảo thí
+    Truy cập: http://localhost:3000
 
-  Mở PowerShell terminal 2:
-    cd F:\2026-2027\Internship\exam-system\exam-platform
+Cửa sổ 2 — Thi LAN:
     npm run dev:thi
-    Mở http://localhost:3001 trên máy chủ Thi LAN
+    Truy cập: http://localhost:3001
 
-  Mở từ máy sinh viên/giám thị: đặt THI_HOST=0.0.0.0 trong thi/.env,
-  khởi động lại server; truy cập http://<IPv4-MÁY-CHỦ-LAN>:3001 trong cùng LAN.
-  Không đưa cổng 3001 trực tiếp lên Internet. Phân quyền giám thị/sinh viên
-  được server kiểm tra qua mã/PIN, không cài ứng dụng Node trên từng máy SV.
+Giữ hai cửa sổ đang chạy; nhấn Ctrl+C để dừng.
+Nếu bản exam-system trên máy có script dev:all/dev:system ở thư mục gốc,
+có thể dùng script đó thay cho hai cửa sổ trên. Kiểm tra bằng 'npm run'
+tại thư mục gốc; không phải bản source nào cũng có script này.
 
-F. PRISMA STUDIO CHO 2 ỨNG DỤNG
-  Sau khi đã mở ứng dụng một lần để tạo SQLite, tại exam-platform:
+5. CHO MÁY SINH VIÊN / GIÁM THỊ TRUY CẬP THI LAN
+Chỉ cấu hình tại MÁY CHỦ Thi LAN:
+- Mở exam-platform\thi\.env
+- Sửa thành: THI_HOST=0.0.0.0
+- Giữ THI_PORT=3001, rồi khởi động lại npm run dev:thi.
+- Chạy 'ipconfig' để xem IPv4 của máy chủ.
+- Trên máy sinh viên/giám thị, mở: http://<IP-MAY-CHU>:3001
+
+Ví dụ: http://192.168.1.20:3001 (thay IP ví dụ bằng IP thật).
+Các máy phải cùng mạng LAN và Windows Firewall phải cho phép cổng 3001
+trong mạng nội bộ. Không mở hệ thống thử nghiệm ra Internet.
+Máy sinh viên chỉ cần trình duyệt; không phải cài Node.js.
+
+6. NHẬP DỮ LIỆU VÀ TỔ CHỨC THI
+Biểu mẫu và hướng dẫn:
+    exam-platform\examples\Mẫu Tài liệu\
+    exam-platform\examples\HuongDanSuDung.txt
+
+Quy trình đơn giản:
+1) Khảo thí: nhập môn/CĐR (Excel), câu hỏi (Word McMIX), ma trận (Excel).
+2) Tạo kỳ thi -> thêm các môn thi -> mỗi môn có đề, ngày/giờ và thời lượng riêng.
+3) Nhập danh sách sinh viên, giám thị (Excel); lưu an toàn file PIN được cấp.
+4) Phân phòng, gán đúng đề, khóa và xuất gói thi JSON bảo mật.
+5) Thi LAN: ADMIN nhập gói; sinh viên/giám thị đăng nhập bằng mã và PIN
+   được cấp cho kỳ thi. Không có tài khoản sinh viên dùng chung mặc định.
+6) Sau khi thi: Thi LAN xuất kết quả JSON -> Khảo thí nhập kết quả ->
+   Khảo thí xuất biên nhận JSON -> Thi LAN xác nhận bàn giao.
+7) Danh sách dự thi/kết quả công khai xuất Word từ Khảo thí.
+
+Không tự sửa nội dung các file JSON bảo mật.
+
+7. TÙY CHỌN KHI TEST
+Từ thư mục exam-platform:
+
+Kiểm tra mã nguồn:
+    npm run check
+
+Xem dữ liệu SQLite:
     npm run studio:khao-thi    (http://localhost:5555)
-  Terminal khác:
     npm run studio:thi         (http://localhost:5556)
-  Database tương ứng:
-    khao-thi/data/khao-thi.sqlite
-    thi/data/thi-lan.sqlite
-  Không chạy Studio hoặc server đồng thời khi CLEAN/RESTORE database.
-  Nếu Studio báo lỗi đường dẫn SQLite, kiểm tra phiên bản Prisma CLI, config
-  trong khao-thi/prisma.config.ts và thi/prisma.config.ts.
 
-G. NHẬP THỬ WORD/EXCEL / CHUYỂN GÓI THI
-  Đọc exam-platform/examples/HuongDanSuDung.txt để biết 7 biểu mẫu và 2 loại gói JSON bảo mật.
-  Ở exam-platform, khi Khảo thí đang chạy:
+Hai lệnh Studio chạy ở hai cửa sổ riêng. Cần mở ứng dụng ít nhất một lần
+để tạo database trước khi xem Studio.
+
+Nạp dữ liệu mẫu: mở server Khảo thí trước, rồi chạy:
     npm run seed:examples:preview
     npm run seed:examples:apply
     npm run seed:examples:verify
-  Bộ thử nghiệm chứa 5 môn, 25 CĐR, 8.992 câu Word, 50 ma trận Excel,
-  150 sinh viên, 10 giám thị, 5 phòng. Lệnh apply tạo 1 kỳ thi với 5 môn
-  (mỗi môn có đề/giờ/phút riêng). PIN mới cấp nằm trong outputs/ và PHẢI
-  được giữ kín. Chỉ seed vào môi trường test; không phải hồ sơ thật.
-  Có thể nhập thủ công theo thứ tự mẫu 01 → 02 → 03 → 04 → 05.
 
-  Để thi thử LAN: khóa đề, gán một đề/môn cho từng phòng, xuất tệp .goithi.json mã hóa tại Khảo thí; tại LAN đăng nhập ADMIN
-  và nhập file, bắt đầu ca; SV/giám thị đăng nhập bằng mã PIN.
-  Sau ca xuất .ketqua.json đã mã hóa từ Thi LAN, nhập lại tại Khảo thí;
-  nhận .biennhan.json, nhập vào LAN để xác nhận rồi mới dọn gói.
-  Không sửa tay bất kỳ gói JSON mã hóa nào.
+Chỉ seed lên database thử nghiệm, KHÔNG seed chồng dữ liệu thi thật.
 
-H. CÀI / CHẠY PROTOTYPE (NẾU CẦN)
-  Prototype độc lập với Exam Platform; cần Docker Desktop, Node 24 và Postgres.
-  Mở PowerShell tại thư mục prototype:
-    cd F:\2026-2027\Internship\exam-system\prototype
-    npm ci
-    Copy-Item .env.example .env
-  Sửa prototype/.env và thay mật khẩu, JWT_SECRET, DATABASE_URL cho đồng nhất
-  với docker-compose; KHÔNG giữ giá trị REPLACE_WITH_* ở máy triển khai.
-    npm run db:up
-    npm run db:validate
-    npm run db:migrate:deploy
-    npm run db:generate
-    npm run db:seed
-    npm run dev:prototype
-  Cổng dự kiến theo .env.example: WEB 4000, API 4001. Mở ở máy local.
-  Mở DB Studio: npm run db:studio (từ prototype).
-  Kiểm tra PostgreSQL: npm run db:status; DB lỗi thì xem npm run db:logs.
-  Không chạy `prisma migrate dev` tùy tiện trên dữ liệu dùng thực tế; dùng
-  db:migrate:deploy cho migrations đã được duyệt.
+8. CẬP NHẬT BẢN SOURCE MỚI
+- Dừng Khảo thí, Thi LAN và Prisma Studio.
+- Sao lưu: khao-thi\.env, thi\.env, các thư mục khao-thi\data,
+  thi\data và outputs (nếu có).
+- Chép bản source mới, KHÔNG ghi đè .env, data, outputs.
+- Nếu package-lock.json thay đổi: vào exam-platform chạy 'npm ci'.
+- Chạy lại hai ứng dụng và kiểm tra đăng nhập, dữ liệu, gói thi.
 
-I. CHẠY BẰNG DOCKER (TÙY CHỌN, CHỈ CHỌN MỘT CÁCH)
-  Ở exam-platform:
-    npm run docker:prepare
-    npm run docker:up
-    npm run docker:status
-    npm run docker:logs
-  Dừng: npm run docker:down
-  Không khởi động cùng lúc container và Node local dùng cùng cổng/data.
-  Tài khoản cục bộ / .env phải chuẩn bị trước khi build/run compose.
+9. NẾU GẶP LỖI
+- 'Missing script': kiểm tra đã ở thư mục exam-platform chưa; gõ 'npm run'.
+- Không mở được web: kiểm tra terminal còn chạy, cổng 3000/3001 có bị chiếm.
+- Không đăng nhập: kiểm tra đã tạo đúng tài khoản và lưu mật khẩu/PIN.
+- Máy sinh viên không kết nối: kiểm tra THI_HOST, IP, mạng LAN, firewall.
+- Không nhập được gói: kiểm tra EXAM_TRANSFER_KEY ở hai .env khớp nhau.
+- Prisma Studio lỗi: khởi động app trước để tạo SQLite; không tự xóa database.
+- Khi có dữ liệu quan trọng: luôn sao lưu trước khi clean, seed hoặc cập nhật.
 
-J. KIỂM THỬ VÀ DỌN DỮ LIỆU (CHỈ TEST)
-  Ở exam-platform:
-    npm run check
-    npm run db:status
-    npm run db:snapshot
-    npm run db:clean -- --confirm=CLEAN_TEST_DATA
-    npm run db:seed -- --confirm=RESTORE_TEST_SNAPSHOT
-  `db:seed` KHÔI PHỤC snapshot đã chụp, không sinh dữ liệu giả mới.
-  Không xóa trực tiếp SQLite, không xoá `.env` trước khi sao lưu.
-  Nếu muốn thử seed mới hoàn toàn, dùng database test riêng.
+HOÀN TẤT.
 
-K. SỰ CỐ THƯỜNG GẶP
-  - "Missing script": cd vào đúng exam-platform hoặc prototype; `npm run` xem danh sách.
-  - Prisma Studio SQLite error: kiểm tra Prisma CLI/config, file SQLite đã tồn tại.
-  - Thi LAN không nhận gói: EXAM_TRANSFER_KEY phải giống phía Khảo thí,
-    tài khoản vận hành máy LAN phải được cấp từ `seed:lan-operator:apply`.
-  - Đăng nhập sinh viên không được: nhập gói phòng đúng máy, lấy PIN đúng file
-    Excel cấp riêng cho kỳ thi/phòng, kiểm tra server LAN/địa chỉ IPv4.
-  - Lỗi dữ liệu cũ: sao lưu SQLite, dữ liệu nhạy cảm rồi mới reset/migrate.
-  - Phòng thi bị kẹt: ADMIN có nút Hủy gói khẩn cấp, lưu recovery ở SQLite;
-    phải có lý do và xác nhận, mất phiên đang thi, không dùng thay quy trình chuẩn.
-  - PORT đã sử dụng: dừng tiến trình cũ trước khi khởi động bản khác.
-  - `npm audit` lỗ hổng: kiểm tra phụ thuộc, không dùng --force tùy tiện.
-
-L. CẢNH BÁO BẢO MẬT / NGHIỆM THU
-  Ứng dụng đang ở mức nguyên mẫu/offline phục vụ kiểm thử. Không tự suy diễn là
-  đạt yêu cầu an ninh thi thật. Tách quyền ADMIN/OPERATOR/PROCTOR/STUDENT;
-  không commit `.env`, mã PIN, cơ sở dữ liệu thi hay `outputs` vào Git.
-  Gói JSON số 06/08 được mã hóa và xác thực, không được công bố; lưu ở kênh riêng.
-  Chỉ công bố Word mẫu 07 và 09 sau khi kiểm tra dữ liệu; ngày sinh, SĐT, email cần được duyệt theo chính sách bảo vệ thông tin cá nhân.
-  Sao lưu trước mọi update lớn và kiểm thử luồng giao nhận từ Khảo thí sang LAN.
-
-HẾT.
-
-
-CẬP NHẬT LUỒNG BIỂU MẪU (25/11/2026)
-- Sinh viên: Excel 8 cột STT | MSSV | Họ | Tên | Ngày sinh | Lớp | SĐT | Email.
-- Giám thị: Excel 6 cột STT | Mã GV | Họ | Tên | SĐT | Email.
-- Bàn giao gói thi/biên nhận/kết quả Khảo thí ↔ Thi LAN qua JSON mã hóa, không phải Excel.
-- Danh sách dự thi và kết quả công khai được xuất thành Word theo môn/phòng; cần duyệt thông tin cá nhân trước khi công bố.
-- Tên trường và đơn vị chủ quản in trên Word: OFFICE_ORG_NAME và OFFICE_PARENT_ORG trong khao-thi/.env.
-  - Mặc định: Trường Đại học Khoa học Sức khỏe / Đại học Quốc gia Thành phố Hồ Chí Minh.
-- Dữ liệu mẫu mới trong examples/Mock Data có 8.992 câu và không có tiền tố mã kỹ thuật.
-- Các biểu mẫu chỉ còn 01,02,03,04,05,07,09; tệp 06 và 08 được tạo trực tiếp bởi ứng dụng.
+LƯU Ý PIN: File Excel mã/PIN chỉ tải khi tạo sinh viên mới. Nếu mất file,
+vào Phân phòng -> Cấp lại PIN sinh viên trước khi xuất gói.
+Không có SSO. Không cần tạo tài khoản vận hành NVKT01.

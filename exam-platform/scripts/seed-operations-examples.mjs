@@ -51,16 +51,22 @@ async function main(){
  const data={status:'RESERVED',campaign:fixture.code,note:'Dữ liệu chứa PIN nhạy cảm: không commit/chia sẻ; nếu gián đoạn phải kiểm tra thủ công trước khi thực hiện lại.'};
  writeFileSync(output,JSON.stringify(data,null,2)+'\n',{flag:'wx',mode:0o600});
  const persist=()=>writeFileSync(output,JSON.stringify(data,null,2)+'\n',{mode:0o600});
- const c=await request('/campaigns','POST',{code:fixture.code,name:fixture.name,instructorName:fixture.instructorName,plannedStart:new Date(Date.now()+30*60_000).toISOString(),durationMinutes:fixture.durationMinutes,subjectIds:[subject.id]});
+ const c=await request('/campaigns','POST',{code:fixture.code,name:fixture.name,plannedStart:new Date(Date.now()+30*60_000).toISOString(),durationMinutes:fixture.durationMinutes,subjectIds:[subject.id]});
  data.campaignId=c.id;data.status='CAMPAIGN_CREATED';persist();
  const p=await request('/papers','POST',{campaignId:c.id,title:'Đề thi Kỹ thuật lập trình – mã đề 01',templateId:matrix.id});
  await request(`/papers/${p.id}/lock`,'POST',{});data.paperId=p.id;data.status='PAPER_LOCKED';persist();
- const s=await request(`/campaigns/${c.id}/students`,'POST',{students});data.students=s.students;data.status='STUDENTS_CREATED';persist();
- const g=await request(`/campaigns/${c.id}/proctors`,'POST',{proctors});data.proctors=g.proctors;data.status='PROCTORS_CREATED';persist();
- const r=await request(`/campaigns/${c.id}/rooms/auto`,'POST',{count:rooms,proctorsPerRoom:2,physicalCodes:fixture.physicalCodes});data.rooms=r.rooms.map(x=>({code:x.code,physicalCode:x.physicalCode,studentCount:x.students.length,proctors:x.proctorCodes}));data.status='CREATED';persist();
+ const s=await request(`/campaigns/${c.id}/students`,'POST',{students});if(s.pinsIssued!==false||s.students?.length)throw Error('Nhập SV không được cấp PIN');data.students=[];data.status='STUDENTS_CREATED_NO_PIN';persist();
+ const g=await request(`/campaigns/${c.id}/proctors`,'POST',{proctors});data.proctors=proctors.map(p=>({code:p.code,name:p.name}));data.status='PROCTORS_IMPORTED';persist();
+ const r=await request(`/campaigns/${c.id}/rooms/auto`,'POST',{count:rooms,proctorsPerRoom:2,physicalCodes:fixture.physicalCodes});data.rooms=r.rooms.map(x=>({code:x.code,physicalCode:x.physicalCode,studentCount:x.students.length,proctors:x.proctorCodes}));data.status='ROOMS_ASSIGNED';persist();
+ const headers=['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập'];
+ const people=[];for(const room of r.rooms){
+  const response=await fetch(`http://127.0.0.1:${port}/api/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(60000)});
+  if(!response.ok)throw Error('Không xuất PIN phòng: '+(await response.text()).slice(0,200));
+  people.push(...readOfficeWorkbook(Buffer.from(await response.arrayBuffer()),headers));
+ }
+ data.students=people.map(row=>({code:row[4],pin:row[8]}));data.status='CREATED';persist();
  const workbook=output.replace(/\.json$/i,'.xlsx');
- const people=[...data.students.map(x=>['Sinh viên',x.code,students.find(s=>s.code===x.code)?.name||'',x.pin]),...data.proctors.map(x=>['Giám thị',x.code,proctors.find(p=>p.code===x.code)?.name||'',x.pin])];
- writeFileSync(workbook,writeOfficeWorkbook(['Vai trò','Mã đăng nhập','Họ tên','Mã PIN mới cấp'],people,'Tai khoan thi'),{flag:'wx',mode:0o600});
+ writeFileSync(workbook,writeOfficeWorkbook(headers,people,'PIN theo phong'),{flag:'wx',mode:0o600});
  console.log(`TẠO XONG ${fixture.code}. File cấp tài khoản Excel: ${workbook}. Giữ kín; file trạng thái nội bộ: ${output}.`);
 }
 main().catch(e=>{console.error('SEED ERROR:',e.message);process.exitCode=1;});

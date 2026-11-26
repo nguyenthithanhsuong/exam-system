@@ -38,7 +38,7 @@ test('three app offline flow: export → LAN → submit → import → receipt �
     const adminSession=again.data.token;
     let x=await request(office,'/state');assert.equal(x.code,401,'office rejects anonymous access');
     const d=await request(office,'/demo/seed','POST',{},officeToken);assert.equal(d.code,200,JSON.stringify(d));
-    const cId=d.data.campaignId,students=d.data.students,proctor=d.data.proctors[0],operator={code:'NVKT01',pin:'pin-local-test'};
+    const cId=d.data.campaignId,students=d.data.students;
     assert.equal(students.length,18);
     const of=await request(office,'/state','GET',undefined,officeToken);
     const campaign=of.data.campaigns.find(c=>c.id===cId),paper=of.data.papers.find(p=>p.campaignId===cId);
@@ -57,24 +57,24 @@ test('three app offline flow: export → LAN → submit → import → receipt �
     // Extra untrusted JSON fields must not change the authenticated payload.
     assert.equal(imported.code,200,JSON.stringify(imported));
     assert.equal((await request(room,'/admin/status','GET',undefined,adminSession)).code,200,'import must preserve active admin session');
-    x=await request(room,'/admin/import','POST',pkg,adminToken);assert.equal(x.code,400,'no double import');
-    const bad=await request(room,'/room/start','POST',{},'bogus');assert.equal(bad.code,403);
+    x=await request(room,'/admin/import','POST',pkg,adminToken);assert.equal(x.code,409,'no double import');
+    const bad=await request(room,'/room/start','POST',{},'bogus');assert.equal(bad.code,401);
     let first=await request(room,'/auth','POST',{code:students[0].code,pin:students[0].pin});assert.equal(first.code,200);const studentToken=first.data.token;
     const before=await request(room,'/student/attempt','GET',undefined,studentToken);assert.equal(before.data.status,'NOT_STARTED');
-    const proctorLogin=await request(room,'/auth','POST',{code:proctor.code,pin:proctor.pin});assert.equal(proctorLogin.code,200);
-    const proctorToken=proctorLogin.data.token;
-    assert.equal((await request(room,'/admin/status','GET',undefined,proctorToken)).code,401,'proctor must not access admin API');
-    x=await request(room,'/room/start','POST',{},proctorToken);assert.equal(x.code,200);
+    const proctorDenied=await request(room,'/auth','POST',{code:'GT1',pin:'legacy-pin'});assert.equal(proctorDenied.code,401);
+    const removedOperator=await request(room,'/auth','POST',{code:'NVKT01',pin:'pin-local-test'});assert.equal(removedOperator.code,401);
+    const operatorToken=adminSession;
+    assert.equal((await request(room,'/admin/status','GET',undefined,operatorToken)).code,200,'ADMIN can manage and monitor');
+    x=await request(room,'/room/start','POST',{},operatorToken);assert.equal(x.code,200);
     const studentAttempt=await request(room,'/student/attempt','GET',undefined,studentToken);
     assert.equal(studentAttempt.data.questions.length,6);
     assert(!Object.hasOwn(studentAttempt.data.questions[0],'correctIndex'),'answer keys hidden from student API');
-    x=await request(room,'/operator/extend','POST',{studentCode:students[0].code,minutes:5,reason:'Mất kết nối'},proctorToken);assert.equal(x.code,403,'proctor cannot extend');
-    const operatorLogin=await request(room,'/auth','POST',{code:operator.code,pin:operator.pin});assert.equal(operatorLogin.code,200);
-    x=await request(room,'/operator/extend','POST',{studentCode:students[0].code,minutes:5,reason:'Mất kết nối'},operatorLogin.data.token);assert.equal(x.code,200);
+    
+    x=await request(room,'/admin/extend','POST',{studentCode:students[0].code,minutes:5,reason:'Mất kết nối'},operatorToken);assert.equal(x.code,200);
     const q=studentAttempt.data.questions[0];
     const right=of.data.questions.find(z=>z.id===q.id).correctIndex;
     x=await request(room,'/student/answer','POST',{questionId:q.id,choice:right},studentToken);assert.equal(x.code,200);
-    x=await request(room,'/proctor/incident','POST',{category:'Thiết bị',message:'Đổi bàn phím',studentCode:students[0].code,attachment:{name:'minhchung.txt',mime:'text/plain',data:Buffer.from('Đã kiểm tra và thay bàn phím').toString('base64')}},proctorToken);assert.equal(x.code,200);
+    x=await request(room,'/admin/incident','POST',{category:'Thiết bị',message:'Đổi bàn phím',studentCode:students[0].code,attachment:{name:'minhchung.txt',mime:'text/plain',data:Buffer.from('Đã kiểm tra và thay bàn phím').toString('base64')}},operatorToken);assert.equal(x.code,200);
     const roomStudents=campaign.rooms[0].students;
     for (const code of roomStudents) {
       const original=students.find(s=>s.code===code);

@@ -10,6 +10,7 @@ import { join, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import net from 'node:net';
 import { openOfficeStore, officePublicState } from '../khao-thi/store.mjs';
+import {readOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const rand=()=>randomBytes(36).toString('hex');
@@ -52,18 +53,20 @@ test('question bank → editable exam → USB/port → result → archive', {tim
   x=await req(a,'/papers','POST',{campaignId:id,title:'Đề 1',matrix,selectedIds:[q.id]});assert.equal(x.code,200);
   assert.equal((await req(a,`/questions/${q.id}`,'DELETE')).code,400,'referenced questions cannot be deleted');
   assert.equal((await req(a,`/papers/${x.body.id}/lock`,'POST',{})).code,200);
-  x=await req(a,`/campaigns/${id}/students`,'POST',{students:[{code:'SV01',name:'Nguyễn An',className:'SE1',email:'ignored@example.test'},{code:'SV02',name:'Trần Bình',className:'SE1'}]});assert.equal(x.code,200);const students=x.body.students;
-  x=await req(a,`/campaigns/${id}/proctors`,'POST',{proctors:[{code:'GT01',name:'Giám thị A'},{code:'GT02',name:'Giám thị B'}]});const proctor=x.body.proctors[0];
-  const operator={code:'NVKT01',pin:'pin-local-test'};
+  x=await req(a,`/campaigns/${id}/students`,'POST',{students:[{code:'SV01',name:'Nguyễn An',className:'SE1',email:'ignored@example.test'},{code:'SV02',name:'Trần Bình',className:'SE1'}]});assert.equal(x.code,200);assert.equal(x.body.students.length,0,'PIN generated only when room assigned');let students=[];
+  x=await req(a,`/campaigns/${id}/proctors`,'POST',{proctors:[{code:'GT01',name:'Giám thị A'},{code:'GT02',name:'Giám thị B'}]});assert.deepEqual(x.body.proctors,[],'không phát PIN giám thị');
+  // ADMIN Thi LAN is also the exam operator.
   x=await req(a,`/campaigns/${id}/rooms/auto`,'POST',{count:1,proctorsPerRoom:2,physicalCodes:['PC101']});assert.equal(x.code,200);
   assert.equal((await req(a,`/campaigns/${id}/rooms/reset`,'POST',{})).code,200);
   x=await req(a,`/campaigns/${id}/rooms/auto`,'POST',{count:1,proctorsPerRoom:2,physicalCodes:['PC102']});const room=x.body.rooms[0];
+  const pinRes=await fetch(`${a}/api/campaigns/${id}/rooms/${room.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${officeToken}`}});assert.equal(pinRes.status,200);
+  students=readOfficeWorkbook(Buffer.from(await pinRes.arrayBuffer()),['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập']).map(r=>({code:r[4],pin:r[8]}));
   const roster=await req(a,`/campaigns/${id}/roster`);assert.equal(roster.code,200);assert.equal(roster.body.rows.length,2);assert(!JSON.stringify(roster.body).includes('ignored@example.test'));
   const state=(await req(a,'/state')).body;const responseJson=JSON.stringify(state);
   assert(!responseJson.includes('pinHash')&&!responseJson.includes('ignored@example.test')&&!responseJson.includes(students[0].pin));
   const preview=await req(a,`/export/${id}/${room.id}/preview`);assert.equal(preview.code,200);assert.equal(preview.body.room.proctors.length,2);assert.equal(preview.body.paper.questionsPreview.length,1);
   x=await req(a,`/export/${id}/${room.id}`,'POST',{});assert.equal(x.code,200);const pkg=x.body.envelope;
-  assert.equal((await req(a,`/campaigns/${id}`,'PATCH',{name:'Không thể'})).code,400);
+  assert.equal((await req(a,`/campaigns/${id}`,'PATCH',{name:'Không thể'})).code,409);
   assert.equal((await req(a,`/campaigns/${id}/archive`,'POST',{confirm:'ARCHIVE_KT01'})).code,400);
   const pkgFile=join(dir,'package.json'),resFile=join(dir,'results.json'),ackFile=join(dir,'receipt.json');writeFileSync(pkgFile,JSON.stringify(pkg));
   const scriptEnv={...env};
@@ -71,9 +74,10 @@ test('question bank → editable exam → USB/port → result → archive', {tim
   assert.equal((await cli(['send-package',`--file=${pkgFile}`,'--to=http://8.8.8.8:3001'],scriptEnv)).exit,1,'blocks internet targets');
   assert.equal((await cli(['get-results',`--to=${b}`,`--output=${resFile}`],scriptEnv)).exit,1,'cannot export before exam finished');
   const login=async(code,pin)=>{const r=await req(b,'/auth','POST',{code,pin},null);assert.equal(r.code,200,JSON.stringify(r.body));return r.body.token;};
-  const gt=await login(proctor.code,proctor.pin),kt=await login(operator.code,operator.pin);
-  assert.equal((await req(b,'/room/start','POST',{},gt)).code,200);
-  assert.equal((await req(b,'/operator/extend','POST',{studentCode:'SV01',minutes:5,reason:'Sự cố'},kt)).code,200);
+  const gtDenied=await req(b,'/auth','POST',{code:'GT01',pin:'legacy-pin'});assert.equal(gtDenied.code,401);
+  const kt=await login('ADMIN',roomToken);
+  assert.equal((await req(b,'/room/start','POST',{},kt)).code,200);
+  assert.equal((await req(b,'/admin/extend','POST',{studentCode:'SV01',minutes:5,reason:'Sự cố'},kt)).code,200);
   for(const student of students){const t=await login(student.code,student.pin);const attempt=await req(b,'/student/attempt','GET',undefined,t);assert.equal(attempt.code,200);assert.equal(attempt.body.questions.length,1);assert.equal((await req(b,'/student/answer','POST',{questionId:q.id,choice:1},t)).code,200);assert.equal((await req(b,'/student/submit','POST',{},t)).code,200);}
   assert.equal((await cli(['get-results',`--to=${b}`,`--output=${resFile}`],scriptEnv)).exit,0);
   const resultEnvelope=JSON.parse(readFileSync(resFile,'utf8'));

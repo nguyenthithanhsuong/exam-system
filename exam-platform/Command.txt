@@ -1,5 +1,0 @@
-cd F:\2026-2027\Internship\exam-system\exam-platform
-npm run db:snapshot 
-npm run db:snapshot --replace --confirm=REPLACE_TEST_SNAPSHOT 
-npm run db:clean -- --confirm=CLEAN_TEST_DATA
-npm run db:seed -- --confirm=RESTORE_TEST_SNAPSHOT

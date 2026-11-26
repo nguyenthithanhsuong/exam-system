@@ -62,21 +62,20 @@ async function main(){
  for(const f of selected){
   const item={code:f.code,status:'CREATING'};record.entries.push(item);persist();
   const s=state.subjects.find(s=>s.code===f.subjectCode),template=state.matrices.find(x=>x.code===f.templateCode&&!x.archivedAt);
-  const c=await api('/campaigns','POST',{code:f.code,name:f.name,instructorName:f.instructorName,plannedStart:f.plannedStart,durationMinutes:f.durationMinutes,subjectIds:[s.id]});
+  const c=await api('/campaigns','POST',{code:f.code,name:f.name,plannedStart:f.plannedStart,durationMinutes:f.durationMinutes,subjectIds:[s.id]});
   item.campaignId=c.id;item.status='CAMPAIGN_CREATED';persist();
   const paper=await api('/papers','POST',{campaignId:c.id,title:`Đề thi ${s.name}`,templateId:template.id});
   await api(`/papers/${paper.id}/lock`,'POST',{});item.paperId=paper.id;item.status='PAPER_LOCKED';persist();
   const students=parseCsv(f.studentsFile).map(([code,name,className])=>({code,name,className}));
   const proctors=parseCsv(f.proctorsFile).map(([code,name])=>({code,name}));
   const studs=await api(`/campaigns/${c.id}/students`,'POST',{students});item.students=studs.students;item.status='STUDENTS_ISSUED';persist();
-  const proc=await api(`/campaigns/${c.id}/proctors`,'POST',{proctors});item.proctors=proc.proctors;item.status='PROCTORS_ISSUED';persist();
+  const proc=await api(`/campaigns/${c.id}/proctors`,'POST',{proctors});item.proctors=proctors.map(p=>({code:p.code,name:p.name}));item.status='PROCTORS_IMPORTED';persist();
   const rooms=await api(`/campaigns/${c.id}/rooms/auto`,'POST',{count:f.roomCount,proctorsPerRoom:2,physicalCodes:f.physicalCodes});
   item.rooms=rooms.rooms.map(({code,physicalCode,students,proctorCodes})=>({code,physicalCode,studentCount:students.length,proctorCodes}));item.status='CREATED';persist();
   console.log(`CREATED ${f.code}: ${students.length} sinh viên, ${rooms.rooms.length} phòng`);
  }
  const rows=record.entries.flatMap(entry=>[
   ...(entry.students||[]).map(s=>['Sinh viên',entry.code,s.code,s.pin]),
-  ...(entry.proctors||[]).map(s=>['Giám thị',entry.code,s.code,s.pin]),
   ...[]]);
  const workbook=output.replace(/\.json$/i,'.xlsx');writeFileSync(workbook,writeOfficeWorkbook(['Vai trò','Kỳ thi','Mã đăng nhập','Mã PIN mới cấp'],rows,'Tai khoan thi'),{flag:'wx',mode:0o600});
  console.log('HOÀN TẤT. File Excel tài khoản: '+workbook+'; không có kết quả thi giả.');

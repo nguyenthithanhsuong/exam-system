@@ -21,7 +21,7 @@ const qs=[];for(const code of byCode.keys()){
  for(const file of readdirSync(dir).filter(x=>x.endsWith('.docx')).sort()){
   const rows=readQuestionsWord(readFileSync(join(dir,file)));
   for(const row of rows){if(row[0]!==code||!byCode.get(code).outcomes.some(x=>x.code===row[1]))throw Error('Word sai mã môn/CĐR: '+file);
-   qs.push({subjectCode:row[0],outcomeCode:row[1],difficulty:Number(row[2]),stem:row[3],choices:row.slice(4,8),correctIndex:'ABCD'.indexOf(row[8]),author:row[9],type:'MCQ_SINGLE'});
+   qs.push({subjectCode:row[0],outcomeCode:row[1],difficulty:Number(row[2]),stem:row[3],choices:row.slice(4,8),correctIndex:'ABCD'.indexOf(row[8]),type:'MCQ_SINGLE'});
   }
  }
 }
@@ -54,7 +54,7 @@ for(const m of maps){
  },0);
  if(count<50||count>70)throw Error('Tổng barem phải từ 50 đến 70 câu: '+m.code);
 }
-console.log(`EXAMPLES ${mode.toUpperCase()}: 5 môn / 25 CĐR / ${qs.length.toLocaleString('vi-VN')} câu Word / 50 barem (50-70 câu/ma trận) / 150 SV / 10 GT / 5 phòng`);
+console.log(`EXAMPLES ${mode.toUpperCase()}: 5 môn / 25 CĐR / ${qs.length.toLocaleString('vi-VN')} câu Word / 50 barem (50-70 câu/ma trận) / 150 SV / 10 GT / 5 phòng máy tái sử dụng qua 5 môn`);
 console.log('Các tên, MSSV và câu hỏi đều do chương trình tạo để kiểm thử; không phải hồ sơ thi của người thật.');
 if(mode==='preview'){console.log('Không ghi dữ liệu. Dùng npm run seed:examples:apply sau khi mở Khảo thí.');process.exit(0);}
 const token=process.env.OFFICE_ADMIN_TOKEN;
@@ -83,19 +83,31 @@ async function main(){
  }
  console.log(`Ngân hàng: ${imported} câu mới, ${added} ma trận mới`);
  let camp=initial.campaigns.find(x=>x.code===campaignCode);
- if(camp){if(camp.rooms.length!==5||camp.students.length!==150||camp.proctors.length!==10||camp.subjectIds.length!==5)throw Error('Kỳ thi ví dụ trùng mã nhưng thiếu dữ liệu; không tự ghi đè');console.log('Kỳ thi 5 môn / 5 phòng đã có, không cấp lại PIN');return;}
+ if(camp){if(camp.rooms.length!==25||camp.students.length!==150||camp.proctors.length!==10||camp.subjectIds.length!==5)throw Error('Kỳ thi ví dụ trùng mã nhưng thiếu dữ liệu; không tự ghi đè');console.log('Kỳ thi 5 môn / 5 phòng vật lý / 25 phân công ca đã có, không cấp lại PIN');return;}
  if(mode==='verify')throw Error('Chưa có kỳ thi ví dụ '+campaignCode);
  // Reserve output before mutating any user accounts, so PINs can be securely stored.
  const output=resolve(opt('output')||'outputs/tai-khoan-thi-vi-du.xlsx');mkdirSync(dirname(output),{recursive:true});
  if(existsSync(output))throw Error(`File PIN ${output} đã tồn tại. Chọn đường dẫn khác bằng --output=...; không ghi đè.`);
- const names=[...byCode.values()];const sessions=names.map((s,i)=>({subjectId:subMap.get(s.code).id,plannedStart:new Date(Date.now()+(i*2+2)*3600_000).toISOString(),durationMinutes:[45,60,75,60,90][i]}));
- camp=await request('/campaigns','POST',{code:campaignCode,name:'Kỳ thi kết thúc học phần học kỳ I, năm học 2026–2027',instructorName:'Nguyễn Thị Thu Hà',plannedStart:sessions[0].plannedStart,durationMinutes:45,subjectIds:sessions.map(x=>x.subjectId),subjectExams:sessions});
+ const names=[...byCode.values()];const sessions=names.map((s,i)=>({subjectId:subMap.get(s.code).id,plannedStart:new Date(Date.now()+(i+1)*24*3600_000).toISOString(),durationMinutes:[45,60,75,60,90][i]}));
+ camp=await request('/campaigns','POST',{code:campaignCode,name:'Kỳ thi kết thúc học phần học kỳ I, năm học 2026–2027',plannedStart:sessions[0].plannedStart,durationMinutes:45,subjectIds:sessions.map(x=>x.subjectId),subjectExams:sessions});
  const papers=[];for(const [i,s] of names.entries()){const template=oldMaps.get(`MT-${s.code}-01`);if(!template)throw Error('Thiếu ma trận môn '+s.code);let paper=await request('/papers','POST',{campaignId:camp.id,title:`Đề thi học phần ${s.name} — Đề 01`,subjectId:subMap.get(s.code).id,templateId:template.id});paper=await request(`/papers/${paper.id}/lock`,'POST',{});papers.push(paper);}
- const st=await request(`/campaigns/${camp.id}/students`,'POST',{students});const pr=await request(`/campaigns/${camp.id}/proctors`,'POST',{proctors});
- const room=await request(`/campaigns/${camp.id}/rooms/auto`,'POST',{count:5,proctorsPerRoom:2,physicalCodes:['PM101','PM102','PM103','PM104','PM105']});
- for(const [i,r] of room.rooms.entries())await request(`/campaigns/${camp.id}/rooms/${r.id}`,'PATCH',{paperId:papers[i].id});
- const rows=[...st.students.map(x=>['Sinh viên',x.code,students.find(s=>s.code===x.code)?.name||'',x.pin]),...pr.proctors.map(x=>['Giám thị',x.code,proctors.find(s=>s.code===x.code)?.name||'',x.pin])];
- writeFileSync(output,writeOfficeWorkbook(['Vai trò','Mã đăng nhập','Họ tên','Mã PIN mới cấp'],rows,'Tài khoản kiểm thử'),{mode:0o600,flag:'wx'});
- console.log('Đã tạo kỳ thi 5 môn, 5 đề, 5 phòng. PIN mới cấp ở '+output+' — không gửi cho sinh viên cả file.');
+ const st=await request(`/campaigns/${camp.id}/students`,'POST',{students});if(st.pinsIssued!==false||st.students?.length)throw Error('Nhập hồ sơ không được cấp PIN');const pr=await request(`/campaigns/${camp.id}/proctors`,'POST',{proctors});
+ // Five subject sittings on five separate days; each reuses the five physical rooms.
+ const firstSessionRooms=[];
+ for(const session of sessions){
+  const room=await request(`/campaigns/${camp.id}/rooms/auto`,'POST',{subjectId:session.subjectId,count:5,proctorsPerRoom:2,physicalCodes:['PM101','PM102','PM103','PM104','PM105']});
+  if(room.rooms.some(r=>r.subjectId!==session.subjectId))throw Error('Sai môn của lượt phân phòng');
+  if(session===sessions[0])firstSessionRooms.push(...room.rooms);
+ }
+ // Mẫu seed: xuất từng phòng sau phân phòng, tổng hợp vào Excel riêng để test.
+ const pinHeaders=['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập'];
+ const rows=[];for(const room of firstSessionRooms){
+  const resp=await fetch(`${host}/campaigns/${camp.id}/rooms/${room.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(60_000)});
+  if(!resp.ok)throw Error('Xuất PIN phòng thất bại: '+(await resp.text()).slice(0,200));
+  rows.push(...readOfficeWorkbook(Buffer.from(await resp.arrayBuffer()),pinHeaders));
+ }
+ if(rows.length!==students.length)throw Error('PIN sau phân phòng không đủ sinh viên');
+ writeFileSync(output,writeOfficeWorkbook(pinHeaders,rows,'PIN theo phong'),{mode:0o600,flag:'wx'});
+ console.log('Đã tạo 5 môn/5 ngày, 5 đề, 5 phòng máy tái sử dụng (25 lượt phân công). Đã xuất PIN sau phân phòng: '+output+' — không gửi nguyên file cho sinh viên.');
 }
 await main().catch(e=>{console.error('SEED FAILED:',e.message);process.exitCode=1;});

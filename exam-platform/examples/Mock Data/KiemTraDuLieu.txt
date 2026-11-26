@@ -1,0 +1,21 @@
+BÁO CÁO KIỂM TRA DỮ LIỆU SINH TỰ ĐỘNG — 25/11/2026
+
+CẤU TRÚC: 5 học phần / 25 CĐR / 6 mức độ = 150 nhóm câu hỏi.
+NGÂN HÀNG: 8.992 câu trong 150 file Word McMIX; mỗi nhóm từ 50–70 câu.
+Mỗi CĐR có 6 số lượng khác nhau trong khoảng 50–70.
+MA TRẬN: 50 ma trận, 10 ma trận/môn, mỗi ma trận có tổng 50–70 câu.
+Mỗi môn có 10 tổng số câu ma trận khác nhau; mỗi tiêu chí dùng >=5 câu.
+
+CÁCH KIỂM CHỨNG
+- Xem PhanBoCauHoi.xlsx và PhanBoMaTran.xlsx.
+- npm run seed:examples:preview kiểm tra ràng buộc và phát hiện câu trùng nguyên văn.
+- npm run check kiểm thử parser và định dạng nhập xuất.
+
+PHẠM VI CHẤT LƯỢNG
+- Nội dung và tên nhân vật được tổng hợp để KIỂM THỬ, không phải dữ liệu người thật.
+- Không có câu nào trùng nguyên văn sau khi bỏ mã câu, và các lựa chọn trong câu khác nhau.
+- Nhiều bài vẫn dùng cùng khái niệm với các nhiệm vụ đối chiếu 1 đến 5 yếu tố.
+  Vì vậy KHÔNG thể cam kết 8.992 câu không trùng về mặt ý nghĩa/chủ đề.
+- Nhãn 1–6 đo độ phức tạp của bài tập được sinh, KHÔNG đồng nghĩa độ khó
+  thực tế theo chuẩn đánh giá. Cần giảng viên thẩm định và rà soát đáp án
+  nếu muốn dùng làm đề thi chính thức.

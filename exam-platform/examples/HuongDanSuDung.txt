@@ -1,5 +1,5 @@
 HƯỚNG DẪN SỬ DỤNG BIỂU MẪU KHẢO THÍ / THI LAN
-Cập nhật: 25/11/2026
+Cập nhật: 26/11/2026
 
 I. CẤU TRÚC
 examples/
@@ -31,19 +31,42 @@ II. CHI TIẾT CÁC MẪU
     Một dòng là một CĐR của một môn; nhiều dòng có thể dùng chung mã môn.
     Vào Khảo thí > Môn học > Chọn Excel > Xem trước > Xác nhận.
 
-02. NẠP CÂU HỎI (Word theo cách trình bày McMIX)
-    Đầu file: Mã môn, CĐR, Độ khó (1–6), Giảng viên.
-    Câu 1. Nội dung câu hỏi
-    A. Lựa chọn
-    B. Lựa chọn (gạch chân phương án đúng bằng chức năng Underline của Word)
-    C. Lựa chọn
-    D. Lựa chọn
-    []
-    Mỗi file chỉ thuộc MỘT môn, MỘT CĐR và MỘT mức khó.
-    KHÔNG thêm mã [CNPM301-CH01-D1-Q001] vào đầu nội dung câu hỏi.
-    Hệ thống tự có ID nội bộ. Không gạch chân bằng dấu gạch dưới '_'.
-    Mỗi file có thể có số câu khác nhau; bản mẫu 50–70 câu/ô.
-    Vào Khảo thí > Ngân hàng câu hỏi > Nhập Word > Xem trước > Xác nhận.
+02. NẠP CÂU HỎI (Word theo cú pháp McMIX-Pro)
+    Mỗi file chỉ chứa MỘT MÔN; có thể ghi đầu file:
+      Mã môn: LTP101
+    Không cần và không có trường giảng viên ra câu hỏi.
+    Với Word McMIX-Pro không có dòng Mã môn, chọn môn trong giao diện
+    nhập câu hỏi; cũng có thể đặt mã môn ở đầu tên file, ví dụ LTP101_*.docx.
+
+    Dưới đây là một câu hỏi theo mẫu McMIX-Pro:
+      Câu 1. Biểu thức nào dùng để gán giá trị cho biến?
+      A. Toán tử gán =     (chọn đáp án này và bấm Ctrl+U để gạch chân)
+      B. Toán tử ==
+      C. Từ khóa break
+      D. Từ khóa continue
+      [<O C=`1` D=`3`>]
+      [<br>]
+
+    C = mã đơn vị kiến thức/CĐR: 1 tương ứng CH01; 2 -> CH02; v.v.
+    Cũng có thể ghi thẳng C=`CH01`. Mã này PHẢI tồn tại trong môn.
+    D = độ khó: Khảo thí đang hỗ trợ 1–6; tài liệu McMIX-Pro gốc
+        định nghĩa 1–5, vì thế cấp 6 là phần mở rộng của Exam-System.
+    A = đáp án đúng (tùy chọn), ví dụ [<O A=`B` C=`1` D=`3`>].
+
+    Cách xác định đáp án: ưu tiên gạch chân trong Word (Ctrl+U);
+    nếu không có thì dùng thẻ A; tiếp theo màu xanh dương/đỏ;
+    nếu không chỉ rõ, mặc định là phương án A (theo McMIX-Pro).
+    Mỗi câu có đúng bốn phương án A, B, C, D. Sau mỗi câu phải
+    có [<br>]. Hệ thống vẫn nhận [] của mẫu cũ để tương thích.
+    Có thể nhập nhiều file Word cùng lúc; màn hình Review có tab cho
+    từng file. C và D được xác định theo từng CÂU, nên một file
+    được phép có nhiều CĐR và nhiều độ khó của cùng một môn.
+    Hệ thống tự tạo ID, không đưa mã [MON-CH-D-Q...] vào nội dung câu.
+    Bản ví dụ hiện có 8.992 câu trong 150 file; mỗi ô 50–70 câu,
+    các câu vẫn là dữ liệu giả tưởng để testing, chưa qua thẩm định.
+    Vào Khảo thí > Ngân hàng câu hỏi > Nhập Word > Review > Xác nhận.
+    Phạm vi: MCQ_SINGLE có bốn đáp án dạng văn bản; KHÔNG hỗ trợ
+    câu hỏi nhóm, ảnh/công thức nhúng hay 5 lựa chọn E trong luồng này.
 
 03. NẠP MA TRẬN (Excel)
     Cột: Mã ma trận | Tên ma trận | Mã môn | CĐR | Độ khó | Số câu.
@@ -57,7 +80,10 @@ II. CHI TIẾT CÁC MẪU
     MSSV không trùng. Họ và tên phải đủ; SĐT và email có thể để trống
     khi đơn vị chưa thu thập thông tin, nhưng mẫu có đủ các cột.
     Vào Khảo thí > Phân phòng > Chọn kỳ thi > Nhập Excel sinh viên.
-    File PIN sinh viên CHỈ tải xuống khi tạo tài khoản mới, phải cấp riêng.
+    Khi nhập danh sách chỉ lưu hồ sơ, KHÔNG tạo PIN.
+    Sau khi phân phòng, vào Khảo thí > Xuất gói, chọn phòng và bấm
+    "Xuất PIN (Excel)". File chứa MSSV, họ tên, lớp, phòng và PIN.
+    Có thể tải lại Excel PIN đúng phòng mà không đổi PIN; phát riêng cho từng SV.
 
 05. NẠP GIÁM THỊ (Excel)
     ĐÚNG thứ tự cột: STT | Mã GV | Họ | Tên | SĐT | Email.
@@ -70,7 +96,10 @@ II. CHI TIẾT CÁC MẪU
     Mang tệp qua máy chủ LAN > đăng nhập ADMIN > Nhập gói thi.
     Không sửa nội dung trong file; không chuyển sang Word/Excel.
     Dữ liệu đề thi, đáp án và PIN dạng băm nằm trong nội dung mã hóa.
-    PIN gốc chỉ được cấp riêng cho từng người khi tạo tài khoản.
+    PIN được chuẩn bị khi xuất PIN Excel hoặc lần xuất gói đầu tiên sau phân phòng.
+    Để lấy file cấp PIN, bấm "Xuất PIN (Excel)" ngay cạnh "Xuất gói thi".
+    Có thể làm theo thứ tự nào cũng được; tải lại PIN không đổi mã.
+    Giám thị không có tài khoản/PIN.
 
 07. DANH SÁCH DỰ THI CÔNG KHAI (Word)
     Ví dụ: Mẫu Tài liệu/07_DanhSachDuThiCongKhai.docx.
