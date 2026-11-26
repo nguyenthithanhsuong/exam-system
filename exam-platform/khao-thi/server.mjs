@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Independent office application; no imports from Prototype or the LAN exam application.
 import http from 'node:http';
+import { serveUiAsset, uiPolicy } from '../shared/ui-static.mjs';
+import { createFileRequestLimiter } from '../shared/request-limits.mjs';
 import { randomInt, createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
