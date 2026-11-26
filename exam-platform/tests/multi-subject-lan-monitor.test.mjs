@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {createServer} from 'node:net';
-import {writeOfficeWorkbook,readOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
+import {writeOfficeWorkbook,readOfficeWorkbook,readRoomPinsWorkbook} from '../khao-thi/subject-xlsx.mjs';
 import {writeQuestionsWord} from '../khao-thi/office-word.mjs';
 const root=resolve(import.meta.dirname,'..'),secret=()=>randomBytes(36).toString('hex');
 async function port(){const s=createServer();await new Promise(r=>s.listen(0,'127.0.0.1',r));const p=s.address().port;await new Promise(r=>s.close(r));return p;}
@@ -53,7 +53,7 @@ test('two subjects, criterion threshold, room paper assignments, LAN live metric
    x=await office(`/campaigns/${campaignId}/rooms/auto`,'POST',{subjectId:subjects[0].id,count:2,proctorsPerRoom:2,physicalCodes:['LAB1','LAB2']});assert.equal(x.status,200,JSON.stringify(x));const rooms=x.result.rooms;
    assert(rooms.every(r=>r.subjectId===subjects[0].id),'rooms belong to one subject session');
    const pinsHeader=['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập'];
-   for(const r of rooms){const res=await fetch(`${a}/api/campaigns/${campaignId}/rooms/${r.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${officeToken}`}});assert.equal(res.status,200);students.push(...readOfficeWorkbook(Buffer.from(await res.arrayBuffer()),pinsHeader).map(x=>({code:x[4],pin:x[8]})));}
+   for(const r of rooms){const res=await fetch(`${a}/api/campaigns/${campaignId}/rooms/${r.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${officeToken}`}});assert.equal(res.status,200);students.push(...readRoomPinsWorkbook(Buffer.from(await res.arrayBuffer())).map(x=>({code:x[1],pin:x[5]})));}
    assert.equal(students.length,4);
    // Issue the first subject now, then assign the later subject without resetting or altering the first room.
    for(const r of rooms){x=await office(`/export/${campaignId}/${r.id}/preview`);assert.equal(x.status,200,JSON.stringify(x));assert.equal(x.result.campaign.durationMinutes,45);}
@@ -109,14 +109,13 @@ test('two subjects, criterion threshold, room paper assignments, LAN live metric
    x=await call(b,'/incidents/status','POST',{incidentId,status:'RESOLVED',resolution:'Đã thay bàn phím và kiểm tra kết nối'},operator);assert.equal(x.status,200);
    x=await call(b,'/room','GET',undefined,operator);assert.equal(x.result.summary.newIncidents,0);
    x=await call(b,`/incidents/${incidentId}`,'GET',undefined,operator);assert.equal(x.result.history.length,3);
-   x=await admin('/admin/import','POST',queuedPkg);assert.equal(x.status,200,JSON.stringify(x));assert.equal(x.result.queued,true,'later subject package should queue rather than overwrite active exam');const queuedId=x.result.bundleId;
-   x=await admin('/admin/status');assert.equal(x.result.queued.length,1);assert.equal(x.result.campaign.subjectId,subjects[0].id);
-   x=await admin('/admin/activate-queued','POST',{bundleId:queuedId});assert.equal(x.status,409,'cannot activate new exam over live student answers');
-   // Explicit emergency cancellation here is only a test fixture; production uses receipt then purge.
+   x=await admin('/admin/import','POST',queuedPkg);assert.equal(x.status,409,'second package must be rejected while the room is occupied');
+   x=await admin('/admin/status');assert.equal(x.result.queued.length,0);assert.equal(x.result.campaign.subjectId,subjects[0].id);
+   // A cancelled room is clean; the next room can import its own package explicitly.
    x=await admin('/admin/cancel-package','POST',{reason:'Hủy ca kiểm thử để xác nhận chuyển gói',confirm:'CANCEL_P1'});assert.equal(x.status,200,JSON.stringify(x));
-   x=await admin('/admin/status');assert.equal(x.result.queued.length,1,'cancelling active package retains queued exams');
-   x=await admin('/admin/activate-queued','POST',{bundleId:queuedId});assert.equal(x.status,200,JSON.stringify(x));assert.equal(x.result.queued,false);
-   x=await admin('/admin/status');assert.equal(x.result.queued.length,0);assert.equal(x.result.campaign.subjectId,subjects[1].id);assert.equal(x.result.campaign.durationMinutes,75);
+   x=await admin('/admin/status');assert.equal(x.result.queued.length,0);assert.equal(x.result.hasBundle,false);
+   x=await admin('/admin/import','POST',queuedPkg);assert.equal(x.status,200,JSON.stringify(x));assert.equal(x.result.queued,false);
+   x=await admin('/admin/status');assert.equal(x.result.campaign.subjectId,subjects[1].id);assert.equal(x.result.campaign.durationMinutes,75);
 
  }finally{await stopTestServersAndRemoveTemp(ps,folder);}
 });

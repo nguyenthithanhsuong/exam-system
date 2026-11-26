@@ -115,7 +115,7 @@ export function openSqliteOfficeStore(directory){
     const next={version:2,subjects:[],questions:[],matrices:[],papers:[],campaigns:[],imports:[],audits:[]};
     const decode=(t,override)=>records(t).map(r=>({...parse(r.data),...valueRow(r,override)}));
     next.subjects=decode('Subject',['id','code','name']);
-    next.questions=decode('Question',['id','subjectId','outcomeCode','difficulty','type','stem','version']);
+    next.questions=decode('Question',['id','subjectId','outcomeCode','difficulty','type','stem']).map(q=>{delete q.version;delete q.revisionHistory;return q;});
     next.matrices=decode('ExamMatrix',['id','code','name','archivedAt']);
     next.papers=decode('ExamPaper',['id','campaignId','title','status']);
     next.imports=decode('ResultImport',['id','campaignId','roomId','exportId','receivedAt']);

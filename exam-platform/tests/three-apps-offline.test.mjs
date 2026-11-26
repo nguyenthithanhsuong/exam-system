@@ -72,7 +72,7 @@ test('three app offline flow: export → LAN → submit → import → receipt �
     
     x=await request(room,'/admin/extend','POST',{studentCode:students[0].code,minutes:5,reason:'Mất kết nối'},operatorToken);assert.equal(x.code,200);
     const q=studentAttempt.data.questions[0];
-    const right=of.data.questions.find(z=>z.id===q.id).correctIndex;
+    const original=of.data.questions.find(z=>z.id===q.id);const right=q.choices.indexOf(original.choices[original.correctIndex]);
     x=await request(room,'/student/answer','POST',{questionId:q.id,choice:right},studentToken);assert.equal(x.code,200);
     x=await request(room,'/admin/incident','POST',{category:'Thiết bị',message:'Đổi bàn phím',studentCode:students[0].code,attachment:{name:'minhchung.txt',mime:'text/plain',data:Buffer.from('Đã kiểm tra và thay bàn phím').toString('base64')}},operatorToken);assert.equal(x.code,200);
     const roomStudents=campaign.rooms[0].students;

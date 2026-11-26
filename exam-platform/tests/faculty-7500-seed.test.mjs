@@ -67,7 +67,7 @@ test('fixtures: 25 chapter files × 300 = 7500 MCQ_SINGLE; uneven 6 difficulty b
   assert.equal(matrices,50);
   assert.match(uiHtml,/id=\"question-prev\"/);
   assert.match(uiHtml,/id=\"question-next\"/);
-  assert.match(uiJs,/questionPageSize=100/);
+  assert.match(uiJs,/questionPageSize=20/);assert.match(uiHtml,/id="question-page-size"/);
 });
 
 test('full seed via actual HTTP API: 7500/50, idempotent rerun, invalid levels rejected', {timeout: 180_000},async()=>{

@@ -8,7 +8,7 @@ import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createServer} from 'node:net';
 import {readQuestionsWord} from '../khao-thi/office-word.mjs';
-import {readSubjectsWorkbook,readOfficeWorkbook,writeOfficeWorkbook,unzipOffice} from '../khao-thi/subject-xlsx.mjs';
+import {readSubjectsWorkbook,readOfficeWorkbook,readRoomPinsWorkbook,writeOfficeWorkbook,unzipOffice} from '../khao-thi/subject-xlsx.mjs';
 import {encodeExchangeXlsx,decodeExchangeXlsx} from '../shared/exchange-xlsx.mjs';
 import {seal,pinHash} from '../thi/secure.mjs';
 const root=resolve(import.meta.dirname,'..');
@@ -66,7 +66,7 @@ test('public Word exports, complete profile records and JSON LAN exchange preser
   r=await office(`/campaigns/${c.id}/proctors`,'POST',{proctors:proctorImport.data.proctors});assert.equal(r.status,200);assert.deepEqual(r.data.proctors,[],'không cấp PIN/tài khoản giám thị');
   assert.equal((await office(`/campaigns/${c.id}/operator`,'POST',{code:'NVKT01',name:'Cán bộ'})).status,404);
   r=await office(`/campaigns/${c.id}/rooms/auto`,'POST',{count:1,proctorsPerRoom:2,physicalCodes:['PM101']});assert.equal(r.status,200);const room=r.data.rooms[0];
-  const pinResp=await api(a,`/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,'POST',undefined,officeToken,true);assert.equal(pinResp.status,200);const oldPin=readOfficeWorkbook(pinResp.data,['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập'])[0][8];
+  const pinResp=await api(a,`/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,'POST',undefined,officeToken,true);assert.equal(pinResp.status,200);const oldPin=readRoomPinsWorkbook(pinResp.data)[0][5];
   const reissuePath=`/campaigns/${c.id}/students/${st.code}/reissue-pin`;
   assert.equal((await office(reissuePath,'POST',{confirm:'WRONG'})).status,400,'explicit reset confirmation is required');
   const reset=await office(reissuePath,'POST',{confirm:`REISSUE_${st.code}`});
@@ -81,7 +81,7 @@ test('public Word exports, complete profile records and JSON LAN exchange preser
   const word=await api(a,'/questions/export.docx','GET',undefined,officeToken,true);assert.equal(word.status,200);
   assert.equal(readQuestionsWord(word.data).length,6);
   r=await office(`/export/${c.id}/${room.id}`,'POST',{});assert.equal(r.status,200);const envelope=r.data.envelope;
-  const repeatedPins=await api(a,`/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,'POST',undefined,officeToken,true);assert.equal(repeatedPins.status,200);assert.equal(readOfficeWorkbook(repeatedPins.data,['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập'])[0][8],replacementPin);
+  const repeatedPins=await api(a,`/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,'POST',undefined,officeToken,true);assert.equal(repeatedPins.status,200);assert.equal(readRoomPinsWorkbook(repeatedPins.data)[0][5],replacementPin);
   assert.equal((await office(reissuePath,'POST',{confirm:`REISSUE_${st.code}`})).status,409,'must not rotate PIN after a LAN package was exported');
   r=await lan('/admin/import','POST',envelope);assert.equal(r.status,200,JSON.stringify(r.data));
   const removedOperator=await api(b,'/auth','POST',{code:'NVKT01',pin:'secureTestPin'});assert.equal(removedOperator.status,401);

@@ -43,10 +43,10 @@ test('ADMIN package details, explicit student entry, decisions audit, forced sto
    const nextPackage=await api(office,`/export/${campaign.id}/${campaign.rooms[1].id}`,'POST',{},oToken);
    assert.equal(nextPackage.status,200);
    const queued=await api(lan,'/admin/import','POST',nextPackage.data.envelope,aToken);
-   assert.equal(queued.status,200);assert.equal(queued.data.queued,true);
+   assert.equal(queued.status,409,'cannot queue a second package');
    const closure=await api(lan,'/admin/close','POST',{confirm:'CLOSE_P1'},aToken);assert.equal(closure.status,200,JSON.stringify(closure.data));assert.equal(closure.data.closed,true);
    const after=await api(lan,'/admin/status','GET',undefined,aToken);assert.equal(after.data.hasBundle,false);assert(after.data.lastClosure?.archived!==false);
-   const activate=await api(lan,'/admin/activate-queued','POST',{bundleId:queued.data.bundleId},aToken);
+   const activate=await api(lan,'/admin/import','POST',nextPackage.data.envelope,aToken);
    assert.equal(activate.status,200,JSON.stringify(activate.data));
    assert.equal((await api(lan,'/admin/status','GET',undefined,aToken)).data.hasBundle,true);
  }finally{await stopTestServersAndRemoveTemp(ps,temp);}

@@ -11,6 +11,8 @@
     "dev:khao-thi": "node --env-file=khao-thi/.env khao-thi/server.mjs",
     "dev:thi": "node --env-file=thi/.env thi/server.mjs",
     "seed:list": "node --env-file=khao-thi/.env scripts/demo-office.mjs --list",
+    "simulate:lan:preview": "node scripts/simulate-lan-submissions.mjs --preview",
+    "simulate:lan:apply": "node scripts/simulate-lan-submissions.mjs --apply",
     "seed:preview": "node --env-file=khao-thi/.env scripts/demo-office.mjs --preview",
     "seed:apply": "node --env-file=khao-thi/.env scripts/demo-office.mjs --apply --confirm=SEED_OFFICE_DEMO",
     "test": "node --test --test-concurrency=2 tests/*.test.mjs",

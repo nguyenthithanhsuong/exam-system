@@ -11,6 +11,7 @@ import { createId, makePin, pinHash, verifyPin, isToken, seal, unseal, digestEnv
 import { readJson, respond, fail } from './io.mjs';
 import { openSqliteOfficeStore, officePublicState } from './db-store.mjs';
 import { readSubjectsWorkbook, writeSubjectsWorkbook, readOfficeWorkbook, writeOfficeWorkbook, planSubjectsImport, subjectsSha256 } from './subject-xlsx.mjs';
+import {writeOfficeWorkbook as writeWorkbookWithIntro} from '../shared/office-xlsx.mjs';
 import { writeQuestionsWord, readQuestionsWord, writePaperWord } from './office-word.mjs';
 import { writePublicRosterWord, writePublicResultsWord } from './official-word.mjs';
 import { normalizeSessions, upgradeCampaignModel, sessionFor } from './campaign-model.mjs';
@@ -31,7 +32,7 @@ const upgraded=upgradeCampaignModel(data,createId);
 function removeLegacyAttribution(){
   let changed=false;
   const discard=(record,key)=>{if(record&&Object.hasOwn(record,key)){delete record[key];changed=true;}};
-  for(const q of data.questions){discard(q,'author');for(const r of q.revisionHistory||[])discard(r.question,'author');}
+  for(const q of data.questions){discard(q,'author');discard(q,'version');discard(q,'revisionHistory');}
   for(const c of data.campaigns)discard(c,'instructorName');
   for(const c of data.archivedCampaigns||[])discard(c,'instructorName');
   for(const result of data.imports||[])for(const q of result.paperSnapshot?.questions||[])discard(q,'author');
@@ -139,7 +140,7 @@ function readRosterExcel(bytes,role){
 }
 
 const CREDENTIAL_HEADERS=['Vai trò','Mã đăng nhập','Họ tên','Mã PIN mới cấp'];
-const ROOM_PIN_HEADERS=['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập'];
+const ROOM_PIN_HEADERS=['STT','MSSV','Họ','Tên','Lớp','PIN đăng nhập'];
 // PIN rõ chỉ tồn tại trong Excel được tải và phong bì mã hóa tại SQLite.
 // PIN theo sinh viên/kỳ thi, tái sử dụng cho nhiều môn và nhiều phòng ở các ngày khác.
 function prepareStudentPin(student,campaign,room,preserveLegacy=false){
@@ -561,8 +562,8 @@ async function handle(req, res) {
       const campaign=getCampaign(roomPins[1]),room=findRoom(campaign,roomPins[2]);
       const entries=prepareRoomPins(campaign,room);
       const subjectId=roomSubject(campaign,room),subject=data.subjects.find(s=>s.id===subjectId);
-      const rows=entries.map(({student,pin},i)=>[i+1,campaign.code,subject?.name||'—',room.physicalCode,student.code,student.ho||splitFullName(student.name).ho,student.ten||splitFullName(student.name).ten,student.className||'',pin]);
-      const bytes=sheet(ROOM_PIN_HEADERS,rows,'PIN sinh vien theo phong');
+      const rows=entries.map(({student,pin},i)=>[i+1,student.code,student.ho||splitFullName(student.name).ho,student.ten||splitFullName(student.name).ten,student.className||'',pin]);
+      const bytes=writeWorkbookWithIntro(ROOM_PIN_HEADERS,rows,'PIN sinh vien theo phong',{introRows:[['Mã kỳ thi',campaign.code],['Môn thi',subject?.name||'—'],['Phòng thi',room.physicalCode]]});
       data.audits.push({at:new Date().toISOString(),action:'ROOM_STUDENT_PINS_EXPORTED',campaignId:campaign.id,roomId:room.id,count:rows.length});
       persist();
       const safeName=[campaign.code,subject?.code||'MON',room.physicalCode].map(x=>String(x).replace(/[^A-Za-z0-9_-]/g,'_')).join('-');
@@ -621,10 +622,13 @@ async function handle(req, res) {
         summaries.push({sourceId,name,count:questions.length});
         for(const [i,question] of questions.entries())rows.push({rowId:`${sourceId}-${i+1}`,sourceId,sourceFile:name,selected:true,question});
       }
+      const seen=new Set(data.questions.map(questionSignature));
+      let duplicateCount=0;
+      for(const row of rows){const signature=questionSignature(row.question);row.duplicate=seen.has(signature);if(row.duplicate)duplicateCount++;seen.add(signature);}
       const items=[...previous,...rows];
       if(items.length>12_000)fail('Bản nháp chỉ chứa tối đa 12.000 câu. Hãy nhập bớt câu rồi tiếp tục');
       const stage=saveQuestionImportStage(items);
-      return respond(res,200,{...stage,files:summaries,added:rows.length});
+      return respond(res,200,{...stage,files:summaries,added:rows.length,duplicates:duplicateCount});
     }
     if(req.method==='POST'&&path==='/api/questions/import/word'){
       const questions=normalizeExcelQuestionRows(readQuestionsWord(await readWord(req),{subjectCode:url.searchParams.get('subject')||''}));
@@ -744,7 +748,7 @@ async function handle(req, res) {
       let duplicates=0;
       for(const item of selected){const q=normalizeQuestion(item.question),signature=questionSignature(q);
         if(known.has(signature)){duplicates++;continue;}
-        known.add(signature);incoming.push({id:createId(),...q,version:1,createdAt:new Date().toISOString()});
+        known.add(signature);incoming.push({id:createId(),...q,createdAt:new Date().toISOString()});
       }
       data.questions.push(...incoming);
       persist();
@@ -804,7 +808,7 @@ async function handle(req, res) {
         return template;
       });
       if (path === '/api/questions') return jsonRoute(res, () => {
-        const q = { id: createId(), ...normalizeQuestion(body), version:1, createdAt:new Date().toISOString() };
+        const q = { id: createId(), ...normalizeQuestion(body), createdAt:new Date().toISOString() };
         data.questions.push(q); return q;
       });
       if (path === '/api/questions/import') return jsonRoute(res, () => {
@@ -812,7 +816,7 @@ async function handle(req, res) {
         // Validate the entire batch before writing anything.
         const questions = body.questions.map(item => {
           const subjectId = item.subjectId || data.subjects.find(s => s.code === item.subjectCode)?.id;
-          return { id: createId(), ...normalizeQuestion({ ...item, subjectId }),version:1,createdAt:new Date().toISOString() };
+          return { id: createId(), ...normalizeQuestion({ ...item, subjectId }),createdAt:new Date().toISOString() };
         });
         data.questions.push(...questions);
         return { imported: questions.length };
@@ -1021,9 +1025,8 @@ async function handle(req, res) {
         const updated=normalizeQuestion({...q,...body});
         const changed=questionSignature(updated)!==questionSignature(q);
         if(changed){
-          const before={subjectId:q.subjectId,outcomeCode:q.outcomeCode,difficulty:q.difficulty,stem:q.stem,choices:q.choices,correctIndex:q.correctIndex};
-          q.revisionHistory=[...(q.revisionHistory||[]),{version:q.version||1,at:q.updatedAt||q.createdAt||null,question:before}].slice(-50);
-          Object.assign(q,updated,{version:(Number(q.version)||1)+1,updatedAt:new Date().toISOString()});
+          delete q.revisionHistory;
+          Object.assign(q,updated,{updatedAt:new Date().toISOString()});
         }
         return q;
       });
@@ -1145,13 +1148,15 @@ async function handle(req, res) {
         const imported=data.imports.filter(i=>i.campaignId===report[1]);
         if(!c&&!imported.length)fail('Không tìm thấy kỳ thi',404);
         const rooms=c?.rooms || [...new Map(imported.map(i=>[i.roomId,i.roomSnapshot])).values()];
-        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,rooms:rooms.map(room=>({code:room.code,physicalCode:room.physicalCode,proctors:room.proctors||room.proctorCodes?.map(code=>({code,name:c?.proctors.find(p=>p.code===code)?.name||'—'}))||[],expectedStudents:room.students?.length||imported.find(i=>i.roomId===room.id)?.results?.length||0,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,reporterRole,status,updatedAt,handledBy,resolution,attachment})=>({id,at,category,message,studentCode,reportedBy,reporterRole:reporterRole||'PROCTOR',status:status||'NEW',updatedAt:updatedAt||at,handledBy:handledBy||null,resolution:resolution||null,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null})),audit:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.audit||[]).filter(e=>['ROOM_STARTED','TIME_EXTENDED','ROOM_TIME_EXTENDED','ROOM_FORCE_STOPPED','RESULT_EXPORTED','INCIDENT_REPORTED','INCIDENT_STATUS_CHANGED'].includes(e.action)).reverse()})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
+        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,rooms:rooms.map(room=>({code:room.code,physicalCode:room.physicalCode,proctors:room.proctors||room.proctorCodes?.map(code=>({code,name:c?.proctors.find(p=>p.code===code)?.name||'—'}))||[],expectedStudents:room.students?.length||imported.find(i=>i.roomId===room.id)?.results?.length||0,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,reporterRole,status,updatedAt,handledBy,resolution,attachment,attachments})=>({id,at,category,message,studentCode,reportedBy,reporterRole:reporterRole||'PROCTOR',status:status||'NEW',updatedAt:updatedAt||at,handledBy:handledBy||null,resolution:resolution||null,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null,attachments:(attachments||[attachment].filter(Boolean)).map(({name,mime})=>({name,mime}))})),audit:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.audit||[]).filter(e=>['ROOM_STARTED','TIME_EXTENDED','ROOM_TIME_EXTENDED','ROOM_FORCE_STOPPED','RESULT_EXPORTED','INCIDENT_REPORTED','INCIDENT_STATUS_CHANGED'].includes(e.action)).reverse()})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
       }
       const evidence=path.match(/^\/api\/incidents\/([^/]+)\/attachment$/);
       if(evidence) {
         const incident=data.imports.flatMap(i=>i.incidents||[]).find(x=>x.id===evidence[1]);
-        if(!incident?.attachment) fail('Không tìm thấy minh chứng',404);
-        return respond(res,200,incident.attachment);
+        const index=Number(new URL(req.url, 'http://localhost').searchParams.get('index')||'0');
+        const attachments=incident?.attachments||[incident?.attachment].filter(Boolean);
+        if(!Number.isInteger(index)||index<0||index>=attachments.length)fail('Không tìm thấy minh chứng',404);
+        return respond(res,200,attachments[index]);
       }
     }
     fail('API không tồn tại',404);

@@ -6,7 +6,7 @@
 import {readFileSync,readdirSync,mkdirSync,writeFileSync,existsSync} from 'node:fs';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {readSubjectsWorkbook,readOfficeWorkbook,writeOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
+import {readSubjectsWorkbook,readOfficeWorkbook,readRoomPinsWorkbook,writeOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 import {readQuestionsWord} from '../khao-thi/office-word.mjs';
 const root=resolve(fileURLToPath(new URL('../examples/Mock Data/',import.meta.url)));
 const h={matrix:['Mã ma trận','Tên ma trận','Mã môn','CĐR','Độ khó','Số câu'],student:['STT','MSSV','Họ','Tên','Ngày sinh','Lớp','SĐT','Email'],proctor:['STT','Mã GV','Họ','Tên','SĐT','Email']};
@@ -104,7 +104,7 @@ async function main(){
  const rows=[];for(const room of firstSessionRooms){
   const resp=await fetch(`${host}/campaigns/${camp.id}/rooms/${room.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(60_000)});
   if(!resp.ok)throw Error('Xuất PIN phòng thất bại: '+(await resp.text()).slice(0,200));
-  rows.push(...readOfficeWorkbook(Buffer.from(await resp.arrayBuffer()),pinHeaders));
+  rows.push(...readRoomPinsWorkbook(Buffer.from(await resp.arrayBuffer())).map(row=>[row[0],camp.code,subMap.get(byCode.keys().next().value)?.name||'Môn thi',room.physicalCode,row[1],row[2],row[3],row[4],row[5]]));
  }
  if(rows.length!==students.length)throw Error('PIN sau phân phòng không đủ sinh viên');
  writeFileSync(output,writeOfficeWorkbook(pinHeaders,rows,'PIN theo phong'),{mode:0o600,flag:'wx'});

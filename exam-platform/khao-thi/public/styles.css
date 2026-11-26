@@ -362,3 +362,17 @@ input:not([type=radio]):not([type=checkbox]),select,textarea{min-height:46px;fon
 .matrix-edit-total{margin:0}
 
 }
+
+/* Follow-up UX: compact office editors, duplicate review and dismissible notices. */
+.editor-fold>.editor-summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:revert;padding:7px 0}
+.editor-fold>.editor-summary h2{display:inline;margin:0}
+.editor-fold>.editor-summary .fold-hint{font-size:13px;font-weight:600;color:var(--muted)}
+.inline-subfold{border:1px solid var(--line);border-radius:8px;padding:11px;margin:12px 0;background:var(--soft)}
+.inline-subfold>summary{cursor:pointer;font-weight:700}
+.question-scroll-region{max-height:min(68vh,850px);overflow-y:auto;overscroll-behavior:contain}
+.import-duplicate-label{display:inline-flex;margin-left:12px;background:#fff1e7;color:#9c4624;border:1px solid #edc1a6}
+#question-import-file-summary{padding:12px 0;line-height:1.5}
+.notice-dismiss{position:fixed;right:24px;top:94px;z-index:501;background:var(--soft);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:20px}
+#notice:not(.hidden){padding-right:54px}
+.room-review-dialog{max-height:85vh;overflow-y:auto}
+@media(max-width:600px){.notice-dismiss{right:12px;top:75px}}

@@ -6,7 +6,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {readOfficeWorkbook,writeOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
+import {readOfficeWorkbook,readRoomPinsWorkbook,writeOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
 
 const args=process.argv.slice(2), has=x=>args.includes(x), option=k=>args.find(x=>x.startsWith(`--${k}=`))?.slice(k.length+3);
 const file=resolve(fileURLToPath(new URL('../scripts/legacy-fixtures/operations/ky-thi-05phong.json',import.meta.url)));
@@ -62,7 +62,7 @@ async function main(){
  const people=[];for(const room of r.rooms){
   const response=await fetch(`http://127.0.0.1:${port}/api/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(60000)});
   if(!response.ok)throw Error('Không xuất PIN phòng: '+(await response.text()).slice(0,200));
-  people.push(...readOfficeWorkbook(Buffer.from(await response.arrayBuffer()),headers));
+  people.push(...readRoomPinsWorkbook(Buffer.from(await response.arrayBuffer())).map(row=>[row[0],c.code,subject.name,room.physicalCode,row[1],row[2],row[3],row[4],row[5]]));
  }
  data.students=people.map(row=>({code:row[4],pin:row[8]}));data.status='CREATED';persist();
  const workbook=output.replace(/\.json$/i,'.xlsx');

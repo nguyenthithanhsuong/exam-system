@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import net from 'node:net';
 import { openOfficeStore, officePublicState } from '../khao-thi/store.mjs';
-import {readOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
+import {readOfficeWorkbook,readRoomPinsWorkbook} from '../khao-thi/subject-xlsx.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const rand=()=>randomBytes(36).toString('hex');
@@ -60,7 +60,7 @@ test('question bank → editable exam → USB/port → result → archive', {tim
   assert.equal((await req(a,`/campaigns/${id}/rooms/reset`,'POST',{})).code,200);
   x=await req(a,`/campaigns/${id}/rooms/auto`,'POST',{count:1,proctorsPerRoom:2,physicalCodes:['PC102']});const room=x.body.rooms[0];
   const pinRes=await fetch(`${a}/api/campaigns/${id}/rooms/${room.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${officeToken}`}});assert.equal(pinRes.status,200);
-  students=readOfficeWorkbook(Buffer.from(await pinRes.arrayBuffer()),['STT','Mã kỳ thi','Môn thi','Phòng thi','MSSV','Họ','Tên','Lớp','PIN đăng nhập']).map(r=>({code:r[4],pin:r[8]}));
+  students=readRoomPinsWorkbook(Buffer.from(await pinRes.arrayBuffer())).map(r=>({code:r[1],pin:r[5]}));
   const roster=await req(a,`/campaigns/${id}/roster`);assert.equal(roster.code,200);assert.equal(roster.body.rows.length,2);assert(!JSON.stringify(roster.body).includes('ignored@example.test'));
   const state=(await req(a,'/state')).body;const responseJson=JSON.stringify(state);
   assert(!responseJson.includes('pinHash')&&!responseJson.includes('ignored@example.test')&&!responseJson.includes(students[0].pin));
@@ -78,7 +78,7 @@ test('question bank → editable exam → USB/port → result → archive', {tim
   const kt=await login('ADMIN',roomToken);
   assert.equal((await req(b,'/room/start','POST',{},kt)).code,200);
   assert.equal((await req(b,'/admin/extend','POST',{studentCode:'SV01',minutes:5,reason:'Sự cố'},kt)).code,200);
-  for(const student of students){const t=await login(student.code,student.pin);const attempt=await req(b,'/student/attempt','GET',undefined,t);assert.equal(attempt.code,200);assert.equal(attempt.body.questions.length,1);assert.equal((await req(b,'/student/answer','POST',{questionId:q.id,choice:1},t)).code,200);assert.equal((await req(b,'/student/submit','POST',{},t)).code,200);}
+  for(const student of students){const t=await login(student.code,student.pin);const attempt=await req(b,'/student/attempt','GET',undefined,t);assert.equal(attempt.code,200);assert.equal(attempt.body.questions.length,1);assert.equal((await req(b,'/student/answer','POST',{questionId:q.id,choice:attempt.body.questions[0].choices.indexOf(q.choices[q.correctIndex])},t)).code,200);assert.equal((await req(b,'/student/submit','POST',{},t)).code,200);}
   assert.equal((await cli(['get-results',`--to=${b}`,`--output=${resFile}`],scriptEnv)).exit,0);
   const resultEnvelope=JSON.parse(readFileSync(resFile,'utf8'));
   const inspected=await req(a,'/results/import/preview','POST',resultEnvelope);

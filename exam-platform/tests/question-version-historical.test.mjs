@@ -16,7 +16,7 @@ const run=(file,args,env)=>new Promise((resolve,reject)=>{
 });
 // This integration includes 7,500 questions and hundreds of real scrypt hashes.
 // Measured at ~128s alone on Windows; allow bounded headroom under parallel CI load.
-test('question import staged preview persists; selection/dedupe; version increments and history; five historical scheduled example exams', {timeout:300000},async()=>{
+test('question import staged preview persists; selection/dedupe; without question versions; five historical scheduled example exams', {timeout:300000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'uhs-version-historical-')),port=await freePort(),token=secret();
  const env={...process.env,KHAO_THI_DATA_DIR:dir,KHAO_THI_PORT:String(port),KHAO_THI_HOST:'127.0.0.1',OFFICE_ADMIN_TOKEN:token,EXAM_TRANSFER_KEY:secret()};
  let server;
@@ -28,9 +28,9 @@ test('question import staged preview persists; selection/dedupe; version increme
   assert.equal((await api('/questions/import/draft','GET',undefined,false)).status,401);
   const sub=(await api('/subjects','POST',{code:'TST-IMPORT',name:'Thử nhập',outcomes:[{code:'CH01',title:'Chương 1'}]}));assert.equal(sub.status,200);
   const question={subjectId:sub.data.id,outcomeCode:'CH01',difficulty:3,stem:'Câu hỏi kiểm tra phiên bản?',choices:['Một','Hai','Ba','Bốn'],correctIndex:0,author:'Giảng viên'};
-  const one=await api('/questions','POST',question);assert.equal(one.status,200);assert.equal(one.data.version,1);
-  let changed=await api(`/questions/${one.data.id}`,'PATCH',{stem:'Câu hỏi kiểm tra phiên bản đã sửa?'});assert.equal(changed.status,200);assert.equal(changed.data.version,2);assert.equal(changed.data.revisionHistory.length,1);
-  const withoutChange=await api(`/questions/${one.data.id}`,'PATCH',{stem:'Câu hỏi kiểm tra phiên bản đã sửa?'});assert.equal(withoutChange.data.version,2);
+  const one=await api('/questions','POST',question);assert.equal(one.status,200);assert(!Object.hasOwn(one.data,'version'));assert(!Object.hasOwn(one.data,'revisionHistory'));
+  let changed=await api(`/questions/${one.data.id}`,'PATCH',{stem:'Câu hỏi kiểm tra phiên bản đã sửa?'});assert.equal(changed.status,200);assert(!Object.hasOwn(changed.data,'version'));assert(!Object.hasOwn(changed.data,'revisionHistory'));
+  const withoutChange=await api(`/questions/${one.data.id}`,'PATCH',{stem:'Câu hỏi kiểm tra phiên bản đã sửa?'});assert(!Object.hasOwn(withoutChange.data,'version'));
   let stage=await api('/questions/import/draft','PUT',{items:[
    {rowId:'row1',selected:true,question:{...question,stem:'Câu mới chưa được xuất bản'}},
    {rowId:'row2',selected:true,question:{...question,stem:'Câu mới chưa được xuất bản'}},

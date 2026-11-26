@@ -7,7 +7,7 @@ import {join,resolve} from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {createServer} from 'node:net';
 import {DatabaseSync} from 'node:sqlite';
-import {readOfficeWorkbook} from '../khao-thi/subject-xlsx.mjs';
+import {readOfficeWorkbook,readRoomPinsWorkbook} from '../khao-thi/subject-xlsx.mjs';
 import {stopTestServersAndRemoveTemp} from './process-cleanup.mjs';
 const root=resolve(import.meta.dirname,'..');
 const key=()=>randomBytes(40).toString('hex');
@@ -36,16 +36,16 @@ test('roster import defers PIN until room assigned; Excel export can repeat afte
   const r=(await officeCall(`/campaigns/${c.id}/rooms/auto`,'POST',{count:1,proctorsPerRoom:2,physicalCodes:['PM101']})).data.rooms[0];
   const exportPins=async()=>{
     const out=await officeCall(`/campaigns/${c.id}/rooms/${r.id}/pins.xlsx`,'POST',undefined,true);
-    assert.equal(out.status,200);return readOfficeWorkbook(out.data,headers);
+    assert.equal(out.status,200);return readRoomPinsWorkbook(out.data);
   };
-  const x1=await exportPins();assert.equal(x1.length,2);assert.equal(x1[0][1],'KYTEST');assert.equal(x1[0][3],'PM101');assert.match(x1[0][8],/^[0-9A-F]{10}$/);
+  const x1=await exportPins();assert.equal(x1.length,2);assert.equal(x1[0][1],'SV001');assert.equal(x1[0][5].length,10);assert.match(x1[0][5],/^[0-9A-F]{10}$/);
   const x2=await exportPins();assert.deepEqual(x2,x1,'tải lại không đổi PIN');
   const pkg=await officeCall(`/export/${c.id}/${r.id}`,'POST',{});assert.equal(pkg.status,200,JSON.stringify(pkg.data));
   const x3=await exportPins();assert.deepEqual(x3,x1,'tải PIN sau khi gói đã phát hành vẫn khớp');
-  const state=(await officeCall('/state')).data;assert(!JSON.stringify(state).includes(x1[0][8]));assert(!JSON.stringify(state).includes('pinVault'));
+  const state=(await officeCall('/state')).data;assert(!JSON.stringify(state).includes(x1[0][5]));assert(!JSON.stringify(state).includes('pinVault'));
   const file=readFileSync(join(dir,'office','khao-thi.sqlite'));
-  assert(!file.includes(Buffer.from(x1[0][8])),'PIN không nằm ở dạng rõ trong SQLite');
+  assert(!file.includes(Buffer.from(x1[0][5])),'PIN không nằm ở dạng rõ trong SQLite');
   assert.equal((await call(lan,'/admin/import',adminToken,'POST',pkg.data.envelope)).status,200);
-  for(const row of x3){const login=await call(lan,'/auth',null,'POST',{code:row[4],pin:row[8]});assert.equal(login.status,200,JSON.stringify(login.data));}
+  for(const row of x3){const login=await call(lan,'/auth',null,'POST',{code:row[1],pin:row[5]});assert.equal(login.status,200,JSON.stringify(login.data));}
  }finally{await stopTestServersAndRemoveTemp(ps,dir);}
 });
