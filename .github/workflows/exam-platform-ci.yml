@@ -23,7 +23,7 @@ concurrency:
 jobs:
   frontend-regression:
     name: 'Required - UHS UI, API, database and security regression'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
@@ -60,7 +60,7 @@ jobs:
 
   khao-thi:
     name: 'Required - Khao Thi: syntax + seed + API'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -83,7 +83,7 @@ jobs:
 
   thi-lan:
     name: 'Required - Thi LAN: syntax + offline end-to-end'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -103,7 +103,7 @@ jobs:
 
   docker-system:
     name: 'Required - Docker: isolated Exam Platform containers'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -166,7 +166,7 @@ jobs:
 
   prototype-advisory:
     name: 'Advisory only - Prototype (never blocks product CI)'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 20
     steps:
