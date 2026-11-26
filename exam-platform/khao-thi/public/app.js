@@ -1,7 +1,25 @@
+import { bar, mountSplitter, initializeUi, mountSearchableSelect, allocationStatus, mountActionBar } from '/ui/components.js';
+import { QuestionTree, indexQuestionBank, mountBankExplorer, showQuestionPreview } from '/ui/question-tree.js';
 const el=id=>document.getElementById(id), html=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={subjects:[],questions:[],matrices:[],campaigns:[],papers:[],imports:[],archivedCampaigns:[]};
 let suggested=[],view='dashboard',activePaper=null,activeCampaign=null,editingSubject=null,editingMatrix=null,editingQuestion=null,matrixRows=[],activeAttachment=null,attachmentUrl=null;
 let questionPage=0;const questionPageSize=100;
+let indexedQuestions=null,indexedSubjects=null,bankGroups=[];
+const bankIndex=()=>{if(indexedQuestions!==state.questions||indexedSubjects!==state.subjects){indexedQuestions=state.questions;indexedSubjects=state.subjects;bankGroups=indexQuestionBank(state.subjects,state.questions);}return bankGroups;};
+const mainBankTree=mountBankExplorer(document.querySelector('.question-zone-list'),{label:'Duyệt ngân hàng câu hỏi',onSelect:filter=>{
+  el('qfilter').value=filter.subjectId;drawOutcomeFilter();el('qoutcome-filter').value=filter.outcomeCode;el('qdifficulty-filter').value=filter.difficulty;questionPage=0;drawQuestions();
+}});
+const bankPanel=document.querySelector('.question-zone-list'),bankHeading=document.createElement('div'),bankActions=document.createElement('div');bankHeading.className='panel-title-row';bankActions.className='actions compact-actions';
+for(const [text,action]of [['Tạo câu hỏi',()=>{el('cancel-question-edit').click();el('question-create-fold').open=true;el('form-question').scrollIntoView({block:'start'});el('question-subject').focus({preventScroll:true});}],['Nhập Excel / Word',()=>{document.querySelector('.question-zone-import').scrollIntoView({block:'start'});el('question-import-file').focus({preventScroll:true});}]]){const button=document.createElement('button');button.type='button';button.className='btn secondary';button.textContent=text;button.onclick=action;bankActions.append(button);}
+bankHeading.append(bankPanel.querySelector('h2'),bankActions);bankPanel.prepend(bankHeading);
+const manualTreePanel=document.createElement('details');manualTreePanel.className='manual-bank-tree';manualTreePanel.open=true;
+const manualTreeSummary=document.createElement('summary');manualTreeSummary.textContent='Duyệt cây câu hỏi của môn đang soạn';
+const manualTreeHost=document.createElement('div');manualTreePanel.append(manualTreeSummary,manualTreeHost);document.querySelector('.paper-bank').insertBefore(manualTreePanel,document.querySelector('.paper-filters'));
+const manualBankTree=new QuestionTree(manualTreeHost,{label:'Chọn nhóm câu hỏi để soạn đề',onSelect:filter=>{
+  el('manual-subject').value=filter.subjectId;el('manual-outcome').value='ALL';drawManual();el('manual-outcome').value=filter.outcomeCode;el('manual-difficulty').value=filter.difficulty;manualPage=0;drawManual();
+}});
+let manualGroupsCache=[],manualGroupSource=null,manualGroupKey='';
+mountSplitter(document.querySelector('.paper-workspace'),{key:'paper-composer',initial:55,label:'Độ rộng vùng ma trận đối chiếu'});
 const token=()=>sessionStorage.getItem('office_token')||'';
 // Keep the paper basket outside animated page containers: their transform would trap position:fixed.
 const floatingPaperCart=el('paper-review-open');
@@ -14,7 +32,7 @@ function syncFloatingPaperCart(){floatingPaperCart.classList.toggle('hidden',vie
 const notice=(s,error=false)=>{const x=el('notice');x.classList.remove('hidden');x.classList.toggle('error',error);x.textContent=s;const authError=el('auth-error');if(error&&authError&&!el('auth-gate').classList.contains('hidden')){authError.textContent=s;authError.classList.remove('hidden');}};
 let pending=0;
 function loading(active){pending=Math.max(0,pending+(active?1:-1));el('loading-strip').classList.toggle('hidden',pending===0);}
-function authenticated(yes){const shell=el('app-shell');shell.inert=!yes;shell.classList.toggle('is-locked',!yes);el('auth-gate').classList.toggle('hidden',yes);el('connection-dot').classList.toggle('online',yes);el('connection-state').textContent=yes?'Đã kết nối máy chủ':'Chưa kết nối';if(yes){el('auth-error').classList.add('hidden');}syncFloatingPaperCart();}
+function authenticated(yes){const shell=el('app-shell');shell.inert=!yes;shell.classList.toggle('is-locked',!yes);el('auth-gate').classList.toggle('hidden',yes);el('connection-dot').classList.toggle('online',yes);el('connection-state').textContent=yes?'Đã kết nối máy chủ':'Chưa kết nối';if(yes){el('auth-error').classList.add('hidden');}}
 function closeNav(){el('app-shell').classList.remove('sidebar-open');el('sidebar-toggle').setAttribute('aria-expanded','false');}
 el('sidebar-toggle').onclick=()=>{const open=el('app-shell').classList.toggle('sidebar-open');el('sidebar-toggle').setAttribute('aria-expanded',String(open));};
 el('sidebar-scrim').onclick=closeNav;
@@ -50,7 +68,7 @@ function putSelect(id,arr,label,selected){el(id).innerHTML=options(arr,label,sel
 function render(){
   const difficulties=[1,2,3,4,5,6].map(level=>({label:`Mức ${level}`,count:state.questions.filter(q=>Number(q.difficulty)===level).length}));
   const paperGroups=[{label:'Đang soạn',count:state.papers.filter(p=>p.status==='DRAFT').length},{label:'Đã khóa',count:state.papers.filter(p=>p.status==='LOCKED').length}];
-  const bars=items=>{const max=Math.max(1,...items.map(i=>i.count));return items.some(i=>i.count)?items.map(i=>`<div class="chart-item"><span>${html(i.label)}</span><div class="bar-track" role="meter" aria-label="${html(i.label)}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${i.count}"><div class="bar-fill" style="--percent:${(i.count/max*100).toFixed(1)}%"></div></div><strong>${i.count}</strong></div>`).join(''):'<div class="chart-empty">Chưa có dữ liệu để hiển thị.</div>';};
+  const bars=items=>{const max=Math.max(1,...items.map(i=>i.count));return items.some(i=>i.count)?items.map(i=>`<div class="chart-item"><span>${html(i.label)}</span><div class="bar-track" role="meter" aria-label="${html(i.label)}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${i.count}">${bar((i.count/max*100).toFixed(1),100,'Tiến độ')}</div><strong>${i.count}</strong></div>`).join(''):'<div class="chart-empty">Chưa có dữ liệu để hiển thị.</div>';};
   el('difficulty-chart').innerHTML=bars(difficulties);
   el('paper-chart').innerHTML=bars(paperGroups);
   el('stats').innerHTML=[['Môn học',state.subjects.length],['Câu hỏi',state.questions.length],['Ma trận đề',state.matrices.filter(m=>!m.archivedAt).length],['Đề thi',state.papers.length],['Kỳ thi',state.campaigns.length],['Phòng',state.campaigns.reduce((n,c)=>n+c.rooms.length,0)],['Phòng đã nhận kết quả',state.imports.length]].map(([name,n])=>`<div class="stat"><strong>${n}</strong><small>${name}</small></div>`).join('');
@@ -99,10 +117,14 @@ function drawQuestions(){
   const pageCount=Math.max(1,Math.ceil(items.length/questionPageSize));
   questionPage=Math.max(0,Math.min(questionPage,pageCount-1));
   const start=questionPage*questionPageSize,end=Math.min(start+questionPageSize,items.length);
-  el('list-questions').innerHTML=table(['Môn','CĐR / Chương','Độ khó','Nội dung','Phiên bản','Đúng','Thao tác'],items.slice(start,end).map(x=>row([html(nameOf(x.subjectId)),html(x.outcomeCode),x.difficulty,html(x.stem),`<button type="button" class="tag version-tag" data-question-history="${html(x.id)}" title="Xem lịch sử phiên bản">v${Number(x.version)||1}</button>`,'ABCD'[x.correctIndex],`<button class="btn secondary" data-question-edit="${html(x.id)}">Sửa</button> <button class="btn secondary" data-question-delete="${html(x.id)}">Xóa</button>`])));
+  el('list-questions').innerHTML=table(['Câu hỏi','Thao tác'],items.slice(start,end).map(x=>row([
+    `<span class="question-stem-preview">${html(x.stem)}</span><div class="question-row-meta">${html(nameOf(x.subjectId))} · ${html(x.outcomeCode)} · Mức ${x.difficulty}</div><button type="button" class="text-action version-tag" data-question-history="${html(x.id)}">Phiên bản ${Number(x.version)||1} · Xem lịch sử</button>`,
+    `<div class="question-row-actions"><button class="btn secondary" data-question-view="${html(x.id)}">Xem</button><button class="btn secondary" data-question-edit="${html(x.id)}">Sửa</button><button class="btn secondary danger" data-question-delete="${html(x.id)}">Xóa</button></div>`
+  ])));
   el('question-page-info').textContent=items.length?`${start+1}–${end} / ${items.length} câu · Trang ${questionPage+1}/${pageCount}`:'0 câu';
   el('question-prev').disabled=questionPage===0;
   el('question-next').disabled=questionPage>=pageCount-1;
+  mainBankTree.update(bankIndex(),{subjectId:filter,outcomeCode:outcome,difficulty});
 }
 const matrixFormat=rows=>rows.map(r=>[state.subjects.find(s=>s.id===r.subjectId)?.code||r.subjectId,r.outcomeCode,r.difficulty,r.count].join(',')).join('\n');
 function renderMatrixOutcome(){
@@ -169,7 +191,9 @@ document.addEventListener('click',e=>{
 async function refresh(){state=await api('/state');render();authenticated(true);if(!draftLoaded){await restoreDrafts();await loadQuestionImportStage();draftLoaded=true;}}
 function matrixFromInput(){
   const c=byId(state.campaigns,val('paper-campaign'));if(!c)throw Error('Chưa chọn kỳ thi');
-  const templateId=val('paper-template'),subjectId=val('paper-subject');const selection={campaignId:c.id,...(subjectId&&subjectId!=='LEGACY'?{subjectId}:{})};if(templateId)return {...selection,templateId};
+  const templateId=val('paper-template'),subjectId=val('paper-subject');const selection={campaignId:c.id,...(subjectId&&subjectId!=='LEGACY'?{subjectId}:{})};
+  if(activePaper&&!paperMatrixOverride)return selection; // Backend retains the paper's saved snapshot.
+  if(templateId)return {...selection,templateId};
   if(!activePaper || !byId(state.papers,activePaper)?.matrix?.length)throw Error('Chọn một ma trận đề thi đã lưu');
   const lines=val('matrix').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   if(!lines.length)throw Error('Chọn ma trận đề đã lưu hoặc nhập ma trận riêng');
@@ -335,7 +359,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-question-h
  el('question-history-dialog').showModal();
 });
 el('question-history-close').onclick=()=>el('question-history-dialog').close();
-el('cancel-question-edit').onclick=()=>{editingQuestion=null;el('form-question').reset();renderOutcomes();void clearDraft('questions');};
+function syncQuestionEditor(){el('question-form-title').textContent=editingQuestion?'Chỉnh sửa câu hỏi':'Tạo câu hỏi trắc nghiệm';el('question-save').textContent=editingQuestion?'Lưu thay đổi câu hỏi':'Thêm câu hỏi';}
+el('cancel-question-edit').onclick=()=>{editingQuestion=null;syncQuestionEditor();el('form-question').reset();renderOutcomes();void clearDraft('questions');};
 el('campaign-detail-close').onclick=()=>el('campaign-detail-dialog').close();
 function showCampaignDetail(c){
  el('campaign-detail-heading').textContent=`${c.code} · ${c.name}`;
@@ -439,7 +464,7 @@ el('show-results').onclick=()=>run(async()=>{
  const total=rooms.reduce((n,r)=>n+r.results.length,0),completed=rooms.reduce((n,r)=>n+r.results.filter(s=>s.status!=='ABSENT').length,0),incidents=rooms.reduce((n,r)=>n+r.incidents.length,0);
  const avg=total?(rooms.reduce((n,r)=>n+r.results.reduce((a,s)=>a+(s.total?s.correct/s.total:0),0),0)/total*100):0;
  const statusCounts={SUBMITTED:0,AUTO_SUBMITTED:0,ABSENT:0};for(const r of rooms)for(const s of r.results)statusCounts[s.status]=(statusCounts[s.status]||0)+1;
- const bars=Object.entries(statusCounts).map(([k,n])=>`<div class="result-dist-row"><span>${html(({SUBMITTED:'Đã nộp',AUTO_SUBMITTED:'Tự động nộp',ABSENT:'Vắng'})[k]||k)}</span><div class="bar-track"><div class="bar-fill" style="--percent:${total?n/total*100:0}%"></div></div><strong>${n}</strong></div>`).join('');
+ const bars=Object.entries(statusCounts).map(([k,n])=>`<div class="result-dist-row"><span>${html(({SUBMITTED:'Đã nộp',AUTO_SUBMITTED:'Tự động nộp',ABSENT:'Vắng'})[k]||k)}</span><div class="bar-track">${bar(total?n/total*100:0,100,'Tiến độ')}</div><strong>${n}</strong></div>`).join('');
  el('result-display').innerHTML=`<div class="result-stats"><article><span>Bài đã nhận</span><strong>${total}</strong></article><article><span>Đã dự thi</span><strong>${completed}</strong></article><article><span>Tỷ lệ câu đúng TB</span><strong>${avg.toFixed(1)}%</strong></article><article><span>Sự cố</span><strong>${incidents}</strong></article></div><div class="panel result-overview"><h3>Phân phối trạng thái dự thi</h3>${bars}</div><div class="room-result-grid">${rooms.map(r=>{const n=r.results.length,students=r.results.filter(s=>s.status!=='ABSENT').length,correct=n?r.results.reduce((a,s)=>a+(s.total?s.correct/s.total:0),0)/n*100:0;
  return `<article class="room-result-card"><div class="section-inline"><h3>${html(r.code)} · ${html(r.physicalCode)}</h3><span class="tag">${r.imported?'Đã nhận':'Chưa nhận'}</span></div><div class="room-result-kpis"><div><strong>${n}/${r.expectedStudents||n}</strong><span>Bài nhận</span></div><div><strong>${students}</strong><span>Dự thi</span></div><div><strong>${correct.toFixed(1)}%</strong><span>Tỷ lệ đúng</span></div><div><strong>${r.incidents.length}</strong><span>Sự cố</span></div></div><div class="bar-track"><div class="bar-fill" style="--percent:${correct}%"></div></div><p><strong>Giám thị:</strong> ${r.proctors.length?r.proctors.map(p=>html(`${p.code} · ${p.name}`)).join(' / '):'Không có thông tin (kết quả lịch sử)'}</p><details class="room-result-detail"><summary>Xem bài thi và sự cố</summary>${table(['Sinh viên','Trạng thái','Đúng','Sai','Tổng câu'],r.results.map(s=>row([html(s.studentCode),html(s.status),s.correct,s.wrong,s.total])))}<h3>Sự cố phòng (${r.incidents.length})</h3>${table(['Thời gian','Sinh viên','Loại','Nội dung','Trạng thái','Kết quả xử lý','Minh chứng'],r.incidents.map(i=>row([fmt(i.at),html(i.studentCode||'Toàn phòng'),html(i.category),html(i.message),html(({NEW:'Chưa tiếp nhận',ACKNOWLEDGED:'Đang xử lý',RESOLVED:'Đã xử lý'})[i.status]||'Chưa tiếp nhận'),html(i.resolution||'—'),i.attachment?`<button class="btn secondary" data-evidence="${html(i.id)}">Xem file</button>`:'—'])))}<h3>Nhật ký quyết định (${(r.audit||[]).length})</h3>${table(['Thời gian','Quyết định','Đối tượng','Số phút','Lý do'],(r.audit||[]).map(a=>row([fmt(a.at),html(({ROOM_STARTED:'Mở ca',TIME_EXTENDED:'Cộng giờ sinh viên',ROOM_TIME_EXTENDED:'Cộng giờ phòng',ROOM_FORCE_STOPPED:'Ngừng thi',RESULT_EXPORTED:'Xuất kết quả',INCIDENT_REPORTED:'Báo sự cố',INCIDENT_STATUS_CHANGED:'Xử lý sự cố'})[a.action]||a.action),html(a.studentCode||a.studentCodes?.join(', ')||'Toàn phòng'),html(a.minutes||'—'),html(a.reason||'—')])))}</details></article>`;}).join('')||'<div class="chart-empty">Chưa có phòng thi.</div>'}</div>`;
 });
@@ -450,10 +475,11 @@ let manualPage = 0;
 const manualPageSize = 40;
 let draftLoaded = false;
 const dirtySections = new Set();
+const draftRevisions=new Map(),clearingDrafts=new Set();let draftSaveTask=null;
 const sectionForForm = { 'form-subject':'subjects', 'form-matrix':'matrices', 'form-question':'questions', 'form-campaign':'campaigns', 'form-paper':'papers' };
 const formattedNumber = value => Number(value || 0).toLocaleString('vi-VN');
-function markDraft(section){if(!token())return;dirtySections.add(section);el('draft-indicator').textContent='Có thay đổi chưa lưu';el('draft-indicator').classList.add('unsaved');}
-async function clearDraft(section){dirtySections.delete(section);try{await api(`/ui-drafts?section=${encodeURIComponent(section)}`,'DELETE');}catch{}el('draft-indicator').textContent='Đã lưu bản chính';el('draft-indicator').classList.remove('unsaved');}
+function markDraft(section){if(!token())return;draftRevisions.set(section,(draftRevisions.get(section)||0)+1);dirtySections.add(section);el('draft-indicator').textContent='Có thay đổi chưa lưu';el('draft-indicator').classList.add('unsaved');}
+async function clearDraft(section){const revision=(draftRevisions.get(section)||0)+1;draftRevisions.set(section,revision);dirtySections.delete(section);clearingDrafts.add(section);try{if(draftSaveTask)await draftSaveTask;await api(`/ui-drafts?section=${encodeURIComponent(section)}`,'DELETE');}catch{}finally{clearingDrafts.delete(section);}if(draftRevisions.get(section)===revision){el('draft-indicator').textContent='Đã lưu bản chính';el('draft-indicator').classList.remove('unsaved');}}
 function renderSubjectRows(rows){
   const wrap=el('subject-outcome-rows');wrap.replaceChildren();
   for(const entry of rows.length?rows:[{code:'',title:''}]){
@@ -493,9 +519,9 @@ function renderDashboardExtras(){
  if(upcoming.length)el('live-campaigns').innerHTML+=`<div class="live-caption">Sắp diễn ra</div>${upcoming.slice(0,3).map(card).join('')}`;
  el('dashboard-updated').textContent='Theo lịch dự kiến · không phải tín hiệu trực tiếp từ LAN';
  const max=Math.max(1,...state.subjects.map(s=>state.questions.filter(q=>q.subjectId===s.id).length));
- el('subject-chart').innerHTML=state.subjects.length?state.subjects.slice(0,8).map(s=>{const n=state.questions.filter(q=>q.subjectId===s.id).length;return `<div class="chart-item"><span title="${html(s.name)}">${html(s.code)}</span><div class="bar-track"><div class="bar-fill" style="--percent:${(n/max*100).toFixed(2)}%"></div></div><strong>${formattedNumber(n)}</strong></div>`;}).join(''):'<div class="chart-empty">Chưa có môn.</div>';
+ el('subject-chart').innerHTML=state.subjects.length?state.subjects.slice(0,8).map(s=>{const n=state.questions.filter(q=>q.subjectId===s.id).length;return `<div class="chart-item"><span title="${html(s.name)}">${html(s.code)}</span><div class="bar-track">${bar((n/max*100).toFixed(2),100,'Tiến độ')}</div><strong>${formattedNumber(n)}</strong></div>`;}).join(''):'<div class="chart-empty">Chưa có môn.</div>';
  const count=state.campaigns.reduce((a,c)=>a+c.rooms.filter(r=>r.exports?.length).length,0),got=state.campaigns.reduce((a,c)=>a+c.rooms.filter(r=>r.exports?.length&&r.exports.every(e=>e.importedAt)).length,0);
- el('result-progress').innerHTML=`<div class="progress-summary"><strong>${got}/${count}</strong><span>phòng đã gửi kết quả trong số phòng đã xuất gói</span></div><div class="bar-track"><div class="bar-fill" style="--percent:${count?got/count*100:0}%"></div></div>`;
+ el('result-progress').innerHTML=`<div class="progress-summary"><strong>${got}/${count}</strong><span>phòng đã gửi kết quả trong số phòng đã xuất gói</span></div><div class="bar-track">${bar(count?got/count*100:0,100,'Tiến độ')}</div>`;
 }
 // One subject per new matrix, fixed 6 difficulty columns; historic multi-subject matrices remain readable.
 function matrixRowsDisplay(rows){
@@ -505,6 +531,11 @@ function matrixRowsDisplay(rows){
   return `<div class="matrix-read-group"><h4>${html(sub?.code||'')} · ${html(sub?.name||'')}</h4><div class="tablewrap"><table class="matrix-grid-table"><thead><tr><th scope="col">CĐR / Chương</th>${[1,2,3,4,5,6].map(d=>`<th scope="col">M${d}</th>`).join('')}<th>Tổng</th></tr></thead><tbody>${codes.map(code=>{const cells=[1,2,3,4,5,6].map(d=>rows.find(r=>r.subjectId===sid&&r.outcomeCode===code&&r.difficulty===d)?.count||0);return `<tr><th scope="row">${html(code)}</th>${cells.map(n=>`<td>${n||'–'}</td>`).join('')}<td><strong>${cells.reduce((a,b)=>a+b,0)}</strong></td></tr>`;}).join('')}</tbody></table></div></div>`;
  }).join('');
 }
+function matrixAllocationHint(available,count){
+ const {total,remaining,shortage}=allocationStatus(available,count);
+ const minimum=count>0&&count<5;
+ return `<small class="matrix-availability${shortage?' is-short':minimum?' is-invalid':!total?' is-empty':''}" title="Số chưa phân bổ / số có trong cùng môn, CĐR và mức độ; không trừ câu khỏi ngân hàng">${total?`Còn <strong>${formattedNumber(remaining)}/${formattedNumber(total)}</strong> câu`:'Kho trống'}${shortage?`<span>Thiếu ${formattedNumber(shortage)} câu</span>`:minimum?'<span>Ít nhất 5 câu/ô</span>':''}</small>`;
+}
 function renderMatrixEditor(){
  const sid=val('matrix-subject'),subject=byId(state.subjects,sid),outcomes=subject?.outcomes||[];
  const output=el('matrix-edit-rows');
@@ -513,7 +544,7 @@ function renderMatrixEditor(){
  const tbody=outcomes.map(o=>{
   const cells=[1,2,3,4,5,6].map(d=>{
    const old=matrixRows.find(r=>r.subjectId===sid&&r.outcomeCode===o.code&&r.difficulty===d);const available=matrixAvailability({subjectId:sid,outcomeCode:o.code,difficulty:d,count:0});
-   return `<td><input class="matrix-cell" type="number" min="0" max="200" step="1" value="${old?.count||0}" data-outcome="${html(o.code)}" data-difficulty="${d}" aria-label="${html(o.code)} mức ${d}"/><small class="${old?.count>available?'matrix-shortage':'field-help'}">Có ${available}</small></td>`;
+   return `<td><input class="matrix-cell" type="number" min="0" max="200" step="1" value="${old?.count||0}" data-outcome="${html(o.code)}" data-difficulty="${d}" aria-label="${html(o.code)} mức ${d}"/>${matrixAllocationHint(available,old?.count||0)}</td>`;
   });
   const total=matrixRows.filter(r=>r.subjectId===sid&&r.outcomeCode===o.code).reduce((n,r)=>n+r.count,0);
   return `<tr><th scope="row"><strong>${html(o.code)}</strong><small>${html(o.title)}</small></th>${cells.join('')}<td class="matrix-row-sum" data-row="${html(o.code)}">${total}</td></tr>`;
@@ -531,12 +562,14 @@ function updateMatrixTotals(){
 el('matrix-edit-rows').addEventListener('input',e=>{
  const input=e.target.closest('.matrix-cell');if(!input)return;
  const count=Number(input.value),sid=val('matrix-subject'),code=input.dataset.outcome,difficulty=Number(input.dataset.difficulty);
- if(!Number.isInteger(count)||count<0||count>200){input.setCustomValidity('Nhập từ 0 đến 200');input.reportValidity();return;}
- if(count>0&&count<5){input.setCustomValidity('Mỗi ô có câu phải có ít nhất 5 câu');input.reportValidity();return;}
+ const available=matrixAvailability({subjectId:sid,outcomeCode:code,difficulty,count});
+ input.nextElementSibling.outerHTML=matrixAllocationHint(available,count);
+ const invalid=!Number.isInteger(count)||count<0||count>200||(count>0&&count<5);
+ input.setAttribute('aria-invalid',String(invalid));
+ if(!Number.isInteger(count)||count<0||count>200){input.setCustomValidity('Nhập từ 0 đến 200');return;}
+ if(count>0&&count<5){input.setCustomValidity('Mỗi ô có câu phải có ít nhất 5 câu');return;}
  input.setCustomValidity('');matrixRows=matrixRows.filter(r=>!(r.subjectId===sid&&r.outcomeCode===code&&r.difficulty===difficulty));
  if(count>0)matrixRows.push({subjectId:sid,outcomeCode:code,difficulty,count});
- const available=matrixAvailability({subjectId:sid,outcomeCode:code,difficulty,count});
- const subline=input.nextElementSibling;subline.className=count>available?'matrix-shortage':'field-help';
  updateMatrixTotals();markDraft('matrices');
 });
 el('matrix-subject').onchange=()=>{
@@ -616,17 +649,20 @@ function renderPaperSubjectChoices(selected=null){
 }
 // Search the stored matrices, restricted to the selected subject.
 function renderMatrixSelect(){
- const selected=val('paper-template'),keyword=val('paper-template-search').toLocaleLowerCase('vi').trim(),campaign=byId(state.campaigns,val('paper-campaign')),subjectId=val('paper-subject');
- const allowed=state.matrices.filter(m=>!m.archivedAt&&(!campaign||m.rows.every(r=>campaign.subjectIds.includes(r.subjectId)))&&(subjectId==='LEGACY'||!subjectId||m.rows.every(r=>r.subjectId===subjectId))&&`${m.code} ${m.name}`.toLocaleLowerCase('vi').includes(keyword));
- el('paper-template').innerHTML='<option value="">Chọn ma trận đã lưu</option>'+options(allowed,m=>`${m.code} · ${m.name} (${m.rows.reduce((n,r)=>n+r.count,0)} câu)`);
- el('paper-template').value=allowed.some(x=>x.id===selected)?selected:'';
+ const selected=val('paper-template'),campaign=byId(state.campaigns,val('paper-campaign')),subjectId=val('paper-subject');
+ const allowed=state.matrices.filter(m=>!m.archivedAt&&(!campaign||m.rows.every(r=>campaign.subjectIds.includes(r.subjectId)))&&(subjectId==='LEGACY'||!subjectId||m.rows.every(r=>r.subjectId===subjectId)));
+  const saved=byId(state.papers,activePaper);
+  el('paper-template').innerHTML=`<option value="">${saved?'Ma trận đã lưu cùng đề ('+saved.matrix.reduce((n,r)=>n+r.count,0)+' câu)':'Chọn ma trận đã lưu'}</option>`+options(allowed,m=>`${m.code} · ${m.name} (${m.rows.reduce((n,r)=>n+r.count,0)} câu)`);
+ el('paper-template').value=allowed.some(x=>x.id===selected)?selected:'';paperMatrixPicker.refresh();
 }
-function matrixForPaper(){const m=byId(state.matrices,val('paper-template'));return m?.rows||byId(state.papers,activePaper)?.matrix||[];}
+function matrixForPaper(){const saved=byId(state.papers,activePaper);if(saved&&!paperMatrixOverride)return saved.matrix;const m=byId(state.matrices,val('paper-template'));return m?.rows||saved?.matrix||[];}
 function renderPaperComparison(){
  const rows=matrixForPaper(),sel=[...paperChosen].map(id=>byId(state.questions,id)).filter(Boolean);
  el('paper-basket-count').textContent=`${formattedNumber(sel.length)} câu`;
- el('paper-commit-count').textContent=`${formattedNumber(sel.length)} câu đã chọn`;
- const sum=rows.reduce((n,r)=>n+r.count,0);let matches=0;
+ el('floating-basket-count').textContent=formattedNumber(sel.length);
+ const sum=rows.reduce((n,r)=>n+r.count,0);
+ el('paper-commit-count').textContent=rows.length?`${formattedNumber(sel.length)} / ${formattedNumber(sum)} câu`:`${formattedNumber(sel.length)} câu trong giỏ`;
+ let matches=0;
  if(!rows.length){el('paper-matrix-comparison').innerHTML='<div class="chart-empty">Chọn ma trận đề thi để xem chỉ tiêu.</div>';}
  else{
   const subjects=[...new Set(rows.map(r=>r.subjectId))];
@@ -637,12 +673,20 @@ function renderPaperComparison(){
       let rowTotal=0;
       const cells=[1,2,3,4,5,6].map(d=>{const r=rows.find(x=>x.subjectId===sid&&x.outcomeCode===code&&x.difficulty===d);if(!r)return '<td class="matrix-unused">—</td>';
         const actual=sel.filter(q=>q.subjectId===sid&&q.outcomeCode===code&&q.difficulty===d).length;rowTotal+=actual;if(actual===r.count)matches++;
-        return `<td class="${actual===r.count?'matrix-ok':'matrix-shortage'}">${actual} / ${r.count}</td>`;
+        const available=bankIndex().find(g=>g.subject.id===sid)?.outcomes.get(code)?.levels.get(d)||0;
+        return `<td class="${actual===r.count?'matrix-ok':'matrix-shortage'}"><strong>${actual} / ${r.count}</strong><small class="matrix-stock">Kho: ${available}</small></td>`;
       });return `<tr><th scope="row">${html(code)}</th>${cells.join('')}<td><strong>${rowTotal}</strong></td></tr>`;
     }).join('')}</tbody></table></div>`;
   }
-  el('paper-matrix-comparison').innerHTML=`<div class="paper-progress"><strong>${sel.length}/${sum} câu</strong><span>${matches}/${rows.length} ô khớp</span></div><div class="bar-track"><div class="bar-fill" style="--percent:${sum?Math.min(100,sel.length/sum*100):0}%"></div></div>${matrixTables}`;
+  el('paper-matrix-comparison').innerHTML=`<div class="paper-progress"><strong>${sel.length}/${sum} câu</strong><span>${matches}/${rows.length} ô khớp</span></div><div class="bar-track">${bar(sum?Math.min(100,sel.length/sum*100):0,100,'Tiến độ')}</div>${matrixTables}`;
  }
+ const locked=byId(state.papers,activePaper)?.status==='LOCKED';
+ const matched=rows.length>0&&matches===rows.length&&sel.length===sum;
+ for(const id of ['save-paper','paper-review-save'])el(id).disabled=locked||!rows.length;
+ for(const id of ['finalize-paper','paper-review-finalize'])el(id).disabled=locked||!matched;
+ el('preview').disabled=locked||!rows.length;
+ el('paper-commit-help').textContent=locked?'Đề đã khóa · Chỉ xem':!rows.length?'Chọn ma trận trước':matched?'Đã khớp ma trận':'Chưa khớp ma trận';
+ el('matrix-preview').textContent=locked?'Đề đã khóa · Chỉ xem, không chỉnh sửa':!rows.length?'Bước tiếp theo: chọn ma trận đề thi đã lưu.':matches===rows.length&&sel.length===sum?'Đã khớp ma trận · Rà soát câu đã chọn trước khi khóa đề.':`Đang soạn · ${sel.length}/${sum} câu · ${matches}/${rows.length} ô khớp ma trận`;
  const basket=sel.slice(0,80);
  el('paper-basket').innerHTML=basket.length?basket.map((q,i)=>`<div class="basket-entry"><span>${i+1}. ${html(q.stem)}</span><button class="basket-remove" type="button" data-basket-remove="${html(q.id)}" aria-label="Bỏ câu khỏi giỏ">×</button></div>`).join('')+(sel.length>80?`<small>+ ${sel.length-80} câu khác · Mở Rà soát để xem toàn bộ</small>`:''):'<div class="chart-empty">Chưa chọn câu nào.</div>';
 }
@@ -667,6 +711,9 @@ function drawManual(){
  el('manual-questions').innerHTML=subset.map(q=>`<label class="paper-question"><input type="checkbox" class="manual-choice" value="${html(q.id)}" ${paperChosen.has(q.id)?'checked':''} ${isLocked?'disabled':''}/><div class="paper-question-body"><div class="paper-question-tags"><span>${html(nameOf(q.subjectId))}</span><span>${html(q.outcomeCode)}</span><span>Mức ${q.difficulty}</span></div><p>${html(q.stem)}</p></div></label>`).join('')||'<div class="chart-empty">Không có câu hỏi phù hợp với bộ lọc.</div>';
  el('manual-page-info').textContent=`${formattedNumber(filtered.length)} câu · Trang ${manualPage+1}/${pageCount}`;
  el('manual-prev').disabled=manualPage===0;el('manual-next').disabled=manualPage===pageCount-1;
+ const groups=bankIndex(),groupKey=JSON.stringify([c?.id,currentSubject]);
+ if(manualGroupSource!==groups||manualGroupKey!==groupKey){manualGroupsCache=groups.filter(g=>c?.subjectIds.includes(g.subject.id)&&(currentSubject==='LEGACY'||!currentSubject||g.subject.id===currentSubject));manualGroupSource=groups;manualGroupKey=groupKey;}
+ manualBankTree.update(manualGroupsCache,{subjectId:selectedSub,outcomeCode:outcome,difficulty:level});
  renderPaperComparison();
 }
 function openPaper(id){
@@ -678,8 +725,7 @@ function openPaper(id){
  el('paper-campaign').value=p.campaignId;renderPaperSubjectChoices(p.subjectId||'LEGACY');el('form-paper').elements.title.value=p.title;el('paper-template-search').value='';renderMatrixSelect();
  el('paper-template').value=p.templateId&&state.matrices.some(m=>m.id===p.templateId&&!m.archivedAt)?p.templateId:'';
  el('matrix').value=matrixFormat(p.matrix);paperChosen=new Set(p.selectedIds);suggested=[...p.selectedIds];manualPage=0;drawManual();
- el('save-paper').disabled=p.status!=='DRAFT';el('finalize-paper').disabled=p.status!=='DRAFT';el('preview').disabled=p.status!=='DRAFT';
- el('matrix-preview').textContent=p.status==='LOCKED'?'Đề đã khóa · Chỉ xem, không chỉnh sửa':`Đang soạn · ${p.selectedIds.length} câu`;window.scrollTo({top:0,behavior:'smooth'});
+ el('matrix-preview').textContent=p.status==='LOCKED'?'Đề đã khóa · Chỉ xem, không chỉnh sửa':`Đang soạn · ${p.selectedIds.length} câu`;window.scrollTo({top:0,behavior:'instant'});
 }
 for(const id of ['manual-search','manual-subject','manual-outcome','manual-difficulty'])el(id).addEventListener(id==='manual-search'?'input':'change',()=>{manualPage=0;drawManual();});
 el('manual-prev').onclick=()=>{manualPage=Math.max(0,manualPage-1);drawManual();};el('manual-next').onclick=()=>{manualPage++;drawManual();};
@@ -720,8 +766,8 @@ el('paper-campaign').onchange=()=>{
 };
 el('paper-review-open').onclick=()=>{
  const rows=matrixForPaper(),chosen=[...paperChosen].map(id=>byId(state.questions,id)).filter(Boolean),stats=rows.map(r=>({...r,actual:chosen.filter(q=>q.subjectId===r.subjectId&&q.outcomeCode===r.outcomeCode&&q.difficulty===r.difficulty).length}));
- const total=rows.reduce((n,r)=>n+r.count,0),matched=stats.every(r=>r.count===r.actual)&&chosen.length===total;
- const diff=table(['Môn','CĐR','Mức','Mục tiêu','Đã chọn','Đối chiếu'],stats.map(r=>row([html(nameOf(r.subjectId)),html(r.outcomeCode),r.difficulty,r.count,r.actual,r.count===r.actual?'<span class="matrix-ok">Khớp</span>':'<span class="matrix-shortage">Chưa khớp</span>'])));
+ const total=rows.reduce((n,r)=>n+r.count,0),matched=total>0&&stats.every(r=>r.count===r.actual)&&chosen.length===total;
+ renderPaperComparison();const diff=el('paper-matrix-comparison').innerHTML;
  const details=chosen.map((q,i)=>`<div class="review-question"><strong>${i+1}. ${html(q.stem)}</strong><small>${html(nameOf(q.subjectId))} · ${html(q.outcomeCode)} · Mức ${q.difficulty}</small><ol type="A">${q.choices.map((x,j)=>`<li class="${q.correctIndex===j?'correct':''}">${html(x)} ${q.correctIndex===j?'✓':''}</li>`).join('')}</ol></div>`).join('');
  const reviewingLocked=byId(state.papers,activePaper)?.status==='LOCKED';
  el('paper-review-save').disabled=reviewingLocked;el('paper-review-finalize').disabled=reviewingLocked;
@@ -749,12 +795,16 @@ function captureDraft(section){
  if(section==='rooms')return {roomCampaign:val('room-campaign'),roomSubject:val('room-subject'),roomCount:val('room-count'),physicalCodes:val('physical-codes'),proctorsPerRoom:val('proctors-per-room')};
  return {};
 }
-async function saveDrafts(){
- if(!token()||!dirtySections.size)return;
+function saveDrafts(){
+  if(draftSaveTask)return draftSaveTask;
+  if(!token()||!dirtySections.size)return Promise.resolve();
+  draftSaveTask=(async()=>{
  for(const section of [...dirtySections]){
-  try{const result=await api('/ui-drafts','PUT',{section,payload:captureDraft(section)});dirtySections.delete(section);el('draft-indicator').textContent=`Đã lưu nháp ${new Date(result.savedAt).toLocaleTimeString('vi-VN')}`;el('draft-indicator').classList.remove('unsaved');}
+   if(clearingDrafts.has(section))continue;const revision=draftRevisions.get(section);
+   try{const result=await api('/ui-drafts','PUT',{section,payload:captureDraft(section)});if(draftRevisions.get(section)===revision)dirtySections.delete(section);el('draft-indicator').textContent=dirtySections.size?'Có thay đổi chưa lưu':`Đã lưu nháp ${new Date(result.savedAt).toLocaleTimeString('vi-VN')}`;el('draft-indicator').classList.toggle('unsaved',dirtySections.size>0);}
   catch(e){el('draft-indicator').textContent=`Lỗi lưu nháp: ${e.message}`;el('draft-indicator').classList.add('unsaved');break;}
  }
+  })().finally(()=>{draftSaveTask=null;});return draftSaveTask;
 }
 function applyDraftForm(id,values){for(const [k,v] of Object.entries(values||{})){const item=el(id).elements.namedItem(k);if(item&&'value'in item)item.value=v;}}
 async function restoreDrafts(){
@@ -905,6 +955,7 @@ el('room-detail-close').onclick=()=>el('room-detail-dialog').close();
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');if(!button)return;
  if(button.dataset.subjectDetail)showSubjectDetail(button.dataset.subjectDetail);
+ if(button.dataset.bankSubject){el('subject-detail-dialog').close();view='questions';showView();el('qfilter').value=button.dataset.bankSubject;drawOutcomeFilter();el('qoutcome-filter').value=button.dataset.bankOutcome;el('qdifficulty-filter').value=button.dataset.bankLevel;questionPage=0;drawQuestions();window.scrollTo(0,0);}
  if(button.dataset.roomDetail){const [campaignId,roomId]=button.dataset.roomDetail.split(':');showRoomDetail(campaignId,roomId);}
 });
 function confirmHandoff(title,content,action){
@@ -943,3 +994,5 @@ async function prepareResultImport(){
  if(!await confirmHandoff('Xác nhận nhập kết quả thi',body,'Nhập kết quả'))return;
  const result=await api('/results/import','POST',payload);notice(`Đã nhận ${result.summary.received} bài của phòng ${result.summary.room}, gồm cả sự cố và nhật ký ca thi.`);await refresh();
 }
+
+initializeUi();

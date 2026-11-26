@@ -21,6 +21,43 @@ concurrency:
   group: exam-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  frontend-regression:
+    name: 'Required - UHS UI, API, database and security regression'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: exam-platform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: exam-platform/package-lock.json
+      - name: Install test tools without running package scripts
+        run: npm ci --ignore-scripts
+      - name: Check dependencies
+        run: npm audit --audit-level=high
+      - name: Full native regression on isolated temporary databases
+        run: npm run check
+      - name: Install Chromium for browser checks
+        run: npx playwright-core install --with-deps chromium
+      - name: Browser interactions and responsive layouts
+        run: npm run test:ui
+      - name: Upload fictional test screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uhs-ui-regression
+          path: |
+            exam-platform/outputs/ui-verified/
+            exam-platform/outputs/ui-exam-flow/
+            exam-platform/outputs/ui-ux/
+            exam-platform/outputs/ui-lan-layout/
+            exam-platform/outputs/ui-feedback/
+          retention-days: 7
+
   khao-thi:
     name: 'Required - Khao Thi: syntax + seed + API'
     runs-on: ubuntu-latest
@@ -90,13 +127,16 @@ jobs:
       - name: Show Compose status
         if: always()
         run: docker compose -f exam-platform/compose.yaml ps -a
+      - name: Check packaged UHS assets on both services
+        run: |
+          node --input-type=module -e "for(const p of [3000,3001])for(const [path,mime]of [['/ui/assets/uhs-emblem.png','image/png'],['/ui/assets/InterVariable.woff2','font/woff2'],['/ui/components.js','text/javascript']]){const r=await fetch('http://127.0.0.1:'+p+path);if(!r.ok||!r.headers.get('content-type').startsWith(mime))throw Error('Missing image asset '+p+path);await r.arrayBuffer()}"
       - name: Stop only Exam Platform project (preserve data)
         if: always()
         run: docker compose -f exam-platform/compose.yaml down
 
   delivery:
     name: 'Required - clean handover package and independent setup'
-    needs: [khao-thi, thi-lan, docker-system]
+    needs: [frontend-regression, khao-thi, thi-lan, docker-system]
     runs-on: windows-latest
     timeout-minutes: 15
     steps:

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Self-contained LAN room runtime. Operates without access to Khảo thí or Prototype APIs.
 import http from 'node:http';
+import { serveUiAsset, uiPolicy } from '../shared/ui-static.mjs';
+import { createFileRequestLimiter } from '../shared/request-limits.mjs';
 import https from 'node:https';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -13,6 +15,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const storage = resolve(process.env.THI_DATA_DIR || join(here, 'data'));
 const port = Number(process.env.THI_PORT || 3001);
 const host = process.env.THI_HOST || '127.0.0.1';
+const limitFileRequest=createFileRequestLimiter({limit:Number(process.env.FILE_REQUESTS_PER_MINUTE||240)});
 if (!process.env.ROOM_ADMIN_TOKEN || process.env.ROOM_ADMIN_TOKEN.length < 24) throw Error('Cần ROOM_ADMIN_TOKEN bí mật ít nhất 24 ký tự');
 if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32) throw Error('Cần EXAM_TRANSFER_KEY ít nhất 32 ký tự');
 const roomStore = openSqliteRoomStore(storage);
@@ -145,6 +148,7 @@ function verifyReceipt(container) {
 }
 async function handle(req,res) {
   const path=new URL(req.url,`http://${req.headers.host||'localhost'}`).pathname;
+  if(limitFileRequest(path,req,res))return;
   if(req.method==='GET'&&path==='/api/health')return respond(res,200,{ok:true,app:'thi',independent:true,hasBundle:!!state.bundle});
   if(path.startsWith('/api/')) {
     roomStore.refresh(); state = roomStore.state;finishExpired();
@@ -364,10 +368,11 @@ async function handle(req,res) {
     }
     error('API không tồn tại',404);
   }
+  if (serveUiAsset(path, req, res)) return;
   const asset=path==='/'?'index.html':path.slice(1);
   if(!['index.html','app.js','styles.css','icons.svg','favicon.svg'].includes(asset))return respond(res,404,{error:'Not found'});
   const content=readFileSync(join(here,'public',asset));
-  res.writeHead(200,{'Content-Type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':asset.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff'});res.end(content);
+  res.writeHead(200,{'Content-Type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':asset.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':uiPolicy,'X-Content-Type-Options':'nosniff'});res.end(content);
 }
 const tls=process.env.THI_TLS_CERT&&process.env.THI_TLS_KEY;
 const handler=(req,res)=>{Promise.resolve(handle(req,res)).catch(e=>{const code=e.status||400;respond(res,code,{error:code===500?'Lỗi nội bộ':e.message});if(code===500)console.error(e);});};

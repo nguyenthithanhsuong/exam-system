@@ -1,4 +1,6 @@
-import { rmSync } from 'node:fs';
+import { rmSync, existsSync, realpathSync } from 'node:fs';
+import { resolve, relative, isAbsolute, sep } from 'node:path';
+import { tmpdir } from 'node:os';
 
 // On Windows an SQLite file cannot be removed while its server process still
 // has an open handle. child.kill() requests termination but does NOT await it.
@@ -40,10 +42,13 @@ async function stopServer(child) {
 }
 
 export async function stopTestServersAndRemoveTemp(children, directory) {
+  const target=resolve(directory),temp=realpathSync(tmpdir());
+  const location=relative(temp,existsSync(target)?realpathSync(target):target);
+  if(!location||isAbsolute(location)||location==='..'||location.startsWith('..'+sep))throw Error('Refusing to delete a test directory outside the temporary root.');
   const results = await Promise.allSettled((Array.isArray(children) ? children : [children]).map(stopServer));
   const failed = results.find(result => result.status === 'rejected');
   if (failed) throw failed.reason;
   // Windows Defender and filesystem filter drivers may briefly retain handles
   // after a process closes. Native retry is scoped only to the test's temp dir.
-  rmSync(directory, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  rmSync(target, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
 }

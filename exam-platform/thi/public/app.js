@@ -1,3 +1,4 @@
+import { bar, mountSplitter, initializeUi } from '/ui/components.js';
 const el=id=>document.getElementById(id), html=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let selectedView='student', activeRole=null, users={student:null,admin:null},questionData=null,incidentCache=[],openedIncident=null;
 let studentQuestionIndex=0,incidentEventsInitialized=false,seenIncidentIds=new Set(),packageDetailData=null;
@@ -91,7 +92,7 @@ function renderRoom(r,id){
   el('room-headline').textContent=`${r.campaign.name} · ${r.room.code} · ${r.room.physicalCode}`;
   const m=r.summary||{},cards=[['Tổng thí sinh',m.total],['Đang kết nối',m.online],['Đang làm',m.active],['Chờ bắt đầu',m.waiting],['Đã nộp',m.submitted],['Tự nộp',m.autoSubmitted],['Vắng thi',m.absent],['Mất / chưa kết nối',m.notConnected],['Sự cố chưa nhận',m.newIncidents],['Câu đã trả lời',`${integer(m.answered)} / ${integer(m.totalAnswers)}`]];
   const total=Math.max(1,m.total||0),done=(m.submitted||0)+(m.autoSubmitted||0)+(m.absent||0),active=m.active||0;
-  const progress=`<div role="img" aria-label="${done} hoàn thành, ${active} đang làm" class="progress-track"><span class="done" style="width:${done/total*100}%"></span><span class="active" style="width:${active/total*100}%"></span><span class="waiting" style="width:${Math.max(0,total-done-active)/total*100}%"></span></div>`;
+  const progress=`<div role="img" aria-label="${done} hoàn thành, ${active} đang làm" class="progress-track">${bar(done,total,'Đã hoàn thành')}${bar(active,total,'Đang làm')}${bar(Math.max(0,total-done-active),total,'Đang chờ')}</div>`;
   const metrics=`<div class="lan-monitor-meta"><strong>${html(r.paper?.title||'Đề thi')}</strong><span>${html((r.paper?.subjects||[]).join(', '))} · ${r.paper?.questionCount||0} câu · ${r.startedAt?'Bắt đầu '+date(r.startedAt):'Chưa mở ca thi'}</span><span class="live-label">Tự cập nhật mỗi 10 giây</span></div><div class="lan-metric-grid">${cards.map(([label,value])=>`<article class="lan-metric"><strong>${html(value??0)}</strong><small>${html(label)}</small></article>`).join('')}</div>`;
   const rows=(r.students||[]).map(s=>{
     const connected=s.online?'<span class="connection-pill connected">Đang kết nối</span>':s.lastSeenAt?'<span class="connection-pill disconnected">Mất tín hiệu</span>':'<span class="connection-pill unknown">Chưa kết nối</span>';
@@ -161,6 +162,7 @@ el('student-incident-form').addEventListener('submit',e=>{e.preventDefault();on(
   await api('/student/incidents','POST',{category:f.get('category'),message:f.get('message')},users.student.token);
   e.currentTarget.reset();notice('Đã gửi sự cố đến ADMIN và quản trị phòng');await refreshStudentIncidents();
 });});
+async function submitIncident(form,action){if(form.dataset.submitting)return;form.dataset.submitting='true';const button=form.querySelector('button[type=submit],button:not([type])');if(button)button.disabled=true;try{await on(action);}finally{delete form.dataset.submitting;if(button)button.disabled=false;}}
 const incidentLabel=status=>({NEW:'Chưa tiếp nhận',ACKNOWLEDGED:'Đang xử lý',RESOLVED:'Đã xử lý'})[status]||'Chưa tiếp nhận';
 const incidentBadge=status=>`<span class="incident-status status-${html(status)}">${html(incidentLabel(status))}</span>`;
 async function refreshStudentIncidents(){
@@ -291,7 +293,8 @@ window.setInterval(()=>{
    const session=users.student;
    if(!session)return;
    void api('/student/heartbeat','POST',{visibility:document.visibilityState},session.token).then(r=>{
-     if(r.serverTime)serverClockOffset=Date.parse(r.serverTime)-Date.now();
+      if(r.serverTime&&Number.isFinite(Date.parse(r.serverTime)))serverClockOffset=Date.parse(r.serverTime)-Date.now();
+      if(r.status==='IN_PROGRESS'&&hasQuestionsRendered&&Number.isFinite(Date.parse(r.deadline))){examDeadline=Date.parse(r.deadline);el('exam-deadline').textContent=`Kết thúc ${date(r.deadline)}`;updateExamClock();}
      if(r.status!=='IN_PROGRESS'&&r.status!=='WAITING'&&r.status!=='NOT_STARTED'){
        if(hasQuestionsRendered)renderAttempt({status:r.status});
      } else if(r.status==='IN_PROGRESS'&&!hasQuestionsRendered){
@@ -312,3 +315,5 @@ window.setInterval(()=>{
 window.setInterval(updateExamClock,1000);
 document.addEventListener('visibilitychange',()=>{if(activeRole==='student'&&users.student)void api('/student/heartbeat','POST',{visibility:document.visibilityState},users.student.token).catch(()=>{});});
 
+
+initializeUi();

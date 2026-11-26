@@ -1,0 +1,421 @@
+ĐỐI CHIẾU YÊU CẦU CHỊ SƯƠNG VÀ NỘI DUNG BUỔI HỌP VỚI SOURCE
+Ngày lập: 25/11/2026. Phạm vi: exam-platform, không triển khai prototype.
+
+NGUỒN VÀ CÁCH ĐỌC
+- Tin nhắn chị Sương do người dùng cung cấp trong cuộc trò chuyện: phạm vi,
+  Design System, responsive, chỉnh kích thước, đồng bộ màn hình, tree và testing.
+- Pasted text.txt: bản chép 470 dòng, chia 4 phần, có nhãn người nói do bản chép
+  cung cấp. Mốc "BC dòng ..." dưới đây tham chiếu file đính kèm này.
+- File .m4a đã được cung cấp; chưa nghe/đối chiếu lại âm thanh trong phiên này.
+  Những kết luận bên dưới là phân tích bản chép, không phải xác nhận audio.
+- Source trên nhánh feature/frontend xác định hiện trạng đã triển khai.
+- Yêu cầu trong hội thoại cuộc họp là bằng chứng về hành vi mong muốn, không
+  phải chỉ thị tự động thực thi mọi phát ngôn. Ví dụ và ý gợi mở được ghi riêng.
+- Không chép thông tin liên hệ cá nhân trong buổi họp vào tài liệu này.
+
+QUY ƯỚC
+[CÓ TRONG CODE] Có cấu trúc/logic tương ứng; không có nghĩa là đã nghiệm thu.
+[MỘT PHẦN] Đã có nền tảng nhưng chưa đáp ứng hết phần trình bày hoặc nghiệp vụ.
+[CÒN THIẾU] Chưa thấy phần triển khai tương ứng trong source đang rà soát.
+[CẦN LÀM RÕ] Không được suy diễn thành thay đổi quy tắc dữ liệu/backend.
+[GỢI Ý] Cách làm được nêu như lựa chọn nâng cao, không phải yêu cầu bắt buộc.
+
+PHẠM VI ƯU TIÊN CỦA CHỊ SƯƠNG
+S01. FE của cả Khảo thí và Thi LAN trong exam-platform; bỏ qua prototype.
+S02. Dùng đúng màu, typography, token và tài nguyên logo UHS đã kiểm tra trong ZIP.
+S03. Responsive và cơ chế người dùng chỉnh kích thước vùng làm việc.
+S04. Shell/sidebar/header/spacing đồng bộ; rà soát animation và vùng cuộn gây giật.
+S05. Tách component/module để tái sử dụng, tránh hai bản CSS nền chép độc lập.
+S06. Triển khai tree đúng ngữ cảnh, bảo toàn ma trận ra đề.
+S07. Unit/API/database/security/realtime-sync/rate limiting là giai đoạn tiếp theo;
+     phối hợp với chị đang cập nhật LAN, có thể mở nhánh testing kế thừa FE.
+
+ĐỐI CHIẾU CHI TIẾT
+
+R01. Mỗi câu hỏi thuộc môn, CĐR và một mức độ khó.
+  Nguồn: BC phần 1, đặc biệt dòng 80-95; phần 3 dòng 182-210.
+  Hiện trạng: [CÓ TRONG CODE] question có subjectId, outcomeCode, difficulty.
+  Code: khao-thi/server.mjs normalizeQuestion; public/app.js drawQuestions.
+  Diễn giải: một câu chỉ có một mức độ; không suy ra mỗi CĐR chỉ được có một mức.
+  Một CĐR có thể chứa các nhóm mức 1-6, như phần mô tả cây về sau của buổi họp.
+
+R02. Duyệt ngân hàng theo Explorer: Môn -> CĐR -> Mức độ -> danh sách câu hỏi.
+  Nguồn: BC dòng 182-205, 210, 222.
+  Hiện trạng: [CÒN THIẾU] Ngân hàng đang là bộ lọc và bảng phẳng, chưa có tree.
+  Code: khao-thi/public/app.js drawQuestions, drawOutcomeFilter.
+  Hành vi mong muốn: chọn nhánh thì vùng nội dung hiển thị đúng nhóm câu hỏi đó;
+  có thể thấy nội dung, lựa chọn và đáp án khi xem chi tiết theo quyền Khảo thí.
+  [ĐỀ XUẤT FE] Dựng cây từ dữ liệu hiện có, không đổi DB thành thư mục vật lý.
+
+R03. Tổng quan kho câu hỏi theo ma trận CĐR x mức độ và số lượng từng ô.
+  Nguồn: BC dòng 171-193.
+  Hiện trạng: [MỘT PHẦN] Chi tiết môn đã có bảng CĐR x M1-M6 và tổng; còn các
+  thẻ độ khó riêng, chưa có thao tác chọn ô để duyệt câu chi tiết.
+  Code: khao-thi/public/app.js showSubjectDetail.
+  Cần giữ tổng quan dễ đọc và thứ tự CĐR trước mức độ. Không biến bảng chỉ tiêu
+  ra đề thành tree chỉ vì yêu cầu sửa cách duyệt ngân hàng.
+
+R04. Hai cách hiển thị phục vụ hai thao tác khác nhau.
+  Nguồn: BC dòng 199-211, 222, 270-288.
+  Chốt từ bản chép: ngân hàng = tree + danh sách; soạn đề = ma trận + câu đã chọn.
+  [CẦN LÀM RÕ] Tin nhắn chị Sương nói "hai sơ đồ ngân hàng" nhưng không ghi tên
+  hai vị trí UI. Source có ngân hàng chính, ngân hàng chọn thủ công trong soạn đề
+  và chi tiết môn; chưa đủ cơ sở để khẳng định chính xác hai vị trí cần thay.
+  Không tự thay các biểu đồ dashboard hoặc ma trận soạn đề bằng cây.
+
+R05. Ma trận ra đề của một môn: CĐR + mức độ + số câu cần rút.
+  Nguồn: BC phần 1 kết luận dòng 90-95; phần 3 dòng 232-238.
+  Hiện trạng: [CÓ TRONG CODE] Đã có editor hàng CĐR, cột mức 1-6 và import Excel.
+  Code: public/app.js renderMatrixEditor; server.mjs validateMatrixRows,
+  normalizeExcelMatrices, resolvePaperMatrix.
+  Nghiệm thu FE: chọn đúng môn, thấy từng chỉ tiêu và tổng số câu, báo thiếu kho.
+
+R06. Barem có mã, lưu và tái sử dụng; bảo toàn bản đã dùng.
+  Nguồn: BC dòng 212-218.
+  Hiện trạng: [MỘT PHẦN] Đã có thư viện, mã, clone/archive, áp dụng lại và bản chụp
+  chỉ tiêu của đề. API vẫn cho sửa ma trận chưa archive, chưa có quy tắc tổng quát
+  về bản barem đã chốt/phiên bản được duyệt.
+  Code: server.mjs validateTemplate, PATCH /matrices/:id; app.js renderMatrixLibrary.
+  Cần phối hợp backend về bất biến/versioning; không chỉ ẩn nút Sửa rồi coi là đủ.
+
+R07. Máy rút ngẫu nhiên đúng từng nhóm trong ma trận, giữ can thiệp thủ công.
+  Nguồn: BC phần 1; phần 3 dòng 205-210 và 274-286.
+  Hiện trạng: [CÓ TRONG CODE] pickMatrix rút trong đúng subjectId/outcomeCode/
+  difficulty; giỏ cho thêm/bỏ câu và backend kiểm tra khi khóa.
+  Code: server.mjs pickMatrix, validateSelected; app.js drawManual, persistPaper.
+  Giữ cả nút chọn ngẫu nhiên và thêm/bỏ thủ công khi chỉnh FE.
+
+R08. Thể hiện số đã chọn, chỉ tiêu và số có trong kho tại từng nhóm.
+  Nguồn: BC dòng 211, 280-286.
+  Hiện trạng: [MỘT PHẦN] Có số kho trong editor ma trận, số thực tế/chỉ tiêu trong
+  soạn đề; cần trình bày nhất quán để người dùng không nhầm hai đại lượng này.
+  Code: app.js matrixAvailability, renderMatrixEditor, renderPaperComparison.
+  Không diễn giải "còn lại trong kho" thành xóa câu nguồn sau khi rút ra đề.
+
+R09. Đối chiếu ma trận barem và ma trận thực tế, cập nhật khi thêm/bỏ câu.
+  Nguồn: BC dòng 270-288.
+  Hiện trạng: [CÓ TRONG CODE] Có bảng actual/target từng ô, tổng, màu khớp/thiếu;
+  bên trái là đối chiếu, bên phải là ngân hàng chọn câu.
+  Code: app.js renderPaperComparison; styles.css .paper-workspace.
+  Cần giữ cấu trúc ma trận và kiểm tra layout khi resize/thay đổi số lượng câu.
+
+R10. Rà soát đề: xem toàn bộ, ma trận phía trên và câu thực tế bên dưới.
+  Nguồn: BC dòng 292-315.
+  Hiện trạng: [MỘT PHẦN] Có dialog và danh sách đầy đủ; phần đối chiếu trong dialog
+  vẫn dùng bảng các dòng Môn/CĐR/Mức/Mục tiêu/Đã chọn, chưa cùng dạng lưới ma trận.
+  Code: app.js handler paper-review-open, dòng khoảng 555-563.
+  [GỢI Ý] Click ô ma trận để lọc câu tương ứng; bỏ chọn hoặc Xem tất cả để trả lại
+  toàn bộ. Đây là gợi ý nâng cao trong cuộc họp, không thay việc xem toàn đề mặc định.
+
+R11. Lưu đề nháp, tiếp tục chỉnh; khóa đề chính thức sau khi rà soát.
+  Nguồn: BC dòng 297-323.
+  Hiện trạng: [CÓ TRONG CODE] Có lưu nháp, mở lại, khóa và chặn sửa đề đã khóa.
+  Code: app.js persistPaper/openPaper; server.mjs /papers/:id/lock.
+  Lỗi demo được nhắc trong bản chép không tự chứng minh bản source hiện tại còn
+  cùng lỗi. Cần tái hiện khi kiểm tra FE, không sửa theo phỏng đoán.
+
+R12. Thấy đề nào đã sử dụng/đã thi, không chỉ nháp và đã khóa.
+  Nguồn: BC dòng 321-323.
+  Hiện trạng: [CÒN THIẾU Ở DANH SÁCH ĐỀ] UI chủ yếu hiển thị DRAFT/LOCKED.
+  Code: app.js drawPapers; server.mjs room.exports, data.imports.
+  [CẦN LÀM RÕ] "Đã thi" được xác nhận bằng dữ liệu nào? Đã khóa/đã xuất hoặc đã
+  đến giờ dự kiến không chứng minh đã thi. Khảo thí offline chỉ biết kết quả LAN
+  sau nhập gói kết quả; có thể hiển thị các mốc đã xuất/đã nhận kết quả có bằng chứng.
+
+R13. Lưu vết câu đã dùng để truy xuất và phục vụ phân tích câu hỏi.
+  Nguồn: BC dòng 217-219.
+  Hiện trạng: [MỘT PHẦN] Có phiên bản câu, lịch sử sửa, audit và paperSnapshot
+  trong dữ liệu kết quả; chưa có giao diện lịch sử sử dụng câu/đề hoàn chỉnh.
+  Code: server.mjs questionIsReferenced, PATCH /questions/:id, /results/import;
+  app.js handler data-question-history.
+  Mục đích phân tích độ khó/độ phân biệt không đồng nghĩa yêu cầu viết ngay bộ
+  phân tích thống kê trong phạm vi FE. Cần giữ ID và dữ liệu truy xuất khi sửa UI.
+
+R14. Kỳ thi có nhiều môn; tạo kỳ thi trước khi soạn đề, mỗi đề thuộc một môn.
+  Nguồn: BC dòng 224-238, 247-261.
+  Hiện trạng: [CÓ TRONG CODE] subjectExams, lịch/thời lượng từng môn, subjectId
+  của đề và lựa chọn đề cho phòng đã có.
+  Code: campaign-model.mjs normalizeSessions; app.js renderCampaignSessionRows,
+  renderPaperSubjectChoices; server.mjs resolvePaperMatrix.
+  Không dùng logic một kỳ thi = một môn của bản demo cũ để viết lại source mới.
+
+R15. Bỏ trường "Giảng viên phụ trách" khỏi thao tác tạo kỳ thi.
+  Nguồn: BC dòng 240-246.
+  Hiện trạng: [CÒN THIẾU] form-campaign vẫn có instructorName, logic submit/restore
+  và backend vẫn nhận giá trị này.
+  Code: public/index.html data-page=campaigns; app.js form-campaign và sửa kỳ thi.
+  FE có thể bỏ yêu cầu nhập; không xóa dữ liệu lịch sử hoặc field DB chỉ để đổi form.
+
+R16. Hạn chế nhập lại: chọn kỳ thi, môn và ma trận; tên đề lấy theo môn.
+  Nguồn: BC dòng 254-265.
+  Hiện trạng: [MỘT PHẦN] Select kỳ thi/môn/ma trận và datetime input đã có; tên đề
+  còn input với giá trị mặc định "Đề kiểm tra", chưa tự lấy theo môn đã chọn.
+  Code: public/index.html form-paper; app.js renderPaperSubjectChoices.
+  Không gán tên kỳ thi bằng tên môn vì kỳ thi có thể chứa nhiều môn.
+
+R17. Bản ghi mới ưu tiên hiển thị phía trên.
+  Nguồn: BC dòng 251.
+  Hiện trạng: [CÓ CÁCH XỬ LÝ] Kỳ thi dùng reverse, câu hỏi/đề/ma trận có sắp xếp
+  mới trước. Cần giữ hành vi và kiểm tra sau khi tách module.
+  Code: app.js render, drawQuestions, drawPapers, renderMatrixLibrary.
+
+R18. Phân phòng theo kỳ thi và môn, xem danh sách sinh viên đầy đủ.
+  Nguồn: BC dòng 109-113, 324-341.
+  Hiện trạng: [MỘT PHẦN] Phòng gán paperId và hiện môn/đề; có bảng chi tiết tên SV.
+  Tuy nhiên rooms/auto chia toàn bộ c.students của kỳ thi, chưa nhận bộ danh sách
+  sinh viên theo môn. Chưa đủ cơ sở coi là đã hoàn thiện quy trình chia theo môn.
+  Code: server.mjs /campaigns/:id/rooms/auto; app.js showRoomDetail.
+  [CẦN LÀM RÕ] Cách nhập/đánh dấu SV thi môn nào; một SV thi nhiều môn được phân
+  phòng/ca như thế nào. Đây có thể cần dữ liệu/API bổ sung, phải phối hợp chị Sương.
+
+R19. Phân giám thị trước khi bàn giao, hai giám thị/phòng.
+  Nguồn: BC dòng 111-124, 328-339.
+  Hiện trạng: [CÓ TRONG CODE] Import giám thị, gán hai người và kiểm tra trước xuất.
+  "Ba phòng", "20 sinh viên" xuất hiện trong ví dụ/demo, không đủ cơ sở để hardcode.
+  Code hiện cho chọn số phòng từ 1 đến 50; không tự thay giới hạn bằng 3.
+
+R20. Phân biệt gói nạp LAN và danh sách công khai cho sinh viên.
+  Nguồn: BC dòng 117-128, 333-336.
+  Hiện trạng: [CÓ TRONG CODE] Gói mã hóa chứa dữ liệu tổ chức thi và xác thực;
+  bản danh sách công khai không có tên/mã giám thị hay PIN.
+  Code: server.mjs roomBundle và public-roster; official-word.mjs.
+  Bản chép chốt phân biệt mục đích/bảo mật, không quy định gói nạp bắt buộc là Excel.
+  Giữ JSON mã hóa theo source hiện tại; không đổi thành Excel/Word chỉ từ lời demo.
+
+R21. Xác nhận bàn giao tổng thể; không review lại nội dung câu ở bước xuất.
+  Nguồn: BC dòng 342-353.
+  Hiện trạng: [CÓ TRONG FE] prepareExport hiển thị kỳ thi, môn, phòng, lịch, đề,
+  số câu, barem, giám thị và SV; không lặp danh sách nội dung câu hỏi.
+  Giữ review nội dung tại soạn đề/rà soát đề.
+
+R22. LAN chạy trên máy chủ phòng thi, máy SV/giám thị kết nối nội bộ.
+  Nguồn: BC dòng 128-150, 359-370, 393-407.
+  Hiện trạng: [CÓ TRONG KIẾN TRÚC] Hai server độc lập, giao nhận bằng file.
+  FE phải giữ tài nguyên thiết yếu local, không phụ thuộc CDN/internet để thi.
+  Không hiểu "không dùng server trường" thành "không có server": vẫn có Node server
+  trên máy Khảo thí và máy chủ LAN.
+
+R23. Kết quả từ LAN trở lại Khảo thí, hạn chế thông tin theo vai trò.
+  Nguồn: BC dòng 129-139.
+  Hiện trạng: [CÓ TRONG CODE] Kết quả mã hóa -> nhập Khảo thí -> biên nhận -> dọn LAN;
+  API bài thi SV không trả correctIndex, giám thị chủ yếu thấy tình trạng/phòng.
+  Không suy ra có kết nối realtime Internet giữa hai app khi đang thi offline.
+
+R24. Định dạng xuất kết quả cho ứng dụng phân tích và Word McMIX.
+  Nguồn: BC dòng 445-448.
+  Hiện trạng: [MỘT PHẦN] Có Excel kết quả nội bộ, Word công khai và import/export
+  câu hỏi Word McMIX. Chưa có file mẫu xuất chính thức từ thầy trong các tệp mới gửi.
+  [CẦN LÀM RÕ] Header/cột, mã câu, đáp án SV và cách biểu diễn để app phân tích nhận.
+  Không coi Excel tổng hợp đúng/sai hiện tại đã tương thích chỉ vì đuôi file là .xlsx.
+
+R25. Trộn đề khi SV vào thi.
+  Nguồn: BC dòng 347-349: lời mô tả của người demo, không phải đặc tả đã chốt chi tiết.
+  Hiện trạng: [CẦN XÁC MINH BACKEND] getAttempt đang trả b.paper.questions theo thứ tự
+  lưu trong gói, chưa thấy thuật toán trộn câu/phương án cho từng SV.
+  Không đánh đồng rút câu ngẫu nhiên theo ma trận với xáo thứ tự đề khi thi.
+  Nếu cần triển khai phải chốt trộn câu hay cả đáp án, lưu thứ tự ổn định và giữ
+  ánh xạ đáp án. Không chỉ sort ngẫu nhiên lại ở frontend mỗi lần tải trang.
+
+R26. Làm gọn giao diện LAN, chỉ hiện công cụ phù hợp vai trò.
+  Nguồn: BC dòng 371-375.
+  Hiện trạng: [MỘT PHẦN] Đã có giao diện theo vai trò. Cần rà soát độ rối của admin,
+  trạng thái gói/phiên thi, chức năng chính và phần quản trị nâng cao.
+  Không diễn giải "bỏ bớt" thành xóa cơ chế biên nhận, dọn dữ liệu hay phục hồi.
+
+NHỮNG ĐIỂM KHÔNG ĐƯỢC TỰ SUY DIỄN
+1. Một câu một mức độ khác với một CĐR chỉ có một mức độ.
+2. Tree cho duyệt ngân hàng khác với ma trận barem/đối chiếu khi soạn đề.
+3. Một ma trận thuộc một môn, nhưng một kỳ thi có thể có nhiều môn.
+4. Các ví dụ rút 1/2/3 câu không tự hủy quy tắc source hiện tại: ô mới bằng 0 hoặc
+   ít nhất 5. Bản chép không chốt giới hạn này; cần xác nhận trước khi đổi validation.
+5. Nội dung "không yêu cầu ma trận" ở BC dòng 410-417 đang nói về hệ thống mua
+   của đơn vị khác, không phải yêu cầu bỏ ma trận của dự án đang làm.
+6. Các mốc triển khai tháng 12 và ưu tiên máy thi là ngữ cảnh tiến độ buổi họp;
+   chưa phải chỉ thị đổi ngay phạm vi FE/testing hiện tại chị Sương giao.
+7. Có lịch sử sửa câu/snapshot chưa chứng minh đủ giao diện truy xuất lần sử dụng.
+8. Ẩn nút FE không thay thế kiểm tra quyền/bất biến và bảo toàn dữ liệu ở backend.
+
+THỨ TỰ TRIỂN KHAI FE ĐỀ XUẤT
+P1. Token/logo UHS và component shell/header/sidebar/dialog/table/form dùng chung;
+    xử lý CSS ghi đè, style inline bị CSP chặn, vùng cuộn và vị trí layout.
+P2. Explorer ngân hàng chính với Môn -> CĐR -> Mức; giữ tổng quan ma trận theo môn.
+    Xác định đúng vị trí thứ hai trong yêu cầu chị Sương trước khi thay UI tương ứng.
+P3. Soạn/rà soát đề theo ma trận; số đã chọn/chỉ tiêu/số kho; giữ chọn ngẫu nhiên,
+    thêm/bỏ thủ công, draft/lock; giảm nhập lại và bỏ trường giảng viên phụ trách.
+P4. Phân phòng, bàn giao, trạng thái đề và LAN: hoàn thiện FE trong giới hạn dữ liệu
+    có thật, phối hợp chị Sương ở các điểm cần API/backend đã nêu.
+P5. Kiểm thử FE trên desktop/mobile/resize và chuyển màn hình; sau đó mở giai đoạn
+    testing rộng theo yêu cầu chị Sương. Không thực hiện toàn bộ thay đổi backend
+    nghiệp vụ chỉ từ bản chép trong đợt phân tích này.
+
+KẾT QUẢ CỦA ĐỢT NÀY
+Đã lập bảng yêu cầu và đối chiếu source; chưa sửa code nghiệp vụ/giao diện từ audio.
+Chưa nghe xác minh file ghi âm và chưa có video/screenshot vị trí được chỉ trong họp.
+Các phần [CẦN LÀM RÕ] được giữ riêng để tránh biến suy đoán thành yêu cầu đã chốt.
+
+KẾ HOẠCH CHUẨN BỊ TRIỂN KHAI — ĐỐI CHIẾU VỚI CHỊ SƯƠNG
+Phần bổ sung theo yêu cầu xác định công việc; chưa bắt đầu nâng cấp giao diện.
+
+0. PHẠM VI VÀ MỐC SO SÁNH
+- Nhánh làm FE hiện tại: feature/frontend. Phạm vi gồm cả khao-thi và thi trong
+  exam-platform; phần LAN cần theo dõi thay đổi của chị Sương trước khi tích hợp.
+- Nền local và ảnh hiện trạng đã có; chạy theo HuongDanCaiDat.txt khi khảo sát.
+- Kiểm kê bao phủ 10 trang Khảo thí, đăng nhập, dialog/drawer và các vai trò LAN:
+  sinh viên, giám thị, vận hành, quản trị; cả sự cố, trợ giúp và trạng thái lỗi/rỗng.
+- Tách các thay đổi phục vụ khởi chạy đã làm khỏi các đợt nâng cấp FE để dễ review.
+- Source xác định hiện trạng; yêu cầu chị Sương xác định ưu tiên; bản chép lời
+  bổ sung nghiệp vụ. Chưa đối chiếu audio, không coi bản chép là đặc tả tuyệt đối.
+
+1. NỀN DESIGN SYSTEM VÀ THÀNH PHẦN DÙNG CHUNG [S02, S05]
+- Đưa tài nguyên logo UHS đã xác minh vào source; giữ đúng tỷ lệ và biến thể nền.
+- Chuẩn hóa token màu, chữ Inter, khoảng cách, border, radius theo DESIGN.md.
+  Font và tài nguyên cần phục vụ local, nhất là LAN không có Internet.
+- Tổ chức lại CSS nền đang sao chép và các lớp ghi đè; tách dần module/thành phần
+  shell, điều hướng, nút, form, bảng, thông báo, dialog và trạng thái tải/rỗng/lỗi.
+- Giữ kiến trúc HTML/CSS/JS hiện tại; yêu cầu Design System không bắt buộc đổi
+  sang React/AntD. Điều chỉnh đường phục vụ static khi bổ sung asset/module.
+- Sửa cách tạo style bị CSP chặn, giữ chính sách CSP thay vì nới để che lỗi.
+- Đạt khi: logo/token đúng, thành phần thống nhất ở hai app, asset tải local,
+  thao tác và dữ liệu hiện có vẫn dùng được, không còn lỗi CSP do phần đã sửa.
+
+2. BỐ CỤC ỔN ĐỊNH, RESPONSIVE VÀ CHỈNH KÍCH THƯỚC [S03, S04]
+- Đồng bộ chiều rộng sidebar, header, lề nội dung và vị trí vùng làm việc.
+- Kiểm tra cuộn toàn trang/vùng lồng, sticky, animation và lệnh cuộn khi đổi menu;
+  chỉ bỏ thanh cuộn/vùng cuộn dư sau khi xác định nguyên nhân, giữ truy cập nội dung.
+- Responsive cho bảng dài, form, dialog và màn hình làm bài; có trạng thái focus
+  và điều khiển bằng bàn phím, không chỉ kiểm tra giao diện bằng chuột.
+- Đề xuất splitter ở vùng tree/nội dung và vùng soạn đề; có giới hạn nhỏ/lớn,
+  nút khôi phục và lưu lựa chọn local. Trên mobile chuyển thành vùng xếp dọc.
+  Đây là cách cụ thể hóa yêu cầu resize, chưa phải yêu cầu resize mọi phần tử.
+- Đạt khi: đổi menu không làm shell dịch ngang/dọc bất thường; nội dung không bị
+  che/cắt ở desktop, tablet, mobile và khi zoom; resize không làm mất vùng thao tác.
+
+3. NGÂN HÀNG CÂU HỎI DẠNG CÂY [S06, R01-R04]
+- Làm tree Môn -> CĐR -> Mức độ, số lượng từng nhánh, chọn nhánh để lọc danh sách.
+- Giữ tìm kiếm, phân trang, xem/sửa câu và luồng import/export hiện có; có trạng
+  thái nhánh rỗng và điều khiển mở/đóng bằng bàn phím.
+- Dùng chung thành phần duyệt kho tại các vị trí được xác nhận. Vị trí thứ hai
+  trong lời chị Sương vẫn cần làm rõ trước khi thay; phần nền và cây chính làm được.
+- Đạt khi: lọc đúng nhóm và số lượng, một CĐR chứa được nhiều mức độ; không đổi
+  ma trận barem/đối chiếu thành tree và không làm mất câu đang chọn khi lọc.
+
+4. HOÀN THIỆN LUỒNG KHẢO THÍ [R05-R21]
+- Áp dụng thành phần chung lên đủ các trang, không chỉ ngân hàng câu hỏi.
+- Soạn/rà soát đề: thống nhất lưới ma trận, nhãn số kho/chỉ tiêu/đã chọn; giữ
+  chọn ngẫu nhiên, thêm/bỏ thủ công, lưu nháp, mở lại và khóa đề.
+- Cải thiện rà soát toàn đề; tính năng click ô để lọc câu là nâng cao sau luồng chính.
+- Bỏ ô nhập giảng viên phụ trách ở tạo/sửa kỳ thi, giữ dữ liệu lịch sử; gợi ý tên
+  đề theo môn, không ghi đè tên người dùng đã sửa hoặc tên đề cũ khi mở lại.
+- Phân phòng, bàn giao, kết quả: làm rõ nhãn và trạng thái theo dữ liệu thật;
+  giữ phân biệt danh sách công khai với gói LAN và kiểm tra giám thị trước xuất.
+- Đạt khi: hoàn thành được luồng từ môn/câu/ma trận đến kỳ thi/đề/phòng/bàn giao;
+  các trường hợp thiếu kho, đề đã khóa, dữ liệu rỗng và lỗi import có hướng xử lý.
+
+5. ĐỒNG BỘ GIAO DIỆN LAN VÀ KIỂM TRA LIÊN APP [S01-S04, R22-R26]
+- Áp dụng cùng nền UHS; sắp xếp thao tác theo bốn vai trò, ưu tiên màn hình làm bài
+  và giám sát. Phối hợp phần chị Sương đang sửa để tránh ghi đè logic mới.
+- Kiểm tra nhận gói, đăng nhập, bắt đầu thi, làm bài/lưu đáp án, gia hạn, nộp bài,
+  sự cố, xuất kết quả, nhập về Khảo thí và xác nhận bàn giao bằng dữ liệu thử riêng.
+- Tái hiện trước khi sửa các điểm nghi vấn: đồng hồ sau gia hạn, gửi sự cố sau
+  thao tác bất đồng bộ, giữ dữ liệu đang nhập khi đổi màn hình/tải lại.
+- Đạt khi: giao diện đúng vai trò và offline, bộ đếm đúng dữ liệu server, trạng
+  thái lưu/lỗi rõ; kiểm tra hồi quy giao nhận file giữa hai app sau thay đổi FE.
+
+6. KIỂM THỬ RỘNG VÀ GIA CỐ SAU FE [S07]
+- Mỗi đợt FE đã cần kiểm tra hành vi bị ảnh hưởng và kiểm thử trình duyệt phù hợp;
+  không chờ hết FE mới kiểm tra. Chạy bộ hồi quy liên quan trước khi kết thúc đợt.
+- Sau FE ổn định, tạo nhánh testing kế thừa, đối chiếu test sẵn có và lập bảng
+  trường hợp còn thiếu. Không đặt mục tiêu số commit hay số test thay cho chất lượng.
+- Unit: phân loại cây, bộ lọc, đếm kho/chỉ tiêu, trạng thái đề và dữ liệu đầu vào.
+- API/BE: CRUD, quyền, validation, nhập/xuất file, xử lý trùng và lỗi giao nhận.
+- DB: khởi tạo/nâng phiên bản schema SQLite, bảo toàn dữ liệu, backup/restore và
+  tương thích runtime/image Docker. Không thiết kế nhầm migration PostgreSQL cũ.
+- Security ở cả hai app: log/console, ENV, artifact công khai, phân quyền, session,
+  đầu vào/file độc hại, đường dẫn và truy cập dữ liệu/đáp án ngoài quyền.
+- Realtime/sync: polling/heartbeat hiện có, mất mạng/kết nối lại, nhiều tab/client,
+  lưu/nộp đồng thời, retry, hết giờ/gia hạn và file lỗi/trùng/không tương thích.
+- Attack prevention: đánh giá rate limit sẵn có, bổ sung nơi còn thiếu dựa trên
+  endpoint/khối lượng thực tế; kiểm tra giới hạn tài nguyên, truy vấn và giao dịch DB.
+- Đạt khi: có ma trận yêu cầu -> test -> kết quả; lỗi và giới hạn còn lại được ghi
+  rõ; các kiểm tra cần thiết chạy lặp được/đưa vào CI. Không cam kết hết mọi edge case.
+
+NHỮNG ĐIỂM CẦN CHỊ SƯƠNG/ĐƠN VỊ XÁC NHẬN KHI ĐỤNG TỚI
+1. Hai vị trí cụ thể của "hai sơ đồ ngân hàng".
+2. Dữ liệu dùng để kết luận đề "đã thi"; phiên bản/bất biến của barem đã sử dụng.
+3. Danh sách SV theo môn/ca và cách phân phòng khi một SV thi nhiều môn.
+4. Có trộn câu/phương án từng SV không; nếu có cần backend lưu ánh xạ ổn định.
+5. Mẫu kết quả đầu vào của phần mềm phân tích; bố cục biểu mẫu công khai chính thức.
+6. Có thay quy tắc mỗi ô ma trận bằng 0 hoặc ít nhất 5 câu trong code hiện tại không.
+Các điểm này chỉ chặn phần phụ thuộc, không chặn việc làm nền FE và tree chính.
+
+THỨ TỰ ƯU TIÊN ÁP DỤNG SAU TIN NHẮN NGUYÊN VĂN CHỊ SƯƠNG
+Người dùng xác nhận tiếp tục dùng bản chép lời; không chờ nghe lại audio.
+Tin nhắn chị Sương là căn cứ ưu tiên, bản chép bổ sung các chỉnh sửa nghiệp vụ.
+Các mục 1-6 phía trên là phân rã công việc; thứ tự thực hiện cụ thể bên dưới.
+
+ĐỢT 0 — TẬN DỤNG PHẦN ĐÃ CHUẨN BỊ
+- Đã rà soát source, Design System, dựng local và lưu ảnh hiện trạng; nhánh hiện
+  tại feature/frontend. Không clone/cài/seed lại chỉ để bắt đầu nâng cấp giao diện.
+- Hướng dẫn người dùng xem local khi cần, không coi việc người dùng xem đủ màn
+  hình hoặc xác minh audio là điều kiện phải chờ mới được làm FE.
+- Trước khi tích hợp cập nhật mới của chị Sương, kiểm tra thay đổi nhánh và giữ
+  phần đang làm; không ghi đè checkout hoặc dữ liệu local để lấy code mới.
+
+ĐỢT 1 — GỘP NỀN UHS, LAYOUT, RESPONSIVE VÀ COMPONENT
+- Làm cùng một đợt: token/logo/font local, shell/sidebar/header/vùng cuộn,
+  thành phần cơ bản và quy tắc responsive. Tránh sửa mỗi lớp một lần trên mọi trang.
+- Dùng đăng nhập/Tổng quan làm chỗ kiểm chứng đầu; kiểm tra chuyển menu, CSP,
+  desktop/mobile, sau đó áp dụng nền đã ổn lên các trang.
+- Tách module theo phần đang sửa; không mất thời gian viết lại framework hoặc
+  refactor toàn bộ ứng dụng trước khi có giao diện chạy được.
+- Chuẩn bị splitter dùng chung cho vùng tree/nội dung và vùng soạn đề; hỗ trợ
+  giới hạn kích thước, khôi phục và điều khiển bàn phím như mục 2.
+
+ĐỢT 2 — NGÂN HÀNG TREE VÀ SOẠN ĐỀ TRONG KHẢO THÍ
+- Dựng thành phần tree dùng lại; triển khai ngân hàng chính trước, giữ lọc/tìm
+  kiếm/phân trang và quản lý câu. Xác định đúng vị trí thứ hai trước khi thay tại đó.
+- Đồng thời sửa vùng soạn/rà soát đề liên quan: lưới ma trận, số kho/chỉ tiêu/
+  đã chọn, thêm/bỏ câu, draft/lock và splitter. Giữ ma trận ở nơi cần ma trận.
+- Đưa các ghi chú FE liên quan trong bản chép vào đúng đợt, tránh quay lại sửa
+  riêng từng trang nhiều lần. Các quyết định dữ liệu/API mở chỉ chặn phần phụ thuộc.
+
+ĐỢT 3 — PHỦ ĐỦ CÁC TRANG KHẢO THÍ CÒN LẠI
+- Hoàn thiện Môn & CĐR, thư viện ma trận, kỳ thi, phân phòng, bàn giao, kết quả,
+  trợ giúp và mọi dialog/drawer/trạng thái tải/rỗng/lỗi chưa được phủ ở hai đợt đầu.
+- Bao gồm bỏ ô giảng viên phụ trách và gợi ý tên đề; giữ luồng nghiệp vụ hiện có.
+- Đối chiếu danh sách 10 trang và các cửa sổ phụ, không coi vài trang mẫu là xong FE.
+
+ĐỢT 4 — LAN VÀ NGHIỆM THU FE HAI APP
+- Tái sử dụng nền/component UHS đã ổn, phối hợp cập nhật LAN của chị Sương trước
+  khi sửa sâu phần chức năng; ưu tiên cách tổ chức thay đổi giảm xung đột file.
+- Phủ đăng nhập, sinh viên, giám thị, vận hành, quản trị, sự cố và trợ giúp.
+- Kiểm tra từ nhận gói đến làm bài/trả kết quả, desktop/mobile, resize, chuyển
+  menu và offline. Kiểm tra tương thích gói/biên nhận giữa hai app.
+- Chỉ kết thúc FE khi có kết quả kiểm tra yêu cầu 1-4 của chị Sương cho đủ phạm vi;
+  liệt kê phần nghiệp vụ cần chốt nếu còn, không giấu bằng nhãn trạng thái suy diễn.
+
+ĐỢT 5 — TESTING VÀ GIA CỐ TRÊN NHÁNH KẾ THỪA FE
+- Tạo feature/testing từ FE đã ổn, kiểm kê test hiện có rồi bổ sung phần thiếu.
+- Ưu tiên kiểm thử/rà soát quyền và rò rỉ dữ liệu, giao nhận gói và bảo toàn DB;
+  sau đó mở rộng CRUD/import/export và mất mạng/nhiều client/retry/đồng thời.
+- Bổ sung unit và API test phù hợp từng nhóm, kiểm tra schema/runtime Docker,
+  backup/restore, log/ENV/artifact ở cả hai app; bổ sung rate limit/bảo vệ DB tại
+  điểm còn thiếu và kiểm thử lại, không chỉ viết báo cáo hoặc chỉ thêm test.
+- Đưa bộ kiểm tra cần thiết vào CI. Lỗi nghiêm trọng phát hiện trong lúc làm FE
+  được xử lý ngay theo phạm vi, không cố chờ tới đợt testing mới xử lý.
+
+CÁCH THEO DÕI TIẾN ĐỘ
+- Mỗi đợt có thay đổi review được, ảnh trước/sau khi cần và kết quả kiểm tra.
+- Kiểm tra hành vi ngay trong từng đợt FE; không dồn toàn bộ kiểm tra tới đợt 5.
+- Chia commit theo thay đổi thực tế khi đến bước ghi lịch sử; không tạo commit
+  rỗng/chia vụn chỉ để tăng số lượng. Không push/merge trong bước lập kế hoạch này.
+- Việc tiếp theo khi bắt đầu triển khai: đợt 1, không lặp lại đợt phân tích tổng quát.
+
+KẾT QUẢ KIỂM CHỨNG TRƯỚC KHI SỬA
+- Xem DanhGiaTruocKhiSuaFrontend.txt: 12 phát hiện có dẫn source/phép thử và cách
+  đưa vào từng đợt. Đã đo 40 trường hợp layout, chạy 5 test giao diện hiện có.
+- Đợt 1 cần mở đường static cho logo/font/module, thống nhất CSS nền, sửa header
+  thay đổi chiều cao và cập nhật test đang bắt cứng màu nhận diện cũ.
+- Đợt 2 cần bảo toàn snapshot đề; đợt 3 bổ sung kiểm tra draft lịch môn; đợt 4
+  xử lý handler gửi sự cố và đồng hồ gia hạn. Không đợi tới testing mới sửa lỗi FE.
+- Không đổi thứ tự ưu tiên FE trước/testing sau; đợt đánh giá không sửa app.

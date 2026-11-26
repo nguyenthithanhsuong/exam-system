@@ -7,6 +7,7 @@
   },
   "scripts": {
     "setup": "node scripts/setup-env.mjs",
+    "examples:templates:generate": "node scripts/generate-templates.mjs",
     "dev:khao-thi": "node --env-file=khao-thi/.env khao-thi/server.mjs",
     "dev:thi": "node --env-file=thi/.env thi/server.mjs",
     "seed:list": "node --env-file=khao-thi/.env scripts/demo-office.mjs --list",
@@ -42,9 +43,18 @@
     "seed:examples:preview": "node scripts/seed-examples.mjs --preview",
     "seed:examples:apply": "node --env-file=khao-thi/.env scripts/seed-examples.mjs --apply --confirm=IMPORT_EXAMPLES",
     "seed:examples:verify": "node --env-file=khao-thi/.env scripts/seed-examples.mjs --verify",
-    "examples:varied:generate": "node scripts/generate-varied-examples.mjs"
+    "examples:varied:generate": "node scripts/generate-varied-examples.mjs",
+    "test:ui": "node tests/browser-ui.cjs && node tests/browser-ux.cjs && node tests/browser-feedback.cjs && node tests/browser-lan-layout.cjs && node tests/browser-exam.cjs",
+    "test:security": "node --test tests/security-api-regression.test.mjs tests/request-limits.test.mjs",
+    "test:database": "node --test tests/database-integrity.test.mjs tests/sqlite-room-workflows.test.mjs tests/testing-db-reset.test.mjs"
   },
   "devDependencies": {
+    "playwright-core": "1.57.0",
     "prisma": "^7.10.0"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
   }
 }

@@ -1,0 +1,114 @@
+NGHIỆM THU FRONTEND UHS VÀ PHẠM VI KIỂM THỬ
+Ngày: 26/11/2026. Nhánh đang làm: feature/frontend.
+Góp ý mới và lần sửa UI/UX tiếp theo: xem XuLyGopYUiUx2611.txt.
+Phạm vi triển khai: exam-platform, không sửa prototype.
+Đọc cùng DoiChieuYeuCauChiSuong.txt (bản phân tích trước sửa) và
+DanhGiaTruocKhiSuaFrontend.txt (bằng chứng khảo sát ban đầu).
+
+1. MỞ BẢN LOCAL ĐỂ XEM
+  Khảo thí: http://localhost:3000
+  Thi LAN:  http://localhost:3001
+  Tài khoản riêng của máy: exam-platform/outputs/TaiKhoanLocal.txt.
+  Không đưa file tài khoản, .env, SQLite hoặc PIN lên Git.
+  Ctrl+F5 sau khi đổi source giao diện. Nếu server đã dừng, chạy tại root:
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\ChayFrontend.ps1
+  Giữ terminal mở. Hai app dùng Node 24 và SQLite riêng; Docker không bắt buộc.
+
+2. ĐỐI CHIẾU YÊU CẦU CHỊ SƯƠNG VỚI PHẦN ĐÃ TRIỂN KHAI
+  S01/S02 — Dùng chung tokens.css, components.css, components.js; logo lấy nguyên
+  từ ZIP UHS, Inter kèm giấy phép và phục vụ local để LAN không phụ thuộc CDN.
+  Màu nhận diện navy #272f69, xanh #00a758; giữ màu cảnh báo theo ý nghĩa thao tác.
+  Cả Khảo thí và LAN dùng shell, form, nút, bảng, đăng nhập và dialog chung.
+
+  S03/S04 — Responsive; cố định vùng header theo breakpoint; bỏ chuyển động
+  khi đổi menu gây nhảy nội dung. Giữ cuộn bảng/nội dung cần thiết và chừa chỗ
+  scrollbar. Không ẩn toàn bộ thanh cuộn vì có trang cần xem dữ liệu dài.
+  Vùng cây/nội dung và ma trận/ngân hàng có vạch kéo, giới hạn, phím mũi tên,
+  Home để đặt lại và nhớ độ rộng. Mobile chuyển sang bố cục xếp dọc.
+
+  S05/S06 — Hai cây: Ngân hàng câu hỏi và ngân hàng chọn câu trong Soạn đề.
+  Môn -> CĐR -> mức độ; đếm câu, lọc đúng nhánh, hỗ trợ bàn phím.
+  Có Xem câu hỏi đầy đủ; lọc ngân hàng không làm mất giỏ đã chọn.
+  Giữ ma trận ra đề, hiển thị số đã chọn / chỉ tiêu và số có trong kho.
+  Chi tiết môn cho chọn ô để đi tới nhóm câu tương ứng.
+
+  Các lỗi FE phát hiện khi đối chiếu bản chép đã sửa: xem đề bằng snapshot
+  ma trận đã lưu, khóa các thao tác chỉnh đề đã khóa, có nút Đề mới; bỏ trường
+  tên giảng viên ở form soạn đề; giữ lịch từng môn trong draft và không đánh dấu
+  sạch nhầm thay đổi mới lúc request lưu đang chạy. Sửa gửi sự cố LAN bất đồng bộ,
+  tránh gửi lặp; heartbeat cập nhật hạn giờ sau khi vận hành gia hạn.
+
+  S07 — Bổ sung test unit/component, API/security, database và trình duyệt vào
+  suite sẵn có; cấu hình CI chạy lại. Thêm giới hạn thao tác tệp theo IP kết nối
+  thật, mặc định 240/phút; không đưa lưu đáp án/heartbeat/nộp bài vào giới hạn này.
+  Cơ chế chặn đăng nhập sai sẵn có được kiểm thử lại. Không thay schema dữ liệu.
+  Đây là phạm vi kiểm thử cụ thể, không phải chứng nhận đã phủ mọi edge case.
+
+3. CÁCH BẠN NGHIỆM THU BẰNG MẮT VÀ THAO TÁC
+  a. Khảo thí: đổi qua 10 menu, đặc biệt Xuất/nhận dữ liệu thi ở chiều rộng
+     khoảng 1024px. Quan sát header/sidebar và điểm bắt đầu nội dung có ổn định.
+  b. Ngân hàng câu hỏi: cây nằm đầu trang. Mở môn/CĐR/mức, chọn nhánh, tìm câu,
+     chọn Xem để thấy đủ nội dung và các lựa chọn. Thử kéo vạch chia và tải lại.
+     Chọn Tạo câu hỏi/Nhập Excel / Word để đến form phía dưới.
+  c. Soạn đề: chọn kỳ thi và Xem đề đã khóa; kiểm tra không sửa được. Chọn Đề mới
+     để mở editor mới; thử chọn môn, ma trận, thêm/bỏ câu và Rà soát đề.
+     Kỳ thi mẫu đã có đề khóa ở các môn. Backend chỉ cho một đề/môn/kỳ thi;
+     muốn thử lưu đề mới thì tạo kỳ thi thử riêng, không mở khóa đề mẫu.
+  d. Thu cửa sổ hoặc F12 -> chế độ thiết bị ở 390/820/1024/1440px. Kiểm tra menu
+     mobile, bảng cuộn trong khung, dialog, chữ dài và vạch chia trên desktop.
+  e. LAN: dùng tab riêng cho từng vai trò. Muốn xem bài thi, giám thị phải bắt đầu
+     ca rồi sinh viên vào bài. Nộp bài thay đổi trạng thái thật của tài khoản đó;
+     chỉ thao tác trên dữ liệu thử khi bạn đã sẵn sàng. Các test tự động dùng
+     dữ liệu tạm riêng, không bắt đầu/nộp bài trên dữ liệu đang mở ở 3000/3001.
+  f. Nếu có điểm chưa ổn, gửi tên màn hình, thao tác, độ rộng/zoom và ảnh nếu tiện.
+
+4. KIỂM THỬ TỰ ĐỘNG VÀ GIỚI HẠN
+  Tại exam-platform, với Node 24 và dependencies đã cài:
+    npm run check           — syntax + toàn bộ test native
+    npm run test:ui         — kiểm thử trình duyệt giao diện và luồng thi thật
+    npm run test:security   — API âm tính và giới hạn request
+    npm run test:database   — SQLite, vòng đời phòng và reset dữ liệu thử
+    npm audit --audit-level=high
+  test:ui dùng Chrome/Edge có sẵn trên Windows, hoặc CHROME_BIN; CI cài Chromium
+  qua playwright-core. Test chạy server trên cổng tạm và tạo SQLite tạm riêng.
+
+  Lượt native cuối: 43/43 test đạt, không có test bị hủy hoặc bỏ qua.
+  Bộ UI có 13 nhóm kiểm tra, trong đó 40 tổ hợp 10 menu x 4 chiều rộng.
+  Bổ sung browser-ux: khoảng cách/tiêu đề/cỡ chữ, tạo/sửa câu hỏi, combobox,
+  chọn ngẫu nhiên và thanh lưu, 50 tổ hợp Khảo thí; browser-lan-layout kiểm tra
+  30 tổ hợp LAN theo vai trò/trang/chiều rộng. Ảnh ở outputs/ui-ux và ui-lan-layout.
+  browser-feedback bổ sung 10 nhóm theo ảnh khoanh, bao gồm khôi phục draft cũ,
+  toolbar Excel, số còn/thiếu kho, tiêu đề dài, timestamp và thanh giỏ cố định.
+  Cả 5 script trình duyệt đã chạy đạt; ảnh bổ sung ở outputs/ui-feedback.
+  Draft và một số phản hồi sự cố/heartbeat được giả lập để tái hiện lỗi có kiểm soát.
+  Bộ browser-exam có 11 bước dùng HTTP/SQLite thật: bắt đầu, lưu, đăng nhập lại,
+  giám sát, gia hạn, sự cố, nộp bài, xuất/nhập kết quả, biên nhận và dọn sau nhận.
+  Không phát hiện pageerror/console.error trong các lượt trình duyệt đã đạt.
+  Báo cáo và ảnh: exam-platform/outputs/ui-verified và outputs/ui-exam-flow.
+
+  Test database kiểm tra transaction rollback, restart, foreign key, quick_check
+  và bản sao SQLite. Đây không phải kiểm tra toàn bộ migration lịch sử hay diễn tập
+  phục hồi sự cố trên dữ liệu thực tế. Không có thay đổi migration/schema ở đợt này.
+  Test sync kiểm tra các luồng offline/polling hiện có, không biến app thành WebSocket.
+  Security regression không thay thế kiểm thử xâm nhập hoặc thử tải mạng trường.
+
+  Đã build và chạy smoke hai Docker image trên Node 24, kiểm tra health, 4 asset
+  dùng chung và chặn /.env. Container kiểm tra không mở cổng, không gắn volume host,
+  không có mạng ngoài; giữ nguyên các container/volume PostgreSQL của bản cũ.
+  Đã tạo và kiểm tra ZIP bàn giao: có shared/module/font/logo, đường dẫn chuẩn ZIP,
+  không chứa .env thật, SQLite, outputs, node_modules hoặc prototype.
+  CI đã cấu hình trong repository; chưa push và chưa chạy GitHub Actions.
+
+5. CHƯA THỂ COI LÀ ĐÃ HOÀN THÀNH TOÀN BỘ YÊU CẦU BUỔI HỌP
+  Cần chị Sương/đơn vị xác nhận hoặc triển khai tiếp các mục trong bản đối chiếu:
+  - “Hai sơ đồ” có đúng là hai ngân hàng vừa thay hay còn vị trí cụ thể khác.
+  - Quy tắc barem đã dùng/phiên bản đã duyệt và bằng chứng trạng thái “đã thi”.
+  - Lịch sử sử dụng câu/đề đầy đủ; danh sách thí sinh riêng theo môn/ca.
+  - Chính sách đảo câu/đáp án theo từng sinh viên; mức tối thiểu ma trận 1 hay 5.
+  - Mẫu Word/Excel chính thức phục vụ xuất và phân tích của đơn vị.
+  - Nghiệm thu thị giác trên máy bạn, thử mạng/thiết bị thực và đồng bộ thay đổi
+    LAN mới của chị Sương. Không tự đổi các quy tắc này chỉ để hoàn thành trong tối.
+
+  Thay đổi hiện ở working tree của feature/frontend, chưa commit/push. Chưa mở
+  nhánh testing riêng vì đang hoàn tất nghiệm thu FE; test hồi quy đi kèm phần sửa
+  đã được viết và chạy trong nhánh hiện tại.

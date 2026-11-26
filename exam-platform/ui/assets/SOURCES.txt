@@ -1,0 +1,7 @@
+UHS emblem and wordmark: unchanged files logos/favicon-1.png and
+logos/header-img-3.png from the university-provided UHS Design System.zip.
+Use for UHS exam-platform identity; do not substitute other institutions' logos.
+
+InterVariable.woff2: https://github.com/rsms/inter/tree/master/docs/font-files
+License: SIL Open Font License, see Inter-LICENSE.txt in this directory.
+Fonts are served locally; no external font/CDN requests during app use.

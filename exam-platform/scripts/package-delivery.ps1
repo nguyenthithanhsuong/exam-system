@@ -12,7 +12,8 @@ try {
     $from = Join-Path $root $part
     $to = Join-Path $base $part
     New-Item -ItemType Directory -Force $to | Out-Null
-    foreach ($name in @('server.mjs','store.mjs','db-store.mjs','secure.mjs','io.mjs','office-auth.mjs','subject-xlsx.mjs','prisma.config.ts','package.json','.env.example','README.md','.gitignore','Dockerfile')) {
+    Get-ChildItem -LiteralPath $from -File -Filter '*.mjs' | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $to }
+    foreach ($name in @('prisma.config.ts','package.json','.env.example','README.md','.gitignore','Dockerfile')) {
       if (Test-Path (Join-Path $from $name)) { Copy-Item -LiteralPath (Join-Path $from $name) -Destination $to }
     }
     Copy-Item -Path (Join-Path $from 'public') -Destination $to -Recurse
@@ -21,21 +22,39 @@ try {
   }
   foreach ($name in @('compose.yaml','.dockerignore')) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $base }
   Copy-Item -Path (Join-Path $root 'ui') -Destination $base -Recurse
-  foreach ($part in @('examples','docs','tests','scripts')) {
-    Copy-Item -Path (Join-Path $root $part) -Destination $base -Recurse
+  foreach ($part in @('shared','examples','docs','tests','scripts')) {
+    if (Test-Path -LiteralPath (Join-Path $root $part)) { Copy-Item -LiteralPath (Join-Path $root $part) -Destination $base -Recurse }
   }
   Copy-Item -LiteralPath (Join-Path $root 'README.md') -Destination $base
   Copy-Item -LiteralPath (Join-Path $root 'package.json') -Destination $base
+  if (Test-Path -LiteralPath (Join-Path $root 'package-lock.json')) { Copy-Item -LiteralPath (Join-Path $root 'package-lock.json') -Destination $base }
   # Explicitly avoid copying runtime outputs and real envs even if they exist.
   Get-ChildItem -Path $base -Recurse -Force -File | Where-Object {
     $_.Name -eq '.env' -or ($_.Name -like '.env.*' -and $_.Name -ne '.env.example') -or
-    $_.Name.EndsWith('.jsonl') -or $_.Name.EndsWith('.log') -or
+    $_.Name.EndsWith('.jsonl') -or $_.Name.EndsWith('.log') -or $_.Name -match '\.sqlite(?:-wal|-shm)?$' -or
     $_.FullName -match '[\\/](node_modules|outputs|\.next)[\\/]'
   } | Remove-Item -Force
   if (Test-Path $destination) { throw "File ZIP da ton tai: $destination (khong ghi de)" }
   # ZipFile includes hidden dotfiles (.dockerignore, .env.example), unlike Compress-Archive on some Windows setups.
   Add-Type -AssemblyName System.IO.Compression.FileSystem
-  [System.IO.Compression.ZipFile]::CreateFromDirectory($base, $destination, [System.IO.Compression.CompressionLevel]::Optimal, $true)
+  Add-Type -AssemblyName System.IO.Compression
+  # Windows PowerShell/.NET may otherwise emit backslash paths that do not unpack
+  # portably on Linux. Write canonical slash-separated ZIP entries explicitly.
+  $archive = [IO.Compression.ZipFile]::Open($destination, [IO.Compression.ZipArchiveMode]::Create)
+  try {
+    $basePrefix = $base.TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+    Get-ChildItem -LiteralPath $base -Recurse -File -Force | ForEach-Object {
+      $relative = $_.FullName.Substring($basePrefix.Length).Replace('\','/')
+      [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, ('exam-platform/' + $relative), [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+    }
+    foreach ($part in @('khao-thi','thi')) { $archive.CreateEntry("exam-platform/$part/data/") | Out-Null }
+  } finally { $archive.Dispose() }
   Write-Host "Created: $destination"
   Write-Host 'Included: Khao thi + Thi + docs/examples/tests/scripts; excluded: Prototype, .env, data and PIN outputs.'
-} finally { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue }
+} finally {
+  $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+  $resolvedStage = [IO.Path]::GetFullPath($stage)
+  if (-not $resolvedStage.StartsWith($tempRoot, [StringComparison]::OrdinalIgnoreCase) -or
+      [IO.Path]::GetFileName($resolvedStage) -notmatch '^exam-delivery-[a-f0-9]{32}$') { throw 'Unsafe staging cleanup path; refusing recursive deletion.' }
+  Remove-Item -LiteralPath $resolvedStage -Recurse -Force -ErrorAction SilentlyContinue
+}
