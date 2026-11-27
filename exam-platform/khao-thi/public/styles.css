@@ -420,3 +420,9 @@ input:not([type=radio]):not([type=checkbox]),select,textarea{min-height:46px;fon
 .room-export-row .actions{display:grid;grid-template-columns:1fr;gap:6px;margin-top:auto;padding-top:8px}
 .room-export-row .actions .btn{padding:8px 10px;min-height:38px}
 @media(max-width:600px){.room-export-row .room-export-entry{flex-basis:min(250px,100%)}}
+
+/* Campaign calendar uses date-only inputs; each subject keeps its own timestamp fields. */
+.campaign-subject-time-table{min-width:760px}
+.campaign-subject-time-table th:first-child{min-width:150px}
+.campaign-subject-time-table [data-session-start],.campaign-subject-time-table [data-session-end]{min-width:210px}
+.campaign-subject-time-table .field-help{display:block;margin-top:4px}

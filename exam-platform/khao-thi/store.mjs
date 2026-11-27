@@ -65,6 +65,8 @@ export function openOfficeStore(directory) {
 
 // Admin UI gets no PIN hashes, raw PINs, or emails. Exam runtime obtains
 // only the hashed PIN in encrypted room packages.
+// Encrypted exam snapshots are returned only by the explicit export endpoint.
+export const publicRoom=room=>({...room,exports:(room.exports||[]).map(({packageEnvelope,...metadata})=>metadata)});
 export function officePublicState(data) {
   return {
     subjects: data.subjects,
@@ -73,6 +75,7 @@ export function officePublicState(data) {
     matrices: data.matrices,
     campaigns: data.campaigns.map(c => ({
       ...c,
+      rooms:c.rooms.map(publicRoom),
       students: c.students.map(({ code, name, className }) => ({ code, name, className })),
       proctors: c.proctors.map(({ code, name }) => ({ code, name })),
       operator: c.operator ? { code: c.operator.code, name: c.operator.name } : null,

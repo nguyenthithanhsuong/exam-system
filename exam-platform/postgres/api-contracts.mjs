@@ -4,7 +4,11 @@
 const string={type:'string'},bool={type:'boolean'},integer={type:'integer'};
 const object=(properties,required=Object.keys(properties))=>({type:'object',properties,required});
 const tokenResponse=object({token:string,refreshToken:string,expiresAt:{type:'string',format:'date-time'}},['token','refreshToken','expiresAt']);
+const subjectSchedule=object({subjectId:string,plannedStart:{...string,format:'date-time'},plannedEnd:{...string,format:'date-time'},durationMinutes:{...integer,minimum:1,maximum:240}},['subjectId','plannedStart','durationMinutes']);
+const campaignCalendarFields={plannedStartDate:{...string,format:'date'},plannedEndDate:{...string,format:'date'},subjectExams:{type:'array',items:subjectSchedule,minItems:1,maxItems:50},plannedStart:{...string,format:'date-time',nullable:true},durationMinutes:{...integer,minimum:1,maximum:240}};
 const schemas={
+ 'POST /api/campaigns':{body:object({code:string,name:string,subjectIds:{type:'array',items:string,minItems:1,uniqueItems:true},...campaignCalendarFields},['code','name','subjectIds'])},
+ 'PATCH /api/campaigns/:id':{body:object({name:string,...campaignCalendarFields},[])},
  'POST /api/campaigns/:campaignId/subjects/:subjectId/rooms/lock':{body:object({roomIds:{type:'array',items:string,minItems:1,uniqueItems:true}}),response:object({subjectId:string,count:integer,roomIds:{type:'array',items:string},lockedAt:{...string,format:'date-time'}})},
  'POST /api/auth/login':{body:object({username:string,password:{...string,format:'password',maxLength:256}}),response:tokenResponse},
  'POST /api/auth':{body:object({code:{...string,maxLength:50},pin:{...string,format:'password',maxLength:200}}),response:tokenResponse},

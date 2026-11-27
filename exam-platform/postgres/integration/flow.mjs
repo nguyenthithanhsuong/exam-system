@@ -5,6 +5,7 @@ import {mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {randomBytes} from 'node:crypto';
+import {unseal} from '../../khao-thi/secure.mjs';
 import net from 'node:net';
 import {encodeOfficePassword} from '../passwords.mjs';
 import {io} from 'socket.io-client';
@@ -50,6 +51,15 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const data=(await api(office,'/state','GET',undefined,ot)).data;
   const c=data.campaigns.find(c=>c.id===seed.data.campaignId),room=c.rooms[0];
   if(process.env.EXAM_PG_BROWSER==='YES')await browserSmoke({pgRoot,office,lan,officeUsername:'pg-test',officePassword:'isolated-test-password-123456',adminPin:at,children});
+  // Calendar is separate from the exact subject schedules; existing fixture times stay unchanged.
+  const calendarDay=ms=>new Date(ms+7*3600000).toISOString().slice(0,10);
+  const calendar={plannedStartDate:calendarDay(Math.min(...c.subjectExams.map(x=>Date.parse(x.plannedStart)))),plannedEndDate:calendarDay(Math.max(...c.subjectExams.map(x=>Date.parse(x.plannedStart)+x.durationMinutes*60000)))};
+  const newCalendarBody={code:'CALENDAR-TEST',name:'Independent subject schedules',plannedStartDate:'2026-12-04',plannedEndDate:'2026-12-09',subjectIds:c.subjectIds,subjectExams:c.subjectIds.map((subjectId,i)=>({subjectId,plannedStart:i===0?'2026-12-05T08:00:00+07:00':'2026-12-08T13:30:00+07:00',durationMinutes:i===0?45:75}))};
+  assert.equal((await api(office,'/campaigns','POST',{...newCalendarBody,plannedEndDate:'2026-12-06'},ot)).status,400);
+  const createdCalendar=await api(office,'/campaigns','POST',newCalendarBody,ot);assert.equal(createdCalendar.status,200,JSON.stringify(createdCalendar.data));assert.deepEqual(createdCalendar.data.subjectExams.map(x=>x.durationMinutes),[45,75]);assert.equal(createdCalendar.data.plannedEndDate,'2026-12-09');
+  const savedCalendar=await api(office,`/campaigns/${c.id}`,'PATCH',{...calendar,subjectExams:c.subjectExams},ot);assert.equal(savedCalendar.status,200,JSON.stringify(savedCalendar.data));assert.equal(savedCalendar.data.plannedStartDate,calendar.plannedStartDate);
+  const rejectedCalendar=await api(office,`/campaigns/${c.id}`,'PATCH',{name:'DO NOT SAVE',plannedEndDate:'2000-01-01'},ot);assert.equal(rejectedCalendar.status,400,JSON.stringify(rejectedCalendar.data));
+  const checkedCalendar=(await api(office,'/state','GET',undefined,ot)).data.campaigns.find(x=>x.id===c.id);assert.equal(checkedCalendar.name,c.name);assert.equal(checkedCalendar.plannedEndDate,calendar.plannedEndDate);
   // Bulk lock is scoped to one subject and must reject the entire batch on validation failure.
   const sid=c.subjectIds.find(id=>c.rooms.filter(r=>(r.subjectId||data.papers.find(p=>p.id===r.paperId)?.subjectId)===id).length>1);
   assert(sid,'Demo must have at least two rooms of one subject');
@@ -69,15 +79,30 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   assert(snapshot.rooms.filter(r=>roomIds.includes(r.id)).every(r=>r.lockedAt===locked.data.lockedAt));assert(!snapshot.rooms.find(r=>r.id===other.id).lockedAt,'Other subject must not change');
   assert.equal((await api(office,editPath,'PATCH',{proctorCodes:[]},ot)).status,409,'Locked room is immutable');
   assert.equal((await api(office,bulkPath,'POST',{roomIds},ot)).status,409,'Stale repeated confirmation must be rejected');
+  const changedLockedSchedule=c.subjectExams.map(x=>x.subjectId===sid?{...x,durationMinutes:x.durationMinutes+1}:x);
+  assert.equal((await api(office,`/campaigns/${c.id}`,'PATCH',{subjectExams:changedLockedSchedule},ot)).status,409,'Locked subject schedule is immutable');
   const pins=await fetch(`${office}/api/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${ot}`}});assert.equal(pins.status,200);
   const xlsx=Buffer.from(await pins.arrayBuffer());
   const xml=unzipOffice(xlsx).get('xl/worksheets/sheet1.xml');
   assert(xml.indexOf('Mã kỳ thi')<xml.indexOf('Môn thi')&&xml.indexOf('Môn thi')<xml.indexOf('Phòng thi'));
   const roster=readRoomPinsWorkbook(xlsx);assert(roster.length>1);
   const package1=await api(office,`/export/${c.id}/${room.id}`,'POST',{},ot);assert.equal(package1.status,200);
+  const reexportPath=`/export/${c.id}/${room.id}`;
+  const repeatedPreview=await api(office,reexportPath+'/preview','GET',undefined,ot);assert.equal(repeatedPreview.status,200);assert.equal(repeatedPreview.data.reexport,true);
+  assert.equal((await api(office,reexportPath,'POST',{})).status,401);
+  const repeated=await api(office,reexportPath,'POST',{},ot);assert.equal(repeated.status,200,JSON.stringify(repeated.data));assert.equal(repeated.data.reexport,true);assert.equal(repeated.data.bundleId,package1.data.bundleId);assert.deepEqual(repeated.data.envelope,package1.data.envelope);
+  const exportedRoom=(await api(office,'/state','GET',undefined,ot)).data.campaigns.find(x=>x.id===c.id).rooms.find(x=>x.id===room.id);assert.equal(exportedRoom.exports.length,1);assert.equal(exportedRoom.exports[0].bundleId,package1.data.bundleId);assert(!Object.hasOwn(exportedRoom.exports[0],'packageEnvelope'));
+  // Simulate an older issued room (metadata only) in the dedicated test database.
+  const legacyDb=new pg.Client({connectionString:process.env.KHAO_THI_DATABASE_URL});await legacyDb.connect();
+  try{const {rows}=await legacyDb.query('SELECT data FROM "ExamRoom" WHERE id=$1',[room.id]);const record=JSON.parse(rows[0].data);delete record.exports[0].packageEnvelope;await legacyDb.query('UPDATE "ExamRoom" SET data=$1 WHERE id=$2',[JSON.stringify(record),room.id]);}finally{await legacyDb.end();}
+  const rebuilt=await api(office,reexportPath,'POST',{},ot);assert.equal(rebuilt.status,200,JSON.stringify(rebuilt.data));assert.equal(rebuilt.data.bundleId,package1.data.bundleId);
+  const originalKey=process.env.EXAM_TRANSFER_KEY;try{process.env.EXAM_TRANSFER_KEY=k;assert.deepEqual(unseal('exam-package',rebuilt.data.envelope),unseal('exam-package',package1.data.envelope));}finally{if(originalKey===undefined)delete process.env.EXAM_TRANSFER_KEY;else process.env.EXAM_TRANSFER_KEY=originalKey;}
+  const rebuiltAgain=await api(office,reexportPath,'POST',{},ot);assert.deepEqual(rebuiltAgain.data.envelope,rebuilt.data.envelope);
+
+
   const preview=await api(lan,'/admin/package-preview','POST',package1.data.envelope,at);assert.equal(preview.status,200);assert.equal(preview.data.studentCount,roster.length);
   assert.equal((await api(lan,'/admin/status','GET',undefined,at)).data.hasBundle,false,'preview must not import package');
-  const imported=await api(lan,'/admin/import','POST',package1.data.envelope,at);assert.equal(imported.status,200);
+  const imported=await api(lan,'/admin/import','POST',repeated.data.envelope,at);assert.equal(imported.status,200);
   const second=await api(office,`/export/${c.id}/${c.rooms[1].id}`,'POST',{},ot);assert.equal(second.status,200);
   assert.equal((await api(lan,'/admin/import','POST',second.data.envelope,at)).status,409,'only one active bundle');
   const student=roster[0];
@@ -110,6 +135,10 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const fill=spawnSync(process.execPath,[...baseArgs,'--apply','--confirm=SIMULATE_LAN_RESULTS'],{cwd:pgRoot,encoding:'utf8'});assert.equal(fill.status,0,fill.stderr);
   const results=await api(lan,'/admin/export-results','POST',{},at);assert.equal(results.status,200,JSON.stringify(results.data));
   const importedResults=await api(office,'/results/import','POST',results.data.envelope,ot);assert.equal(importedResults.status,200,JSON.stringify(importedResults.data));
+  const downloadedAfterResults=await api(office,reexportPath,'POST',{},ot);assert.equal(downloadedAfterResults.status,200);assert.equal(downloadedAfterResults.data.bundleId,package1.data.bundleId);
+  const roomAfterResults=(await api(office,'/state','GET',undefined,ot)).data.campaigns.find(x=>x.id===c.id).rooms.find(x=>x.id===room.id);assert.equal(roomAfterResults.exports.length,1);assert(roomAfterResults.exports[0].importedAt);
+  assert.notEqual((await api(office,'/results/import','POST',results.data.envelope,ot)).status,200,'Re-downloading must not permit duplicate results');
+
   const report=await api(office,`/reports/${c.id}`,'GET',undefined,ot);assert.equal(report.status,200);
   assert.deepEqual([...report.data.subjectIds].sort(),[...c.subjectIds].sort());
   assert.equal(report.data.rooms.length,c.rooms.length);

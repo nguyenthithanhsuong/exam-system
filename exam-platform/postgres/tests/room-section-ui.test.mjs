@@ -32,6 +32,6 @@ test('assigned room sections preserve collapse state and expose reset only for u
 test('handoff groups by campaign and subject with one non-wrapping scroll row and unchanged export controls',()=>{
  const {elements,call}=fixture();call('drawExport');const markup=elements['export-rooms'].innerHTML;
  assert.equal((markup.match(/class="export-campaign-fold"/g)||[]).length,2);assert.equal((markup.match(/class="room-session-group export-subject-fold"/g)||[]).length,6);assert.equal((markup.match(/class="room-export-row"/g)||[]).length,2);
- assert.match(markup,/data-export="c1:r1"/);assert.match(markup,/data-export="c1:r2" disabled/);assert.match(markup,/data-export-pins="c1:r2"/);
+ assert.match(markup,/data-export="c1:r1"/);assert.match(markup,/data-export="c1:r2"\s*>Xuất lại gói thi<\/button>/);assert.match(markup,/data-export-pins="c1:r2"/);
  assert.doesNotMatch(read('index.html'),/Một kỳ thi có thể xuất nhiều gói trong nhiều ngày/);assert.match(read('styles.css'),/\.room-export-row\{[^}]*flex-flow:row nowrap;[^}]*overflow-x:auto/);
 });
