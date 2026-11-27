@@ -230,3 +230,7 @@ body,button,input,select,textarea {font-size:16px;line-height:1.55}
 #notice .notice-dismiss{position:static;flex:0 0 32px;width:32px;height:32px;margin:-4px -4px -4px 0;display:grid;place-items:center;border-radius:6px;background:transparent;border:1px solid currentColor;color:inherit;line-height:1;font-size:22px}
 #notice .notice-dismiss.hidden{display:none}
 #notice .notice-dismiss:hover{background:#0000000c}
+
+/* Student only views the incident list; do not expose the report form. */
+#student-incident-form[hidden],#student-report-availability[hidden],#exam-report-incident[hidden]{display:none!important}
+.lan-elapsed{font-weight:700;padding:10px 0;color:var(--primary)}.app-confirm p{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto}

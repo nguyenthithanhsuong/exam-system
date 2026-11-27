@@ -15,6 +15,7 @@ const schemas={
  'POST /api/auth/refresh':{body:object({refreshToken:{...string,maxLength:256}}),response:tokenResponse},
  'POST /api/auth/logout':{response:object({ok:bool})},
  'POST /api/student/answer':{body:object({questionId:string,choice:{...integer,minimum:0,maximum:3}})},
+ 'POST /api/student/navigate':{body:object({questionId:string})},
  'POST /api/student/mark':{body:object({questionId:string,marked:bool})},
  'POST /api/student/heartbeat':{body:object({visibility:{...string,enum:['visible','hidden','blurred','unknown']}},[])},
  'POST /api/admin/release-student-login':{body:object({studentCode:string,reason:string})},

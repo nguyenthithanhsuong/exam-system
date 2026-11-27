@@ -80,6 +80,7 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const preview=await api(lan,'/admin/package-preview','POST',package1.data.envelope,at);assert.equal(preview.status,200);assert.equal(preview.data.studentCount,roster.length);
   assert.equal((await api(lan,'/admin/status','GET',undefined,at)).data.hasBundle,false,'preview must not import package');
   const imported=await api(lan,'/admin/import','POST',repeated.data.envelope,at);assert.equal(imported.status,200);
+  let secondRoster=[];if(process.env.EXAM_PG_COMPAT==='YES'){const pins2=await fetch(`${office}/api/campaigns/${c.id}/rooms/${c.rooms[1].id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${ot}`}});assert.equal(pins2.status,200,await (pins2.ok?Promise.resolve(''):pins2.text()));secondRoster=readRoomPinsWorkbook(Buffer.from(await pins2.arrayBuffer()));}
   const second=await api(office,`/export/${c.id}/${c.rooms[1].id}`,'POST',{},ot);assert.equal(second.status,200);
   assert.equal((await api(lan,'/admin/import','POST',second.data.envelope,at)).status,409,'only one active bundle');
   const student=roster[0];
@@ -87,6 +88,7 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   assert.match(auth.data.name||'',/./,'login returns student name');
   const duplicate=await api(lan,'/auth','POST',{code:student[1],pin:student[5]});assert.equal(duplicate.status,409,'second login rejected');
   const begin=await api(lan,'/room/start','POST',{},at);assert.equal(begin.status,200);
+  if(process.env.EXAM_PG_COMPAT==='YES'){const entry=await api(lan,'/student/entry','GET',undefined,token);assert.equal(entry.status,200);assert.equal(entry.data.startedAt,begin.data.startedAt);assert(!entry.data.questions);}
   const attempt=await api(lan,'/student/attempt','GET',undefined,token);assert.equal(attempt.status,200);
   const q=attempt.data.questions[0],original=data.questions.find(x=>x.id===q.id);
   assert(original,'source question must exist');
@@ -95,6 +97,7 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   assert((await api(lan,'/student/attempt','GET',undefined,token)).data.marked.includes(q.id));
   assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect},token)).status,200);
   assert.equal((await api(lan,'/student/attempt','GET',undefined,token)).data.answers[q.id],shownCorrect);
+  if(process.env.EXAM_PG_COMPAT==='YES'){assert.equal((await api(lan,'/student/navigate','POST',{questionId:q.id},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:(shownCorrect+1)%4},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect},token)).status,200);}
   assert.equal((await api(lan,'/student/heartbeat','POST',{visibility:'visible'},token)).status,200);
   assert.equal((await api(lan,'/student/heartbeat','POST',{visibility:'blurred'},token)).status,200);
   const monitor=await api(lan,'/room','GET',undefined,at);assert.equal(monitor.status,200);
@@ -102,6 +105,7 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const incident=await api(lan,'/admin/incident','POST',{category:'Thiết bị',message:'Bàn phím phòng thi cần thay',studentCode:student[1],attachments:[{name:'test.txt',mime:'text/plain',data:Buffer.from('biên bản số một').toString('base64')},{name:'log.txt',mime:'text/plain',data:Buffer.from('minh chứng số hai').toString('base64')}]},at);
   assert.equal(incident.status,200,JSON.stringify(incident.data));
   const incidentDetail=await api(lan,`/incidents/${incident.data.id}`,'GET',undefined,at);assert.equal(incidentDetail.data.attachments.length,2);
+  if(process.env.EXAM_PG_COMPAT==='YES'){assert.equal(incidentDetail.data.status,'ACKNOWLEDGED');const own=await api(lan,'/student/incidents','GET',undefined,token);assert(own.data.incidents.some(i=>i.id===incident.data.id));assert.equal((await api(lan,'/incidents/status','POST',{incidentId:incident.data.id,status:'RESOLVED',resolution:'Đã thay bàn phím thành công'},at)).status,200);const self=await api(lan,'/student/incidents','POST',{category:'Thiết bị',message:'Kiểm thử sự cố sinh viên'},token);assert.equal(self.data.status,'NEW');}
   const blocked=await api(lan,'/admin/close','POST',{confirm:`CLOSE_${room.code}`,force:true,reason:'Kiểm thử đóng sớm khi còn sinh viên đang làm bài'},at);assert.equal(blocked.status,409);
   assert.equal((await api(lan,'/student/submit','POST',{},token)).status,200);
   const script=resolve(root,'scripts/simulate-lan-submissions.mjs');
@@ -131,6 +135,7 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   assert.deepEqual(reportRoom.results.map(r=>r.studentCode).sort(),roster.map(r=>r[1]).sort(),`Complete roster must match ${room.code}`);
   assert(reportRoom.results.some(r=>r.status==='ABSENT'&&r.answered===0),`Missing ABSENT in ${room.code}: ${JSON.stringify(reportRoom.results.map(({status,answered})=>({status,answered})))}`);assert(reportRoom.results.some(r=>r.status==='DISQUALIFIED'&&r.answered===0));assert(reportRoom.incidents.some(i=>i.message.includes('[GIẢ LẬP]')&&i.category==='Vi phạm quy chế'&&i.attachments.length===1));
   const studentResult=reportRoom.results.find(r=>r.studentCode===student[1]);assert(studentResult&&studentResult.correct>=1,'answer in shuffled position still grades correctly');
+  if(process.env.EXAM_PG_COMPAT==='YES'){const path=`/reports/${c.id}/rooms/${room.id}/students/${student[1]}`;assert.equal((await api(office,path)).status,401);const detail=await api(office,path,'GET',undefined,ot);assert.equal(detail.status,200,JSON.stringify(detail.data));assert.equal(detail.data.displayedOrderRecorded,true);assert.equal(detail.data.questions[0].id,q.id);assert.equal(detail.data.questions[0].options[shownCorrect].selected,true);assert.equal(detail.data.questions[0].options[shownCorrect].correct,true);assert(detail.data.events.some(e=>e.action==='ANSWER_SAVED'&&e.previousDisplayChoice===(shownCorrect+1)%4&&e.displayChoice===shownCorrect));assert(detail.data.events.some(e=>e.action==='QUESTION_VIEWED'));assert(detail.data.enteredAt&&detail.data.submittedAt);}
   const files=reportRoom.incidents.find(x=>x.id===incident.data.id);assert(files,'Expected original incident in imported room');assert.equal(files.attachments.length,2);
   const evidence=await api(office,`/incidents/${incident.data.id}/attachment?index=1`,'GET',undefined,ot);
   assert.equal(Buffer.from(evidence.data.data,'base64').toString('utf8'),'minh chứng số hai');
@@ -139,12 +144,24 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   assert.equal((await api(lan,'/room/start','POST',{},at)).status,200);
   const livePreview=spawnSync(process.execPath,[...baseArgs,'--preview','--scenario=live'],{cwd:root,encoding:'utf8'});assert.equal(livePreview.status,0,livePreview.stderr);
   const beforeLive=(await api(lan,'/room','GET',undefined,at)).data;assert.equal(beforeLive.students.filter(x=>x.status==='IN_PROGRESS').length,0);
+  let suspendedCode=null,suspendedQuestion=null;
+  if(process.env.EXAM_PG_COMPAT==='YES'){
+   const last=secondRoster.at(-1);suspendedCode=last[1];
+   const login=await api(lan,'/auth','POST',{code:suspendedCode,pin:last[5]});assert.equal(login.status,200);const st=login.data.token;
+   const a=await api(lan,'/student/attempt','GET',undefined,st);assert.equal(a.status,200);suspendedQuestion=a.data.questions[0].id;
+   assert.equal((await api(lan,'/student/answer','POST',{questionId:suspendedQuestion,choice:0},st)).status,200);
+   const suspension={category:'Đình chỉ',message:'Đình chỉ do vi phạm quy chế thi',studentCode:suspendedCode};
+   assert.notEqual((await api(lan,'/admin/incident','POST',suspension,at)).status,200);
+   const suspended=await api(lan,'/admin/incident','POST',{...suspension,confirm:`DISQUALIFY_${suspendedCode}`},at);assert.equal(suspended.status,200,JSON.stringify(suspended.data));
+   assert.equal((await api(lan,'/student/entry','GET',undefined,st)).status,403);assert.equal((await api(lan,'/student/answer','POST',{questionId:suspendedQuestion,choice:1},st)).status,403);assert.equal((await api(lan,'/auth','POST',{code:suspendedCode,pin:last[5]})).status,403);
+  }
   const liveFill=spawnSync(process.execPath,[...baseArgs,'--apply','--scenario=live','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8'});assert.equal(liveFill.status,0,liveFill.stderr);
   const during=(await api(lan,'/room','GET',undefined,at)).data;assert(during.students.some(x=>x.status==='IN_PROGRESS'&&!x.online&&x.lastSeenAt));assert(during.summary.notConnected>0);
   assert.notEqual((await api(lan,'/admin/export-results','POST',{},at)).status,200);
   const finalize=spawnSync(process.execPath,[...baseArgs,'--apply','--scenario=mixed','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8'});assert.equal(finalize.status,0,finalize.stderr);
   const secondResult=await api(lan,'/admin/export-results','POST',{},at);assert.equal(secondResult.status,200,JSON.stringify(secondResult.data));
   const secondPreview=await api(office,'/results/import/preview','POST',secondResult.data.envelope,ot);assert.equal(secondPreview.status,200);assert.equal(secondPreview.data.roomId,c.rooms[1].id);assert(secondPreview.data.incidentDetails.some(i=>i.category==='Kết nối'));
+  if(process.env.EXAM_PG_COMPAT==='YES'){assert.equal((await api(office,'/results/import','POST',secondResult.data.envelope,ot)).status,200);const d=await api(office,`/reports/${c.id}/rooms/${c.rooms[1].id}/students/${suspendedCode}`,'GET',undefined,ot);assert.equal(d.status,200,JSON.stringify(d.data));assert.equal(d.data.status,'DISQUALIFIED');assert.equal(d.data.answered,0);assert(d.data.questions.find(q=>q.id===suspendedQuestion).options[0].selected);assert(d.data.events.some(e=>e.action==='STUDENT_DISQUALIFIED'));}
 
  }finally{await stopTestServersAndRemoveTemp(children,dir);}
 });

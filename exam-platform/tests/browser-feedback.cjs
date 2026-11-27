@@ -65,7 +65,7 @@ async function main(){
   check('Older new-paper draft recovers its selected matrix and correct 6/6 target');
   // Missing-template drafts keep the basket but never imply a target of zero or allow locking.
   await request('/ui-drafts','PUT',{section:'papers',payload:{...draft,templateId:''}});await page.reload();await page.locator('#auth-gate').waitFor({state:'hidden'});await navigate('papers');
-  assert.equal(await page.locator('#paper-commit-count').textContent(),'6 câu trong giỏ');assert.equal(await page.locator('#finalize-paper').isDisabled(),true);assert.equal(await page.locator('#save-paper').isDisabled(),true);
+  assert.equal(await page.locator('#paper-commit-count').textContent(),'6 câu trong giỏ');assert.equal(await page.locator('#finalize-paper').isDisabled(),false);assert.equal(await page.locator('#save-paper').isDisabled(),true);
   assert.match(await page.locator('#paper-commit-help').textContent(),/Chọn ma trận/);await page.locator('#paper-review-open').click();await page.locator('#paper-review-dialog').waitFor({state:'visible'});assert.match(await page.locator('#paper-review-body').textContent(),/6 câu trong giỏ · Chưa chọn ma trận/);await page.locator('#paper-review-close').click();
   check('Missing matrix shows a clear instruction, preserves six chosen questions and prevents invalid saves');
   for(const width of [1440,1024,820,390]){

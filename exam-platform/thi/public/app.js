@@ -16,8 +16,8 @@ function lanConfirm(message){
   const cancel=document.createElement('button');cancel.className='btn secondary';cancel.textContent='Hủy';cancel.type='button';
   const agree=document.createElement('button');agree.className='btn';agree.textContent='Xác nhận';agree.type='button';
   actions.append(cancel,agree);dialog.append(heading,msg,actions);document.body.append(dialog);
-  let done=false;const finish=v=>{if(done)return;done=true;dialog.close();dialog.remove();resolve(v);};
-  cancel.onclick=()=>finish(false);agree.onclick=()=>finish(true);dialog.oncancel=e=>{e.preventDefault();finish(false);};dialog.showModal();
+  let done=false;const finish=v=>{if(done)return;done=true;if(dialog.open)dialog.close();dialog.remove();resolve(v);};
+  cancel.onclick=()=>finish(false);agree.onclick=()=>finish(true);dialog.oncancel=e=>{e.preventDefault();finish(false);};dialog.onclose=()=>finish(false);dialog.showModal();
  });
 }
 let pending=0;
@@ -43,11 +43,15 @@ async function lanAccess(auth){
  if(Date.parse(current.expiresAt)>Date.now()+60000)return current.token;
  if(!lanRefreshPending)lanRefreshPending=(async()=>{
   const r=await fetch('/api/auth/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refreshToken:current.refreshToken})});const data=await r.json();
-  if(!r.ok)throw Error(data.error||'Phiên đăng nhập hết hạn');if(users[activeRole]!==current)throw Error('Phiên đã thay đổi');
+  if(!r.ok)throw Object.assign(Error(data.error||'Phiên đăng nhập hết hạn'),{status:r.status});if(users[activeRole]!==current)throw Error('Phiên đã thay đổi');
   current.previousToken=current.token;Object.assign(current,data);if(activeRole==='admin')queueMicrotask(()=>void connectAdminSocket());return current.token;
  })().finally(()=>{lanRefreshPending=null;});return lanRefreshPending;
 }
-async function api(path,method='GET',body,auth){if(path!=='/auth/logout')auth=await lanAccess(auth);const response=await fetch('/api'+path,{method,headers:{...(auth?{Authorization:`Bearer ${auth}`} :{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body!==undefined?JSON.stringify(body):undefined});const r=await response.json();if(!response.ok)throw Error(r.error||`HTTP ${response.status}`);return r;}
+async function api(path,method='GET',body,auth){
+ const actor=auth&&activeRole==='student'&&users.student&&(auth===users.student.token||auth===users.student.previousToken)?users.student:null;
+ try{if(path!=='/auth/logout')auth=await lanAccess(auth);const response=await fetch('/api'+path,{method,headers:{...(auth?{Authorization:`Bearer ${auth}`} :{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body!==undefined?JSON.stringify(body):undefined});const r=await response.json();if(!response.ok)throw Object.assign(Error(r.error||`HTTP ${response.status}`),{status:response.status});return r;}
+ catch(e){if(actor&&users.student===actor&&[401,403].includes(e.status)&&path!=='/auth/logout'){resetAuthentication();el('room-auth-error').textContent='Phiên thi đã bị thu hồi hoặc hết hiệu lực. '+e.message;el('room-auth-error').classList.remove('hidden');}throw e;}
+}
 const download=(name,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);};
 async function fileToBase64(file){const bytes=new Uint8Array(await file.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw);}
 function downloadBase64Excel(name,base64){const raw=atob(base64),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)),blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
@@ -56,9 +60,11 @@ const date=s=>s?new Date(s).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}
 const formatStatus=s=>({NOT_STARTED:'Chưa mở',WAITING:'Chưa vào',IN_PROGRESS:'Đang làm',SUBMITTED:'Đã nộp',AUTO_SUBMITTED:'Hết giờ - tự nộp',ABSENT:'Vắng thi',DISQUALIFIED:'Đình chỉ'})[s]||s;
 const integer=n=>Number(n||0).toLocaleString('vi-VN');
 const countdown=seconds=>seconds===null||seconds===undefined?'—':`${Math.floor(Math.max(0,seconds)/60)}:${String(Math.max(0,seconds)%60).padStart(2,'0')}`;
-let examDeadline=null,serverClockOffset=0,hasQuestionsRendered=false,studentRecordingActive=true;
+let examDeadline=null,serverClockOffset=0,hasQuestionsRendered=false,studentRecordingActive=true,roomStartedAt=null,navTail=Promise.resolve();
 const studentVisibility=()=>document.hidden?'hidden':(document.hasFocus()?'visible':'blurred');
-function updateExamClock(){const x=el('exam-countdown');if(!x||!examDeadline)return;const seconds=Math.max(0,Math.ceil((examDeadline-Date.now()-serverClockOffset)/1000));x.textContent=countdown(seconds);x.classList.toggle('time-critical',seconds<=300);}
+function syncStudentTiming(r){if(r.serverTime&&Number.isFinite(Date.parse(r.serverTime)))serverClockOffset=Date.parse(r.serverTime)-Date.now();if(Object.hasOwn(r,'startedAt'))roomStartedAt=r.startedAt?Date.parse(r.startedAt):null;updateExamClock();}
+function updateExamClock(){const elapsed=el('student-elapsed');elapsed.classList.toggle('hidden',activeRole!=='student'||!studentRecordingActive||!Number.isFinite(roomStartedAt));if(activeRole==='student'&&studentRecordingActive&&Number.isFinite(roomStartedAt)){const t=Math.max(0,Math.floor((Date.now()+serverClockOffset-roomStartedAt)/1000));elapsed.textContent=`Ca thi đã trôi qua ${Math.floor(t/3600)} giờ ${Math.floor(t%3600/60)} phút ${t%60} giây · tính từ lúc giám thị mở ca`;}
+ const x=el('exam-countdown');if(!x||!examDeadline)return;const seconds=Math.max(0,Math.ceil((examDeadline-Date.now()-serverClockOffset)/1000));x.textContent=countdown(seconds);x.classList.toggle('time-critical',seconds<=300);}
 
 function renderNavigation(){
   const meta=roleMeta[activeRole];if(!meta)return;
@@ -85,7 +91,7 @@ function showView(){
 }
 function enterAuthenticatedRole(result){
   const role=String(result.role||'').toLowerCase();if(!Object.hasOwn(roleMeta,role))throw Error('Vai trò không được hỗ trợ');
-  users={student:null,admin:null};users[role]=result;activeRole=role;selectedView=role;studentRecordingActive=true;
+  users={student:null,admin:null};users[role]=result;activeRole=role;selectedView=role;studentRecordingActive=true;roomStartedAt=null;serverClockOffset=0;navTail=Promise.resolve();
   const shell=el('app-shell');shell.inert=false;shell.classList.remove('is-locked');el('role-gate').classList.add('hidden');
   el('notice').classList.add('hidden');el('room-headline').textContent=result.room?.code?`${result.exam||'Phòng thi'} · ${result.room.code}`:'UHS / PHÒNG THI LAN';
   el('student-name').textContent=role==='student'?`Sinh viên: ${result.name||result.code}`:'';
@@ -93,8 +99,8 @@ function enterAuthenticatedRole(result){
 }
 function resetAuthentication(){
   adminSocket?.disconnect();adminSocket=null;
-  users={student:null,admin:null};activeRole=null;selectedView='student';studentRecordingActive=false;questionData=null;incidentCache=[];openedIncident=null;incidentEventsInitialized=false;seenIncidentIds.clear();el('incident-detail-dialog').close();
-  el('student-exam').classList.add('hidden');hasQuestionsRendered=false;examDeadline=null;el('notice').classList.add('hidden');el('app-shell').inert=true;el('app-shell').classList.add('is-locked');
+  users={student:null,admin:null};activeRole=null;selectedView='student';studentRecordingActive=false;questionData=null;incidentCache=[];openedIncident=null;incidentEventsInitialized=false;seenIncidentIds.clear();el('incident-detail-dialog').close();el('incident-details').replaceChildren();el('incident-actions').replaceChildren();
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());el('student-exam').classList.add('hidden');el('questions').replaceChildren();el('student-question-grid').replaceChildren();el('student-incident-list').replaceChildren();hasQuestionsRendered=false;examDeadline=null;roomStartedAt=null;el('student-elapsed').classList.add('hidden');el('notice').classList.add('hidden');el('app-shell').inert=true;el('app-shell').classList.add('is-locked');
   el('role-nav').replaceChildren();document.querySelectorAll('[data-page] form').forEach(f=>f.reset());el('role-gate').classList.remove('hidden');
   el('student-name').textContent='';el('room-login').reset();el('room-login-pin').type='password';el('toggle-pin').textContent='Hiện';el('toggle-pin').setAttribute('aria-pressed','false');el('toggle-pin').setAttribute('aria-label','Hiện mã truy cập');el('room-auth-error').classList.add('hidden');el('student-exam-status').textContent='Đang chờ trạng thái phiên thi.';closeNav();
   el('room-login-code').focus();
@@ -106,7 +112,7 @@ el('room-login').addEventListener('submit',async e=>{
   try{
     const f=new FormData(e.currentTarget),r=await api('/auth','POST',{code:f.get('code'),pin:f.get('pin')});
     enterAuthenticatedRole(r);el('room-login-pin').value='';if(activeRole==='admin')void connectAdminSocket();
-    if(activeRole==='student'){renderAttempt(await api('/student/entry','GET',undefined,users.student.token));await refreshStudentIncidents();}
+    if(activeRole==='student'){await loadStudentEntry();await refreshStudentIncidents();}
         else if(activeRole==='admin'){const st=await refreshAdminStatus();await refreshIncidentBadge();if(st.hasBundle){selectedView='monitor';showView();await refreshRoom();}}
   }catch(e){if(!activeRole){error.textContent=e.message;error.classList.remove('hidden');}else notice(e.message,true);}finally{loading(false);}
 });
@@ -149,7 +155,9 @@ function renderRoom(r,id){
   if(id==='monitor-room')el('room-start').disabled=Boolean(r.startedAt);
 }
 async function refreshRoom(){if(!users.admin)throw Error('Hãy đăng nhập ADMIN');const s=await api('/admin/status','GET',undefined,adminToken());if(!s.hasBundle){el('monitor-room').textContent='Chưa có ca thi. Vào Quản trị để nhập gói.';el('room-start').disabled=true;return;}const r=await api('/room','GET',undefined,adminToken());renderRoom(r,'monitor-room');}
-function showStudentQuestion(index){
+function recordNavigation(){const actor=users.student,q=questionData?.questions?.[studentQuestionIndex];if(!actor||!q||!studentRecordingActive)return;navTail=navTail.catch(()=>{}).then(()=>{if(users.student===actor&&studentRecordingActive)return api('/student/navigate','POST',{questionId:q.id},actor.token);}).catch(()=>{});}
+async function loadStudentEntry(){const actor=users.student;if(!actor)return;const result=await api('/student/entry','GET',undefined,actor.token);if(users.student!==actor)return;syncStudentTiming(result);if(result.status==='IN_PROGRESS'){const attempt=await api('/student/attempt','GET',undefined,actor.token);if(users.student===actor)renderAttempt(attempt);}else renderAttempt(result);}
+function showStudentQuestion(index,record=false){
  const data=questionData;if(!data?.questions?.length)return;
  studentQuestionIndex=Math.max(0,Math.min(index,data.questions.length-1));
  const q=data.questions[studentQuestionIndex];
@@ -157,7 +165,7 @@ function showStudentQuestion(index){
  el('question-position').textContent=`Câu ${studentQuestionIndex+1}/${data.questions.length}`;
  el('question-prev').disabled=studentQuestionIndex===0;
  el('question-next').disabled=studentQuestionIndex===data.questions.length-1;
- document.querySelectorAll('[data-question-jump]').forEach(btn=>btn.classList.toggle('current',Number(btn.dataset.questionJump)===studentQuestionIndex));
+ document.querySelectorAll('[data-question-jump]').forEach(btn=>btn.classList.toggle('current',Number(btn.dataset.questionJump)===studentQuestionIndex));if(record)recordNavigation();
 }
 function renderQuestionMap(){
  const data=questionData;if(!data?.questions)return;
@@ -166,16 +174,17 @@ function renderQuestionMap(){
  el('student-question-grid').innerHTML=data.questions.map((q,i)=>`<button type="button" data-question-jump="${i}" class="lan-question-jump ${marked.has(q.id)?'marked':''} ${answered.has(q.id)?'answered':''} ${i===studentQuestionIndex?'current':''}" aria-label="Đến câu ${i+1}${marked.has(q.id)?', đánh dấu':''}${answered.has(q.id)?', đã trả lời':''}">${i+1}</button>`).join('');
 }
 function renderAttempt(result){
+ syncStudentTiming(result);
  const canReport=result.status==='IN_PROGRESS';
  el('student-report-submit').disabled=!canReport;el('student-report-availability').textContent=canReport?'Đang tiếp nhận':'Chỉ gửi khi đang làm bài';
  const section=el('student-exam');
  el('student-exam-status').textContent=canReport?'Bài thi đang diễn ra':formatStatus(result.status);
  if(!canReport){
    if(['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(result.status))studentRecordingActive=false;
-   section.classList.add('hidden');questionData=null;hasQuestionsRendered=false;examDeadline=null;
+   section.classList.add('hidden');el('questions').replaceChildren();el('student-question-grid').replaceChildren();questionData=null;hasQuestionsRendered=false;examDeadline=null;updateExamClock();
    selectedView='student';renderNavigation();showView();
    if(['NOT_STARTED','WAITING'].includes(result.status)){
-     el('load-attempt').disabled=result.status==='NOT_STARTED';
+     el('load-attempt').disabled=result.status==='NOT_STARTED';if(result.status==='WAITING')el('student-exam-status').textContent='Phòng thi đã mở — xác nhận vào bài để bắt đầu';
    }else{el('load-attempt').disabled=true;notice(`Bài thi: ${formatStatus(result.status)}. Không được xem lại nội dung.`);}
    return;
  }
@@ -183,29 +192,37 @@ function renderAttempt(result){
  examDeadline=Date.parse(result.deadline);el('exam-deadline').textContent=`Kết thúc ${date(result.deadline)}`;
  el('exam-title').textContent=`Bài thi · ${result.questions.length} câu`;updateExamClock();
  el('questions').innerHTML=result.questions.map((q,i)=>`<article class="lan-question-card ${i!==studentQuestionIndex?'hidden':''}" data-question-card="${i}"><div class="lan-question-heading"><h3>Câu ${i+1}. ${html(q.stem)}</h3><button type="button" class="btn secondary mark-question" data-mark-question="${html(q.id)}" aria-pressed="${(result.marked||[]).includes(q.id)}">${(result.marked||[]).includes(q.id)?'★ Bỏ đánh dấu':'☆ Đánh dấu câu'}</button></div><p class="muted">${html(q.subjectName)} · ${html(q.outcomeCode)}</p>${q.choices.map((choice,j)=>`<label class="qchoice"><input type="radio" name="ans_${html(q.id)}" value="${j}" data-question="${html(q.id)}" ${result.answers?.[q.id]===j?'checked':''}>${'ABCD'[j]}. ${html(choice)}</label>`).join('')}<span id="saved_${html(q.id)}" class="lan-save-state" aria-live="polite"></span></article>`).join('');
- renderQuestionMap();showStudentQuestion(studentQuestionIndex);
+ renderQuestionMap();showStudentQuestion(studentQuestionIndex,true);
  document.querySelectorAll('[data-mark-question]').forEach(button=>button.onclick=()=>on(async()=>{
    const questionId=button.dataset.markQuestion,marked=!(questionData.marked||[]).includes(questionId);
-   const r=await api('/student/mark','POST',{questionId,marked},users.student.token);
+   const actor=users.student,r=await api('/student/mark','POST',{questionId,marked},actor.token);if(users.student!==actor||!questionData)return;
    questionData.marked=r.marked;button.textContent=marked?'★ Bỏ đánh dấu':'☆ Đánh dấu câu';button.setAttribute('aria-pressed',String(marked));renderQuestionMap();
  }));
  document.querySelectorAll('[data-question]').forEach(input=>input.onchange=()=>on(async()=>{
-   const r=await api('/student/answer','POST',{questionId:input.dataset.question,choice:Number(input.value)},users.student.token);
-   if(r.saved){questionData.answers||={};questionData.answers[input.dataset.question]=Number(input.value);renderQuestionMap();showStudentQuestion(studentQuestionIndex);}
-   el(`saved_${input.dataset.question}`).textContent=r.saved?'Đã lưu câu trả lời':'Chưa lưu';
+   const actor=users.student,id=input.dataset.question,choices=[...input.closest('[data-question-card]').querySelectorAll('[data-question]')];choices.forEach(x=>x.disabled=true);
+   try{const r=await api('/student/answer','POST',{questionId:id,choice:Number(input.value)},actor.token);if(users.student!==actor||!questionData)return;
+   if(r.saved){questionData.answers||={};questionData.answers[id]=Number(input.value);renderQuestionMap();showStudentQuestion(studentQuestionIndex);}
+   el(`saved_${id}`).textContent=r.saved?'Đã lưu câu trả lời':'Chưa lưu';
+   }catch(e){if(users.student===actor&&questionData){for(const x of choices)x.checked=questionData.answers?.[id]===Number(x.value);el(`saved_${id}`).textContent='Chưa lưu lựa chọn mới — hãy thử lại';}throw e;}finally{choices.forEach(x=>x.disabled=false);}
  }));
  el('load-attempt').disabled=true;selectedView='exam';renderNavigation();showView();
 }
 el('exam-report-incident').onclick=()=>{selectedView='student';showView();el('student-incident-message').focus();};
-el('question-prev').onclick=()=>showStudentQuestion(studentQuestionIndex-1);
-el('question-next').onclick=()=>showStudentQuestion(studentQuestionIndex+1);
-el('student-question-grid').onclick=e=>{const b=e.target.closest('[data-question-jump]');if(b)showStudentQuestion(Number(b.dataset.questionJump));};
+el('question-prev').onclick=()=>showStudentQuestion(studentQuestionIndex-1,true);
+el('question-next').onclick=()=>showStudentQuestion(studentQuestionIndex+1,true);
+el('student-question-grid').onclick=e=>{const b=e.target.closest('[data-question-jump]');if(b)showStudentQuestion(Number(b.dataset.questionJump),true);};
 el('load-attempt').onclick=()=>on(async()=>{
  if(!users.student)throw Error('Hãy đăng nhập sinh viên');
  if(!await lanConfirm('Xác nhận vào bài thi? Thời gian được tính theo giờ mở ca chung, không bắt đầu lại khi bạn vào muộn.'))return;
- studentQuestionIndex=0;renderAttempt(await api('/student/attempt','GET',undefined,users.student.token));
+ studentQuestionIndex=0;const actor=users.student;if(!actor)return;const attempt=await api('/student/attempt','GET',undefined,actor.token);if(users.student===actor)renderAttempt(attempt);
 });
-el('submit-exam').onclick=()=>on(async()=>{if(!users.student)throw Error('Chưa đăng nhập');if(!await lanConfirm('Nộp bài thi? Bạn sẽ không thể xem hoặc sửa lại câu trả lời.'))return;const r=await api('/student/submit','POST',{},users.student.token);renderAttempt({status:r.status});});
+el('submit-exam').onclick=()=>{if(pending>0){notice('Đang lưu thao tác. Hãy đợi lưu xong rồi nộp bài.',true);return;}void on(async()=>{
+ const actor=users.student;if(!actor||!questionData)throw Error('Chưa vào bài thi');
+ const missing=questionData.questions.flatMap((q,i)=>Number.isInteger(questionData.answers?.[q.id])?[]:[i+1]);
+ const warning=missing.length?`CẢNH BÁO: Còn ${missing.length} câu chưa trả lời: ${missing.map(n=>'Câu '+n).join(', ')}.\n\n`:'Bạn đã trả lời tất cả câu hỏi.\n\n';
+ if(!await lanConfirm(warning+'Xác nhận nộp bài thi? Sau khi nộp không thể xem hoặc sửa lại bài làm.'))return;
+ if(users.student!==actor||!questionData)return;await navTail;if(users.student!==actor||!questionData)return;const r=await api('/student/submit','POST',{},actor.token);if(users.student===actor)renderAttempt({status:r.status});
+ });};
 el('room-start').onclick=()=>on(async()=>{if(!users.admin)throw Error('Hãy đăng nhập ADMIN');if(!await lanConfirm('Xác nhận máy và thí sinh đã ổn định để bắt đầu thi?'))return;await api('/room/start','POST',{},adminToken());notice('Đã mở phiên thi');await refreshRoom();});
 el('extend-form').addEventListener('submit',e=>{e.preventDefault();on(async()=>{if(!users.admin)throw Error('Hãy đăng nhập ADMIN');const f=new FormData(e.currentTarget);if(!await lanConfirm(`Cộng ${f.get('minutes')} phút cho ${f.get('studentCode')}?`))return;const result=await api('/admin/extend','POST',{studentCode:f.get('studentCode'),minutes:Number(f.get('minutes')),reason:f.get('reason')},adminToken());notice(`Đã cộng giờ cho ${result.studentCode}; hạn mới: ${date(result.deadline)}`);await refreshRoom();});});
 el('incident-form').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;on(async()=>{
@@ -214,8 +231,10 @@ el('incident-form').addEventListener('submit',e=>{e.preventDefault();const form=
  const attachments=[];for(const file of files){if(file.size>1_000_000||!file.size)throw Error('Mỗi tệp minh chứng phải trong khoảng 1 byte–1 MB');
    attachments.push({name:file.name,mime:file.type||(file.name.toLowerCase().endsWith('.docx')?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/octet-stream'),data:await fileToBase64(file)});
  }
- const result=await api('/admin/incident','POST',{category:f.get('category'),studentCode:f.get('studentCode'),message:f.get('message'),attachments},adminToken());
- notice(`Đã báo sự cố ${result.id}`);form.reset();await refreshRoom();await refreshIncidentBadge();
+ const category=f.get('category'),studentCode=String(f.get('studentCode')||'').trim().toUpperCase(),message=f.get('message');let confirm;
+ if(category==='Đình chỉ'){if(!studentCode||String(message).trim().length<8)throw Error('Đình chỉ cần MSSV và lý do ít nhất 8 ký tự');if(!await lanConfirm(`ĐÌNH CHỈ THI ${studentCode}? Sinh viên sẽ bị thu hồi phiên, không được đăng nhập lại, bài không được chấm. Không thể hoàn tác.`))return;confirm=`DISQUALIFY_${studentCode}`;}
+ const result=await api('/admin/incident','POST',{category,studentCode,message,attachments,confirm},adminToken());
+ notice(result.disqualified?`Đã đình chỉ ${studentCode} và thu hồi phiên thi`:`Đã ghi nhận sự cố ${result.id}`);form.reset();await refreshRoom();await refreshIncidentBadge();
 });});
 el('student-incident-form').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;on(async()=>{
  if(!users.student)throw Error('Hãy đăng nhập sinh viên');const f=new FormData(form);
@@ -226,8 +245,8 @@ async function submitIncident(form,action){if(form.dataset.submitting)return;for
 const incidentLabel=status=>({NEW:'Chưa tiếp nhận',ACKNOWLEDGED:'Đang xử lý',RESOLVED:'Đã xử lý'})[status]||'Chưa tiếp nhận';
 const incidentBadge=status=>`<span class="incident-status status-${html(status)}">${html(incidentLabel(status))}</span>`;
 async function refreshStudentIncidents(){
-  if(!users.student)return;
-  const r=await api('/student/incidents','GET',undefined,users.student.token);
+  const actor=users.student;if(!actor)return;
+  const r=await api('/student/incidents','GET',undefined,actor.token);if(users.student!==actor)return;
   el('student-incident-list').innerHTML=(r.incidents||[]).map(i=>`<button type="button" class="incident-mini" data-incident-detail="${html(i.id)}"><span><strong>${html(i.category)}</strong><small>${date(i.at)}</small></span>${incidentBadge(i.status)}</button>`).join('')||'<div class="incident-empty">Chưa có sự cố.</div>';
 }
 async function fetchIncidents(){
@@ -258,7 +277,7 @@ eventDetails(el('incident-list'));eventDetails(el('student-incident-list'));
 el('incident-detail-close').onclick=()=>el('incident-detail-dialog').close();
 async function openIncidentDetail(id){
   const current=activeRole&&users[activeRole];if(!current)throw Error('Cần đăng nhập');
-  const i=await api('/incidents/'+encodeURIComponent(id),'GET',undefined,current.token);openedIncident=i;
+  const i=await api('/incidents/'+encodeURIComponent(id),'GET',undefined,current.token);if(users[activeRole]!==current)return;openedIncident=i;
   const history=(i.history||[]).map(h=>`<li><b>${html(incidentLabel(h.status))}</b> · ${date(h.at)} · ${html(h.by)}${h.note?`<div>${html(h.note)}</div>`:''}</li>`).join('');
   el('incident-details').innerHTML=`<div class="incident-detail-status">${incidentBadge(i.status)}<span>${date(i.at)}</span></div><div class="incident-detail-grid"><div><small>Loại sự cố</small><strong>${html(i.category)}</strong></div><div><small>Sinh viên</small><strong>${html(i.studentCode||'Toàn phòng')}</strong></div><div><small>Người báo</small><strong>${html(i.reportedBy)}</strong></div><div><small>Cập nhật</small><strong>${date(i.updatedAt)}</strong></div></div><h3>Nội dung</h3><p class="incident-detail-message">${html(i.message)}</p>${i.resolution?`<h3>Kết quả xử lý</h3><p class="incident-detail-message">${html(i.resolution)}</p>`:''}${(i.attachments?.length||i.attachment)?'<div id="incident-evidence"></div>':''}${history?`<h3>Lịch sử xử lý</h3><ul class="incident-history">${history}</ul>`:''}`;
   const allowed=activeRole==='admin';
@@ -342,7 +361,7 @@ document.addEventListener('click',e=>{
  });
 });
 el('export-result').onclick=()=>on(async()=>{if(!await lanConfirm('Xác nhận xuất kết quả thi để bàn giao Khảo thí?'))return;const r=await api('/admin/export-results','POST',{},adminToken());download(`ket-qua-${r.exportId}.ketqua.json`,r.envelope);notice('Đã xuất file kết quả.');el('admin-status').click();});
-el('refresh').onclick=()=>on(async()=>{if(selectedView==='monitor')await refreshRoom();else if(selectedView==='student'&&users.student){renderAttempt(await api('/student/entry','GET',undefined,users.student.token));await refreshStudentIncidents();}else if(selectedView==='exam'&&users.student){renderAttempt(await api('/student/attempt','GET',undefined,users.student.token));}else if(selectedView==='incidents')await refreshIncidents();else if(selectedView==='timeline')await refreshAuditLog();else if(['admin','results','incident-actions'].includes(selectedView))await refreshAdminStatus();notice('Đã cập nhật');});
+el('refresh').onclick=()=>on(async()=>{if(selectedView==='monitor')await refreshRoom();else if(selectedView==='student'&&users.student){await loadStudentEntry();await refreshStudentIncidents();}else if(selectedView==='exam'&&users.student){renderAttempt(await api('/student/attempt','GET',undefined,users.student.token));}else if(selectedView==='incidents')await refreshIncidents();else if(selectedView==='timeline')await refreshAuditLog();else if(['admin','results','incident-actions'].includes(selectedView))await refreshAdminStatus();notice('Đã cập nhật');});
 async function checkServer(){try{const h=await api('/health');const ok=h.app==='thi'&&h.ok===true;el('connection-dot').classList.toggle('online',ok);el('connection-state').textContent=ok?'Máy chủ hoạt động':'Chưa xác định máy chủ';el('login-connection-dot').classList.toggle('online',ok);el('login-connection-state').textContent=ok?(h.hasBundle?'Sẵn sàng':'Chưa có gói thi'):'Máy chủ không xác định';}catch{el('connection-dot').classList.remove('online');el('connection-state').textContent='Mất kết nối máy chủ';el('login-connection-dot').classList.remove('online');el('login-connection-state').textContent='Mất kết nối máy chủ';}}
 void checkServer();
 window.setInterval(()=>{if(!document.hidden)void checkServer();},30_000);
@@ -354,31 +373,24 @@ window.setInterval(()=>{
  incidentPolling=true;
  void fetchIncidents().catch(()=>{}).finally(()=>{incidentPolling=false;});
 },2500);
+let studentHeartbeatBusy=false;
 window.setInterval(()=>{
- if(!activeRole||pending>0)return;
- if(activeRole==='student'){
-   const session=users.student;
-   if(!session||!studentRecordingActive)return;
-   void api('/student/heartbeat','POST',{visibility:studentVisibility()},session.token).then(r=>{
-      if(r.serverTime&&Number.isFinite(Date.parse(r.serverTime)))serverClockOffset=Date.parse(r.serverTime)-Date.now();
-      if(r.status==='IN_PROGRESS'&&hasQuestionsRendered&&Number.isFinite(Date.parse(r.deadline))){examDeadline=Date.parse(r.deadline);el('exam-deadline').textContent=`Kết thúc ${date(r.deadline)}`;updateExamClock();}
-     if(r.status!=='IN_PROGRESS'&&r.status!=='WAITING'&&r.status!=='NOT_STARTED'){
-       if(hasQuestionsRendered)renderAttempt({status:r.status});
-     } else if(r.status==='IN_PROGRESS'&&!hasQuestionsRendered){
-       // Only restore an attempt that was already explicitly started by the student.
-       void api('/student/attempt','GET',undefined,session.token).then(renderAttempt).catch(()=>{});
-     } else if(r.status==='WAITING'){
-       el('load-attempt').disabled=false;
-       el('student-exam-status').textContent='Phòng thi đã mở — xác nhận vào bài để bắt đầu';
-     }
-   }).catch(e=>{el('student-exam-status').textContent='Không kết nối được máy chủ — câu trả lời chưa lưu cần kiểm tra lại';});
-   void refreshStudentIncidents().catch(()=>{});
- } else if(activeRole==='admin'){
-   if(selectedView==='monitor')void refreshRoom().catch(e=>notice('Không lấy được trạng thái phòng: '+e.message,true));
-   else void refreshAdminStatus().catch(()=>{});
-   void refreshIncidentBadge().catch(()=>{});
- }
-},10_000);
+ if(activeRole!=='student'||!users.student||!studentRecordingActive||studentHeartbeatBusy)return;
+ const actor=users.student;studentHeartbeatBusy=true;
+ void api('/student/heartbeat','POST',{visibility:studentVisibility()},actor.token).then(async r=>{
+  if(users.student!==actor)return;syncStudentTiming(r);
+  if(r.status==='IN_PROGRESS'&&hasQuestionsRendered&&Number.isFinite(Date.parse(r.deadline))){examDeadline=Date.parse(r.deadline);el('exam-deadline').textContent=`Kết thúc ${date(r.deadline)}`;updateExamClock();}
+  if(['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(r.status)){document.querySelectorAll('dialog[open]').forEach(d=>d.close());renderAttempt({status:r.status});}
+  else if(r.status==='WAITING'){el('load-attempt').disabled=false;el('student-exam-status').textContent='Phòng thi đã mở — xác nhận vào bài để bắt đầu';}
+  if(users.student===actor&&studentRecordingActive)await refreshStudentIncidents();
+ }).catch(e=>{if(users.student===actor)el('student-exam-status').textContent='Không kết nối được máy chủ — câu trả lời chưa lưu cần kiểm tra lại';}).finally(()=>{studentHeartbeatBusy=false;});
+},5000);
+window.setInterval(()=>{
+ if(activeRole!=='admin'||pending>0)return;
+ if(selectedView==='monitor')void refreshRoom().catch(e=>notice('Không lấy được trạng thái phòng: '+e.message,true));
+ else void refreshAdminStatus().catch(()=>{});
+ void refreshIncidentBadge().catch(()=>{});
+},10000);
 window.setInterval(updateExamClock,1000);
 document.addEventListener('visibilitychange',()=>{if(activeRole==='student'&&users.student&&studentRecordingActive)void api('/student/heartbeat','POST',{visibility:studentVisibility()},users.student.token).catch(()=>{});});
 

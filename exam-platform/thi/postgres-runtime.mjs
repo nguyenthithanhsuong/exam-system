@@ -12,6 +12,7 @@ import {openLanStore,emptyRoomState} from '../postgres/stores.mjs';
 import {connect} from '../postgres/client.mjs';
 import {verifyPin} from '../postgres/passwords.mjs';
 import {createPersistentRegistry} from '../postgres/persistent-auth.mjs';
+import {captureAttemptDetail,terminalStatus,RESULT_MAX_CIPHERTEXT} from '../shared/attempt-detail.mjs';
 import {encodeExchangeXlsx,decodeExchangeXlsx} from '../shared/exchange-xlsx.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const storage = resolve(process.env.THI_DATA_DIR || join(here, 'data'));
@@ -39,12 +40,14 @@ const isLoginActive=code=>{
 // Stable, independent per-student permutations: no random reshuffle on refresh.
 // Answers remain in original choice indexes in PostgreSQL and grading/export.
 function orderFor(code,questionId){
+  const stored=state.attempts[code]?.optionOrders?.[questionId];if(stored)return stored;
   return [0,1,2,3].sort((a,b)=>{
     const digest=i=>createHmac('sha256',process.env.EXAM_TRANSFER_KEY).update(`${state.bundle.bundleId}|${code}|${questionId}|choice|${i}`).digest('hex');
     return digest(a).localeCompare(digest(b));
   });
 }
 function arrangedQuestions(code){
+  const stored=state.attempts[code]?.questionOrder;if(stored){const byId=new Map(state.bundle.paper.questions.map(q=>[q.id,q]));return stored.map(id=>byId.get(id));}
   return [...state.bundle.paper.questions].sort((a,b)=>{
     const digest=q=>createHmac('sha256',process.env.EXAM_TRANSFER_KEY).update(`${state.bundle.bundleId}|${code}|question|${q.id}`).digest('hex');
     return digest(a).localeCompare(digest(b));
@@ -58,13 +61,15 @@ const fullPin=(candidate, expected)=>verifyPin(candidate, expected);
 const now=()=>Date.now();
 const authHeader=req=>String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');
 const asAdmin=async req=>{const bearer=authHeader(req),s=await registry.access(bearer);if(s?.role==='ADMIN'&&s.exp>now())return s;if(!isToken(bearer,process.env.ROOM_ADMIN_TOKEN))error('Cần quyền quản trị phòng thi',401);return {role:'ADMIN',code:'ADMIN'};};
-const asUser=async (req,roles)=>{
+const asUser=async (req,roles,{allowFinished=false}={})=>{
   const t=authHeader(req),s=await registry.access(t);
   if(!s || s.bundleId!==state.bundle?.bundleId || s.exp<now() || !roles.includes(s.role))error('Phiên đăng nhập hết hạn hoặc không đủ quyền',403);
+  if(s.role==='STUDENT'&&currentStatus(s.code)==='DISQUALIFIED')error('Sinh viên đã bị đình chỉ thi',403);
+  if(s.role==='STUDENT'&&allowFinished&&terminalStatus(currentStatus(s.code)))return s;
   if(s.role==='STUDENT' && (!isLoginActive(s.code)||studentLogin(s.code)?.hash!==sessionHash(s.sid)))error('Phiên đã đăng xuất hoặc bị quản trị viên thu hồi',403);
   return s;
 };
-const asUserOrAdmin=async req=>{try{return await asAdmin(req);}catch{}return await asUser(req,['STUDENT']);};
+const asUserOrAdmin=async (req,options)=>{try{return await asAdmin(req);}catch{}return await asUser(req,['STUDENT'],options);};
 const ensureBundle=()=>state.bundle||error('Chưa nhập gói thi');
 const persist=()=>save();
 const event=(action,details={})=>state.audit.push({at:new Date().toISOString(),action,...details});
@@ -93,6 +98,8 @@ async function touchStudent(code,visibility='unknown') {
   const valid=['visible','hidden','blurred','unknown'].includes(visibility)?visibility:'unknown';
   if(state.studentLogins?.[code])state.studentLogins[code].lastSeenAt=at;
   state.presence[code]={lastSeenAt:at,firstSeenAt:prior?.firstSeenAt||at,visibility:valid==='unknown'?(prior?.visibility||'unknown'):valid,visibilityChanges:(prior?.visibilityChanges||0)+(prior&&prior.visibility!=='unknown'&&valid!=='unknown'&&prior.visibility!==valid?1:0)};
+  if(prior&&valid!=='unknown'&&prior.visibility!==valid)event('STUDENT_VISIBILITY_CHANGED',{studentCode:code,previous:prior.visibility,visibility:valid});
+  if(prior&&now()-Date.parse(prior.lastSeenAt)>ONLINE_WINDOW_MS)event('STUDENT_RECONNECTED',{studentCode:code,previousLastSeenAt:prior.lastSeenAt});
   await persist();
 }
 function studentMetrics(s) {
@@ -110,6 +117,7 @@ function monitorData() {
 }
 const currentStatus=code=>{
   const a=state.attempts[code];
+  if(a?.status==='DISQUALIFIED')return a.status;
   if(!state.startedAt)return 'NOT_STARTED';
   if(a?.status==='SUBMITTED')return 'SUBMITTED';
   if(a?.status==='ABSENT'||a?.status==='AUTO_SUBMITTED'||a?.status==='DISQUALIFIED')return a.status;
@@ -125,7 +133,13 @@ function getAttempt(student) {
   if(!state.startedAt)return {status:'NOT_STARTED',plannedStart:b.campaign.plannedStart};
   const status=currentStatus(student);
   if(['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(status))return {status,closed:true};
-  if(!state.attempts[student])state.attempts[student]={answers:{},status:'IN_PROGRESS',enteredAt:new Date().toISOString()};
+  if(!state.attempts[student]){
+    state.attempts[student]={answers:{},status:'IN_PROGRESS',enteredAt:new Date().toISOString(),recordedFrom:new Date().toISOString()};
+    event('ATTEMPT_STARTED',{studentCode:student});
+  }
+  const a=state.attempts[student];
+  if(!a.questionOrder){a.questionOrder=arrangedQuestions(student).map(q=>q.id);a.optionOrders=Object.fromEntries(a.questionOrder.map(id=>[id,orderFor(student,id)]));if(!a.recordedFrom)a.recordedFrom=new Date().toISOString();}
+
   const answers=Object.fromEntries(Object.entries(state.attempts[student].answers||{}).map(([id,answer])=>[id,orderFor(student,id).indexOf(answer)]));
   return {status:'IN_PROGRESS',deadline:deadlineFor(student),answers,marked:state.attempts[student].marked||[],questions:arrangedQuestions(student).map(({id,subjectName,outcomeCode,difficulty,stem,choices})=>({id,subjectName,outcomeCode,difficulty,stem,choices:orderFor(student,id).map(index=>choices[index])}))};
 }
@@ -137,10 +151,11 @@ function buildResult() {
   // A no-show must never reveal an old, unfinished answer payload in an exported result.
   const attempts=b.students.map(student=>{
     const status=currentStatus(student.code);
-    return {studentCode:student.code,status,answers:['ABSENT','DISQUALIFIED'].includes(status)?{}:{...(state.attempts[student.code]?.answers||{})},extensions:state.extensions[student.code]||0};
+    return {studentCode:student.code,status,answers:['ABSENT','DISQUALIFIED'].includes(status)?{}:{...(state.attempts[student.code]?.answers||{})},extensions:state.extensions[student.code]||0,attemptDetail:captureAttemptDetail(state.attempts[student.code],deadlineFor(student.code),state.presence?.[student.code])};
   });
   const exportId=createId();
-  return {version:1,exportId,bundleId:b.bundleId,campaignId:b.campaign.id,roomId:b.room.id,exportedAt:new Date().toISOString(),startedAt:state.startedAt,attempts,incidents:state.incidents,audit:state.audit};
+  const result={version:1,exportId,bundleId:b.bundleId,campaignId:b.campaign.id,roomId:b.room.id,exportedAt:new Date().toISOString(),startedAt:state.startedAt,attempts,incidents:state.incidents,audit:state.audit};
+  if(Buffer.byteLength(JSON.stringify(result),'utf8')>RESULT_MAX_CIPHERTEXT)error('Gói kết quả vượt 32 MB dữ liệu gốc; cần hỗ trợ kỹ thuật để bàn giao an toàn',413);return result;
 }
 async function importBundle(container,preview=false) {
   // An encrypted, authenticated package can be safely staged before its day of examination.
@@ -191,12 +206,13 @@ async function handle(req,res) {
       }
       if(!role || (role!=='ADMIN'&&!await fullPin(pin,target.pinHash))){x.count++;failedLogins.set(ip,x);error('Thông tin đăng nhập không hợp lệ',401);}
       failedLogins.delete(ip);
+      if(role==='STUDENT'&&currentStatus(code)==='DISQUALIFIED')error('Sinh viên đã bị đình chỉ thi, không được đăng nhập lại',403);
       if(role==='STUDENT'&&isLoginActive(code)){
         event('STUDENT_DUPLICATE_LOGIN_BLOCKED',{studentCode:code});await persist();
         error('Tài khoản đang đăng nhập ở thiết bị/phiên khác. Hãy đăng xuất tại máy cũ hoặc nhờ giám thị thu hồi phiên.',409);
       }
       const {session,...tokens}=await registry.create({role,code,bundleId:state.bundle?.bundleId||null}),expiresAt=session.exp;
-      if(role==='STUDENT'){
+      if(role==='STUDENT'&&!terminalStatus(currentStatus(code))){
         state.studentLogins||={};state.studentLogins[code]={hash:sessionHash(session.sid),bundleId:state.bundle.bundleId,expiresAt,loginAt:new Date().toISOString(),lastSeenAt:new Date().toISOString()};
         event('STUDENT_LOGGED_IN',{studentCode:code});await persist();
       }
@@ -220,27 +236,27 @@ async function handle(req,res) {
       return respond(res,200,{bundleId:b.bundleId,campaign:{id:b.campaign.id,name:b.campaign.name,code:b.campaign.code,plannedStart:b.campaign.plannedStart,durationMinutes:b.campaign.durationMinutes},room:{code:b.room.code,physicalCode:b.room.physicalCode},paper:{title:b.paper.title,questionCount:b.paper.questions.length},students:b.students.map(({code,name})=>({code,name})),proctors:b.proctors.map(({code,name})=>({code,name}))});
     }
     if(req.method==='GET'&&path==='/api/admin/audit'){
-      await asAdmin(req);return respond(res,200,{events:state.audit.filter(e=>['ROOM_STARTED','TIME_EXTENDED','ROOM_TIME_EXTENDED','ROOM_FORCE_STOPPED','RESULT_EXPORTED','INCIDENT_REPORTED','INCIDENT_STATUS_CHANGED','STUDENT_SUBMITTED','STUDENT_LOGGED_IN','STUDENT_LOGGED_OUT','STUDENT_DUPLICATE_LOGIN_BLOCKED','STUDENT_SESSION_RELEASED'].includes(e.action)).slice().reverse()});
+      await asAdmin(req);return respond(res,200,{events:state.audit.filter(e=>['ROOM_STARTED','TIME_EXTENDED','ROOM_TIME_EXTENDED','ROOM_FORCE_STOPPED','RESULT_EXPORTED','INCIDENT_REPORTED','INCIDENT_STATUS_CHANGED','STUDENT_SUBMITTED','STUDENT_LOGGED_IN','STUDENT_LOGGED_OUT','STUDENT_DUPLICATE_LOGIN_BLOCKED','STUDENT_SESSION_RELEASED','STUDENT_DISQUALIFIED'].includes(e.action)).slice().reverse()});
     }
     if(req.method==='GET'&&path==='/api/student/entry'){
-      const u=await asUser(req,['STUDENT']);await touchStudent(u.code);
-      return respond(res,200,{status:currentStatus(u.code),plannedStart:state.bundle?.campaign?.plannedStart||null});
+      const u=await asUser(req,['STUDENT'],{allowFinished:true});await touchStudent(u.code);
+      return respond(res,200,{status:currentStatus(u.code),plannedStart:state.bundle?.campaign?.plannedStart||null,startedAt:state.startedAt,deadline:deadlineFor(u.code),serverTime:new Date().toISOString()});
     }
     if(req.method==='GET'&&path==='/api/student/attempt') {
       const u=await asUser(req,['STUDENT']);await touchStudent(u.code);const result=getAttempt(u.code); if(result.status==='IN_PROGRESS')await persist();return respond(res,200,result);
     }
     if(req.method==='GET'&&path==='/api/student/incidents') {
-      const u=await asUser(req,['STUDENT']);return respond(res,200,{incidents:state.incidents.filter(i=>i.reporterRole==='STUDENT'&&i.reportedBy===u.code).map(({id,at,category,status,updatedAt})=>({id,at,category,status:status||'NEW',updatedAt:updatedAt||at}))});
+      const u=await asUser(req,['STUDENT'],{allowFinished:true});return respond(res,200,{incidents:state.incidents.filter(i=>i.studentCode===u.code).map(({id,at,category,status,updatedAt})=>({id,at,category,status:status||'NEW',updatedAt:updatedAt||at}))});
     }
     if(req.method==='GET'&&(path==='/api/admin/incidents')) {
       await asAdmin(req);
       return respond(res,200,{incidents:state.incidents.map(({attachment,attachments,...i})=>({...i,attachments:(attachments||[attachment].filter(Boolean)).map(({name,mime})=>({name,mime})),status:i.status||'NEW',reporterRole:i.reporterRole||'PROCTOR'})).sort((a,b)=>b.at.localeCompare(a.at))});
     }
     if(req.method==='GET'&&path.startsWith('/api/incidents/')) {
-      const u=await asUserOrAdmin(req);
+      const u=await asUserOrAdmin(req,{allowFinished:true});
       const id=decodeURIComponent(path.slice('/api/incidents/'.length));const i=state.incidents.find(x=>x.id===id);
       if(!i)error('Không tìm thấy sự cố',404);
-      if(u.role==='STUDENT'&&!(i.reporterRole==='STUDENT'&&i.reportedBy===u.code))error('Không được xem sự cố của người khác',403);
+      if(u.role==='STUDENT'){if(i.studentCode!==u.code)error('Không được xem sự cố của người khác',403);const {attachment,attachments,...visible}=i;return respond(res,200,visible);}
       return respond(res,200,{...i,reporterRole:i.reporterRole||'PROCTOR',status:i.status||'NEW',updatedAt:i.updatedAt||i.at,history:i.history||[]});
     }
     if(req.method==='GET'&&path==='/api/admin/status') {
@@ -261,9 +277,9 @@ async function handle(req,res) {
         return respond(res,200,{studentCode:code,released:true});
       }
       if(path==='/api/student/heartbeat') {
-        const u=await asUser(req,['STUDENT']);
+        const u=await asUser(req,['STUDENT'],{allowFinished:true});
         await touchStudent(u.code,text(body.visibility,20));
-        return respond(res,200,{status:currentStatus(u.code),deadline:deadlineFor(u.code),serverTime:new Date().toISOString()});
+        return respond(res,200,{status:currentStatus(u.code),startedAt:state.startedAt,deadline:deadlineFor(u.code),serverTime:new Date().toISOString()});
       }
       if(path==='/api/student/incidents') {
         const u=await asUser(req,['STUDENT']);ensureBundle();
@@ -271,10 +287,11 @@ async function handle(req,res) {
         const category=text(body.category,70),message=text(body.message,1000);
         if(!category||message.length<8)error('Chọn loại sự cố và mô tả ít nhất 8 ký tự');
         const at=new Date().toISOString();const i={id:createId(),at,updatedAt:at,category,message,studentCode:u.code,reportedBy:u.code,reporterRole:'STUDENT',status:'NEW',history:[{at,by:u.code,status:'NEW'}]};
-        state.incidents.push(i);event('INCIDENT_REPORTED',{incidentId:i.id,by:u.code,reporterRole:'STUDENT'});await persist();return respond(res,200,{id:i.id,status:i.status});
+        state.incidents.push(i);event('INCIDENT_REPORTED',{incidentId:i.id,studentCode:u.code,by:u.code,reporterRole:'STUDENT'});await persist();return respond(res,200,{id:i.id,status:i.status});
       }
       if(path==='/api/incidents/status') {
         const u=await asUserOrAdmin(req);
+        if(state.exports.length)error('Đã xuất kết quả; không thể sửa biên bản',409);
         if(u.role!=='ADMIN')error('Không đủ quyền xử lý sự cố',403);
         const i=state.incidents.find(x=>x.id===body.incidentId);if(!i)error('Không tìm thấy sự cố',404);
         i.status||='NEW';i.history||=[{at:i.at,status:'NEW',by:i.reportedBy}];
@@ -283,7 +300,7 @@ async function handle(req,res) {
         if(requested==='RESOLVED'&&resolution.length<8)error('Cần kết quả xử lý ít nhất 8 ký tự');
         i.status=requested;i.updatedAt=new Date().toISOString();i.handledBy=u.code;i.resolution=requested==='RESOLVED'?resolution:i.resolution||null;
         i.history.push({at:i.updatedAt,by:u.code,status:requested,note:resolution||null});
-        event('INCIDENT_STATUS_CHANGED',{incidentId:i.id,status:requested,by:u.code});await persist();return respond(res,200,{id:i.id,status:i.status});
+        event('INCIDENT_STATUS_CHANGED',{incidentId:i.id,studentCode:i.studentCode,status:requested,by:u.code});await persist();return respond(res,200,{id:i.id,status:i.status});
       }
       if(path==='/api/admin/activate-queued')error('Mỗi phòng chỉ nhận một gói thi; không hỗ trợ hàng đợi',409);
       if(path==='/api/admin/remove-queued')error('Không hỗ trợ hàng đợi gói thi',409);
@@ -328,7 +345,7 @@ async function handle(req,res) {
         if(state.exports.length)error('Gói kết quả đã xuất; không thể sửa câu trả lời');
         const a=getAttempt(u.code);
         if(a.status!=='IN_PROGRESS')error('Bài thi chưa mở hoặc đã hết giờ');
-        state.attempts[u.code].answers[q.id]=orderFor(u.code,q.id)[body.choice];event('ANSWER_SAVED',{studentCode:u.code,questionId:q.id});await persist();return respond(res,200,{saved:true});
+        const attempt=state.attempts[u.code],previous=attempt.answers[q.id]??null,choice=orderFor(u.code,q.id)[body.choice];attempt.answers[q.id]=choice;event('ANSWER_SAVED',{studentCode:u.code,questionId:q.id,previousChoice:previous,previousDisplayChoice:previous===null?null:orderFor(u.code,q.id).indexOf(previous),choice,displayChoice:body.choice,displayNumber:attempt.questionOrder.indexOf(q.id)+1});await persist();return respond(res,200,{saved:true});
       }
       if(path==='/api/student/mark'){
         const u=await asUser(req,['STUDENT']),q=ensureBundle().paper.questions.find(q=>q.id===body.questionId);
@@ -336,8 +353,16 @@ async function handle(req,res) {
         if(getAttempt(u.code).status!=='IN_PROGRESS')error('Bài thi đã kết thúc');
         const marked=new Set(state.attempts[u.code].marked||[]);
         if(body.marked)marked.add(q.id);else marked.delete(q.id);
-        state.attempts[u.code].marked=[...marked];await persist();
+        state.attempts[u.code].marked=[...marked];event('QUESTION_MARKED',{studentCode:u.code,questionId:q.id,displayNumber:state.attempts[u.code].questionOrder.indexOf(q.id)+1,marked:body.marked});await persist();
         return respond(res,200,{marked:[...marked]});
+      }
+      if(path==='/api/student/navigate') {
+        const u=await asUser(req,['STUDENT']),a=state.attempts[u.code];
+        if(!a||currentStatus(u.code)!=='IN_PROGRESS'||state.exports.length)error('Bài thi không còn hiệu lực',409);
+        const order=arrangedQuestions(u.code).map(q=>q.id),number=order.indexOf(body.questionId)+1;
+        if(!number)error('Câu hỏi không thuộc đề');
+        if(a.lastViewedQuestionId!==body.questionId){a.lastViewedQuestionId=body.questionId;event('QUESTION_VIEWED',{studentCode:u.code,questionId:body.questionId,displayNumber:number});await persist();}
+        return respond(res,200,{ok:true});
       }
       if(path==='/api/student/submit') {
         const u=await asUser(req,['STUDENT']);ensureBundle();const a=state.attempts[u.code];
@@ -347,10 +372,13 @@ async function handle(req,res) {
       }
       if(path==='/api/admin/incident') {
         const u=await asAdmin(req);ensureBundle();
+        if(state.exports.length)error('Đã xuất kết quả; không thể thêm biên bản',409);
         const message=text(body.message,1200),category=text(body.category,70);
         if(!message||!category)error('Cần loại và nội dung sự cố');
         const studentCode=text(body.studentCode,50).toUpperCase();
         if(studentCode&&!state.bundle.students.some(s=>s.code===studentCode))error('Sinh viên không thuộc phòng');
+        const suspend=category==='Đình chỉ';
+        if(suspend){if(!studentCode||!state.startedAt||!['WAITING','IN_PROGRESS'].includes(currentStatus(studentCode)))error('Chỉ đình chỉ sinh viên thuộc ca đang thi, chưa kết thúc bài',409);if(body.confirm!==`DISQUALIFY_${studentCode}`||message.length<8)error('Cần xác nhận đình chỉ và lý do ít nhất 8 ký tự');}
         const files=Array.isArray(body.attachments)?body.attachments:body.attachment?[body.attachment]:[];
         if(files.length>5)error('Tối đa 5 file minh chứng trong một sự cố');
         let attachmentBytes=0;
@@ -367,8 +395,12 @@ async function handle(req,res) {
           return {name,mime,data};
         });
         const attachment=attachments[0]||null;
-        const at=new Date().toISOString();const incident={id:createId(),at,updatedAt:at,category,message,studentCode:studentCode||null,reportedBy:u.code,reporterRole:'ADMIN',status:'NEW',history:[{at,by:u.code,status:'NEW'}],attachment,attachments};state.incidents.push(incident);
-        event('INCIDENT_REPORTED',{incidentId:incident.id,by:u.code});await persist();return respond(res,200,{id:incident.id,status:'NEW'});
+        const at=new Date().toISOString(),status=suspend?'RESOLVED':'ACKNOWLEDGED';
+        const incident={id:createId(),at,updatedAt:at,category,message,studentCode:studentCode||null,reportedBy:u.code,reporterRole:'ADMIN',status,handledBy:u.code,resolution:suspend?'Đã đình chỉ thi; phiên làm bài bị thu hồi.':null,history:[{at,by:u.code,status,note:suspend?'Quyết định đình chỉ':'Giám thị ghi nhận trực tiếp'}],attachment,attachments};state.incidents.push(incident);
+        event('INCIDENT_REPORTED',{incidentId:incident.id,studentCode:studentCode||null,by:u.code,reporterRole:'ADMIN',status});
+        if(suspend){const a=state.attempts[studentCode]||{answers:{},enteredAt:null};a.status='DISQUALIFIED';a.submittedAt=at;state.attempts[studentCode]=a;delete (state.studentLogins||{})[studentCode];event('STUDENT_DISQUALIFIED',{studentCode,by:u.code,incidentId:incident.id,reason:message});}
+        await persist();if(suspend)await registry.revokeWhere({role:'STUDENT',code:studentCode});
+        return respond(res,200,{id:incident.id,status,disqualified:suspend});
       }
       if(path==='/api/admin/extend-room'){
         const u=await asAdmin(req),b=ensureBundle();if(!state.startedAt)error('Ca thi chưa bắt đầu');

@@ -1,4 +1,0 @@
-/* Utilities available for incremental component migration. Do not enable preflight: it changes the established UI. */
-@layer theme, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);

@@ -12,7 +12,7 @@ function fixture(){
  const state={campaigns:[c,c2],papers:[{id:'p1',campaignId:'c1',subjectId:'s1',status:'LOCKED',title:'Đề 1'},{id:'p2',campaignId:'c1',subjectId:'s2',status:'LOCKED',title:'Đề 2'}]};
  const elements={'room-campaign':{value:'c1'},'room-subject':{value:'s1'},'auto-rooms':{},'list-rooms':{innerHTML:'',folds:[],querySelectorAll(){return this.folds;}},'export-rooms':{innerHTML:'',folds:[],querySelectorAll(){return this.folds;}},'handoff-search':{value:''}};
  const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const context=vm.createContext({state,el:id=>elements[id],val:id=>elements[id].value,html,byId:(xs,id)=>xs.find(x=>x.id===id),nameOf:id=>id,fmt:String,sortItems:xs=>xs});
+ const context=vm.createContext({state,el:id=>elements[id],val:id=>elements[id].value,html,byId:(xs,id)=>xs.find(x=>x.id===id),nameOf:id=>id,fmt:String,sortItems:xs=>xs,table:(headers,rows)=>`<table><thead>${headers.map(x=>`<th>${x}</th>`).join('')}</thead><tbody>${rows.join('')}</tbody></table>`,row:items=>`<tr>${items.map(x=>`<td>${x}</td>`).join('')}</tr>`});
  vm.runInContext(source.slice(source.indexOf('function roomSubjectId('),source.indexOf("document.addEventListener('click',e=>{",source.indexOf('function drawExport('))),context);
  const call=(fn,...args)=>context[fn](...args);
  return {c,c2,elements,call};
@@ -29,9 +29,14 @@ test('assigned room sections preserve collapse state and expose reset only for u
  assert.match(list.innerHTML,/data-reset-subject-rooms="c1:s1"\s*>/);assert.match(list.innerHTML,/data-reset-subject-rooms="c1:s2" disabled/);assert.match(list.innerHTML,/data-lock-subject-rooms="c1:s1"/);
  list.folds=[{dataset:{roomFold:JSON.stringify(['assigned','c1','s1'])},open:false}];call('drawRoom');assert.match(list.innerHTML,/data-room-fold="\[&quot;assigned&quot;,&quot;c1&quot;,&quot;s1&quot;\]"\s*>/);
 });
-test('handoff groups by campaign and subject with one non-wrapping scroll row and unchanged export controls',()=>{
+test('handoff is a flat eight-column table, filters by room and retains export controls',()=>{
  const {elements,call}=fixture();call('drawExport');const markup=elements['export-rooms'].innerHTML;
- assert.equal((markup.match(/class="export-campaign-fold"/g)||[]).length,2);assert.equal((markup.match(/class="room-session-group export-subject-fold"/g)||[]).length,6);assert.equal((markup.match(/class="room-export-row"/g)||[]).length,2);
+ assert.equal((markup.match(/<th>/g)||[]).length,8);assert.equal((markup.match(/<tr>/g)||[]).length,2);
  assert.match(markup,/data-export="c1:r1"/);assert.match(markup,/data-export="c1:r2"\s*>Xuất lại gói thi<\/button>/);assert.match(markup,/data-export-pins="c1:r2"/);
- assert.doesNotMatch(read('index.html'),/Một kỳ thi có thể xuất nhiều gói trong nhiều ngày/);assert.match(read('styles.css'),/\.room-export-row\{[^}]*flex-flow:row nowrap;[^}]*overflow-x:auto/);
+ assert.doesNotMatch(markup,/export-campaign-fold|export-subject-fold/);elements['handoff-search'].value='r1';call('drawExport');assert.match(elements['export-rooms'].innerHTML,/data-export="c1:r1"/);assert.doesNotMatch(elements['export-rooms'].innerHTML,/data-export="c1:r2"/);
+ assert.match(read('styles.css'),/\.package-toolbar\{[^}]*grid-template-columns:minmax\(0,1fr\) minmax\(0,3fr\)/);
+});
+test('package timing is based on planned subject schedule, including exact start and end boundaries',()=>{
+ const {call}=fixture(),session={plannedStart:'2026-11-27T07:00:00Z',durationMinutes:45},start=Date.parse(session.plannedStart);
+ assert.equal(call('packageTiming',session,start-1).label,'Chưa diễn ra');assert.equal(call('packageTiming',session,start).label,'Đang diễn ra');assert.equal(call('packageTiming',session,start+45*60000).label,'Đã diễn ra');assert.equal(call('packageTiming',{},start).label,'Chưa có lịch');
 });

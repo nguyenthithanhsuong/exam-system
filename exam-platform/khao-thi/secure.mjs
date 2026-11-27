@@ -36,7 +36,7 @@ export function unseal(kind, container) {
   const iv = Buffer.from(container.iv || '', 'base64');
   const tag = Buffer.from(container.tag || '', 'base64');
   const ciphertext = Buffer.from(container.ciphertext || '', 'base64');
-  if (iv.length !== 12 || tag.length !== 16 || ciphertext.length > 8_000_000) throw Error('Gói dữ liệu không hợp lệ hoặc quá lớn');
+  if (iv.length !== 12 || tag.length !== 16 || ciphertext.length > (kind==='exam-result'?32_000_000:8_000_000)) throw Error('Gói dữ liệu không hợp lệ hoặc quá lớn');
   const decipher = createDecipheriv('aes-256-gcm', secretKey(), iv);
   decipher.setAAD(Buffer.from(`EXAM-TRANSFER-V1:${kind}`));
   decipher.setAuthTag(tag);

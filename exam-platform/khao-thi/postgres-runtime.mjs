@@ -19,6 +19,7 @@ import { writePublicRosterWord, writePublicResultsWord } from './official-word.m
 import { normalizeSessions, upgradeCampaignModel, sessionFor, campaignCalendar } from './campaign-model.mjs';
 import { archivedReportCampaigns, reportRoomSubjectId, reportSubjectIds } from './report-subjects.mjs';
 import {archiveBlockReason} from '../postgres/archive-policy.mjs';
+import {validateAttemptDetail,studentResultDetail,RESULT_MAX_JSON} from '../shared/attempt-detail.mjs';
 import {encodeExchangeXlsx,decodeExchangeXlsx} from '../shared/exchange-xlsx.mjs';
 import { verifyOfficePassword, hashPin as pinHash, verifyPin } from '../postgres/passwords.mjs';
 import {createPersistentRegistry} from '../postgres/persistent-auth.mjs';
@@ -412,6 +413,11 @@ async function roomBundle(c, room, previous=null, exportedAt=new Date().toISOStr
   };
   return { bundleId, envelope: seal('exam-package', content) };
 }
+function questionsForResult(c,room,matching){
+ const paper=getPaper(c,room,matching);
+ if(matching.packageEnvelope){const original=unseal('exam-package',matching.packageEnvelope);if(original.bundleId!==matching.bundleId||original.room.id!==room.id||original.paper.id!==paper.id)fail('Bản chụp gói thi không khớp',409);return original.paper.questions;}
+ return paper.selectedIds.map(id=>({...find(data.questions,id,'Câu hỏi')}));
+}
 function validateResult(p) {
   if (!p || p.version !== 1 || typeof p.bundleId !== 'string' || !Array.isArray(p.attempts)) fail('Gói kết quả thiếu dữ liệu');
   const c = getCampaign(p.campaignId);
@@ -419,7 +425,7 @@ function validateResult(p) {
   const matching = (room.exports || []).find(e => e.bundleId === p.bundleId);
   if (!matching) fail('Gói kết quả không thuộc gói thi đã xuất của phòng');
   const paper = getPaper(c,room,matching);
-  const qset = new Map(paper.selectedIds.map(id => [id, find(data.questions, id, 'Câu hỏi')]));
+  const qset = new Map(questionsForResult(c,room,matching).map(q=>[q.id,q]));
   const roster = new Set(room.students);
   if (p.attempts.length !== roster.size) fail('Kết quả chưa khớp số sinh viên của phòng');
   const seen = new Set();
@@ -435,7 +441,8 @@ function validateResult(p) {
       if (qset.get(qid).correctIndex === choice) correct++;
     }
     if (['ABSENT','DISQUALIFIED'].includes(a.status) && answered) fail('Bài vắng thi hoặc đình chỉ không được tính đáp án');
-    return { studentCode: a.studentCode, status: a.status, answers: a.answers, answered, correct, wrong: answered - correct, total: qset.size, extensions: a.extensions || 0 };
+    const attemptDetail=validateAttemptDetail(a.attemptDetail,qset,a.status,a.answers);
+    return { studentCode: a.studentCode, studentName:c.students.find(s=>s.code===a.studentCode)?.name||null,status: a.status, answers: a.answers, answered, correct, wrong: answered - correct, total: qset.size, extensions: a.extensions || 0,attemptDetail };
   });
   return { c, room, matching, results };
 }
@@ -796,7 +803,7 @@ async function handle(req, res) {
     if (req.method === 'GET' && path === '/api/demo/cleanup/preview') return respond(res,200,previewDemoCleanup(url.searchParams.get('campaignId')));
     if (req.method === 'GET' && path === '/api/summary') return respond(res, 200, { subjects:data.subjects.length, questions:data.questions.length, matrices:data.matrices.length, papers:data.papers.length, campaigns:data.campaigns.length, rooms:data.campaigns.reduce((n,c)=>n+c.rooms.length,0), importedResults:data.imports.length });
     if (req.method === 'POST') {
-      const body = await readJson(req);
+      const body = await readJson(req, ['/api/results/import','/api/results/import/preview'].includes(path)?RESULT_MAX_JSON:3_000_000);
       if (path === '/api/demo/seed') return jsonRoute(res, seedDemo);
       if (path === '/api/demo/cleanup') return jsonRoute(res, () => cleanupDemo(body.campaignId,body.confirm));
       if (path === '/api/subjects') return jsonRoute(res, () => {
@@ -1022,7 +1029,7 @@ async function handle(req, res) {
         const checksum=digestEnvelope(body);
         const record={id:createId(),exportId:p.exportId,bundleId:p.bundleId,campaignId:c.id,roomId:room.id,
           campaignSnapshot:{id:c.id,code:c.code,name:c.name,...(c.plannedStartDate&&c.plannedEndDate?{plannedStartDate:c.plannedStartDate,plannedEndDate:c.plannedEndDate}:{})},roomSnapshot:{id:room.id,code:room.code,physicalCode:room.physicalCode,proctorCodes:[...room.proctorCodes],proctors:room.proctorCodes.map(code=>({code,name:c.proctors.find(p=>p.code===code)?.name||'—'}))},
-          paperSnapshot:{id:getPaper(c,room,matching).id,title:getPaper(c,room,matching).title,subjectId:getPaper(c,room,matching).subjectId||null,questions:getPaper(c,room,matching).selectedIds.map(id=>({ ...find(data.questions,id,'Câu hỏi') }))},
+          paperSnapshot:{id:getPaper(c,room,matching).id,title:getPaper(c,room,matching).title,subjectId:getPaper(c,room,matching).subjectId||null,questions:questionsForResult(c,room,matching)},
           receivedAt:new Date().toISOString(),results,incidents:p.incidents||[],audit:p.audit||[]};
         data.imports.push(record);matching.importedAt=record.receivedAt;
         data.audits.push({at:record.receivedAt,action:'RESULT_IMPORTED',bundleId:p.bundleId,exportId:p.exportId});
@@ -1197,13 +1204,15 @@ async function handle(req, res) {
       if(reportExcel){const c=getCampaign(reportExcel[1]);const imported=data.imports.filter(i=>i.campaignId===c.id);const rows=imported.flatMap(i=>i.results.map(r=>{const p=i.paperSnapshot;const s=c.students.find(x=>x.code===r.studentCode);return [c.code,i.roomSnapshot.code,data.subjects.find(x=>x.id===p.subjectId)?.name||'',p.title,r.studentCode,s?.name||'',r.status,r.answered,r.status==='DISQUALIFIED'?'':r.correct,r.status==='DISQUALIFIED'?'':r.wrong,r.total];}));
         return sendExcel(res,`ket-qua-${c.code}.xlsx`,sheet(['Kỳ thi','Phòng','Môn thi','Đề thi','MSSV','Họ tên','Trạng thái','Đã làm','Đúng','Sai','Tổng câu'],rows,'Ket qua thi'));
       }
+      const studentReport=path.match(/^\/api\/reports\/([^/]+)\/rooms\/([^/]+)\/students\/([^/]+)$/);
+      if(studentReport){const [cid,rid,code]=studentReport.slice(1).map(decodeURIComponent);const record=data.imports.find(i=>i.campaignId===cid&&i.roomId===rid);const result=record?.results.find(r=>r.studentCode===code);if(!result)fail('Không tìm thấy bài làm đã nhận',404);return respond(res,200,studentResultDetail(record,result));}
       const report=path.match(/^\/api\/reports\/([^/]+)$/);
       if(report) {
         const c=data.campaigns.find(x=>x.id===report[1]);
         const imported=data.imports.filter(i=>i.campaignId===report[1]);
         if(!c&&!imported.length)fail('Không tìm thấy kỳ thi',404);
         const rooms=c?.rooms || [...new Map(imported.map(i=>[i.roomId,i.roomSnapshot])).values()];
-        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,subjectIds:reportSubjectIds(data,c,rooms,imported),rooms:rooms.map(room=>({id:room.id,subjectId:reportRoomSubjectId(data,c,room,imported),code:room.code,physicalCode:room.physicalCode,proctors:room.proctors||room.proctorCodes?.map(code=>({code,name:c?.proctors.find(p=>p.code===code)?.name||'—'}))||[],expectedStudents:room.students?.length||imported.find(i=>i.roomId===room.id)?.results?.length||0,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,reporterRole,status,updatedAt,handledBy,resolution,attachment,attachments})=>({id,at,category,message,studentCode,reportedBy,reporterRole:reporterRole||'PROCTOR',status:status||'NEW',updatedAt:updatedAt||at,handledBy:handledBy||null,resolution:resolution||null,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null,attachments:(attachments||[attachment].filter(Boolean)).map(({name,mime})=>({name,mime}))})),audit:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.audit||[]).filter(e=>['ROOM_STARTED','TIME_EXTENDED','ROOM_TIME_EXTENDED','ROOM_FORCE_STOPPED','RESULT_EXPORTED','INCIDENT_REPORTED','INCIDENT_STATUS_CHANGED','TEST_SIMULATED_STUDENT_SUBMITTED','TEST_SIMULATED_CONNECTION_LOST','TEST_SIMULATED_STUDENT_DISQUALIFIED','TEST_SIMULATED_STUDENT_ABSENT'].includes(e.action)).reverse()})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
+        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,subjectIds:reportSubjectIds(data,c,rooms,imported),rooms:rooms.map(room=>({id:room.id,subjectId:reportRoomSubjectId(data,c,room,imported),code:room.code,physicalCode:room.physicalCode,proctors:room.proctors||room.proctorCodes?.map(code=>({code,name:c?.proctors.find(p=>p.code===code)?.name||'—'}))||[],expectedStudents:room.students?.length||imported.find(i=>i.roomId===room.id)?.results?.length||0,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results.map(({attemptDetail,...summary})=>summary)),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,reporterRole,status,updatedAt,handledBy,resolution,attachment,attachments})=>({id,at,category,message,studentCode,reportedBy,reporterRole:reporterRole||'PROCTOR',status:status||'NEW',updatedAt:updatedAt||at,handledBy:handledBy||null,resolution:resolution||null,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null,attachments:(attachments||[attachment].filter(Boolean)).map(({name,mime})=>({name,mime}))})),audit:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.audit||[]).filter(e=>['ROOM_STARTED','TIME_EXTENDED','ROOM_TIME_EXTENDED','ROOM_FORCE_STOPPED','RESULT_EXPORTED','INCIDENT_REPORTED','INCIDENT_STATUS_CHANGED','TEST_SIMULATED_STUDENT_SUBMITTED','TEST_SIMULATED_CONNECTION_LOST','TEST_SIMULATED_STUDENT_DISQUALIFIED','TEST_SIMULATED_STUDENT_ABSENT','STUDENT_DISQUALIFIED'].includes(e.action)).reverse()})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
       }
       const evidence=path.match(/^\/api\/incidents\/([^/]+)\/attachment$/);
       if(evidence) {
