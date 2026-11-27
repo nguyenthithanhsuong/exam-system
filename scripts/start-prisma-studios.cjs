@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Windows dev launcher: two Prisma Studio tabs alongside existing root dev scripts.
-// Does not stop/start Khảo thí or Thi LAN services and never changes SQLite data.
+// Does not stop/start Khảo thí or Thi LAN services and never changes database data.
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');

@@ -1,0 +1,15 @@
+// Backend-first cutover: Nest serves the original UI and API on the same origin.
+import {spawn} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {config} from 'dotenv';
+const root=import.meta.dirname,app=process.argv[2];
+if(!['khao-thi','thi'].includes(app))throw Error('Choose khao-thi or thi');
+if(Number(process.versions.node.split('.')[0])!==24||Number(process.versions.node.split('.')[1])<15)throw Error('Use Node 24.15+ as in Prototype');
+config({path:join(root,'../',app,'.env')});config({path:join(root,'.env')});
+if(app==='thi'&&Boolean(process.env.THI_TLS_CERT)!==Boolean(process.env.THI_TLS_KEY))throw Error('TLS requires both THI_TLS_CERT and THI_TLS_KEY');
+const office=app==='khao-thi',port=Number(process.env[office?'KHAO_THI_PORT':'THI_PORT']||(office?3000:3001));
+if(!existsSync(join(root,'generated',app,'client.ts')))throw Error('Run npm run pg:prepare first');
+const p=spawn(process.execPath,['--import','tsx',join(root,'start.mjs'),app],{cwd:root,env:{...process.env,[office?'OFFICE_PG_APP_PORT':'LAN_PG_APP_PORT']:String(port),PG_CANDIDATE_HOST:process.env.EXAM_WEB_HOST||process.env[office?'KHAO_THI_HOST':'THI_HOST']||'127.0.0.1'},stdio:'inherit',windowsHide:true});
+p.on('error',e=>{console.error(e);process.exitCode=1;});p.on('exit',(code,signal)=>{process.exitCode=code??(signal?1:0);});
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>p.kill(signal));

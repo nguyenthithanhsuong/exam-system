@@ -5,7 +5,7 @@ let studentQuestionIndex=0,incidentEventsInitialized=false,seenIncidentIds=new S
 const newestFirst=list=>[...list].sort((a,b)=>String(b.at||b.createdAt||'').localeCompare(String(a.at||a.createdAt||'')));
 
 const roleMeta={student:{label:'Sinh viên',icon:'graduate'},admin:{label:'Quản trị và điều hành',icon:'transfer'}};
-const notice=(s,error=false)=>{const x=el('notice');x.classList.remove('hidden');el('notice-dismiss').classList.remove('hidden');x.classList.toggle('error',error);x.textContent=s;};
+const notice=(s,error=false)=>{const x=el('notice');x.classList.remove('hidden');el('notice-dismiss').classList.remove('hidden');x.classList.toggle('error',error);el('notice-text').textContent=s;};
 el('notice-dismiss').onclick=()=>{el('notice').classList.add('hidden');el('notice-dismiss').classList.add('hidden');};
 function lanConfirm(message){
  return new Promise(resolve=>{
@@ -25,15 +25,35 @@ function loading(active){pending=Math.max(0,pending+(active?1:-1));el('loading-s
 function closeNav(){el('app-shell').classList.remove('sidebar-open');el('sidebar-toggle').setAttribute('aria-expanded','false');}
 el('sidebar-toggle').onclick=()=>{const open=el('app-shell').classList.toggle('sidebar-open');el('sidebar-toggle').setAttribute('aria-expanded',String(open));};
 el('sidebar-scrim').onclick=closeNav;
-const on=async fn=>{loading(true);try{await fn();}catch(e){notice(e.message,true);}finally{loading(false);}};
+const on=async fn=>{loading(true);try{await fn();}catch(e){notice(e.message,true);const dialog=[...document.querySelectorAll('dialog[open]')].at(-1);if(dialog){let error=dialog.querySelector(':scope > .modal-operation-error');if(!error){error=document.createElement('div');error.className='status error modal-operation-error';error.setAttribute('role','alert');dialog.prepend(error);}error.textContent=e.message;}}finally{loading(false);}};
 const adminToken=()=>users.admin?.token||'';
-async function api(path,method='GET',body,auth){const response=await fetch('/api'+path,{method,headers:{...(auth?{Authorization:`Bearer ${auth}`} :{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body!==undefined?JSON.stringify(body):undefined});const r=await response.json();if(!response.ok)throw Error(r.error||`HTTP ${response.status}`);return r;}
+let lanRefreshPending=null,adminSocket=null,socketLoad=null;
+async function connectAdminSocket(){
+ if(activeRole!=='admin'||!users.admin?.refreshToken)return;const actor=users.admin;
+ try{if(!window.io){socketLoad||=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/socket.io/socket.io.js';s.onload=resolve;s.onerror=reject;document.head.append(s);});await socketLoad;}
+  if(activeRole!=='admin'||users.admin!==actor||!window.io)return;adminSocket?.disconnect();const socket=window.io({auth:{token:await lanAccess(actor.token)},transports:['polling','websocket']});adminSocket=socket;
+  let busy=false;socket.on('exam:changed',()=>{if(activeRole!=='admin'||users.admin!==actor||busy||pending>0)return;busy=true;void (async()=>{if(selectedView==='monitor')await refreshRoom();else if(selectedView==='incidents')await refreshIncidents();else if(selectedView==='timeline')await refreshAuditLog();else await refreshAdminStatus();})().catch(()=>{}).finally(()=>{busy=false;});});
+ }catch{/* polling remains active */}
+}
+
+async function lanAccess(auth){
+ const current=activeRole&&users[activeRole];if(!auth||!current||!current.refreshToken)return auth;
+ // Callers may have captured a just-rotated access token. Only this logged-in actor may replace it.
+ if(auth!==current.token&&auth!==current.previousToken)return auth;
+ if(Date.parse(current.expiresAt)>Date.now()+60000)return current.token;
+ if(!lanRefreshPending)lanRefreshPending=(async()=>{
+  const r=await fetch('/api/auth/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refreshToken:current.refreshToken})});const data=await r.json();
+  if(!r.ok)throw Error(data.error||'Phiên đăng nhập hết hạn');if(users[activeRole]!==current)throw Error('Phiên đã thay đổi');
+  current.previousToken=current.token;Object.assign(current,data);if(activeRole==='admin')queueMicrotask(()=>void connectAdminSocket());return current.token;
+ })().finally(()=>{lanRefreshPending=null;});return lanRefreshPending;
+}
+async function api(path,method='GET',body,auth){if(path!=='/auth/logout')auth=await lanAccess(auth);const response=await fetch('/api'+path,{method,headers:{...(auth?{Authorization:`Bearer ${auth}`} :{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body!==undefined?JSON.stringify(body):undefined});const r=await response.json();if(!response.ok)throw Error(r.error||`HTTP ${response.status}`);return r;}
 const download=(name,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);};
 async function fileToBase64(file){const bytes=new Uint8Array(await file.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw);}
 function downloadBase64Excel(name,base64){const raw=atob(base64),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)),blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 const readSelectedFile=async id=>{const f=el(id).files[0];if(!f)throw Error('Chưa chọn file JSON');if(f.size>9_000_000)throw Error('File quá lớn');try{return JSON.parse(await f.text());}catch{throw Error('File JSON không đọc được');}};
 const date=s=>s?new Date(s).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'—';
-const formatStatus=s=>({NOT_STARTED:'Chưa mở',WAITING:'Chưa vào',IN_PROGRESS:'Đang làm',SUBMITTED:'Đã nộp',AUTO_SUBMITTED:'Hết giờ - tự nộp',ABSENT:'Vắng thi'})[s]||s;
+const formatStatus=s=>({NOT_STARTED:'Chưa mở',WAITING:'Chưa vào',IN_PROGRESS:'Đang làm',SUBMITTED:'Đã nộp',AUTO_SUBMITTED:'Hết giờ - tự nộp',ABSENT:'Vắng thi',DISQUALIFIED:'Đình chỉ'})[s]||s;
 const integer=n=>Number(n||0).toLocaleString('vi-VN');
 const countdown=seconds=>seconds===null||seconds===undefined?'—':`${Math.floor(Math.max(0,seconds)/60)}:${String(Math.max(0,seconds)%60).padStart(2,'0')}`;
 let examDeadline=null,serverClockOffset=0,hasQuestionsRendered=false,studentRecordingActive=true;
@@ -72,6 +92,7 @@ function enterAuthenticatedRole(result){
   renderNavigation();showView();
 }
 function resetAuthentication(){
+  adminSocket?.disconnect();adminSocket=null;
   users={student:null,admin:null};activeRole=null;selectedView='student';studentRecordingActive=false;questionData=null;incidentCache=[];openedIncident=null;incidentEventsInitialized=false;seenIncidentIds.clear();el('incident-detail-dialog').close();
   el('student-exam').classList.add('hidden');hasQuestionsRendered=false;examDeadline=null;el('notice').classList.add('hidden');el('app-shell').inert=true;el('app-shell').classList.add('is-locked');
   el('role-nav').replaceChildren();document.querySelectorAll('[data-page] form').forEach(f=>f.reset());el('role-gate').classList.remove('hidden');
@@ -84,7 +105,7 @@ el('room-login').addEventListener('submit',async e=>{
   e.preventDefault();const error=el('room-auth-error');error.classList.add('hidden');loading(true);
   try{
     const f=new FormData(e.currentTarget),r=await api('/auth','POST',{code:f.get('code'),pin:f.get('pin')});
-    enterAuthenticatedRole(r);el('room-login-pin').value='';
+    enterAuthenticatedRole(r);el('room-login-pin').value='';if(activeRole==='admin')void connectAdminSocket();
     if(activeRole==='student'){renderAttempt(await api('/student/entry','GET',undefined,users.student.token));await refreshStudentIncidents();}
         else if(activeRole==='admin'){const st=await refreshAdminStatus();await refreshIncidentBadge();if(st.hasBundle){selectedView='monitor';showView();await refreshRoom();}}
   }catch(e){if(!activeRole){error.textContent=e.message;error.classList.remove('hidden');}else notice(e.message,true);}finally{loading(false);}
@@ -107,8 +128,8 @@ let latestMonitor=null,selectedStudentCode=null;
 function renderRoom(r,id){
  if(id==='monitor-room')latestMonitor=r;
   el('room-headline').textContent=`${r.campaign.name} · ${r.room.code} · ${r.room.physicalCode}`;
-  const m=r.summary||{},cards=[['Tổng thí sinh',m.total],['Đang kết nối',m.online],['Đang làm',m.active],['Chờ bắt đầu',m.waiting],['Đã nộp',m.submitted],['Tự nộp',m.autoSubmitted],['Vắng thi',m.absent],['Mất / chưa kết nối',m.notConnected],['Sự cố chưa nhận',m.newIncidents],['Câu đã trả lời',`${integer(m.answered)} / ${integer(m.totalAnswers)}`]];
-  const total=Math.max(1,m.total||0),done=(m.submitted||0)+(m.autoSubmitted||0)+(m.absent||0),active=m.active||0;
+  const m=r.summary||{},cards=[['Tổng thí sinh',m.total],['Đang kết nối',m.online],['Đang làm',m.active],['Chờ bắt đầu',m.waiting],['Đã nộp',m.submitted],['Tự nộp',m.autoSubmitted],['Vắng thi',m.absent],['Đình chỉ',m.disqualified||0],['Mất / chưa kết nối',m.notConnected],['Sự cố chưa nhận',m.newIncidents],['Câu đã trả lời',`${integer(m.answered)} / ${integer(m.totalAnswers)}`]];
+  const total=Math.max(1,m.total||0),done=(m.submitted||0)+(m.autoSubmitted||0)+(m.absent||0)+(m.disqualified||0),active=m.active||0;
   const progress=`<div role="img" aria-label="${done} hoàn thành, ${active} đang làm" class="progress-track">${bar(done,total,'Đã hoàn thành')}${bar(active,total,'Đang làm')}${bar(Math.max(0,total-done-active),total,'Đang chờ')}</div>`;
   const metrics=`<div class="lan-monitor-meta"><strong>${html(r.paper?.title||'Đề thi')}</strong><span>${html((r.paper?.subjects||[]).join(', '))} · ${r.paper?.questionCount||0} câu · ${r.startedAt?'Bắt đầu '+date(r.startedAt):'Chưa mở ca thi'}</span><span class="live-label">Tự cập nhật mỗi 10 giây</span></div><div class="lan-metric-grid">${cards.map(([label,value])=>`<article class="lan-metric"><strong>${html(value??0)}</strong><small>${html(label)}</small></article>`).join('')}</div>`;
   const keyword=(el('monitor-search')?.value||'').toLocaleLowerCase('vi'),sort=el('monitor-sort')?.value||'code';
@@ -150,7 +171,7 @@ function renderAttempt(result){
  const section=el('student-exam');
  el('student-exam-status').textContent=canReport?'Bài thi đang diễn ra':formatStatus(result.status);
  if(!canReport){
-   if(['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(result.status))studentRecordingActive=false;
+   if(['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(result.status))studentRecordingActive=false;
    section.classList.add('hidden');questionData=null;hasQuestionsRendered=false;examDeadline=null;
    selectedView='student';renderNavigation();showView();
    if(['NOT_STARTED','WAITING'].includes(result.status)){
@@ -186,7 +207,7 @@ el('load-attempt').onclick=()=>on(async()=>{
 });
 el('submit-exam').onclick=()=>on(async()=>{if(!users.student)throw Error('Chưa đăng nhập');if(!await lanConfirm('Nộp bài thi? Bạn sẽ không thể xem hoặc sửa lại câu trả lời.'))return;const r=await api('/student/submit','POST',{},users.student.token);renderAttempt({status:r.status});});
 el('room-start').onclick=()=>on(async()=>{if(!users.admin)throw Error('Hãy đăng nhập ADMIN');if(!await lanConfirm('Xác nhận máy và thí sinh đã ổn định để bắt đầu thi?'))return;await api('/room/start','POST',{},adminToken());notice('Đã mở phiên thi');await refreshRoom();});
-el('extend-form').addEventListener('submit',e=>{e.preventDefault();on(async()=>{if(!users.admin)throw Error('Hãy đăng nhập ADMIN');const f=new FormData(e.currentTarget);const result=await api('/admin/extend','POST',{studentCode:f.get('studentCode'),minutes:Number(f.get('minutes')),reason:f.get('reason')},adminToken());notice(`Đã cộng giờ cho ${result.studentCode}; hạn mới: ${date(result.deadline)}`);await refreshRoom();});});
+el('extend-form').addEventListener('submit',e=>{e.preventDefault();on(async()=>{if(!users.admin)throw Error('Hãy đăng nhập ADMIN');const f=new FormData(e.currentTarget);if(!await lanConfirm(`Cộng ${f.get('minutes')} phút cho ${f.get('studentCode')}?`))return;const result=await api('/admin/extend','POST',{studentCode:f.get('studentCode'),minutes:Number(f.get('minutes')),reason:f.get('reason')},adminToken());notice(`Đã cộng giờ cho ${result.studentCode}; hạn mới: ${date(result.deadline)}`);await refreshRoom();});});
 el('incident-form').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;on(async()=>{
  if(!users.admin)throw Error('Hãy đăng nhập ADMIN');const f=new FormData(form),files=[...el('incident-file').files];
  if(files.length>5)throw Error('Tối đa 5 tệp minh chứng mỗi sự cố');if(files.reduce((n,f)=>n+f.size,0)>2_000_000)throw Error('Tổng dung lượng minh chứng không vượt 2 MB');
@@ -320,7 +341,7 @@ document.addEventListener('click',e=>{
   notice(`Đã kích hoạt ${r.campaign.name} · ${r.room.code}`);await refreshAdminStatus();selectedView='monitor';showView();await refreshRoom();
  });
 });
-el('export-result').onclick=()=>on(async()=>{const r=await api('/admin/export-results','POST',{},adminToken());download(`ket-qua-${r.exportId}.ketqua.json`,r.envelope);notice('Đã xuất file kết quả.');el('admin-status').click();});
+el('export-result').onclick=()=>on(async()=>{if(!await lanConfirm('Xác nhận xuất kết quả thi để bàn giao Khảo thí?'))return;const r=await api('/admin/export-results','POST',{},adminToken());download(`ket-qua-${r.exportId}.ketqua.json`,r.envelope);notice('Đã xuất file kết quả.');el('admin-status').click();});
 el('refresh').onclick=()=>on(async()=>{if(selectedView==='monitor')await refreshRoom();else if(selectedView==='student'&&users.student){renderAttempt(await api('/student/entry','GET',undefined,users.student.token));await refreshStudentIncidents();}else if(selectedView==='exam'&&users.student){renderAttempt(await api('/student/attempt','GET',undefined,users.student.token));}else if(selectedView==='incidents')await refreshIncidents();else if(selectedView==='timeline')await refreshAuditLog();else if(['admin','results','incident-actions'].includes(selectedView))await refreshAdminStatus();notice('Đã cập nhật');});
 async function checkServer(){try{const h=await api('/health');const ok=h.app==='thi'&&h.ok===true;el('connection-dot').classList.toggle('online',ok);el('connection-state').textContent=ok?'Máy chủ hoạt động':'Chưa xác định máy chủ';el('login-connection-dot').classList.toggle('online',ok);el('login-connection-state').textContent=ok?(h.hasBundle?'Sẵn sàng':'Chưa có gói thi'):'Máy chủ không xác định';}catch{el('connection-dot').classList.remove('online');el('connection-state').textContent='Mất kết nối máy chủ';el('login-connection-dot').classList.remove('online');el('login-connection-state').textContent='Mất kết nối máy chủ';}}
 void checkServer();

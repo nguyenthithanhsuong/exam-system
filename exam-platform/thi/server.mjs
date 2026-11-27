@@ -32,7 +32,7 @@ const sessionHash=token=>createHash('sha256').update(token).digest('hex');
 const studentLogin=code=>state.studentLogins?.[code];
 const isLoginActive=code=>{
   const login=studentLogin(code);
-  return !!login && login.bundleId===state.bundle?.bundleId && login.expiresAt>now() && now()-Date.parse(login.lastSeenAt||login.loginAt)<90_000 && !['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(code));
+  return !!login && login.bundleId===state.bundle?.bundleId && login.expiresAt>now() && now()-Date.parse(login.lastSeenAt||login.loginAt)<90_000 && !['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(currentStatus(code));
 };
 // Stable, independent per-student permutations: no random reshuffle on refresh.
 // Answers remain in original choice indexes in SQLite and grading/export.
@@ -83,7 +83,7 @@ function finishExpired() {
   if(dirty)persist();
 }
 function touchStudent(code,visibility='unknown') {
-  if(!state.bundle||['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(code)))return;
+  if(!state.bundle||['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(currentStatus(code)))return;
   const at=new Date().toISOString();
   const prior=state.presence?.[code];
   state.presence||={};
@@ -95,21 +95,21 @@ function touchStudent(code,visibility='unknown') {
 function studentMetrics(s) {
   const p=state.presence?.[s.code],a=state.attempts[s.code],status=currentStatus(s.code);
   const lastMs=Date.parse(p?.lastSeenAt||'');
-  const online=Number.isFinite(lastMs)&&now()-lastMs<=ONLINE_WINDOW_MS&&!['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(status);
+  const online=Number.isFinite(lastMs)&&now()-lastMs<=ONLINE_WINDOW_MS&&!['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(status);
   const secondsLeft=deadlineFor(s.code)?Math.max(0,Math.ceil((Date.parse(deadlineFor(s.code))-now())/1000)):null;
   return {code:s.code,name:s.name,status,deadline:deadlineFor(s.code),enteredAt:a?.enteredAt||null,submittedAt:a?.submittedAt||null,lastSeenAt:p?.lastSeenAt||null,online,visibility:p?.visibility||'unknown',visibilityChanges:p?.visibilityChanges||0,answered:Object.keys(a?.answers||{}).length,questionCount:state.bundle?.paper.questions.length||0,secondsLeft,extensions:state.extensions[s.code]||0,loginStatus:isLoginActive(s.code)?'SIGNED_IN':'SIGNED_OUT',loginAt:studentLogin(s.code)?.loginAt||null};
 }
 function monitorData() {
   const students=state.bundle.students.map(studentMetrics);
   const count=status=>students.filter(s=>s.status===status).length;
-  const summary={total:students.length,online:students.filter(s=>s.online).length,active:count('IN_PROGRESS'),waiting:count('WAITING')+count('NOT_STARTED'),submitted:count('SUBMITTED'),autoSubmitted:count('AUTO_SUBMITTED'),absent:count('ABSENT'),notConnected:students.filter(s=>!s.online&&!['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(s.status)).length,answered:students.reduce((n,s)=>n+s.answered,0),totalAnswers:students.reduce((n,s)=>n+s.questionCount,0),newIncidents:state.incidents.filter(i=>i.status==='NEW'||!i.status).length,signedIn:students.filter(s=>s.loginStatus==='SIGNED_IN').length};
+  const summary={total:students.length,online:students.filter(s=>s.online).length,active:count('IN_PROGRESS'),waiting:count('WAITING')+count('NOT_STARTED'),submitted:count('SUBMITTED'),autoSubmitted:count('AUTO_SUBMITTED'),absent:count('ABSENT'),disqualified:count('DISQUALIFIED'),notConnected:students.filter(s=>!s.online&&!['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(s.status)).length,answered:students.reduce((n,s)=>n+s.answered,0),totalAnswers:students.reduce((n,s)=>n+s.questionCount,0),newIncidents:state.incidents.filter(i=>i.status==='NEW'||!i.status).length,signedIn:students.filter(s=>s.loginStatus==='SIGNED_IN').length};
   return {students,summary};
 }
 const currentStatus=code=>{
   const a=state.attempts[code];
   if(!state.startedAt)return 'NOT_STARTED';
   if(a?.status==='SUBMITTED')return 'SUBMITTED';
-  if(a?.status==='ABSENT'||a?.status==='AUTO_SUBMITTED')return a.status;
+  if(a?.status==='ABSENT'||a?.status==='AUTO_SUBMITTED'||a?.status==='DISQUALIFIED')return a.status;
   if(isPast(code))return a?.status==='IN_PROGRESS'?'AUTO_SUBMITTED':'ABSENT';
   return a?.status||'WAITING';
 };
@@ -121,7 +121,7 @@ function getAttempt(student) {
   const b=ensureBundle();
   if(!state.startedAt)return {status:'NOT_STARTED',plannedStart:b.campaign.plannedStart};
   const status=currentStatus(student);
-  if(['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(status))return {status,closed:true};
+  if(['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(status))return {status,closed:true};
   if(!state.attempts[student])state.attempts[student]={answers:{},status:'IN_PROGRESS',enteredAt:new Date().toISOString()};
   const answers=Object.fromEntries(Object.entries(state.attempts[student].answers||{}).map(([id,answer])=>[id,orderFor(student,id).indexOf(answer)]));
   return {status:'IN_PROGRESS',deadline:deadlineFor(student),answers,marked:state.attempts[student].marked||[],questions:arrangedQuestions(student).map(({id,subjectName,outcomeCode,difficulty,stem,choices})=>({id,subjectName,outcomeCode,difficulty,stem,choices:orderFor(student,id).map(index=>choices[index])}))};
@@ -129,12 +129,12 @@ function getAttempt(student) {
 function buildResult() {
   const b=ensureBundle();
   if(!state.startedAt)error('Phòng chưa bắt đầu thi');
-  const notEnded=b.students.filter(s=>!['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(s.code)));
+  const notEnded=b.students.filter(s=>!['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(currentStatus(s.code)));
   if(notEnded.length)error(`Còn ${notEnded.length} sinh viên chưa hoàn thành hoặc chưa hết giờ; không được xuất kết quả sớm`);
   // A no-show must never reveal an old, unfinished answer payload in an exported result.
   const attempts=b.students.map(student=>{
     const status=currentStatus(student.code);
-    return {studentCode:student.code,status,answers:status==='ABSENT'?{}:{...(state.attempts[student.code]?.answers||{})},extensions:state.extensions[student.code]||0};
+    return {studentCode:student.code,status,answers:['ABSENT','DISQUALIFIED'].includes(status)?{}:{...(state.attempts[student.code]?.answers||{})},extensions:state.extensions[student.code]||0};
   });
   const exportId=createId();
   return {version:1,exportId,bundleId:b.bundleId,campaignId:b.campaign.id,roomId:b.room.id,exportedAt:new Date().toISOString(),startedAt:state.startedAt,attempts,incidents:state.incidents,audit:state.audit};
@@ -239,7 +239,7 @@ async function handle(req,res) {
       return respond(res,200,{...i,reporterRole:i.reporterRole||'PROCTOR',status:i.status||'NEW',updatedAt:i.updatedAt||i.at,history:i.history||[]});
     }
     if(req.method==='GET'&&path==='/api/admin/status') {
-      asAdmin(req);return respond(res,200,{hasBundle:!!state.bundle,bundleId:state.bundle?.bundleId,room:state.bundle?.room,campaign:state.bundle?.campaign,paper:state.bundle?.paper?{title:state.bundle.paper.title,questionCount:state.bundle.paper.questions.length,subjects:[...new Set(state.bundle.paper.questions.map(q=>q.subjectName))]}:null,monitor:state.bundle?monitorData().summary:null,startedAt:state.startedAt,queued:[],exported:state.exports.length>0,acknowledged:!!state.acknowledged,finished:state.bundle?state.bundle.students.every(s=>['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(s.code))):false,lastPurge:state.lastPurge,lastCancellation:state.lastCancellation,lastClosure:state.lastClosure||null});
+      asAdmin(req);return respond(res,200,{hasBundle:!!state.bundle,bundleId:state.bundle?.bundleId,room:state.bundle?.room,campaign:state.bundle?.campaign,paper:state.bundle?.paper?{title:state.bundle.paper.title,questionCount:state.bundle.paper.questions.length,subjects:[...new Set(state.bundle.paper.questions.map(q=>q.subjectName))]}:null,monitor:state.bundle?monitorData().summary:null,startedAt:state.startedAt,queued:[],exported:state.exports.length>0,acknowledged:!!state.acknowledged,finished:state.bundle?state.bundle.students.every(s=>['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(currentStatus(s.code))):false,lastPurge:state.lastPurge,lastCancellation:state.lastCancellation,lastClosure:state.lastClosure||null});
     }
     if(req.method==='POST') {
       const body=await readJson(req,3_000_000);
@@ -383,7 +383,7 @@ async function handle(req,res) {
         const reason=text(body.reason,400);
         if(reason.length<8||body.confirm!==`STOP_${b.room.code}`)error(`Cần lý do và mã STOP_${b.room.code}`);
         let submitted=0,absent=0;const at=new Date().toISOString();
-        for(const student of b.students){const status=currentStatus(student.code);if(['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(status))continue;
+        for(const student of b.students){const status=currentStatus(student.code);if(['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(status))continue;
           const attempt=state.attempts[student.code];
           if(attempt?.status==='IN_PROGRESS'){attempt.status='AUTO_SUBMITTED';attempt.submittedAt=at;submitted++;}
           else{state.attempts[student.code]={answers:{},status:'ABSENT',submittedAt:at};absent++;}
@@ -394,7 +394,7 @@ async function handle(req,res) {
       if(path==='/api/admin/close'){
         asAdmin(req);const b=ensureBundle();const reason=text(body.reason,400);
         if(body.confirm!==`CLOSE_${b.room.code}`)error(`Cần mã CLOSE_${b.room.code}`);
-        const active=b.students.filter(s=>!['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(s.code)));
+        const active=b.students.filter(s=>!['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(currentStatus(s.code)));
         if(active.length)error(`Không thể đóng ca: ${active.length} sinh viên chưa nộp và còn thời gian làm bài (bao gồm thời gian cộng thêm).`,409);
         if(!state.exports.length&&!body.force)error('Chưa xuất kết quả. Hãy xuất kết quả trước hoặc xác nhận đóng khẩn cấp.',409);
         if(!state.exports.length&&reason.length<8)error('Đóng khẩn cấp phải ghi lý do ít nhất 8 ký tự');
@@ -409,7 +409,7 @@ async function handle(req,res) {
         const code=text(body.studentCode,50).toUpperCase(),minutes=Number(body.minutes),reason=text(body.reason,400);
         if(!b.students.some(s=>s.code===code))error('Sinh viên không thuộc phòng');
         if(!Number.isInteger(minutes)||minutes<1||minutes>60||!reason)error('Thời gian gia hạn 1–60 phút và lý do là bắt buộc');
-        if(['SUBMITTED','AUTO_SUBMITTED','ABSENT'].includes(currentStatus(code)))error('Không được cộng giờ cho bài đã kết thúc');
+        if(['SUBMITTED','AUTO_SUBMITTED','ABSENT','DISQUALIFIED'].includes(currentStatus(code)))error('Không được cộng giờ cho bài đã kết thúc');
         if((state.extensions[code]||0)+minutes>120)error('Tổng cộng giờ vượt 120 phút');
         state.extensions[code]=(state.extensions[code]||0)+minutes;event('TIME_EXTENDED',{by:u.code,studentCode:code,minutes,reason});persist();return respond(res,200,{studentCode:code,deadline:deadlineFor(code),totalExtraMinutes:state.extensions[code]});
       }

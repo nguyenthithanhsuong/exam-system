@@ -10,3 +10,6 @@ tests/
 docs/
 examples/
 scripts/
+**/.next*/
+**/generated/
+**/load/credentials.json

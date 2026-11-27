@@ -25,6 +25,22 @@ try {
   foreach ($part in @('shared','examples','docs','tests','scripts')) {
     if (Test-Path -LiteralPath (Join-Path $root $part)) { Copy-Item -LiteralPath (Join-Path $root $part) -Destination $base -Recurse }
   }
+  # Copy only source from PostgreSQL cutover; never copy installed/generated/secret data.
+  $pg = Join-Path $root 'postgres'
+  if (Test-Path -LiteralPath $pg) {
+    $prefix = $pg.TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+    Get-ChildItem -LiteralPath $pg -Recurse -File -Force | ForEach-Object {
+      $rel = $_.FullName.Substring($prefix.Length)
+      if ($rel -notmatch '(^|[\\/])(node_modules|generated|outputs|data|\.next[^\/]*)([\\/]|$)' -and
+          $_.Name -notmatch '^\.env(?!\.example$)' -and $_.Name -notmatch '\.(log|jsonl|sqlite|tsbuildinfo)$' -and
+          $rel -notmatch '^load[\\/]credentials\.json$') {
+        $target = Join-Path (Join-Path $base 'postgres') $rel
+        New-Item -ItemType Directory -Force (Split-Path $target -Parent) | Out-Null
+        Copy-Item -LiteralPath $_.FullName -Destination $target
+      }
+    }
+  }
+  if (Test-Path (Join-Path $root 'compose.sqlite-legacy.yaml')) { Copy-Item -LiteralPath (Join-Path $root 'compose.sqlite-legacy.yaml') -Destination $base }
   Copy-Item -LiteralPath (Join-Path $root 'README.md') -Destination $base
   Copy-Item -LiteralPath (Join-Path $root 'package.json') -Destination $base
   if (Test-Path -LiteralPath (Join-Path $root 'package-lock.json')) { Copy-Item -LiteralPath (Join-Path $root 'package-lock.json') -Destination $base }

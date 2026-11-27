@@ -15,6 +15,7 @@ import {writeOfficeWorkbook as writeWorkbookWithIntro} from '../shared/office-xl
 import { writeQuestionsWord, readQuestionsWord, writePaperWord } from './office-word.mjs';
 import { writePublicRosterWord, writePublicResultsWord } from './official-word.mjs';
 import { normalizeSessions, upgradeCampaignModel, sessionFor } from './campaign-model.mjs';
+import { archivedReportCampaigns, reportRoomSubjectId, reportSubjectIds } from './report-subjects.mjs';
 import {encodeExchangeXlsx,decodeExchangeXlsx} from '../shared/exchange-xlsx.mjs';
 import { verifyOfficePassword, createOfficeSession, verifyOfficeSession } from './office-auth.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
@@ -210,7 +211,7 @@ function previewRoomExport(c,room){
 function previewResultImport(body){
   const plain=unseal('exam-result',body);const {c,room,matching,results}=validateResult(plain);
   if(matching.importedAt||data.imports.some(i=>i.exportId===plain.exportId))fail('Gói kết quả đã được nhập trước đó');
-  return {exportId:plain.exportId,campaignCode:c.code,campaignName:c.name,roomCode:room.code,physicalCode:room.physicalCode,studentCount:room.students.length,received:results.length,submitted:results.filter(r=>r.status!=='ABSENT').length,absent:results.filter(r=>r.status==='ABSENT').length,incidents:(plain.incidents||[]).length,proctors:room.proctorCodes.map(code=>({code,name:c.proctors.find(p=>p.code===code)?.name||'—'})),results:results.map(({studentCode,status,answered,correct,wrong,total})=>({studentCode,status,answered,correct,wrong,total})),incidentDetails:(plain.incidents||[]).map(({id,at,category,message,studentCode,status,reportedBy,handledBy,resolution,updatedAt})=>({id,at,category,message,studentCode,status,reportedBy,handledBy,resolution,updatedAt})),auditEvents:(plain.audit||[]).slice(-150).map(x=>({at:x.at||x.timestamp||null,action:x.action||x.type||'—',actor:x.actor||x.by||null,studentCode:x.studentCode||null,studentCodes:x.studentCodes||null,minutes:x.minutes||null,reason:x.reason||null})),checksum:digestEnvelope(body)};
+  return {exportId:plain.exportId,campaignId:c.id,roomId:room.id,subjectId:getPaper(c,room,matching).subjectId,campaignCode:c.code,campaignName:c.name,roomCode:room.code,physicalCode:room.physicalCode,studentCount:room.students.length,received:results.length,submitted:results.filter(r=>['SUBMITTED','AUTO_SUBMITTED'].includes(r.status)).length,disqualified:results.filter(r=>r.status==='DISQUALIFIED').length,absent:results.filter(r=>r.status==='ABSENT').length,incidents:(plain.incidents||[]).length,proctors:room.proctorCodes.map(code=>({code,name:c.proctors.find(p=>p.code===code)?.name||'—'})),results:results.map(({studentCode,status,answered,correct,wrong,total})=>({studentCode,status,answered,correct,wrong,total})),incidentDetails:(plain.incidents||[]).map(({id,at,category,message,studentCode,status,reportedBy,handledBy,resolution,updatedAt})=>({id,at,category,message,studentCode,status,reportedBy,handledBy,resolution,updatedAt})),auditEvents:(plain.audit||[]).slice(-150).map(x=>({at:x.at||x.timestamp||null,action:x.action||x.type||'—',actor:x.actor||x.by||null,studentCode:x.studentCode||null,studentCodes:x.studentCodes||null,minutes:x.minutes||null,reason:x.reason||null})),checksum:digestEnvelope(body)};
 }
 
 // Permanent bank is separate from editable exam workspace and retained results.
@@ -418,7 +419,7 @@ function validateResult(p) {
   const results = p.attempts.map(a => {
     if (!roster.has(a.studentCode) || seen.has(a.studentCode)) fail('Mã sinh viên không đúng hoặc bị lặp');
     seen.add(a.studentCode);
-    if (!['ABSENT', 'SUBMITTED', 'AUTO_SUBMITTED'].includes(a.status)) fail('Trạng thái bài thi không hợp lệ');
+    if (!['ABSENT', 'SUBMITTED', 'AUTO_SUBMITTED', 'DISQUALIFIED'].includes(a.status)) fail('Trạng thái bài thi không hợp lệ');
     if (!a.answers || typeof a.answers !== 'object' || Array.isArray(a.answers)) fail('Đáp án không hợp lệ');
     let correct = 0, answered = 0;
     for (const [qid, choice] of Object.entries(a.answers)) {
@@ -426,7 +427,7 @@ function validateResult(p) {
       answered++;
       if (qset.get(qid).correctIndex === choice) correct++;
     }
-    if (a.status === 'ABSENT' && answered) fail('Sinh viên vắng thi không được có đáp án');
+    if (['ABSENT','DISQUALIFIED'].includes(a.status) && answered) fail('Bài vắng thi hoặc đình chỉ không được tính đáp án');
     return { studentCode: a.studentCode, status: a.status, answers: a.answers, answered, correct, wrong: answered - correct, total: qset.size, extensions: a.extensions || 0 };
   });
   return { c, room, matching, results };
@@ -526,7 +527,7 @@ async function handle(req, res) {
     if (!isToken(bearer, process.env.OFFICE_ADMIN_TOKEN) &&
         !verifyOfficeSession(bearer,process.env.OFFICE_ADMIN_USERNAME,process.env.OFFICE_ADMIN_TOKEN))
       fail('Bạn chưa xác thực tài khoản Khảo thí', 401);
-    if (req.method === 'GET' && path === '/api/state') return respond(res, 200, { ...officePublicState(data), archivedCampaigns: [...new Map(data.imports.filter(i=>i.campaignSnapshot).map(i=>[i.campaignId, i.campaignSnapshot])).values()] });
+    if (req.method === 'GET' && path === '/api/state') return respond(res, 200, { ...officePublicState(data), archivedCampaigns: archivedReportCampaigns(data) });
     if (path === '/api/ui-drafts') {
       if (req.method === 'GET') return respond(res, 200, uiDrafts.sections);
       if (req.method === 'PUT') {
@@ -876,6 +877,21 @@ async function handle(req, res) {
         if(p.status!=='DRAFT') fail('Chỉ khóa đề đang soạn');
         validateSelected(c,p.matrix,p.selectedIds,true,p.subjectId||null);p.status='LOCKED';p.lockedAt=new Date().toISOString();return p;
       });
+      const lockSubjectRooms=path.match(/^\/api\/campaigns\/([^/]+)\/subjects\/([^/]+)\/rooms\/lock$/);
+      if(lockSubjectRooms)return jsonRoute(res,()=>{
+        const c=getCampaign(decodeURIComponent(lockSubjectRooms[1])),subjectId=decodeURIComponent(lockSubjectRooms[2]);
+        if(!c.subjectIds.includes(subjectId))fail('Môn thi không thuộc kỳ thi',404);
+        const rooms=c.rooms.filter(r=>roomSubject(c,r)===subjectId&&!r.lockedAt&&!r.exports?.length);
+        const requested=body.roomIds;
+        if(!Array.isArray(requested)||!requested.length||requested.some(id=>typeof id!=='string')||new Set(requested).size!==requested.length)fail('Danh sách phòng cần khóa không hợp lệ');
+        const ids=new Set(requested);
+        if(rooms.length!==ids.size||rooms.some(r=>!ids.has(r.id)))fail('Danh sách phòng chưa khóa đã thay đổi. Hãy tải lại và xác nhận lại.',409);
+        // Preflight every room before mutating any room or audit record.
+        for(const room of rooms){try{mustBeRoomDraft(room);previewRoomExport(c,room);assertNoSessionClash(c,room);}catch(e){fail(`${room.code}: ${e.message}`,Number(e.status)||400);}}
+        const lockedAt=new Date().toISOString();
+        for(const room of rooms){room.lockedAt=lockedAt;data.audits.push({at:lockedAt,action:'ROOM_ASSIGNMENT_LOCKED',campaignId:c.id,roomId:room.id});}
+        return {subjectId,count:rooms.length,roomIds:rooms.map(r=>r.id),lockedAt};
+      });
       const lockRoom=path.match(/^\/api\/campaigns\/([^/]+)\/rooms\/([^/]+)\/lock$/);
       if(lockRoom)return jsonRoute(res,()=>{
         const c=getCampaign(lockRoom[1]),room=findRoom(c,lockRoom[2]);mustBeRoomDraft(room);
@@ -1119,7 +1135,7 @@ async function handle(req, res) {
       if(publicResultsWord){const c=getCampaign(publicResultsWord[1]),records=data.imports.filter(i=>i.campaignId===c.id);
         const groups=records.map(item=>{const sub=data.subjects.find(x=>x.id===item.paperSnapshot?.subjectId),session=sub?sessionFor(c,sub.id):null;
           return {roomCode:item.roomSnapshot?.code||'',physicalCode:item.roomSnapshot?.physicalCode||'',subjectName:sub?.name||'Chưa xác định',plannedStart:session?.plannedStart||c.plannedStart,durationMinutes:session?.durationMinutes??c.durationMinutes,
-            rows:item.results.map(r=>({...c.students.find(s=>s.code===r.studentCode),code:r.studentCode,status:r.status,correct:r.correct,total:r.total}))};
+            rows:item.results.map(r=>({...c.students.find(s=>s.code===r.studentCode),code:r.studentCode,status:r.status,correct:r.status==='DISQUALIFIED'?'':r.correct,total:r.total}))};
         });
         return sendWord(res,`ket-qua-cong-khai-${c.code}.docx`,writePublicResultsWord(c,groups));}
       const publicRoster=path.match(/^\/api\/campaigns\/([^/]+)\/public-roster\.xlsx$/);
@@ -1131,7 +1147,7 @@ async function handle(req, res) {
       const publicReport=path.match(/^\/api\/reports\/([^/]+)\/public\.xlsx$/);
       if(publicReport){const c=getCampaign(publicReport[1]),imported=data.imports.filter(x=>x.campaignId===c.id);let stt=0;
         const rows=imported.flatMap(i=>i.results.map(r=>{const s=c.students.find(x=>x.code===r.studentCode),sub=data.subjects.find(x=>x.id===i.paperSnapshot?.subjectId);
-          return [++stt,c.code,sub?.name||'',i.roomSnapshot?.code||'',r.studentCode,s?.name||'',r.status,r.correct,r.total];}));
+          return [++stt,c.code,sub?.name||'',i.roomSnapshot?.code||'',r.studentCode,s?.name||'',r.status,r.status==='DISQUALIFIED'?'':r.correct,r.total];}));
         return sendExcel(res,`ket-qua-cong-khai-${c.code}.xlsx`,sheet(['STT','Kỳ thi','Môn thi','Phòng','MSSV','Họ tên','Trạng thái','Số câu đúng','Tổng câu'],rows,'Ket qua cong khai'));
       }
       const rosterExcel=path.match(/^\/api\/campaigns\/([^/]+)\/roster\.xlsx$/);
@@ -1139,7 +1155,7 @@ async function handle(req, res) {
         return sendExcel(res,`danh-sach-${c.code}.xlsx`,sheet(['Kỳ thi','Phòng','Phòng máy','MSSV','Họ','Tên','Ngày sinh','Lớp','SĐT','Email','Giám thị 1','SĐT GT1','Email GT1','Giám thị 2','SĐT GT2','Email GT2','Môn thi'],rows,'Danh sach thi'));
       }
       const reportExcel=path.match(/^\/api\/reports\/([^/]+)\.xlsx$/);
-      if(reportExcel){const c=getCampaign(reportExcel[1]);const imported=data.imports.filter(i=>i.campaignId===c.id);const rows=imported.flatMap(i=>i.results.map(r=>{const p=i.paperSnapshot;const s=c.students.find(x=>x.code===r.studentCode);return [c.code,i.roomSnapshot.code,data.subjects.find(x=>x.id===p.subjectId)?.name||'',p.title,r.studentCode,s?.name||'',r.status,r.answered,r.correct,r.wrong,r.total];}));
+      if(reportExcel){const c=getCampaign(reportExcel[1]);const imported=data.imports.filter(i=>i.campaignId===c.id);const rows=imported.flatMap(i=>i.results.map(r=>{const p=i.paperSnapshot;const s=c.students.find(x=>x.code===r.studentCode);return [c.code,i.roomSnapshot.code,data.subjects.find(x=>x.id===p.subjectId)?.name||'',p.title,r.studentCode,s?.name||'',r.status,r.answered,r.status==='DISQUALIFIED'?'':r.correct,r.status==='DISQUALIFIED'?'':r.wrong,r.total];}));
         return sendExcel(res,`ket-qua-${c.code}.xlsx`,sheet(['Kỳ thi','Phòng','Môn thi','Đề thi','MSSV','Họ tên','Trạng thái','Đã làm','Đúng','Sai','Tổng câu'],rows,'Ket qua thi'));
       }
       const report=path.match(/^\/api\/reports\/([^/]+)$/);
@@ -1148,7 +1164,7 @@ async function handle(req, res) {
         const imported=data.imports.filter(i=>i.campaignId===report[1]);
         if(!c&&!imported.length)fail('Không tìm thấy kỳ thi',404);
         const rooms=c?.rooms || [...new Map(imported.map(i=>[i.roomId,i.roomSnapshot])).values()];
-        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,rooms:rooms.map(room=>({code:room.code,physicalCode:room.physicalCode,proctors:room.proctors||room.proctorCodes?.map(code=>({code,name:c?.proctors.find(p=>p.code===code)?.name||'—'}))||[],expectedStudents:room.students?.length||imported.find(i=>i.roomId===room.id)?.results?.length||0,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,reporterRole,status,updatedAt,handledBy,resolution,attachment,attachments})=>({id,at,category,message,studentCode,reportedBy,reporterRole:reporterRole||'PROCTOR',status:status||'NEW',updatedAt:updatedAt||at,handledBy:handledBy||null,resolution:resolution||null,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null,attachments:(attachments||[attachment].filter(Boolean)).map(({name,mime})=>({name,mime}))})),audit:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.audit||[]).filter(e=>['ROOM_STARTED','TIME_EXTENDED','ROOM_TIME_EXTENDED','ROOM_FORCE_STOPPED','RESULT_EXPORTED','INCIDENT_REPORTED','INCIDENT_STATUS_CHANGED'].includes(e.action)).reverse()})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
+        return respond(res,200,{campaign:c?{id:c.id,code:c.code,name:c.name}:imported[0].campaignSnapshot,subjectIds:reportSubjectIds(data,c,rooms,imported),rooms:rooms.map(room=>({id:room.id,subjectId:reportRoomSubjectId(data,c,room,imported),code:room.code,physicalCode:room.physicalCode,proctors:room.proctors||room.proctorCodes?.map(code=>({code,name:c?.proctors.find(p=>p.code===code)?.name||'—'}))||[],expectedStudents:room.students?.length||imported.find(i=>i.roomId===room.id)?.results?.length||0,imported:imported.some(i=>i.roomId===room.id),results:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.results),incidents:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.incidents||[]).map(({id,at,category,message,studentCode,reportedBy,reporterRole,status,updatedAt,handledBy,resolution,attachment,attachments})=>({id,at,category,message,studentCode,reportedBy,reporterRole:reporterRole||'PROCTOR',status:status||'NEW',updatedAt:updatedAt||at,handledBy:handledBy||null,resolution:resolution||null,attachment:attachment?{name:attachment.name,mime:attachment.mime}:null,attachments:(attachments||[attachment].filter(Boolean)).map(({name,mime})=>({name,mime}))})),audit:imported.filter(i=>i.roomId===room.id).flatMap(i=>i.audit||[]).filter(e=>['ROOM_STARTED','TIME_EXTENDED','ROOM_TIME_EXTENDED','ROOM_FORCE_STOPPED','RESULT_EXPORTED','INCIDENT_REPORTED','INCIDENT_STATUS_CHANGED','TEST_SIMULATED_STUDENT_SUBMITTED','TEST_SIMULATED_CONNECTION_LOST','TEST_SIMULATED_STUDENT_DISQUALIFIED','TEST_SIMULATED_STUDENT_ABSENT'].includes(e.action)).reverse()})),note:'Lưu kết quả đúng/sai; chưa tự quy đổi điểm.'});
       }
       const evidence=path.match(/^\/api\/incidents\/([^/]+)\/attachment$/);
       if(evidence) {

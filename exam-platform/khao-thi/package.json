@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --env-file=.env --watch server.mjs",
-    "start": "node --env-file=.env server.mjs",
+    "dev": "node ../postgres/launch.mjs khao-thi",
+    "start": "node ../postgres/launch.mjs khao-thi --built",
     "check": "node --check server.mjs && node --check public/app.js",
-    "studio": "prisma studio --config prisma.config.ts"
+    "studio": "npm --prefix ../postgres run studio:khao-thi",
+    "dev:sqlite": "node --env-file=.env --watch server.mjs",
+    "start:sqlite": "node --env-file=.env server.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -28,7 +28,7 @@ async function main(){
    if(width===390)await shot(page,'header-draft-mobile');
   }
   check('Full saved-draft timestamp fits without overlap at six widths');
-  await page.setViewportSize({width:1440,height:1000});await navigate('matrices');
+  await page.setViewportSize({width:1440,height:1000});await navigate('matrices');await page.locator('[data-page=matrices] details.editor-fold > summary').click();await page.locator('[data-page=matrices] details.inline-subfold > summary').click();
   assert.equal(await page.locator('#form-matrix .actions #matrix-new').count(),1);
   const save=await page.locator('#form-matrix [type=submit]').boundingBox(),reset=await page.locator('#matrix-new').boundingBox();assert.ok(Math.abs(save.y-reset.y)<1);
   assert.equal(await page.locator('.file-import-row #matrix-template-excel').count(),1);
@@ -54,7 +54,7 @@ async function main(){
    return {textWraps:text.height>44,sharesRow:text.top<actions.bottom&&text.bottom>actions.top,noOverlap:text.right<=actions.left,buttonRows:new Set(buttons.map(box=>Math.round(box.top))).size};
   });assert.equal(geometry.textWraps,true);assert.equal(geometry.sharesRow,true);assert.equal(geometry.noOverlap,true);assert.equal(geometry.buttonRows,1);
   await shot(page,'long-matrix-title');check('Long matrix title wraps while desktop actions stay in one row',geometry);
-  await navigate('questions');await page.locator('.file-tool-groups').scrollIntoViewIfNeeded();
+  await navigate('questions');await page.locator('#question-create-fold > summary').click();await page.locator('#question-import-fold > summary').click();await page.locator('.file-tool-groups').scrollIntoViewIfNeeded();
   const alignment=await page.locator('.file-tool-group .actions').evaluateAll(nodes=>nodes.map(node=>({left:node.getBoundingClientRect().left,button:node.querySelector('button').getBoundingClientRect().left})));
   assert.ok(alignment.every(item=>Math.abs(item.left-item.button)<1));await shot(page,'question-file-tools');check('Question import/export tools align to their group labels');
   // Recreate an older draft: templateId was present but paperMatrixOverride did not exist.

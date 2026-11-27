@@ -123,3 +123,150 @@ small{font-size:14px}
 #campaign-session-rows>.field-note{padding:16px;margin:0}
 @media(max-width:1250px){.matrix-card-header{grid-template-columns:minmax(0,1fr);gap:16px}.matrix-card-header>.actions{justify-content:flex-end}}
 @media(max-width:600px){.matrix-card-header>.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;width:100%}.matrix-card-header>.actions .btn{padding:10px 6px;white-space:normal}}
+/* ==================================================
+   UHS - Unified Collapsible Panels
+   Shared by Khảo thí & Thi LAN
+   ================================================== */
+
+:root {
+  --panel-border: #cbd2df;
+  --panel-radius: 10px;
+  --panel-padding: 18px;
+  --panel-header-bg: #f5f6f9;
+  --panel-header-hover: #eaeef5;
+}
+
+/* Khung section: đầy đủ 4 cạnh */
+.shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) {
+  min-width: 0;
+  margin: 12px 0;
+  padding: 0 var(--panel-padding);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+  box-shadow: 0 1px 3px #272f6908;
+  box-sizing: border-box;
+}
+
+/* Header section */
+.shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 60px;
+
+  margin: 0 calc(-1 * var(--panel-padding));
+  padding: 14px var(--panel-padding);
+
+  background: var(--panel-header-bg);
+  color: var(--ink);
+
+  border: 0;
+  border-radius: calc(var(--panel-radius) - 1px);
+
+  list-style: none;
+  box-sizing: border-box;
+  cursor: pointer;
+
+  transition: background-color 0.15s ease;
+}
+
+/* Header hover */
+.shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) > summary:hover {
+  background: var(--panel-header-hover);
+}
+
+/* Loại bỏ marker mặc định */
+.shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Icon thu gọn / mở rộng */
+.shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) > summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  flex-shrink: 0;
+
+  border-right: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
+
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+/* Section khi mở rộng */
+.shell main [data-page] details[open]:not(.subject-pick-dropdown):not(dialog *) {
+  padding-bottom: var(--panel-padding);
+}
+
+/* Phân cách header và nội dung */
+.shell main [data-page] details[open]:not(.subject-pick-dropdown):not(dialog *) > summary {
+  margin-bottom: var(--panel-padding);
+  border-bottom: 1px solid var(--panel-border);
+  border-radius:
+    calc(var(--panel-radius) - 1px)
+    calc(var(--panel-radius) - 1px)
+    0 0;
+}
+
+.shell main [data-page] details[open]:not(.subject-pick-dropdown):not(dialog *) > summary::before {
+  transform: rotate(45deg);
+}
+
+/* Tiêu đề section */
+.shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) > summary h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Căn chữ thu gọn / mở rộng về bên phải */
+.shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) > summary .fold-hint {
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Khoảng cách giữa nút tạo mới và section */
+.shell main [data-page] .actions + details {
+  margin-top: 16px;
+}
+
+/* Hỗ trợ điều hướng bằng bàn phím */
+.shell main [data-page] details > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  :root {
+    --panel-padding: 14px;
+  }
+
+  .shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) > summary {
+    min-height: 54px;
+    gap: 8px;
+    padding-block: 12px;
+  }
+
+  .shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) > summary h2 {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell main [data-page] details > summary,
+  .shell main [data-page] details > summary::before {
+    transition: none;
+  }
+}

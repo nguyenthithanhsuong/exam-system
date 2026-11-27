@@ -1,52 +1,6 @@
-# Independent Compose project. Never shares containers/networks/volumes with Prototype.
-name: exam-platform-system
-services:
-  khao-thi:
-    build:
-      context: .
-      dockerfile: khao-thi/Dockerfile
-    image: exam-platform-khao-thi:local
-    container_name: exam-platform-khao-thi
-    env_file:
-      - ./khao-thi/.env
-    environment:
-      KHAO_THI_HOST: 0.0.0.0
-      KHAO_THI_PORT: "3000"
-      KHAO_THI_DATA_DIR: /state
-    ports:
-      - "127.0.0.1:3000:3000"
-    volumes:
-      - ./khao-thi/data:/state
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-
-  thi:
-    build:
-      context: .
-      dockerfile: thi/Dockerfile
-    image: exam-platform-thi:local
-    container_name: exam-platform-thi
-    env_file:
-      - ./thi/.env
-    environment:
-      THI_HOST: 0.0.0.0
-      THI_PORT: "3001"
-      THI_DATA_DIR: /state
-    # Default localhost-only. For isolated lab LAN testing, set THI_BIND_IP=0.0.0.0
-    # in exam-platform/.env (NOT committed) and allow the appropriate firewall rule.
-    ports:
-      - "${THI_BIND_IP:-127.0.0.1}:3001:3001"
-    volumes:
-      - ./thi/data:/state
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
+name: exam-platform-postgres-candidate
+# Canonical PostgreSQL deployment is in postgres/compose.yaml.
+# Compose include resolves the included file relative to its own directory.
+include:
+  - path: postgres/compose.yaml
+    env_file: postgres/.env

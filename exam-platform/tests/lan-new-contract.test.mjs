@@ -25,6 +25,25 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const seed=await api(office,'/demo/seed','POST',{},ot);assert.equal(seed.status,200);
   const data=(await api(office,'/state','GET',undefined,ot)).data;
   const c=data.campaigns.find(c=>c.id===seed.data.campaignId),room=c.rooms[0];
+  // Bulk lock is scoped to one subject and must reject the entire batch on validation failure.
+  const sid=c.subjectIds.find(id=>c.rooms.filter(r=>(r.subjectId||data.papers.find(p=>p.id===r.paperId)?.subjectId)===id).length>1);
+  assert(sid,'Demo must have at least two rooms of one subject');
+  const group=c.rooms.filter(r=>(r.subjectId||data.papers.find(p=>p.id===r.paperId)?.subjectId)===sid);
+  const other=c.rooms.find(r=>!group.some(g=>g.id===r.id));assert(other);
+  const bulkPath=`/campaigns/${c.id}/subjects/${sid}/rooms/lock`,roomIds=group.map(r=>r.id),invalid=group[1];
+  const editPath=`/campaigns/${c.id}/rooms/${invalid.id}`;
+  assert.equal((await api(office,bulkPath,'POST',{roomIds})).status,401);
+  assert.equal((await api(office,bulkPath,'POST',{roomIds:[roomIds[0],other.id]},ot)).status,409);
+  assert.equal((await api(office,editPath,'PATCH',{proctorCodes:[]},ot)).status,200);
+  const rejected=await api(office,bulkPath,'POST',{roomIds},ot);assert.equal(rejected.status,400,JSON.stringify(rejected.data));assert(rejected.data.error.includes(invalid.code));
+  let snapshot=(await api(office,'/state','GET',undefined,ot)).data.campaigns.find(x=>x.id===c.id);
+  assert(snapshot.rooms.every(r=>!r.lockedAt),'Invalid room must not lock any room');
+  assert.equal((await api(office,editPath,'PATCH',{proctorCodes:invalid.proctorCodes},ot)).status,200);
+  const locked=await api(office,bulkPath,'POST',{roomIds},ot);assert.equal(locked.status,200,JSON.stringify(locked.data));assert.equal(locked.data.count,group.length);assert.deepEqual([...locked.data.roomIds].sort(),[...roomIds].sort());
+  snapshot=(await api(office,'/state','GET',undefined,ot)).data.campaigns.find(x=>x.id===c.id);
+  assert(snapshot.rooms.filter(r=>roomIds.includes(r.id)).every(r=>r.lockedAt===locked.data.lockedAt));assert(!snapshot.rooms.find(r=>r.id===other.id).lockedAt,'Other subject must not change');
+  assert.equal((await api(office,editPath,'PATCH',{proctorCodes:[]},ot)).status,409,'Locked room is immutable');
+  assert.equal((await api(office,bulkPath,'POST',{roomIds},ot)).status,409,'Stale repeated confirmation must be rejected');
   const pins=await fetch(`${office}/api/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${ot}`}});assert.equal(pins.status,200);
   const xlsx=Buffer.from(await pins.arrayBuffer());
   const xml=unzipOffice(xlsx).get('xl/worksheets/sheet1.xml');
@@ -66,10 +85,35 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const results=await api(lan,'/admin/export-results','POST',{},at);assert.equal(results.status,200,JSON.stringify(results.data));
   const importedResults=await api(office,'/results/import','POST',results.data.envelope,ot);assert.equal(importedResults.status,200,JSON.stringify(importedResults.data));
   const report=await api(office,`/reports/${c.id}`,'GET',undefined,ot);assert.equal(report.status,200);
-  const studentResult=report.data.rooms[0].results.find(r=>r.studentCode===student[1]);assert(studentResult.correct>=1,'answer in shuffled position still grades correctly');
-  const files=report.data.rooms[0].incidents.find(x=>x.id===incident.data.id);assert.equal(files.attachments.length,2);
+  assert.deepEqual([...report.data.subjectIds].sort(),[...c.subjectIds].sort());
+  assert.equal(report.data.rooms.length,c.rooms.length);
+  for(const sourceRoom of c.rooms){
+    const actual=report.data.rooms.find(r=>r.id===sourceRoom.id);
+    assert(actual,`Missing report room ${sourceRoom.id}`);
+    assert.equal(actual.subjectId,sourceRoom.subjectId||data.papers.find(p=>p.id===sourceRoom.paperId)?.subjectId);
+  }
+  // SQL result order is not guaranteed; identify the room that was actually exported.
+  const matchingRooms=report.data.rooms.filter(r=>r.code===room.code&&r.physicalCode===room.physicalCode);
+  assert.equal(matchingRooms.length,1,`Expected exactly one report room for ${room.code}`);
+  const reportRoom=matchingRooms[0];
+  assert.equal(reportRoom.imported,true,`Results must be imported for ${room.code}`);
+  assert.deepEqual(reportRoom.results.map(r=>r.studentCode).sort(),roster.map(r=>r[1]).sort(),`Complete roster must match ${room.code}`);
+  assert(reportRoom.results.some(r=>r.status==='ABSENT'&&r.answered===0),`Missing ABSENT in ${room.code}: ${JSON.stringify(reportRoom.results.map(({status,answered})=>({status,answered})))}`);assert(reportRoom.results.some(r=>r.status==='DISQUALIFIED'&&r.answered===0));assert(reportRoom.incidents.some(i=>i.message.includes('[GIẢ LẬP]')&&i.category==='Vi phạm quy chế'&&i.attachments.length===1));
+  const studentResult=reportRoom.results.find(r=>r.studentCode===student[1]);assert(studentResult&&studentResult.correct>=1,'answer in shuffled position still grades correctly');
+  const files=reportRoom.incidents.find(x=>x.id===incident.data.id);assert(files,'Expected original incident in imported room');assert.equal(files.attachments.length,2);
   const evidence=await api(office,`/incidents/${incident.data.id}/attachment?index=1`,'GET',undefined,ot);
   assert.equal(Buffer.from(evidence.data.data,'base64').toString('utf8'),'minh chứng số hai');
   const close=await api(lan,'/admin/close','POST',{confirm:`CLOSE_${room.code}`},at);assert.equal(close.status,200,JSON.stringify(close.data));
+  assert.equal((await api(lan,'/admin/import','POST',second.data.envelope,at)).status,200);
+  assert.equal((await api(lan,'/room/start','POST',{},at)).status,200);
+  const livePreview=spawnSync(process.execPath,[...baseArgs,'--preview','--scenario=live'],{cwd:root,encoding:'utf8'});assert.equal(livePreview.status,0,livePreview.stderr);
+  const beforeLive=(await api(lan,'/room','GET',undefined,at)).data;assert.equal(beforeLive.students.filter(x=>x.status==='IN_PROGRESS').length,0);
+  const liveFill=spawnSync(process.execPath,[...baseArgs,'--apply','--scenario=live','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8'});assert.equal(liveFill.status,0,liveFill.stderr);
+  const during=(await api(lan,'/room','GET',undefined,at)).data;assert(during.students.some(x=>x.status==='IN_PROGRESS'&&!x.online&&x.lastSeenAt));assert(during.summary.notConnected>0);
+  assert.notEqual((await api(lan,'/admin/export-results','POST',{},at)).status,200);
+  const finalize=spawnSync(process.execPath,[...baseArgs,'--apply','--scenario=mixed','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8'});assert.equal(finalize.status,0,finalize.stderr);
+  const secondResult=await api(lan,'/admin/export-results','POST',{},at);assert.equal(secondResult.status,200,JSON.stringify(secondResult.data));
+  const secondPreview=await api(office,'/results/import/preview','POST',secondResult.data.envelope,ot);assert.equal(secondPreview.status,200);assert.equal(secondPreview.data.roomId,c.rooms[1].id);assert(secondPreview.data.incidentDetails.some(i=>i.category==='Kết nối'));
+
  }finally{await stopTestServersAndRemoveTemp(children,dir);}
 });

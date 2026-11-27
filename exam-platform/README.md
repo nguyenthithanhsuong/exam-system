@@ -1,3 +1,5 @@
+> **PostgreSQL development cutover (27/11/2026):** Default `dev:*`, Studio and database maintenance now point to PostgreSQL/NestJS (original UI, Next/React deferred). Read [postgres/README_MIGRATION.md](postgres/README_MIGRATION.md) before running. Not certified for real exams. The older instructions below refer to the preserved SQLite reference runtime.
+
 # Exam Platform — Khảo thí + Thi LAN
 
 Hai ứng dụng độc lập, hai SQLite offline. `khao-thi` (mặc định cổng 3000) tạo ngân hàng câu hỏi, ma trận, kỳ thi, đề, phân phòng, xuất gói bảo mật; `thi` (mặc định cổng 3001) nhập gói, phục vụ giám thị/sinh viên qua LAN và xuất kết quả để trả lại Khảo thí.

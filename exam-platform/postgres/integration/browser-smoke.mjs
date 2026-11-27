@@ -1,0 +1,25 @@
+import {chromium} from 'playwright-core';import {spawn} from 'node:child_process';import {join} from 'node:path';import {existsSync} from 'node:fs';import net from 'node:net';import assert from 'node:assert/strict';
+async function freePort(){const s=net.createServer();await new Promise(r=>s.listen(0,'127.0.0.1',r));const p=s.address().port;await new Promise(r=>s.close(r));return p;}
+export async function browserSmoke({pgRoot,office,lan,officeUsername,officePassword,adminPin,children}){
+ const frontend=[office,lan];
+ const executable=process.env.CHROME_BIN||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);const browser=await chromium.launch({headless:true,...(executable?{executablePath:executable}:{})});
+ try{const p=await browser.newPage({viewport:{width:1366,height:768}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(frontend[0]);await p.locator('#office-user').fill(officeUsername);await p.locator('#office-password').fill(officePassword);await p.locator('#connect').click();await p.locator('#auth-gate').waitFor({state:'hidden',timeout:30000});for(const view of ['subjects','questions','matrices','campaigns','papers','rooms','handoff','results']){await p.locator(`[data-view="${view}"]`).click();assert(await p.locator(`[data-page="${view}"]`).isVisible());}// Results filter: seeded campaign contains multiple subjects and rooms.
+ const subjectPicker=p.locator('#result-subject');assert(await subjectPicker.isEnabled());
+ const subjectIds=await subjectPicker.locator('option').evaluateAll(opts=>opts.map(x=>x.value).filter(Boolean));assert(subjectIds.length>=2);
+ await p.locator('#show-results').click();const cards=p.locator('.room-result-card');await cards.first().waitFor();const allCount=await cards.count();assert(allCount>=3);
+ const columns=()=>p.locator('.room-result-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+ assert.equal(await columns(),3,'Desktop results grid should have three columns');
+ for(const id of subjectIds){await subjectPicker.selectOption(id);assert(await cards.count()>0);assert((await cards.evaluateAll(nodes=>nodes.map(e=>e.dataset.resultSubject))).every(s=>s===id));assert(await cards.count()<allCount);}
+ await subjectPicker.selectOption('');assert.equal(await cards.count(),allCount);
+ await p.setViewportSize({width:760,height:768});assert.equal(await columns(),1,'Mobile result grid should have one column');await p.setViewportSize({width:1366,height:768});
+ await p.locator('[data-view="rooms"]').click();
+ const assignedGroups=p.locator('#list-rooms .assigned-room-fold');assert(await assignedGroups.count()>=2);
+ const roomPicker=p.locator('#room-subject');assert(await roomPicker.isDisabled(),'All seeded subjects already have rooms');assert(await p.locator('#auto-rooms').isDisabled());
+ const firstGroup=assignedGroups.first();await firstGroup.locator('summary').click();assert.equal(await firstGroup.evaluate(e=>e.open),false);assert(!(await firstGroup.locator('[data-room-detail]').first().isVisible()));
+ await p.locator('#sort-rooms').selectOption('old');assert.equal(await assignedGroups.first().evaluate(e=>e.open),false);await assignedGroups.first().locator('summary').click();
+ await p.locator('[data-view="handoff"]').click();const exportCampaign=p.locator('#export-rooms .export-campaign-fold').first();assert(await exportCampaign.isVisible());assert(await exportCampaign.locator('.export-subject-fold').count()>=2);
+ for(const row of await exportCampaign.locator('.room-export-row').all()){
+  const layout=await row.evaluate(e=>({wrap:getComputedStyle(e).flexWrap,overflow:getComputedStyle(e).overflowX,tops:[...e.children].map(x=>x.offsetTop)}));assert.equal(layout.wrap,'nowrap');assert.equal(layout.overflow,'auto');assert.equal(new Set(layout.tops).size,1);
+ }
+ await p.locator('[data-view="rooms"]').click();const detail=p.locator('[data-room-detail]').first();await detail.click();const drawer=p.locator('#room-detail-dialog');await drawer.waitFor({state:'visible'});await drawer.evaluate(async e=>{await Promise.all(e.getAnimations().map(a=>a.finished));});const box=await drawer.boundingBox();assert.equal(Math.round(box.x+box.width),1366,'Room drawer must align to right');assert.equal(Math.round(box.height),768);await p.locator('#room-detail-close').click();const batch=p.locator('[data-lock-subject-rooms]').first();assert(await batch.isEnabled());await batch.click();await p.locator('#handoff-confirm-dialog').waitFor({state:'visible'});assert.match(await p.locator('#handoff-heading').textContent(),/khóa nhanh/i);await p.locator('#handoff-cancel').click();await batch.waitFor({state:'visible'});await p.goto(frontend[1]);await p.locator('#room-login-code').fill('ADMIN');await p.locator('#room-login-pin').fill(adminPin);await p.locator('#room-login [type="submit"]').click();await p.locator('#role-gate').waitFor({state:'hidden',timeout:30000});assert.deepEqual(errors,[]);console.log('Original UI through NestJS + Playwright basic real UI flow passed');}finally{await browser.close();}
+}

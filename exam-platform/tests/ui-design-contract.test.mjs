@@ -13,7 +13,7 @@ test('office UI: login, no verbose transfer captions, help screen, charts and ac
   const script = read('khao-thi/public/app.js');
   const ids = pageIds(html);
   assert.equal(new Set(ids).size, ids.length, 'Duplicate HTML ids');
-  const dynamicIds=new Set(['room-edit-form','room-students-edit','room-lock']);
+  const dynamicIds=new Set(['room-edit-form','room-roster-count','room-roster-search','room-edit-error','room-lock']);
   assert.deepEqual(jsDomIds(script).filter(id => !ids.includes(id)&&!dynamicIds.has(id)), [], 'Missing static elements');
   const symbols = spriteIds(read('khao-thi/public/icons.svg'));
   assert.ok(spriteRefs(html).length >= 8);
