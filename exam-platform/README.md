@@ -1,63 +1,29 @@
-> **PostgreSQL development cutover (27/11/2026):** Default `dev:*`, Studio and database maintenance now point to PostgreSQL/NestJS (original UI, Next/React deferred). Read [postgres/README_MIGRATION.md](postgres/README_MIGRATION.md) before running. Not certified for real exams. The older instructions below refer to the preserved SQLite reference runtime.
+# Exam Platform — Khảo thí / Thi LAN
 
-# Exam Platform — Khảo thí + Thi LAN
+Bản PostgreSQL + NestJS backend-first, cập nhật 02/12/2026. Hai ứng dụng độc lập; không cần Prototype. Chỉ sử dụng môi trường phát triển/kiểm thử cho đến khi nghiệm thu thực tế. Xem `HuongDanCaiDat.txt` và `TECHSTACK_AUDIT_20261202.md`.
 
-Hai ứng dụng độc lập, hai SQLite offline. `khao-thi` (mặc định cổng 3000) tạo ngân hàng câu hỏi, ma trận, kỳ thi, đề, phân phòng, xuất gói bảo mật; `thi` (mặc định cổng 3001) nhập gói, phục vụ giám thị/sinh viên qua LAN và xuất kết quả để trả lại Khảo thí.
+## Khởi động
 
-**Hướng dẫn đầy đủ từ bản ZIP mới:** `../HuongDanCaiDat.txt`.
-
-**Hướng dẫn 9 biểu mẫu Word/Excel:** `examples/HuongDanSuDung.txt`.
-
-## Khởi tạo lần đầu
-
-Yêu cầu Node.js 24 LTS. Mở PowerShell trong thư mục `exam-platform`:
+Node 24.15+ (<25), Docker Desktop/Compose. Từ thư mục `exam-platform`:
 
 ```powershell
 npm ci
 npm run setup
-npm run seed:admin:apply
-
+npm --prefix postgres run setup:env
+npm --prefix postgres ci
+npm run db:up
+npm --prefix postgres run db:generate
+npm run db:migrate
 ```
 
-Ghi lại mật khẩu quản trị Khảo thí (ADMIN Thi LAN dùng ROOM_ADMIN_TOKEN trong thi/.env), không chia sẻ `.env`.
+Cài admin mới chỉ khi chưa có tài khoản: `npm run seed:admin:apply`. Không ghi đè `.env` hoặc đổi khóa trao đổi tùy tiện. Mở hai PowerShell: `npm run dev:khao-thi` (3000) và `npm run dev:thi` (3001). Hoặc `npm run docker:up` cho cả hai app trong Docker; không chạy cùng dev server. `npm run studio:khao-thi` (5555), `npm run studio:thi` (5556). `npm run db:inspect` xem thống kê PostgreSQL không xuất dữ liệu cá nhân.
 
-```powershell
-# Terminal 1
-npm run dev:khao-thi
-# Terminal 2
-npm run dev:thi
-```
+## Dữ liệu và kiểm thử
 
-Dữ liệu lưu tại `khao-thi/data/khao-thi.sqlite` và `thi/data/thi-lan.sqlite`. Mở Prisma Studio độc lập:
+Hai PostgreSQL 16 ở 5545 và 5546, volumes độc lập. Các bảng nghiệp vụ và đáp án được lưu PostgreSQL; JSON/Excel/Word dùng để nhập/xuất, seed, backup. Một số snapshot nghiệp vụ vẫn dùng JSON text trong PostgreSQL để bảo toàn giao thức hiện có. Không có runtime SQLite/JSON file. Không sửa trực tiếp bảng StoreRevision. `npm run check`, `npm run test:ui`, `npm run test:load`/`npm run test:load:exam` (chỉ demo). Bộ test thực tạo DB riêng và xóa DB test sau khi chạy.
 
-```powershell
-npm run studio:khao-thi
-npm run studio:thi
-```
+## Bàn giao
 
-Mã ADMIN LAN là `ADMIN`, PIN ADMIN là `ROOM_ADMIN_TOKEN` trong `thi/.env`. ADMIN Thi LAN đảm nhiệm cả quản trị và điều hành phòng (không có tài khoản cán bộ vận hành riêng). Giám thị chỉ nằm trong hồ sơ phân công. Khi nhập Excel sinh viên chỉ lưu hồ sơ, KHÔNG cấp PIN. Sau khi phân phòng, mục Xuất gói có hai nút: Xuất gói thi (JSON mã hóa) và Xuất PIN (Excel theo phòng). PIN của cùng sinh viên/kỳ thi ổn định qua các môn và có thể tải lại từ bản mã hóa trong SQLite; PIN đăng nhập vẫn được lưu hash. Cấp lại PIN chỉ thực hiện trước khi xuất bất kỳ gói nào có sinh viên đó.
+Kỳ thi -> môn có lịch/thời lượng riêng -> khóa đề theo barem -> phân phòng -> khóa -> xuất gói và PIN -> Thi LAN nhập, mở ca, sinh viên làm bài -> xuất kết quả -> Khảo thí nhập và đối soát. Dùng JSON bảo mật cho gói thi/kết quả chi tiết. Không chỉnh tay gói mã hóa.
 
-## Các lệnh phục vụ thử nghiệm
-
-```powershell
-npm run seed:examples:preview
-npm run seed:examples:apply
-npm run seed:examples:verify
-npm run check
-npm run db:status
-npm run db:snapshot
-npm run db:clean -- --confirm=CLEAN_TEST_DATA
-npm run db:seed -- --confirm=RESTORE_TEST_SNAPSHOT
-```
-
-Bộ `examples/Mock Data` có 5 môn, 25 CĐR, 8.992 câu Word McMIX-Pro, 50 ma trận Excel, 150 sinh viên và 10 giám thị. Tất cả dữ liệu có tính **giả tưởng**, dùng thử nghiệm, không phải ngân hàng được giảng viên thẩm định. Bản seed chỉ xuất PIN theo phòng sau khi đã phân phòng; lưu Excel tại `outputs/` (không đưa vào Git/ZIP).
-
-## Bàn giao sang LAN
-
-Khảo thí xuất `.goithi.json` **mã hóa và xác thực**, Thi LAN nhập file JSON đó. Sau ca thi Thi LAN xuất `.ketqua.json` bảo mật, Khảo thí nhận và phát hành `.biennhan.json`, Thi LAN xác nhận trước khi dọn gói. Những file chứa mã hóa không phải bảng để điền tay. Để công khai, dùng nút **Danh sách công khai** và **Kết quả công khai** (không xuất PIN/giám thị).
-
-Trong kỳ thi, một kỳ thi có thể chứa nhiều môn; mỗi môn gắn với một đề và lịch/thời lượng riêng. Phòng được gán đúng một đề/môn trước khi khóa và xuất gói.
-
-Các CLI JSON đời cũ được giữ trong `scripts/legacy-fixtures/` phục vụ tương thích/kiểm thử, **không** nằm trong `examples/` và không dành cho giảng viên.
-
-**An toàn:** Chỉ vận hành trên mạng LAN được quản lý; sao lưu SQLite trước khi nâng cấp. Dùng `npm run check` và kiểm tra thực tế trên Windows trước khi tổ chức thi.
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\retire-legacy.ps1` xem trước việc lưu trữ source cũ bên ngoài repo; thêm `-Apply` để thực hiện. Không xóa dữ liệu/volume. `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-delivery.ps1` đóng gói source sạch sau khi retire. Không gửi .env, backup, PIN hoặc credentials.

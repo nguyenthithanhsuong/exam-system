@@ -390,6 +390,8 @@ input:not([type=radio]):not([type=checkbox]),select,textarea{min-height:46px;fon
 .side-drawer .drawer-header{flex:0 0 auto;position:static}
 .side-drawer .drawer-content{flex:1;min-height:0;overflow-y:auto;padding:20px 24px 24px}
 #room-detail-dialog{inset:0 0 0 auto;box-shadow:-25px 0 80px #272f6922}
+/* Modal top layer must reach the physical viewport edge, not the reserved root scrollbar gutter. */
+html:has(#room-detail-dialog[open]){overflow:hidden;scrollbar-gutter:auto}
 .room-roster-editor{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px}
 .room-roster-editor .tablewrap{border:0}
 .room-roster-editor th{position:sticky;top:0;z-index:1}

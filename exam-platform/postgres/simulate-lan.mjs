@@ -14,6 +14,10 @@ if(has('--help')){
 if(process.env.NODE_ENV==='production')throw Error('Không cho phép tạo kết quả giả lập ở NODE_ENV=production');
 if(apply&&option('confirm')!=='SIMULATE_LAN_RESULTS')throw Error('Chạy thử bằng --preview trước, khi đồng ý dùng --apply --confirm=SIMULATE_LAN_RESULTS');
 if(option('data-dir'))throw Error('PostgreSQL simulator uses THI_DATABASE_URL, not --data-dir');
+if(process.env.EXAM_PG_COMPAT!=='YES'){
+ const u=new URL(process.env.THI_DATABASE_URL||'');
+ if(!['postgres:','postgresql:'].includes(u.protocol)||!['127.0.0.1','localhost'].includes(u.hostname)||u.port!=='5546'||!(u.pathname==='/exam_lan'||process.env.EXAM_PG_ISOLATED_TEST==='YES'&&/^\/exam_test_lan_[a-z0-9_]+$/.test(u.pathname)))throw Error('Simulation requires local LAN demo PostgreSQL');
+}
 const store=await openLanStore(await connect('thi'));
 try{
  const s=store.state;
@@ -57,7 +61,7 @@ try{
      else if(kind==='PARTIAL')incident(code,'Thiết bị','Bàn phím phản hồi chậm','RESOLVED','Đã đổi bàn phím',true);
      else if(kind==='AUTO_SUBMITTED')incident(code,'Thời gian','Bài làm hết thời gian','ACKNOWLEDGED','Đã tiếp nhận');
      else if(kind==='BLANK')incident(code,'Khác','Sinh viên báo giao diện cần kiểm tra','NEW');
-     s.audit.push({at,action:status==='DISQUALIFIED'?'TEST_SIMULATED_STUDENT_DISQUALIFIED':status==='ABSENT'?'TEST_SIMULATED_STUDENT_ABSENT':status==='IN_PROGRESS'?'TEST_SIMULATED_STUDENT_IN_PROGRESS':'TEST_SIMULATED_STUDENT_SUBMITTED',studentCode:code,status,scenario:kind,questionCount:Object.keys(answers).length,source:'simulate-lan-submissions.mjs'});
+     s.audit.push({at,action:status==='DISQUALIFIED'?'TEST_SIMULATED_STUDENT_DISQUALIFIED':status==='ABSENT'?'TEST_SIMULATED_STUDENT_ABSENT':status==='IN_PROGRESS'?'TEST_SIMULATED_STUDENT_IN_PROGRESS':'TEST_SIMULATED_STUDENT_SUBMITTED',studentCode:code,status,scenario:kind,questionCount:Object.keys(answers).length,source:'postgres/simulate-lan.mjs'});
    }
    store.state=s;await store.save();console.log(`Đã ghi ${plan.length} tình huống giả lập. Không thay đổi bài đã hoàn tất.`);
  }

@@ -1,3 +1,5 @@
+> Tài liệu lịch sử của bản 26/11/2026; không dùng làm hướng dẫn cài đặt hoặc kết quả nghiệm thu bản 02/12/2026.
+
 # Tổng hợp thay đổi — Khảo thí, Thi LAN, Sinh viên (26/11/2026)
 
 ## Phạm vi đã chỉnh sửa

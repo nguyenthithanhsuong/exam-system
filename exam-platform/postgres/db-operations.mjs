@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { connect } from './client.mjs';
 import { officeTables, lanTables, readTables, replaceTables, canonical, options } from './tables.mjs';
 import { decodeOffice } from './office-codec.mjs';
-import { decodeLan, encodeLan, emptyRoomState } from './lan-codec.mjs';
+import { decodeLan, encodeLan, emptyRoomState, normalizeLanSnapshot } from './lan-codec.mjs';
 import {pruneEvidence} from './evidence-storage.mjs';
 import { campaignSchedule } from './archive-policy.mjs';
 const [action,...args]=process.argv.slice(2), opt=n=>args.find(s=>s.startsWith(`--${n}=`))?.slice(n.length+3);
@@ -53,7 +53,7 @@ const dbs={};try{
  let desired,plan;
  if(action.startsWith('cascade')){plan=cascadePlan(current,Date.now());desired=plan.desired;const token=hash({ ...current, ...Object.fromEntries(Object.entries(desired).map(([a,r])=>['target-'+a,r]))});console.log(JSON.stringify({targets:plan.targets,blocked:plan.blocked,token,before:Object.fromEntries(names.map(a=>[a,count(current[a])])),after:Object.fromEntries(names.map(a=>[a,count(desired[a])]))},null,2));if(action==='cascade-apply'&&(opt('confirm')!=='CASCADE_EXAMS'||opt('plan')!==token))throw Error('Preview again and confirm exact token');}
  else if(action==='clean'){if(opt('confirm')!=='CLEAN_TEST_DATA')throw Error('Confirmation required');desired=Object.fromEntries(names.map(a=>[a,empty(kinds[a])]));}
- else {if(opt('confirm')!=='RESTORE_TEST_SNAPSHOT')throw Error('Confirmation required');const f=JSON.parse(readFileSync(baseline,'utf8'));if(f.version!==1||hash(f.state)!==f.hash)throw Error('Invalid snapshot');desired=Object.fromEntries(names.map(a=>[a,{...f.state[a],EvidenceFile:f.state[a].EvidenceFile||[]}]));}
+ else {if(opt('confirm')!=='RESTORE_TEST_SNAPSHOT')throw Error('Confirmation required');const f=JSON.parse(readFileSync(baseline,'utf8'));if(f.version!==1||hash(f.state)!==f.hash)throw Error('Invalid snapshot');desired=Object.fromEntries(names.map(a=>{const stored={...f.state[a],EvidenceFile:f.state[a].EvidenceFile||[]};return [a,a==='thi'?normalizeLanSnapshot(stored):stored];}));}
  if(mutation){if(current['khao-thi']&&!action.startsWith('cascade')&&decodeOffice(current['khao-thi']).campaigns.some(c=>{const w=campaignSchedule(c);return !w||w.some(x=>x.start<=Date.now()&&Date.now()<x.end)||!!c.exportedAt&&w.some(x=>x.end>Date.now());}))throw Error('Active or unscheduled campaign: refuse clean/restore');if(current.thi&&liveRoom(decodeLan(current.thi),Date.now())&&!action.startsWith('cascade'))throw Error('Active/possibly active LAN session: refuse clean/restore');
  const safety=join(folder,`safety-${Date.now()}.json`);write(safety,current);console.log(`Safety backup: ${safety}`);
  const changed=[];try{for(const a of names){await replaceTables(dbs[a],kinds[a],current[a],desired[a]);changed.push(a);}}

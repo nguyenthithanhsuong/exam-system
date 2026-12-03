@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {officeTables,lanTables,keyFor,readTables,replaceTables,equalRows} from '../tables.mjs';
 import {encodeOffice,decodeOffice} from '../office-codec.mjs';
@@ -16,14 +15,12 @@ function fake(tables,initial={},failTable=''){
  }]));
  return {$transaction:async(fn)=>{const copy=structuredClone(state);const result=await fn(client(copy));state=copy;return result;},get data(){return state;}};
 }
-test('Postgres schema contains every source SQLite table and scalar field',()=>{
+test('Postgres schema defines every repository table and StoreRevision',()=>{
  for(const [app,tables] of [['khao-thi',officeTables],['thi',lanTables]]){
-  const source=readFileSync(new URL(`../../${app}/db-store.mjs`,import.meta.url),'utf8');
-  const ddl=source.match(/const (?:SQL|sql)\s*=\s*`([\s\S]*?)`;/)[1];
-  const sqlite=new DatabaseSync(':memory:');sqlite.exec(ddl);
   const prisma=readFileSync(new URL(`../${app}/schema.prisma`,import.meta.url),'utf8');
-  for(const t of tables.filter(t=>t!=='EvidenceFile')){const model=prisma.match(new RegExp(`model ${t} \\{([\\s\\S]*?)\\}`))[1];const scalars=[...model.matchAll(/^\s*(\w+)\s+(?:String|Int)\??(?:\s|$)/gm)].map(m=>m[1]);const cols=sqlite.prepare(`PRAGMA table_info("${t}")`).all().map(x=>x.name);assert.deepEqual(scalars.sort(),cols.sort(),t);}
-  sqlite.close();
+  assert.match(prisma,/provider = "postgresql"/);for(const t of [...tables,'AuthSession','StoreRevision'])assert(prisma.includes(`model ${t} {`),t);
+  const migration=readFileSync(new URL(`../${app}/migrations/20261202000000_store_revision_indexes/migration.sql`,import.meta.url),'utf8')+(app==='thi'?readFileSync(new URL(`../thi/migrations/20261202010000_normalize_attempt_answers/migration.sql`,import.meta.url),'utf8'):'');
+  for(const t of tables)assert(migration.includes(`ON "${t}" FOR EACH STATEMENT`),t);
  }
 });
 test('office codec retains question answer, Vietnamese text and history',()=>{

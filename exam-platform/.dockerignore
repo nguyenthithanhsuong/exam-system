@@ -13,3 +13,15 @@ scripts/
 **/.next*/
 **/generated/
 **/load/credentials.json
+
+**/*.ports-backup
+**/*.bak
+**/*.sqlite*
+**/legacy-backup*/
+**/test-results/
+**/playwright-report/
+**/coverage/
+**/.git/
+
+postgres/tests/
+postgres/integration/

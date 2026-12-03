@@ -1,0 +1,19 @@
+# Secret configuration and private runtime exports
+**/.env
+**/.env.*
+!**/.env.example
+**/*.ports-backup
+**/*.sqlite*
+**/*.dump
+**/data/
+**/outputs/
+**/load/credentials.json
+# Generated dependencies, clients and reports
+**/node_modules/
+**/generated/
+**/dist/
+**/coverage/
+**/test-results/
+**/playwright-report/
+**/.next*/
+**/*.log

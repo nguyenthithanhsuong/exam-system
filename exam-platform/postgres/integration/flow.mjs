@@ -17,7 +17,7 @@ import {unzipOffice} from '../../shared/office-xlsx.mjs';
 import {readRoomPinsWorkbook} from '../../khao-thi/subject-xlsx.mjs';
 const root=resolve(import.meta.dirname,'../..'),pgRoot=resolve(root,'postgres'),secret=()=>randomBytes(48).toString('hex');
 async function freePort(){const s=net.createServer();await new Promise(r=>s.listen(0,'127.0.0.1',r));const n=s.address().port;await new Promise(r=>s.close(r));return n;}
-async function ready(base,p){for(let i=0;i<600;i++){if(p.exitCode!==null)throw Error('Server exited');try{if((await fetch(base+'/api/health')).ok)return;}catch{}await new Promise(r=>setTimeout(r,100));}throw Error('Server startup timeout');}
+import {waitForServer as ready} from './server-ready.mjs';
 async function api(base,path,method='GET',body,token){const r=await fetch(`${base}/api${path}`,{method,headers:{...(token?{Authorization:`Bearer ${token}`}:{}) ,...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body)});return {status:r.status,data:await r.json()};}
 test('One LAN package, explicit preview, single login, marked questions, shuffled answer grading, incident files and safe early close', {timeout:420_000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'lan-new-contract-')),op=await freePort(),lp=await freePort(),k=secret(),ot=secret(),at=secret();
@@ -31,11 +31,11 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const officeProcess=start('khao-thi',officeEnv);
   const roomDir=join(dir,'lan');
   const lanProcess=start('thi',{LAN_PG_APP_PORT:String(lp),THI_DATA_DIR:roomDir,ROOM_ADMIN_TOKEN:at,EXAM_TRANSFER_KEY:k});
-  await Promise.all([ready(office,officeProcess),ready(lan,lanProcess)]);
+  await Promise.all([ready(office,officeProcess,'khao-thi'),ready(lan,lanProcess,'thi')]);
   const officeLogin=await api(office,'/auth/login','POST',{username:'pg-test',password:'isolated-test-password-123456'});assert.equal(officeLogin.status,200);
   // Restart the actual Nest process; refresh must still work from PostgreSQL.
   await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Office shutdown timeout')),15000);officeProcess.once('exit',()=>{clearTimeout(timer);resolve();});officeProcess.kill('SIGTERM');});
-  const restarted=start('khao-thi',officeEnv);await ready(office,restarted);
+  const restarted=start('khao-thi',officeEnv);await ready(office,restarted,'khao-thi');
   const beforeRefresh=await api(office,'/state','GET',undefined,officeLogin.data.token);
   assert.equal(beforeRefresh.status,200,'Existing access session must survive restart with unchanged credentials');
   const rotatedAfterRestart=await api(office,'/auth/refresh','POST',{refreshToken:officeLogin.data.refreshToken});
@@ -122,6 +122,8 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect},token)).status,200);
   assert.equal((await api(lan,'/student/attempt','GET',undefined,token)).data.answers[q.id],shownCorrect);
   if(true){assert.equal((await api(lan,'/student/navigate','POST',{questionId:q.id},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:(shownCorrect+1)%4},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect},token)).status,200);}
+  const answerDb=new pg.Client({connectionString:process.env.THI_DATABASE_URL});await answerDb.connect();
+  try{const {rows}=await answerDb.query('SELECT "choice" FROM "AttemptAnswer" WHERE "attemptId"=$1 AND "questionId"=$2',[student[1],q.id]);assert.equal(rows.length,1);assert.equal(rows[0].choice,original.correctIndex);const stored=await answerDb.query('SELECT data FROM "StudentAttempt" WHERE id=$1',[student[1]]);assert(!Object.hasOwn(JSON.parse(stored.rows[0].data),'answers'));}finally{await answerDb.end();}
   assert.equal((await api(lan,'/student/heartbeat','POST',{visibility:'visible'},token)).status,200);
   assert.equal((await api(lan,'/student/heartbeat','POST',{visibility:'blurred'},token)).status,200);
   const monitor=await api(lan,'/room','GET',undefined,at);assert.equal(monitor.status,200);

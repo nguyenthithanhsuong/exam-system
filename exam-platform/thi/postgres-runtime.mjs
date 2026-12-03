@@ -3,7 +3,8 @@
 import { serveUiAsset, uiPolicy } from '../shared/ui-static.mjs';
 import { createFileRequestLimiter } from '../shared/request-limits.mjs';
 import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import {createLoginThrottle} from '../shared/login-throttle.mjs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createId, isToken, seal, unseal, digestEnvelope } from './secure.mjs';
 import { createHash, createHmac } from 'node:crypto';
@@ -15,9 +16,6 @@ import {createPersistentRegistry} from '../postgres/persistent-auth.mjs';
 import {captureAttemptDetail,terminalStatus,RESULT_MAX_CIPHERTEXT} from '../shared/attempt-detail.mjs';
 import {encodeExchangeXlsx,decodeExchangeXlsx} from '../shared/exchange-xlsx.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
-const storage = resolve(process.env.THI_DATA_DIR || join(here, 'data'));
-const port = Number(process.env.THI_PORT || 3001);
-const host = process.env.THI_HOST || '127.0.0.1';
 const limitFileRequest=createFileRequestLimiter({limit:Number(process.env.FILE_REQUESTS_PER_MINUTE||240)});
 if (!process.env.ROOM_ADMIN_TOKEN || process.env.ROOM_ADMIN_TOKEN.length < 24) throw Error('Cần ROOM_ADMIN_TOKEN bí mật ít nhất 24 ký tự');
 if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32) throw Error('Cần EXAM_TRANSFER_KEY ít nhất 32 ký tự');
@@ -27,7 +25,7 @@ let state = roomStore.state;
 // Retire credentials from old LAN packages without touching answers or active attempts.
 if(state.bundle?.operator){delete state.bundle.operator;roomStore.state=state;await roomStore.save();}
 const save = async () => { roomStore.state = state; await roomStore.save(); };
-const registry=createPersistentRegistry(db.authSession,'thi',process.env.ROOM_ADMIN_TOKEN), failedLogins=new Map();
+const registry=createPersistentRegistry(db.authSession,'thi',process.env.ROOM_ADMIN_TOKEN), failedLogins=createLoginThrottle({limit:5});
 const ONLINE_WINDOW_MS=35_000; // heartbeat every 10s; allow network jitter
 const sessionHash=token=>createHash('sha256').update(token).digest('hex');
 // Never persist a bearer token. PostgreSQL records only its hash, binding one student
@@ -192,11 +190,14 @@ async function handle(req,res) {
   if(limitFileRequest(path,req,res))return;
   if(req.method==='GET'&&path==='/api/health')return respond(res,200,{ok:true,app:'thi',independent:true,hasBundle:!!state.bundle});
   if(path.startsWith('/api/')) {
+    if(!['/api/auth','/api/auth/refresh','/api/auth/logout'].includes(path)){
+      const bearer=authHeader(req);
+      if(!isToken(bearer,process.env.ROOM_ADMIN_TOKEN)&&!await registry.access(bearer))error('Phiên đăng nhập không hợp lệ',path.startsWith('/api/student/')?403:401);
+    }
     await roomStore.refresh(); state = roomStore.state;await finishExpired();
     if(req.method==='POST'&&path==='/api/auth') {
-      const ip=String(req.socket.remoteAddress),x=failedLogins.get(ip)||{count:0,until:0};
-      if(x.count>=5&&now()<x.until)error('Quá nhiều lần đăng nhập sai; thử lại sau 15 phút',429);
-      if(now()>=x.until){x.count=0;x.until=now()+15*60_000;}
+      const ip=String(req.socket.remoteAddress);
+      if(failedLogins.blocked(ip))error('Quá nhiều lần đăng nhập sai; thử lại sau 15 phút',429);
       const body=await readJson(req,10_000),code=text(body.code,50).toUpperCase(),pin=text(body.pin,200);
       let role=null,target=null;
       if(code==='ADMIN' && isToken(pin,process.env.ROOM_ADMIN_TOKEN))role='ADMIN';
@@ -204,8 +205,8 @@ async function handle(req,res) {
         const b=state.bundle,person=b.students.find(s=>s.code===code);
         target=person;role=person?'STUDENT':null;
       }
-      if(!role || (role!=='ADMIN'&&!await fullPin(pin,target.pinHash))){x.count++;failedLogins.set(ip,x);error('Thông tin đăng nhập không hợp lệ',401);}
-      failedLogins.delete(ip);
+      if(!role || (role!=='ADMIN'&&!await fullPin(pin,target.pinHash))){failedLogins.failure(ip);error('Thông tin đăng nhập không hợp lệ',401);}
+      failedLogins.success(ip);
       if(role==='STUDENT'&&currentStatus(code)==='DISQUALIFIED')error('Sinh viên đã bị đình chỉ thi, không được đăng nhập lại',403);
       if(role==='STUDENT'&&isLoginActive(code)){
         event('STUDENT_DUPLICATE_LOGIN_BLOCKED',{studentCode:code});await persist();

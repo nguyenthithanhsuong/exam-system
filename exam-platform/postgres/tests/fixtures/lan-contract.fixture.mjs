@@ -1,3 +1,4 @@
+// Test-only template, copied by compatibility.test.mjs into a temporary tree.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
@@ -19,9 +20,9 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
  const office=`http://127.0.0.1:${op}`,lan=`http://127.0.0.1:${lp}`,children=[];
  const start=(file,env)=>{const p=spawn(process.execPath,[resolve(root,file)],{cwd:root,env:{...process.env,...env},stdio:'ignore'});children.push(p);return p;};
  try{
-  const officeProcess=start('khao-thi/server.mjs',{KHAO_THI_PORT:String(op),KHAO_THI_DATA_DIR:join(dir,'office'),OFFICE_ADMIN_TOKEN:ot,EXAM_TRANSFER_KEY:k});
+  const officeProcess=start('khao-thi/compat-http-test.mjs',{KHAO_THI_PORT:String(op),KHAO_THI_DATA_DIR:join(dir,'office'),OFFICE_ADMIN_TOKEN:ot,EXAM_TRANSFER_KEY:k});
   const roomDir=join(dir,'lan');
-  const lanProcess=start('thi/server.mjs',{THI_PORT:String(lp),THI_DATA_DIR:roomDir,ROOM_ADMIN_TOKEN:at,EXAM_TRANSFER_KEY:k});
+  const lanProcess=start('thi/compat-http-test.mjs',{THI_PORT:String(lp),THI_DATA_DIR:roomDir,ROOM_ADMIN_TOKEN:at,EXAM_TRANSFER_KEY:k});
   await Promise.all([ready(office,officeProcess),ready(lan,lanProcess)]);
   const seed=await api(office,'/demo/seed','POST',{},ot);assert.equal(seed.status,200);
   const data=(await api(office,'/state','GET',undefined,ot)).data;
@@ -108,11 +109,11 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   if(process.env.EXAM_PG_COMPAT==='YES'){assert.equal(incidentDetail.data.status,'ACKNOWLEDGED');const own=await api(lan,'/student/incidents','GET',undefined,token);assert(own.data.incidents.some(i=>i.id===incident.data.id));assert.equal((await api(lan,'/incidents/status','POST',{incidentId:incident.data.id,status:'RESOLVED',resolution:'Đã thay bàn phím thành công'},at)).status,200);const self=await api(lan,'/student/incidents','POST',{category:'Thiết bị',message:'Kiểm thử sự cố sinh viên'},token);assert.equal(self.data.status,'NEW');}
   const blocked=await api(lan,'/admin/close','POST',{confirm:`CLOSE_${room.code}`,force:true,reason:'Kiểm thử đóng sớm khi còn sinh viên đang làm bài'},at);assert.equal(blocked.status,409);
   assert.equal((await api(lan,'/student/submit','POST',{},token)).status,200);
-  const script=resolve(root,'scripts/simulate-lan-submissions.mjs');
-  const baseArgs=[script,`--data-dir=${roomDir}`];
-  const sample=spawnSync(process.execPath,[...baseArgs,'--preview'],{cwd:root,encoding:'utf8'});assert.equal(sample.status,0,sample.stderr);assert(sample.stdout.includes('PREVIEW'));
-  const denied=spawnSync(process.execPath,[...baseArgs,'--apply'],{cwd:root,encoding:'utf8'});assert.notEqual(denied.status,0,'script needs explicit confirmation');
-  const fill=spawnSync(process.execPath,[...baseArgs,'--apply','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8'});assert.equal(fill.status,0,fill.stderr);
+  const script=resolve(root,'postgres/simulate-lan.mjs');
+  const baseArgs=[script];
+  const sample=spawnSync(process.execPath,[...baseArgs,'--preview'],{cwd:root,encoding:'utf8',env:{...process.env,THI_DATA_DIR:roomDir}});assert.equal(sample.status,0,sample.stderr);assert(sample.stdout.includes('PREVIEW'));
+  const denied=spawnSync(process.execPath,[...baseArgs,'--apply'],{cwd:root,encoding:'utf8',env:{...process.env,THI_DATA_DIR:roomDir}});assert.notEqual(denied.status,0,'script needs explicit confirmation');
+  const fill=spawnSync(process.execPath,[...baseArgs,'--apply','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8',env:{...process.env,THI_DATA_DIR:roomDir}});assert.equal(fill.status,0,fill.stderr);
   const results=await api(lan,'/admin/export-results','POST',{},at);assert.equal(results.status,200,JSON.stringify(results.data));
   const importedResults=await api(office,'/results/import','POST',results.data.envelope,ot);assert.equal(importedResults.status,200,JSON.stringify(importedResults.data));
   const downloadedAfterResults=await api(office,reexportPath,'POST',{},ot);assert.equal(downloadedAfterResults.status,200);assert.equal(downloadedAfterResults.data.bundleId,package1.data.bundleId);
@@ -142,7 +143,7 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const close=await api(lan,'/admin/close','POST',{confirm:`CLOSE_${room.code}`},at);assert.equal(close.status,200,JSON.stringify(close.data));
   assert.equal((await api(lan,'/admin/import','POST',second.data.envelope,at)).status,200);
   assert.equal((await api(lan,'/room/start','POST',{},at)).status,200);
-  const livePreview=spawnSync(process.execPath,[...baseArgs,'--preview','--scenario=live'],{cwd:root,encoding:'utf8'});assert.equal(livePreview.status,0,livePreview.stderr);
+  const livePreview=spawnSync(process.execPath,[...baseArgs,'--preview','--scenario=live'],{cwd:root,encoding:'utf8',env:{...process.env,THI_DATA_DIR:roomDir}});assert.equal(livePreview.status,0,livePreview.stderr);
   const beforeLive=(await api(lan,'/room','GET',undefined,at)).data;assert.equal(beforeLive.students.filter(x=>x.status==='IN_PROGRESS').length,0);
   let suspendedCode=null,suspendedQuestion=null;
   if(process.env.EXAM_PG_COMPAT==='YES'){
@@ -155,10 +156,10 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
    const suspended=await api(lan,'/admin/incident','POST',{...suspension,confirm:`DISQUALIFY_${suspendedCode}`},at);assert.equal(suspended.status,200,JSON.stringify(suspended.data));
    assert.equal((await api(lan,'/student/entry','GET',undefined,st)).status,403);assert.equal((await api(lan,'/student/answer','POST',{questionId:suspendedQuestion,choice:1},st)).status,403);assert.equal((await api(lan,'/auth','POST',{code:suspendedCode,pin:last[5]})).status,403);
   }
-  const liveFill=spawnSync(process.execPath,[...baseArgs,'--apply','--scenario=live','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8'});assert.equal(liveFill.status,0,liveFill.stderr);
+  const liveFill=spawnSync(process.execPath,[...baseArgs,'--apply','--scenario=live','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8',env:{...process.env,THI_DATA_DIR:roomDir}});assert.equal(liveFill.status,0,liveFill.stderr);
   const during=(await api(lan,'/room','GET',undefined,at)).data;assert(during.students.some(x=>x.status==='IN_PROGRESS'&&!x.online&&x.lastSeenAt));assert(during.summary.notConnected>0);
   assert.notEqual((await api(lan,'/admin/export-results','POST',{},at)).status,200);
-  const finalize=spawnSync(process.execPath,[...baseArgs,'--apply','--scenario=mixed','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8'});assert.equal(finalize.status,0,finalize.stderr);
+  const finalize=spawnSync(process.execPath,[...baseArgs,'--apply','--scenario=mixed','--confirm=SIMULATE_LAN_RESULTS'],{cwd:root,encoding:'utf8',env:{...process.env,THI_DATA_DIR:roomDir}});assert.equal(finalize.status,0,finalize.stderr);
   const secondResult=await api(lan,'/admin/export-results','POST',{},at);assert.equal(secondResult.status,200,JSON.stringify(secondResult.data));
   const secondPreview=await api(office,'/results/import/preview','POST',secondResult.data.envelope,ot);assert.equal(secondPreview.status,200);assert.equal(secondPreview.data.roomId,c.rooms[1].id);assert(secondPreview.data.incidentDetails.some(i=>i.category==='Kết nối'));
   if(process.env.EXAM_PG_COMPAT==='YES'){assert.equal((await api(office,'/results/import','POST',secondResult.data.envelope,ot)).status,200);const d=await api(office,`/reports/${c.id}/rooms/${c.rooms[1].id}/students/${suspendedCode}`,'GET',undefined,ot);assert.equal(d.status,200,JSON.stringify(d.data));assert.equal(d.data.status,'DISQUALIFIED');assert.equal(d.data.answered,0);assert(d.data.questions.find(q=>q.id===suspendedQuestion).options[0].selected);assert(d.data.events.some(e=>e.action==='STUDENT_DISQUALIFIED'));}

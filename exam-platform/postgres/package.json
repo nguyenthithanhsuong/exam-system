@@ -12,8 +12,6 @@
     "db:migrate": "prisma migrate deploy --config khao-thi/prisma.config.ts && prisma migrate deploy --config thi/prisma.config.ts",
     "studio:khao-thi": "prisma studio --config khao-thi/prisma.config.ts --port 5555",
     "studio:thi": "prisma studio --config thi/prisma.config.ts --port 5556",
-    "db:import:preview": "tsx migrate-sqlite.mjs --preview",
-    "db:import:apply": "tsx migrate-sqlite.mjs --apply",
     "dev:khao-thi": "node launch.mjs khao-thi",
     "dev:thi": "node launch.mjs thi",
     "test:static": "node --test tests/*.test.mjs",
@@ -38,7 +36,8 @@
     "docker:logs": "docker compose --profile apps logs --tail=80 office-app lan-app",
     "db:validate": "prisma validate --config khao-thi/prisma.config.ts && prisma validate --config thi/prisma.config.ts",
     "typecheck:backend": "tsc -p tsconfig.backend.json",
-    "test:load:exam": "docker compose --profile load run --rm -e DEMO_ONLY -e SUBMIT k6 run /scripts/exam.js"
+    "test:load:exam": "docker compose --profile load run --rm -e DEMO_ONLY -e SUBMIT k6 run /scripts/exam.js",
+    "db:inspect": "tsx inspect-db.mjs"
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",
@@ -68,6 +67,7 @@
   "overrides": {
     "@prisma/config": {
       "effect": "3.22.1"
-    }
+    },
+    "ws": "8.23.0"
   }
 }

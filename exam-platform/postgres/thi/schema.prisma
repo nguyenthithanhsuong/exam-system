@@ -25,6 +25,8 @@ model StudentAttempt {
   enteredAt String?
   submittedAt String?
   data String
+  answers AttemptAnswer[]
+  @@index([status], map: "StudentAttempt_status_idx")
 }
 
 model RoomIncident {
@@ -34,6 +36,7 @@ model RoomIncident {
   studentCode String?
   reportedBy String?
   data String
+  @@index([studentCode, at], map: "RoomIncident_studentCode_at_idx")
 }
 
 model RoomAudit {
@@ -41,6 +44,7 @@ model RoomAudit {
   at String?
   action String?
   data String
+  @@index([action, at], map: "RoomAudit_action_at_idx")
 }
 
 model ResultExport {
@@ -49,6 +53,7 @@ model ResultExport {
   createdAt String?
   checksum String?
   data String
+  @@index([exportId], map: "ResultExport_exportId_idx")
 }
 
 model CanceledPackage {
@@ -62,6 +67,9 @@ model CanceledPackage {
   attemptCount Int
   resultExportCount Int
   data String
+  @@index([campaignId], map: "CanceledPackage_campaignId_idx")
+  @@index([bundleId], map: "CanceledPackage_bundleId_idx")
+  @@index([canceledAt], map: "CanceledPackage_canceledAt_idx")
 }
 
 model AppMeta {
@@ -87,4 +95,20 @@ model EvidenceFile {
   id String @id
   base64 String
   byteLength Int
+}
+
+// Monotonic revision maintained by database triggers.
+model StoreRevision {
+  id Int @id
+  revision BigInt @default(0)
+}
+
+// Original choice index, not the student's shuffled display position.
+model AttemptAnswer {
+  id String @id
+  attemptId String
+  questionId String
+  choice Int
+  attempt StudentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  @@unique([attemptId, questionId])
 }

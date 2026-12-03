@@ -1,28 +1,28 @@
 import {randomUUID} from 'node:crypto';
-import {officeTables,lanTables,readTables,replaceTables,options} from './tables.mjs';
+import {officeTables,lanTables,readRuntimeSnapshot,replaceRuntimeTables} from './tables.mjs';
 import {encodeOffice,decodeOffice} from './office-codec.mjs';
 import {encodeLan,decodeLan,emptyRoomState} from './lan-codec.mjs';
 export {emptyRoomState};
-const read=(db,tables)=>db.$transaction(tx=>readTables(tx,tables),options);
+const activeLanTables=lanTables.filter(t=>t!=='CanceledPackage');
 const metadata=(rows,key,value)=>[...rows.filter(r=>r.key!==key),{key,value:JSON.stringify(value)}];
 export async function openOfficeStore(db){
- let baseline=await read(db,officeTables);
+ let snapshot=await readRuntimeSnapshot(db,officeTables),baseline=snapshot.rows;
  const data=decodeOffice(baseline);
- const refresh=async()=>{baseline=await read(db,officeTables);Object.assign(data,decodeOffice(baseline));};
+ const refresh=async()=>{snapshot=await readRuntimeSnapshot(db,officeTables,snapshot);baseline=snapshot.rows;Object.assign(data,decodeOffice(baseline));};
  const save=async()=>{
    const desired={...encodeOffice(data),AppMeta:[...baseline.AppMeta.filter(r=>r.key!=='schema-version'),{key:'schema-version',value:'1'}]};
-   baseline=await replaceTables(db,officeTables,baseline,desired);
+   snapshot=await replaceRuntimeTables(db,officeTables,snapshot,desired);baseline=snapshot.rows;
  };
  const metaRead=(key,fallback)=>{const row=baseline.AppMeta.find(r=>r.key===key);return row?JSON.parse(row.value):structuredClone(fallback);};
- const metaWrite=async(key,value)=>{baseline=await replaceTables(db,officeTables,baseline,{...baseline,AppMeta:metadata(baseline.AppMeta,key,value)});};
+ const metaWrite=async(key,value)=>{snapshot=await replaceRuntimeTables(db,officeTables,snapshot,{...baseline,AppMeta:metadata(baseline.AppMeta,key,value)});baseline=snapshot.rows;};
  return {data,refresh,save,metaRead,metaWrite,dbPath:'postgresql',checkDatabase:()=>db.$queryRaw`SELECT 1`,close:()=>db.$disconnect()};
 }
 export async function openLanStore(db){
- let baseline=await read(db,lanTables),state=decodeLan(baseline);
- const refresh=async()=>{baseline=await read(db,lanTables);state=decodeLan(baseline);};
+ let snapshot=await readRuntimeSnapshot(db,activeLanTables),baseline=snapshot.rows,state=decodeLan(baseline);
+ const refresh=async()=>{snapshot=await readRuntimeSnapshot(db,activeLanTables,snapshot);baseline=snapshot.rows;state=decodeLan(baseline);};
  const save=async(extra=null)=>{
-   const desired={...encodeLan(state),CanceledPackage:extra?[...baseline.CanceledPackage,extra]:baseline.CanceledPackage,AppMeta:[...baseline.AppMeta.filter(r=>r.key!=='schema-version'),{key:'schema-version',value:'1'}]};
-   baseline=await replaceTables(db,lanTables,baseline,desired);
+   const desired={...encodeLan(state),AppMeta:[...baseline.AppMeta.filter(r=>r.key!=='schema-version'),{key:'schema-version',value:'1'}]};
+   snapshot=await replaceRuntimeTables(db,activeLanTables,snapshot,desired,extra);baseline=snapshot.rows;
  };
  async function cancelBundle(reason,confirmation){
    const previous=state;

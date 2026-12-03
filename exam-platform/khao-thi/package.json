@@ -5,13 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "node ../postgres/launch.mjs khao-thi",
-    "start": "node ../postgres/launch.mjs khao-thi --built",
-    "check": "node --check server.mjs && node --check public/app.js",
-    "studio": "npm --prefix ../postgres run studio:khao-thi",
-    "dev:sqlite": "node --env-file=.env --watch server.mjs",
-    "start:sqlite": "node --env-file=.env server.mjs"
+    "start": "node ../postgres/launch.mjs khao-thi",
+    "check": "node --check postgres-runtime.mjs && node --check public/app.js",
+    "studio": "npm --prefix ../postgres run studio:khao-thi"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24.15.0 <25"
   }
 }

@@ -1,14 +1,3 @@
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
-export function loadState(file, fallback) {
-  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : structuredClone(fallback);
-}
-export function saveState(file, state) {
-  mkdirSync(dirname(file), { recursive: true });
-  const temp = `${file}.${process.pid}.tmp`;
-  writeFileSync(temp, JSON.stringify(state, null, 2), { mode: 0o600 });
-  renameSync(temp, file);
-}
 export async function readJson(req, maxSize = 3_000_000) {
   const chunks = []; let size = 0;
   for await (const chunk of req) {

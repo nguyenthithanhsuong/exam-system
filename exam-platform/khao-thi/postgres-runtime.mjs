@@ -4,7 +4,8 @@ import { serveUiAsset, uiPolicy } from '../shared/ui-static.mjs';
 import { createFileRequestLimiter } from '../shared/request-limits.mjs';
 import { randomInt, createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import {createLoginThrottle} from '../shared/login-throttle.mjs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createId, makePin, isToken, seal, unseal, digestEnvelope } from './secure.mjs';
 import { readJson, respond, fail } from './io.mjs';
@@ -24,9 +25,6 @@ import {encodeExchangeXlsx,decodeExchangeXlsx} from '../shared/exchange-xlsx.mjs
 import { verifyOfficePassword, hashPin as pinHash, verifyPin } from '../postgres/passwords.mjs';
 import {createPersistentRegistry} from '../postgres/persistent-auth.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
-const storage = resolve(process.env.KHAO_THI_DATA_DIR || join(here, 'data'));
-const port = Number(process.env.KHAO_THI_PORT || 3000);
-const host = process.env.KHAO_THI_HOST || '127.0.0.1';
 const limitFileRequest=createFileRequestLimiter({limit:Number(process.env.FILE_REQUESTS_PER_MINUTE||240)});
 if (!process.env.OFFICE_ADMIN_TOKEN || process.env.OFFICE_ADMIN_TOKEN.length < 24) throw Error('Cần OFFICE_ADMIN_TOKEN bí mật ít nhất 24 ký tự');
 if (!process.env.EXAM_TRANSFER_KEY || process.env.EXAM_TRANSFER_KEY.length < 32) throw Error('Cần EXAM_TRANSFER_KEY ít nhất 32 ký tự');
@@ -91,7 +89,7 @@ function validateDraftSection(section, value) {
 }
 
 // In-memory login throttling: no persistent account or email database.
-const loginAttempts=new Map();
+const loginAttempts=createLoginThrottle();
 const text = (s, max = 250) => String(s ?? '').trim().slice(0, max);
 const required = (v, label, max = 250) => { const x = text(v, max); if (!x) fail(`Thiếu ${label}`); return x; };
 const find = (arr, id, label) => arr.find(x => x.id === id) || fail(`${label} không tồn tại`, 404);
@@ -520,18 +518,15 @@ async function handle(req, res) {
     if (!process.env.OFFICE_ADMIN_USERNAME || !process.env.OFFICE_ADMIN_PASSWORD_HASH)
       fail('Chưa tạo tài khoản quản trị. Chạy npm run seed:admin trong exam-platform, sau đó khởi động lại app.', 503);
     const ip=req.socket.remoteAddress || 'local';
-    const tracker=loginAttempts.get(ip) || {count:0,until:0};
-    if (tracker.until > Date.now()) fail('Đăng nhập quá nhiều lần. Vui lòng thử lại sau.', 429);
+    if (loginAttempts.blocked(ip)) fail('Đăng nhập quá nhiều lần. Vui lòng thử lại sau.', 429);
     const body=await readJson(req, 8_192);
     const validUser=typeof body.username==='string' && body.username===process.env.OFFICE_ADMIN_USERNAME;
     const validPassword=await verifyOfficePassword(body.password,process.env.OFFICE_ADMIN_PASSWORD_HASH);
     if (!validUser || !validPassword) {
-      tracker.count++;
-      tracker.until=tracker.count>=7?Date.now()+15*60_000:0;
-      loginAttempts.set(ip,tracker);
+      loginAttempts.failure(ip);
       fail('Tên đăng nhập hoặc mật khẩu không đúng',401);
     }
-    loginAttempts.delete(ip);
+    loginAttempts.success(ip);
     const {session,...tokens}=await officeSessions.create({role:'ADMIN',code:process.env.OFFICE_ADMIN_USERNAME});
     return respond(res,200,{username:session.code,...tokens});
   }
@@ -542,13 +537,13 @@ async function handle(req, res) {
     await officeSessions.revoke(String(req.headers.authorization||'').replace(/^Bearer\s+/i,''));return respond(res,200,{ok:true});
   }
   if (path.startsWith('/api/')) {
-    await officeStore.refresh();
-    uiDrafts=officeStore.metaRead('ui-drafts',{version:1,sections:{}});
-    questionImportStage=officeStore.metaRead('question-import-stage',{version:1,items:[],updatedAt:null});
     const bearer=(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
     if (!isToken(bearer, process.env.OFFICE_ADMIN_TOKEN) &&
         (!process.env.OFFICE_ADMIN_USERNAME||(await officeSessions.access(bearer))?.code!==process.env.OFFICE_ADMIN_USERNAME))
       fail('Bạn chưa xác thực tài khoản Khảo thí', 401);
+    await officeStore.refresh();
+    uiDrafts=officeStore.metaRead('ui-drafts',{version:1,sections:{}});
+    questionImportStage=officeStore.metaRead('question-import-stage',{version:1,items:[],updatedAt:null});
     if (req.method === 'GET' && path === '/api/state') return respond(res, 200, { ...officePublicState(data), archivedCampaigns: archivedReportCampaigns(data) });
     if (path === '/api/ui-drafts') {
       if (req.method === 'GET') return respond(res, 200, uiDrafts.sections);

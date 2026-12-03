@@ -30,6 +30,7 @@ model Question {
   data String
   subject Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
   @@index([subjectId], map: "Question_subject_idx")
+  @@index([subjectId, outcomeCode, difficulty], map: "Question_subjectId_outcomeCode_difficulty_idx")
 }
 
 model ExamMatrix {
@@ -38,6 +39,7 @@ model ExamMatrix {
   name String
   archivedAt String?
   data String
+  @@index([code], map: "ExamMatrix_code_idx")
 }
 
 model Campaign {
@@ -53,6 +55,7 @@ model Campaign {
   operators CampaignOperator[]
   rooms ExamRoom[]
   papers ExamPaper[]
+  @@index([code], map: "Campaign_code_idx")
 }
 
 model Student {
@@ -85,6 +88,7 @@ model CampaignOperator {
   name String
   data String
   campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  @@index([campaignId], map: "CampaignOperator_campaignId_idx")
 }
 
 model ExamRoom {
@@ -108,6 +112,8 @@ model RoomStudent {
   position Int
   room ExamRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
   student Student @relation(fields: [campaignId, studentCode], references: [campaignId, code], onDelete: Restrict)
+  @@index([roomId], map: "RoomStudent_roomId_idx")
+  @@index([campaignId, studentCode], map: "RoomStudent_campaignId_studentCode_idx")
 }
 
 model RoomProctor {
@@ -118,6 +124,8 @@ model RoomProctor {
   position Int
   room ExamRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
   proctor Proctor @relation(fields: [campaignId, proctorCode], references: [campaignId, code], onDelete: Restrict)
+  @@index([roomId], map: "RoomProctor_roomId_idx")
+  @@index([campaignId, proctorCode], map: "RoomProctor_campaignId_proctorCode_idx")
 }
 
 model ExamPaper {
@@ -127,6 +135,7 @@ model ExamPaper {
   status String
   data String
   campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  @@index([campaignId, status], map: "ExamPaper_campaignId_status_idx")
 }
 
 model ResultImport {
@@ -137,6 +146,8 @@ model ResultImport {
   receivedAt String?
   data String
   @@index([campaignId], map: "ResultImport_campaign_idx")
+  @@index([roomId], map: "ResultImport_roomId_idx")
+  @@index([exportId], map: "ResultImport_exportId_idx")
 }
 
 model AuditLog {
@@ -144,6 +155,7 @@ model AuditLog {
   at String?
   action String?
   data String
+  @@index([at], map: "AuditLog_at_idx")
 }
 
 model AppMeta {
@@ -169,4 +181,10 @@ model EvidenceFile {
   id String @id
   base64 String
   byteLength Int
+}
+
+// Monotonic revision maintained by database triggers.
+model StoreRevision {
+  id Int @id
+  revision BigInt @default(0)
 }
