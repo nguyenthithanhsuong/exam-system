@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createId, makePin, isToken, seal, unseal, digestEnvelope } from './secure.mjs';
 import { readJson, respond, fail } from './io.mjs';
+import {recoverReceiptChecksum,receiptFor} from './receipt-recovery.mjs';
 import { publicRoom } from './store.mjs';
 import {openOfficeStore} from '../postgres/stores.mjs';
 import {officePublicState} from './store.mjs';
@@ -563,7 +564,11 @@ async function handle(req, res) {
     uiDrafts=officeStore.metaRead('ui-drafts',{version:1,sections:{}});
     questionImportStage=officeStore.metaRead('question-import-stage',{version:1,items:[],updatedAt:null});
     const receiptRoute=path.match(/^\/api\/results\/receipt\/([^/]+)$/);
-    if(req.method==='GET'&&receiptRoute){const r=data.imports.find(i=>i.id===decodeURIComponent(receiptRoute[1]));if(!r?.resultChecksum)fail('Không có biên nhận đã lưu cho kết quả này',404);return respond(res,200,{exportId:r.exportId,receipt:seal('exam-receipt',{version:1,exportId:r.exportId,bundleId:r.bundleId,campaignId:r.campaignId,roomId:r.roomId,receivedAt:r.receivedAt,checksum:r.resultChecksum})});}
+    if(req.method==='GET'&&receiptRoute){const r=data.imports.find(i=>i.id===decodeURIComponent(receiptRoute[1]));if(!r?.resultChecksum)fail('Cần file kết quả gốc để khôi phục biên nhận',409);return respond(res,200,receiptFor(r));}
+    if(req.method==='POST'&&path==='/api/results/receipt/recover'){
+      const body=await readJson(req,RESULT_MAX_JSON+4096);
+      return jsonRoute(res,()=>{const r=data.imports.find(i=>i.id===body.id);if(!r)fail('Không tìm thấy hồ sơ kết quả',404);const checksum=recoverReceiptChecksum(r,body.envelope);if(!r.resultChecksum){r.resultChecksum=checksum;data.audits.push({at:new Date().toISOString(),action:'RESULT_RECEIPT_RECOVERED',exportId:r.exportId,roomId:r.roomId});}return receiptFor(r);});
+    }
     if (req.method === 'GET' && path === '/api/state') return respond(res, 200, { ...officePublicState(data), archivedCampaigns: archivedReportCampaigns(data) });
     if (path === '/api/ui-drafts') {
       if (req.method === 'GET') return respond(res, 200, uiDrafts.sections);

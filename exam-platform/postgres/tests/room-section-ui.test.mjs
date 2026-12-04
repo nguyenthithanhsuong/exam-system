@@ -55,3 +55,17 @@ test('sort by subject exam date and retain independently collapsed package group
  vm.runInContext(`handoffFolds.set(JSON.stringify(['c1','s1']),false)`,context);call('drawExport');assert.doesNotMatch(elements['export-rooms'].innerHTML,/data-export="c1:r1"/);assert.match(elements['export-rooms'].innerHTML,/data-export="c1:r2"/);
  elements['handoff-search'].value='r2';call('drawExport');elements['handoff-search'].value='';call('drawExport');assert.doesNotMatch(elements['export-rooms'].innerHTML,/data-export="c1:r1"/);
 });
+
+test('seven lifecycle stages follow actual room progress, never the clock or another subject',()=>{
+ const {c,state,call,elements}=fixture();c.rooms=[];state.papers=[];state.imports=[];
+ const rank=()=>call('subjectLifecycle',c,'s1').rank;
+ assert.equal(rank(),0);state.papers.push({id:'p1',campaignId:c.id,subjectId:'s1',status:'DRAFT'});assert.equal(rank(),1);
+ state.papers[0].status='LOCKED';assert.equal(rank(),2);
+ const r={id:'r1',subjectId:'s1',paperId:'p1',code:'P1',physicalCode:'LAB101',students:['SV1'],proctorCodes:[],exports:[]};c.rooms=[r,{...r,id:'r2',code:'P2',exports:[]}];assert.equal(rank(),3);
+ r.lockedAt='locked';assert.equal(rank(),3);c.rooms[1].lockedAt='locked';assert.equal(rank(),4);
+ r.exports=[{}];assert.equal(rank(),4);c.rooms[1].exports=[{}];assert.equal(rank(),5);
+ state.imports.push({id:'legacy',campaignId:c.id,roomId:'r1',subjectId:'s1'});assert.equal(rank(),5);assert.equal(call('roomLifecycle',c,r),6);
+ call('drawExport');assert.match(elements['export-rooms'].innerHTML,/data-result-receipt="legacy" data-recover-receipt="true"/);assert.match(elements['export-rooms'].innerHTML,/Đã nhận kết quả/);
+ state.imports.push({id:'new',campaignId:c.id,roomId:'r2',subjectId:'s1',hasReceipt:true});assert.equal(rank(),6);assert.equal(call('subjectLifecycle',c,'s2').rank,0);
+ assert.match(call('campaignLifecycleMarkup',c),/Đã nhận kết quả/);
+});
