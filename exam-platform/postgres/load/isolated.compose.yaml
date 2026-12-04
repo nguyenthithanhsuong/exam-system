@@ -10,7 +10,7 @@ services:
     volumes:
       - load_data:/var/lib/postgresql/data
     healthcheck:
-      test: [CMD-SHELL, 'pg_isready -U exam_load -d exam_load']
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U exam_load -d exam_load']
       interval: 3s
       timeout: 5s
       retries: 40
@@ -24,7 +24,7 @@ services:
       THI_PORT: 3001
       EXAM_WEB_HOST: 0.0.0.0
       NODE_ENV: test
-    command: [sh, -c, 'npx --no-install prisma migrate deploy --config thi/prisma.config.ts && exec node launch.mjs thi']
+    command: [sh, -c, 'node wait-for-db.mjs thi && npx --no-install prisma migrate deploy --config thi/prisma.config.ts && exec node launch.mjs thi']
     depends_on:
       load-db:
         condition: service_healthy
@@ -61,6 +61,7 @@ services:
   k6:
     image: grafana/k6:0.58.0
     environment:
+      BASE_URL: http://load-app:3001
       EXAM_LOAD_PIN_SEED: ${EXAM_LOAD_PIN_SEED:?run isolated load runner}
       EXAM_LOAD_STUDENTS: ${EXAM_LOAD_STUDENTS:?run isolated load runner}
       EXAM_LOAD_QUESTIONS: ${EXAM_LOAD_QUESTIONS:?run isolated load runner}
@@ -68,6 +69,12 @@ services:
       - type: bind
         source: ${EXAM_LOAD_ROOT:?run isolated load runner}/load/isolated-exam.js
         target: /scripts/isolated-exam.js
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${EXAM_LOAD_ROOT:?run isolated load runner}/load/smoke.js
+        target: /scripts/smoke.js
         read_only: true
         bind:
           create_host_path: false

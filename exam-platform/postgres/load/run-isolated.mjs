@@ -29,10 +29,12 @@ try{
   started=true;
   console.log('START: isolated database and application');
   await run([...compose,'up','-d','--wait','--wait-timeout','300','load-db','load-app'],{timeoutMs:420000});
+  if(students===6&&questions===10){console.log('START: isolated health smoke');await run([...compose,'run','--rm','--no-deps','k6','run','/scripts/smoke.js'],{timeoutMs:120000});}
   console.log('START: prepare synthetic exam');
   await run([...compose,'run','--rm','--no-deps','fixture','node','load/fixture.mjs','prepare'],{timeoutMs:420000});
   console.log('START: k6 exam');
-  await run([...compose,'run','--rm','--no-deps','k6'],{timeoutMs:840000});
+  try{await run([...compose,'run','--rm','--no-deps','k6'],{timeoutMs:840000});}
+  catch(e){if(!interrupted){console.log('START: read-only failure diagnostics before cleanup');try{await run([...compose,'run','--rm','--no-deps','fixture','node','load/fixture.mjs','inspect'],{timeoutMs:60000});}catch(err){console.error('Failure diagnostics unavailable:',err.message);}}throw e;}
   console.log('START: verify persisted exam');
   await run([...compose,'run','--rm','--no-deps','fixture','node','load/fixture.mjs','verify'],{timeoutMs:300000});
   console.log('PASS: isolated load and database verification');

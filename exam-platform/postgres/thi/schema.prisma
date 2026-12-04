@@ -109,6 +109,23 @@ model AttemptAnswer {
   attemptId String
   questionId String
   choice Int
+  version Int @default(0)
   attempt StudentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
   @@unique([attemptId, questionId])
+}
+
+// Live connection state per student, independent of the room's immutable question bundle.
+model StudentPresence {
+  id String @id
+  hasPresence Boolean
+  hasLogin Boolean
+  lastSeenAt String?
+  firstSeenAt String?
+  visibility String?
+  visibilityChanges Int?
+  loginHash String?
+  loginBundleId String?
+  loginExpiresAt Float?
+  loginAt String?
+  loginLastSeenAt String?
 }

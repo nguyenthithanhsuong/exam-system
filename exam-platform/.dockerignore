@@ -25,3 +25,7 @@ scripts/
 
 postgres/tests/
 postgres/integration/
+
+frontend/out/
+frontend/.next/
+frontend/*.tsbuildinfo

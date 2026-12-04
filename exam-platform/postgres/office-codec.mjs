@@ -1,5 +1,6 @@
 import {cleanCampaign} from '../khao-thi/store.mjs';
 import {officeTables} from './tables.mjs';
+import {campaignSubjectRows,hydrateCampaignSubjects,normalizeOfficeSnapshot} from './campaign-subject-codec.mjs';
 import {createEvidenceWriter,createEvidenceReader} from './evidence-storage.mjs';
 const parse=JSON.parse,pack=JSON.stringify;
 const valueRow=(x,keys)=>Object.fromEntries(keys.map(k=>[k,x[k]??null]));
@@ -9,7 +10,8 @@ export const encodeOffice=(data)=>{
   for(const x of data.questions){const q={...x,type:x.type||'MCQ_SINGLE',version:Number(x.version)||1};result.Question.push({...valueRow(q,['id','subjectId','outcomeCode','difficulty','type','stem','version']),data:pack(q)});}
   for(const x of data.matrices)result.ExamMatrix.push({...valueRow(x,['id','code','name','archivedAt']),data:pack(x)});
   for(const c of data.campaigns){
-    const safe=cleanCampaign(c),{students,proctors,operator,rooms,...campaign}=safe;
+    const safe=cleanCampaign(c),{students,proctors,operator,rooms,subjectIds,subjectExams,...campaign}=safe;
+    result.CampaignSubject.push(...campaignSubjectRows(safe));
     result.Campaign.push({...valueRow(c,['id','code','name','plannedStart','durationMinutes','exportedAt']),data:pack(campaign)});
     for(const s of students)result.Student.push({id:`${c.id}:${s.code}`,campaignId:c.id,...valueRow(s,['code','name','className']),data:pack(s)});
     for(const p of proctors)result.Proctor.push({id:`${c.id}:${p.code}`,campaignId:c.id,...valueRow(p,['code','name']),data:pack(p)});
@@ -24,11 +26,13 @@ export const encodeOffice=(data)=>{
   for(const x of data.papers)result.ExamPaper.push({...valueRow(x,['id','campaignId','title','status']),data:pack(x)});
   const evidence=createEvidenceWriter();
   for(const x of data.imports){const stored=Array.isArray(x.incidents)?{...x,incidents:x.incidents.map(evidence.incident)}:x;result.ResultImport.push({...valueRow(x,['id','campaignId','roomId','exportId','receivedAt']),data:pack(stored)});}
+  result.ResultVersion=(data.scoreVersions||[]).map(x=>({...x}));
   result.EvidenceFile=evidence.rows();
-  data.audits.slice(-1000).forEach((x,i)=>result.AuditLog.push({id:String(i).padStart(7,'0'),at:x.at||null,action:x.action||null,data:pack(x)}));
+  data.audits.forEach((x,i)=>result.AuditLog.push({id:String(i).padStart(7,'0'),at:x.at||null,action:x.action||null,data:pack(x)}));
   return result;
 };
 export function decodeOffice(snapshot){
+  snapshot=normalizeOfficeSnapshot(snapshot);
   const records=t=>snapshot[t];
   const next={version:2,subjects:[],questions:[],matrices:[],papers:[],campaigns:[],imports:[],audits:[]};
   const decode=(t,override)=>records(t).map(r=>({...parse(r.data),...valueRow(r,override)}));
@@ -38,10 +42,11 @@ export function decodeOffice(snapshot){
   next.papers=decode('ExamPaper',['id','campaignId','title','status']);
   const hydrate=createEvidenceReader(snapshot.EvidenceFile);
   next.imports=decode('ResultImport',['id','campaignId','roomId','exportId','receivedAt']).map(x=>Array.isArray(x.incidents)?{...x,incidents:x.incidents.map(hydrate)}:x);
+  next.scoreVersions=(snapshot.ResultVersion||[]).map(x=>({...x}));
   next.audits=records('AuditLog').sort((a,b)=>a.id.localeCompare(b.id)).map(r=>parse(r.data));
   const campaignMap=new Map();
   for(const c of decode('Campaign',['id','code','name','plannedStart','durationMinutes','exportedAt'])){
-    c.students=[];c.proctors=[];c.operator=null;c.rooms=[];next.campaigns.push(c);campaignMap.set(c.id,c);
+    Object.assign(c,hydrateCampaignSubjects(c,records('CampaignSubject')));c.students=[];c.proctors=[];c.operator=null;c.rooms=[];next.campaigns.push(c);campaignMap.set(c.id,c);
   }
   for(const s of decode('Student',['campaignId','code','name','className']))campaignMap.get(s.campaignId)?.students.push(s);
   for(const p of decode('Proctor',['campaignId','code','name']))campaignMap.get(p.campaignId)?.proctors.push(p);

@@ -20,7 +20,7 @@ export function verifyRows(attempts,answers,students,questions){
   assert.equal(byAttempt.size,students);assert.equal(byKey.size,answers.length);
   const expectedQuestions=Array.from({length:questions},(_,i)=>questionFor(i+1)).sort();
   for(let n=1;n<=students;n++){
-    const code=codeFor(n),row=byAttempt.get(code);assert.ok(row,`missing ${code}`);assert.equal(row.status,'SUBMITTED');assert.ok(row.submittedAt);
+    const code=codeFor(n),row=byAttempt.get(code);assert.ok(row,`missing ${code}`);assert.equal(row.status,'SUBMITTED',`student ${code} must have status SUBMITTED (manual submission)`);assert.ok(row.submittedAt,`missing submission timestamp ${code}`);
     const detail=JSON.parse(row.data);assert.deepEqual([...detail.questionOrder].sort(),expectedQuestions);
     detail.questionOrder.forEach((qid,i)=>{
       const order=detail.optionOrders[qid];assert.deepEqual([...order].sort(),[0,1,2,3]);

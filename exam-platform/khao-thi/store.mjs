@@ -28,6 +28,7 @@ export function officePublicState(data) {
       proctors: c.proctors.map(({ code, name }) => ({ code, name })),
       operator: c.operator ? { code: c.operator.code, name: c.operator.name } : null,
     })),
-    imports: data.imports.map(({ id, exportId, campaignId, roomId, receivedAt }) => ({ id, exportId, campaignId, roomId, receivedAt })),
+    archivedPapers: [...new Map(data.imports.filter(i=>i.paperSnapshot?.id&&!data.campaigns.some(c=>c.id===i.campaignId)).map(i=>[i.paperSnapshot.id,{id:i.paperSnapshot.id,campaignId:i.campaignId,subjectId:i.paperSnapshot.subjectId,title:i.paperSnapshot.title,status:'LOCKED',questionCount:i.paperSnapshot.questions?.length||0,createdAt:i.receivedAt,archivedSnapshot:true}])).values()],
+    imports: data.imports.map(({ id, exportId, campaignId, roomId, receivedAt, paperSnapshot, resultChecksum }) => ({ id, exportId, campaignId, roomId, receivedAt, subjectId: paperSnapshot?.subjectId || null, ...(resultChecksum?{hasReceipt:true}:{}) })),
   };
 }

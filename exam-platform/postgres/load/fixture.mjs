@@ -45,4 +45,14 @@ async function verify(){
     console.log('PASS: exact persisted answers, terminal status and sealed result export',JSON.stringify(result));
   }finally{await db.end();}
 }
-const mode=process.argv[2];if(mode==='prepare')await prepare();else if(mode==='verify')await verify();else throw Error('Use prepare or verify');
+async function inspectFailure(){
+ const db=new pg.Client({connectionString:process.env.THI_DATABASE_URL,connectionTimeoutMillis:3000,query_timeout:10000});await db.connect();
+ try{await db.query('BEGIN READ ONLY');
+  const states=(await db.query('SELECT status,count(*)::int AS count FROM "StudentAttempt" GROUP BY status ORDER BY status')).rows;
+  const answers=(await db.query('SELECT count(*)::int AS count FROM "AttemptAnswer"')).rows[0].count;
+  const missing=(await db.query('SELECT count(*)::int AS count FROM (SELECT a.id FROM "StudentAttempt" a LEFT JOIN "AttemptAnswer" b ON b."attemptId"=a.id GROUP BY a.id HAVING count(b.id)<>$1) x',[questions])).rows[0].count;
+  console.log('FAILURE DIAGNOSTICS (read-only; no export):',JSON.stringify({expectedStudents:students,expectedAnswers:students*questions,states,answers,attemptsWithIncompleteAnswers:missing}));
+  await db.query('ROLLBACK');
+ }finally{await db.end();}
+}
+const mode=process.argv[2];if(mode==='prepare')await prepare();else if(mode==='verify')await verify();else if(mode==='inspect')await inspectFailure();else throw Error('Use prepare, verify or inspect');

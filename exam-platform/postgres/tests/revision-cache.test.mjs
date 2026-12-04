@@ -43,3 +43,32 @@ test('answers normalize old snapshot with Unicode identifiers, preserve original
 test('login throttle expires, resets on success, and bounds tracking',()=>{
  let now=0;const t=createLoginThrottle({limit:2,windowMs:100,maxKeys:2,clock:()=>now});t.failure('a');t.failure('a');assert(t.blocked('a'));now=100;assert(!t.blocked('a'));t.failure('a');assert(!t.blocked('a'));t.failure('a');t.success('a');assert(!t.blocked('a'));t.failure('b');t.failure('c');t.failure('d');assert(!t.blocked('b'));
 });
+
+test('scoped student save preserves other attempts, prior audit and archived packages, and rolls back on failure',async()=>{
+ const state=emptyRoomState();state.attempts.a={status:'IN_PROGRESS',answers:{q:0}};state.attempts.b={status:'IN_PROGRESS',answers:{q:3}};state.audit.push({action:'ORIGINAL'});
+ const db=fakeRevisionDb(lanTables,{...encodeLan(state),CanceledPackage:[{id:'old',data:'historic'}]});const store=await openLanStore(db);const initial=structuredClone(db.rows);store.state.attempts.a.answers.q=2;store.state.attempts.a.answerVersions={q:1};store.state.audit.push({action:'ANSWER_SAVED'});await store.saveStudent('a');
+ assert.deepEqual(db.rows.RoomSession,initial.RoomSession);assert.deepEqual(db.rows.StudentAttempt.find(r=>r.id==='b'),initial.StudentAttempt.find(r=>r.id==='b'));assert.equal(db.rows.AttemptAnswer.find(r=>r.attemptId==='a').choice,2);assert.equal(db.rows.AttemptAnswer.find(r=>r.attemptId==='b').choice,3);assert.equal(db.rows.RoomAudit.length,2);assert.deepEqual(db.rows.RoomAudit[0],initial.RoomAudit[0]);assert.deepEqual(db.rows.CanceledPackage,initial.CanceledPackage);
+ await store.refresh();const committed=structuredClone(db.rows);store.state.attempts.a.answers.q=1;store.state.audit.push({action:'UNCOMMITTED'});db.failOn('RoomAudit');await assert.rejects(store.saveStudent('a'),/injected/);assert.deepEqual(db.rows,committed);db.failOn('');await store.refresh();assert.equal(store.state.attempts.a.answers.q,2);assert.equal(store.state.audit.length,2);
+ db.external('RoomAudit',{id:'00000002',data:JSON.stringify({action:'EXTERNAL'})});store.state.attempts.a.answers.q=1;await assert.rejects(store.saveStudent('a'),/Database changed/);
+});
+
+test('cache hit uses only the direct revision read, cache miss still uses a transaction',async()=>{
+ const db=fakeRevisionDb(['Subject'],{Subject:[{id:'s'}]});let tx=0,version=0n;
+ const original=db.$transaction;db.$transaction=async fn=>{tx++;return original(fn);};db.storeRevision={findUnique:async()=>({revision:version})};
+ const snap=await readRuntimeSnapshot(db,['Subject']);assert.equal(tx,1);
+ assert.equal(await readRuntimeSnapshot(db,['Subject'],snap),snap);assert.equal(tx,1);
+ db.external('Subject',{id:'other'});version++;assert.equal((await readRuntimeSnapshot(db,['Subject'],snap)).rows.Subject.length,2);assert.equal(tx,2);
+});
+test('question-scoped save never removes a different saved answer',async()=>{
+ const state=emptyRoomState();state.attempts.a={status:'IN_PROGRESS',answers:{q1:0,q2:2},answerVersions:{q1:1,q2:1}};
+ const db=fakeRevisionDb(lanTables,encodeLan(state));const store=await openLanStore(db);
+ store.state.attempts.a.answers.q1=3;store.state.attempts.a.answerVersions.q1=2;await store.saveStudent('a',{questionId:'q1'});
+ assert.deepEqual(db.rows.AttemptAnswer.map(({questionId,choice,version})=>({questionId,choice,version})).sort((a,b)=>a.questionId.localeCompare(b.questionId)),[{questionId:'q1',choice:3,version:2},{questionId:'q2',choice:2,version:1}]);
+});
+
+test('LAN refresh reuse is explicit; default refresh discards unsaved mutations and external revision always reloads',async()=>{
+ const state=emptyRoomState();state.attempts.a={status:'IN_PROGRESS',answers:{q:1}};const db=fakeRevisionDb(lanTables,encodeLan(state));const store=await openLanStore(db);
+ const first=store.state;await store.refresh({reuse:true});assert.equal(store.state,first);
+ first.attempts.a.answers.q=3;await store.refresh();assert.notEqual(store.state,first);assert.equal(store.state.attempts.a.answers.q,1);
+ const before=store.state;db.external('RoomAudit',{id:'00000000',data:JSON.stringify({action:'EXTERNAL'})});await store.refresh({reuse:true});assert.notEqual(store.state,before);assert.equal(store.state.audit[0].action,'EXTERNAL');
+});

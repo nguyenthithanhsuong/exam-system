@@ -17,6 +17,7 @@ model Subject {
   name String
   data String
   questions Question[]
+  campaigns CampaignSubject[]
 }
 
 model Question {
@@ -50,12 +51,28 @@ model Campaign {
   durationMinutes Int?
   exportedAt String?
   data String
+  subjects CampaignSubject[]
   students Student[]
   proctors Proctor[]
   operators CampaignOperator[]
   rooms ExamRoom[]
   papers ExamPaper[]
   @@index([code], map: "Campaign_code_idx")
+}
+
+model CampaignSubject {
+  id String @id
+  campaignId String
+  subjectId String
+  position Int
+  schedulePosition Int
+  plannedStart String?
+  durationMinutes Int
+  metadata String
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  @@unique([campaignId, subjectId])
+  @@index([subjectId])
 }
 
 model Student {
@@ -101,6 +118,7 @@ model ExamRoom {
   campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   students RoomStudent[]
   proctors RoomProctor[]
+  @@unique([id, campaignId])
   @@index([campaignId], map: "ExamRoom_campaign_idx")
 }
 
@@ -110,8 +128,9 @@ model RoomStudent {
   campaignId String
   studentCode String
   position Int
-  room ExamRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  room ExamRoom @relation(fields: [roomId, campaignId], references: [id, campaignId], onDelete: Cascade)
   student Student @relation(fields: [campaignId, studentCode], references: [campaignId, code], onDelete: Restrict)
+  @@unique([roomId, studentCode])
   @@index([roomId], map: "RoomStudent_roomId_idx")
   @@index([campaignId, studentCode], map: "RoomStudent_campaignId_studentCode_idx")
 }
@@ -122,8 +141,9 @@ model RoomProctor {
   campaignId String
   proctorCode String
   position Int
-  room ExamRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  room ExamRoom @relation(fields: [roomId, campaignId], references: [id, campaignId], onDelete: Cascade)
   proctor Proctor @relation(fields: [campaignId, proctorCode], references: [campaignId, code], onDelete: Restrict)
+  @@unique([roomId, proctorCode])
   @@index([roomId], map: "RoomProctor_roomId_idx")
   @@index([campaignId, proctorCode], map: "RoomProctor_campaignId_proctorCode_idx")
 }
@@ -145,6 +165,7 @@ model ResultImport {
   exportId String?
   receivedAt String?
   data String
+  scoreVersions ResultVersion[]
   @@index([campaignId], map: "ResultImport_campaign_idx")
   @@index([roomId], map: "ResultImport_roomId_idx")
   @@index([exportId], map: "ResultImport_exportId_idx")
@@ -187,4 +208,20 @@ model EvidenceFile {
 model StoreRevision {
   id Int @id
   revision BigInt @default(0)
+}
+
+// Explicitly recorded numeric scores, separate from immutable imported MCQ results.
+model ResultVersion {
+  id String @id
+  resultImportId String
+  studentCode String
+  version Int
+  scoreHundredths Int
+  maxScoreHundredths Int
+  kind String
+  reason String
+  actor String
+  createdAt String
+  resultImport ResultImport @relation(fields: [resultImportId], references: [id], onDelete: Restrict)
+  @@unique([resultImportId, studentCode, version])
 }

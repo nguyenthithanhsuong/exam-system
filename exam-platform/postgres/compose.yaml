@@ -12,7 +12,7 @@ services:
     volumes:
       - office_db:/var/lib/postgresql/data
     healthcheck:
-      test: [CMD-SHELL, 'pg_isready -U exam_office -d exam_office']
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U exam_office -d exam_office']
       interval: 5s
       timeout: 5s
       retries: 30
@@ -29,7 +29,7 @@ services:
     volumes:
       - lan_db:/var/lib/postgresql/data
     healthcheck:
-      test: [CMD-SHELL, 'pg_isready -U exam_lan -d exam_lan']
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U exam_lan -d exam_lan']
       interval: 5s
       timeout: 5s
       retries: 30
@@ -47,7 +47,7 @@ services:
       KHAO_THI_DATABASE_URL: ${OFFICE_CONTAINER_DATABASE_URL:?set OFFICE_CONTAINER_DATABASE_URL}
       KHAO_THI_PORT: 3000
       EXAM_WEB_HOST: 0.0.0.0
-    command: [sh, -c, 'npx prisma migrate deploy --config khao-thi/prisma.config.ts && node launch.mjs khao-thi']
+    command: [sh, -c, 'node wait-for-db.mjs khao-thi && npx --no-install prisma migrate deploy --config khao-thi/prisma.config.ts && exec node launch.mjs khao-thi']
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
@@ -72,7 +72,7 @@ services:
       THI_DATABASE_URL: ${LAN_CONTAINER_DATABASE_URL:?set LAN_CONTAINER_DATABASE_URL}
       THI_PORT: 3001
       EXAM_WEB_HOST: 0.0.0.0
-    command: [sh, -c, 'npx prisma migrate deploy --config thi/prisma.config.ts && node launch.mjs thi']
+    command: [sh, -c, 'node wait-for-db.mjs thi && npx --no-install prisma migrate deploy --config thi/prisma.config.ts && exec node launch.mjs thi']
     ports:
       - "${THI_BIND_IP:-127.0.0.1}:3001:3001"
     depends_on:

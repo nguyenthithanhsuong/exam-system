@@ -11,6 +11,7 @@ import {encodeOfficePassword} from '../passwords.mjs';
 import {io} from 'socket.io-client';
 import pg from 'pg';
 import {browserSmoke} from './browser-smoke.mjs';
+import {nextBrowserSmoke} from './next-browser.mjs';
 if(process.env.EXAM_PG_ISOLATED_TEST!=='YES'||![process.env.KHAO_THI_DATABASE_URL,process.env.THI_DATABASE_URL].every(x=>/^\/exam_test_[a-z0-9_]+$/.test(new URL(x).pathname)))throw Error('Run via test:real; dedicated databases required');
 import {stopTestServersAndRemoveTemp} from '../../tests/process-cleanup.mjs';
 import {unzipOffice} from '../../shared/office-xlsx.mjs';
@@ -19,7 +20,7 @@ const root=resolve(import.meta.dirname,'../..'),pgRoot=resolve(root,'postgres'),
 async function freePort(){const s=net.createServer();await new Promise(r=>s.listen(0,'127.0.0.1',r));const n=s.address().port;await new Promise(r=>s.close(r));return n;}
 import {waitForServer as ready} from './server-ready.mjs';
 async function api(base,path,method='GET',body,token){const r=await fetch(`${base}/api${path}`,{method,headers:{...(token?{Authorization:`Bearer ${token}`}:{}) ,...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body)});return {status:r.status,data:await r.json()};}
-test('One LAN package, explicit preview, single login, marked questions, shuffled answer grading, incident files and safe early close', {timeout:420_000},async()=>{
+test('One LAN package, explicit preview, single login, marked questions, shuffled answer grading, incident files and safe early close', {timeout:600_000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'lan-new-contract-')),op=await freePort(),lp=await freePort(),k=secret(),ot=secret(),at=secret();
  const office=`http://127.0.0.1:${op}`,lan=`http://127.0.0.1:${lp}`,children=[];
  const start=(app,env)=>{const p=spawn(process.execPath,['--import','tsx',resolve(pgRoot,'start.mjs'),app],{cwd:pgRoot,env:{...process.env,...env,PG_CANDIDATE_HOST:'127.0.0.1',THI_TLS_CERT:'',THI_TLS_KEY:'',NODE_ENV:'test'},stdio:'inherit'});children.push(p);return p;};
@@ -107,11 +108,18 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const second=await api(office,`/export/${c.id}/${c.rooms[1].id}`,'POST',{},ot);assert.equal(second.status,200);
   assert.equal((await api(lan,'/admin/import','POST',second.data.envelope,at)).status,409,'only one active bundle');
   const student=roster[0];
-  let auth=await api(lan,'/auth','POST',{code:student[1],pin:student[5]});assert.equal(auth.status,200);const token=auth.data.token;
+  let auth=await api(lan,'/auth','POST',{code:student[1],pin:student[5]});assert.equal(auth.status,200);let token=auth.data.token;
   assert.match(auth.data.name||'',/./,'login returns student name');
   const duplicate=await api(lan,'/auth','POST',{code:student[1],pin:student[5]});assert.equal(duplicate.status,409,'second login rejected');
   const rotated=await api(lan,'/auth/refresh','POST',{refreshToken:auth.data.refreshToken});assert.equal(rotated.status,200);assert.equal((await api(lan,'/auth/refresh','POST',{refreshToken:auth.data.refreshToken})).status,401);
-  const begin=await api(lan,'/room/start','POST',{},at);assert.equal(begin.status,200);
+  const studentSocket=io(lan,{auth:{token},transports:['websocket'],reconnection:false});
+  let begin;
+  try{
+   await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Student socket connection timeout')),10000);studentSocket.once('connect',()=>{clearTimeout(timer);resolve();});studentSocket.once('connect_error',e=>{clearTimeout(timer);reject(e);});});
+   const changed=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Student room event timeout')),10000);studentSocket.once('exam:changed',(...args)=>{clearTimeout(timer);try{assert.equal(args.length,0,'Invalidation must not leak any data');resolve();}catch(e){reject(e);}});});changed.catch(()=>{});
+   begin=await api(lan,'/room/start','POST',{},at);assert.equal(begin.status,200);await changed;
+  }finally{studentSocket.disconnect();}
+
   if(true){const entry=await api(lan,'/student/entry','GET',undefined,token);assert.equal(entry.status,200);assert.equal(entry.data.startedAt,begin.data.startedAt);assert(!entry.data.questions);}
   const attempt=await api(lan,'/student/attempt','GET',undefined,token);assert.equal(attempt.status,200);
   const q=attempt.data.questions[0],original=data.questions.find(x=>x.id===q.id);
@@ -119,9 +127,12 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const shownCorrect=q.choices.indexOf(original.choices[original.correctIndex]);assert(shownCorrect>=0);
   assert.equal((await api(lan,'/student/mark','POST',{questionId:q.id,marked:true},token)).status,200);
   assert((await api(lan,'/student/attempt','GET',undefined,token)).data.marked.includes(q.id));
-  assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect},token)).status,200);
+  assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect},token)).status,400);
+  const firstSave=await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect,expectedVersion:0},token);assert.equal(firstSave.status,200);assert.equal(firstSave.data.version,1);
+  assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect,expectedVersion:0},token)).data.version,1);
+  assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:(shownCorrect+1)%4,expectedVersion:0},token)).status,409);
   assert.equal((await api(lan,'/student/attempt','GET',undefined,token)).data.answers[q.id],shownCorrect);
-  if(true){assert.equal((await api(lan,'/student/navigate','POST',{questionId:q.id},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:(shownCorrect+1)%4},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect},token)).status,200);}
+  if(true){assert.equal((await api(lan,'/student/navigate','POST',{questionId:q.id},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:(shownCorrect+1)%4,expectedVersion:1},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect,expectedVersion:2},token)).status,200);}
   const answerDb=new pg.Client({connectionString:process.env.THI_DATABASE_URL});await answerDb.connect();
   try{const {rows}=await answerDb.query('SELECT "choice" FROM "AttemptAnswer" WHERE "attemptId"=$1 AND "questionId"=$2',[student[1],q.id]);assert.equal(rows.length,1);assert.equal(rows[0].choice,original.correctIndex);const stored=await answerDb.query('SELECT data FROM "StudentAttempt" WHERE id=$1',[student[1]]);assert(!Object.hasOwn(JSON.parse(stored.rows[0].data),'answers'));}finally{await answerDb.end();}
   assert.equal((await api(lan,'/student/heartbeat','POST',{visibility:'visible'},token)).status,200);
@@ -132,8 +143,25 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   assert.equal(incident.status,200,JSON.stringify(incident.data));
   const incidentDetail=await api(lan,`/incidents/${incident.data.id}`,'GET',undefined,at);assert.equal(incidentDetail.data.attachments.length,2);
   if(true){assert.equal(incidentDetail.data.status,'ACKNOWLEDGED');const own=await api(lan,'/student/incidents','GET',undefined,token);assert(own.data.incidents.some(i=>i.id===incident.data.id));assert.equal((await api(lan,'/incidents/status','POST',{incidentId:incident.data.id,status:'RESOLVED',resolution:'Đã thay bàn phím thành công'},at)).status,200);const self=await api(lan,'/student/incidents','POST',{category:'Thiết bị',message:'Kiểm thử sự cố sinh viên'},token);assert.equal(self.data.status,'NEW');}
+  const beforeRelease=(await api(lan,'/student/attempt','GET',undefined,token)).data;
+  const releaseBody={category:'Thiết bị',studentCode:student[1],message:'Máy thi bị kẹt phiên, cần đăng nhập máy khác',decision:'release',confirm:`RELEASE_${student[1]}`};
+  assert.equal((await api(lan,'/admin/incident','POST',releaseBody,token)).status,401);
+  assert.equal((await api(lan,'/admin/incident','POST',{...releaseBody,confirm:''},at)).status,409);
+  const released=await api(lan,'/admin/incident','POST',releaseBody,at);assert.equal(released.status,200,JSON.stringify(released.data));assert.equal(released.data.status,'RESOLVED');assert.equal(released.data.released,true);
+  assert.equal((await api(lan,'/student/attempt','GET',undefined,token)).status,403);assert.equal((await api(lan,'/auth/refresh','POST',{refreshToken:rotated.data.refreshToken})).status,401);
+  const resumed=await api(lan,'/auth','POST',{code:student[1],pin:student[5]});assert.equal(resumed.status,200);token=resumed.data.token;
+  const afterRelease=(await api(lan,'/student/attempt','GET',undefined,token)).data;for(const field of ['answers','marked','questions','deadline'])assert.deepEqual(afterRelease[field],beforeRelease[field]);
   const blocked=await api(lan,'/admin/close','POST',{confirm:`CLOSE_${room.code}`,force:true,reason:'Kiểm thử đóng sớm khi còn sinh viên đang làm bài'},at);assert.equal(blocked.status,409);
-  assert.equal((await api(lan,'/student/submit','POST',{},token)).status,200);
+  const submitted=await api(lan,'/student/submit','POST',{},token);assert.equal(submitted.status,200);assert.equal(submitted.data.result.correct,1);assert.equal(submitted.data.result.answered,1);assert(!Object.hasOwn(submitted.data,'questions'));
+  const repeatedSubmit=await api(lan,'/student/submit','POST',{},token);assert.equal(repeatedSubmit.status,200);assert.deepEqual(repeatedSubmit.data,submitted.data);
+  const finishedEntry=await api(lan,'/student/entry','GET',undefined,token);assert.deepEqual(finishedEntry.data.result,submitted.data.result);assert(!Object.hasOwn(finishedEntry.data,'questions'));
+  const afterSubmitRefresh=await api(lan,'/auth/refresh','POST',{refreshToken:resumed.data.refreshToken});assert.equal(afterSubmitRefresh.status,200);
+  assert.deepEqual((await api(lan,'/student/submit','POST',{},afterSubmitRefresh.data.token)).data,submitted.data);
+  assert.equal((await api(lan,'/me','GET',undefined,afterSubmitRefresh.data.token)).status,200);
+  assert.equal((await api(lan,'/auth/logout','POST',{},afterSubmitRefresh.data.token)).status,200);
+  assert.equal((await api(lan,'/student/submit','POST',{},afterSubmitRefresh.data.token)).status,403);
+
+  if(process.env.EXAM_PG_NEXT_BROWSER==='YES')await nextBrowserSmoke({office,lan,officeUsername:'pg-test',officePassword:'isolated-test-password-123456',adminPin:at,student,activeStudent:roster.length>=7?roster[1]:undefined});
   const script=resolve(pgRoot,'simulate-lan.mjs');
   const baseArgs=['--import','tsx',script];
   const sample=spawnSync(process.execPath,[...baseArgs,'--preview'],{cwd:pgRoot,encoding:'utf8'});assert.equal(sample.status,0,sample.stderr);assert(sample.stdout.includes('PREVIEW'));
@@ -141,6 +169,15 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const fill=spawnSync(process.execPath,[...baseArgs,'--apply','--confirm=SIMULATE_LAN_RESULTS'],{cwd:pgRoot,encoding:'utf8'});assert.equal(fill.status,0,fill.stderr);
   const results=await api(lan,'/admin/export-results','POST',{},at);assert.equal(results.status,200,JSON.stringify(results.data));
   const importedResults=await api(office,'/results/import','POST',results.data.envelope,ot);assert.equal(importedResults.status,200,JSON.stringify(importedResults.data));
+  const importedRow=(await api(office,'/state','GET',undefined,ot)).data.imports.find(i=>i.exportId===importedResults.data.summary.exportId);assert(importedRow?.hasReceipt);
+  assert.equal((await api(office,`/results/receipt/${importedRow.id}`)).status,401);
+  const receiptAgain=await api(office,`/results/receipt/${importedRow.id}`,'GET',undefined,ot);assert.equal(receiptAgain.status,200);assert.equal(receiptAgain.data.exportId,importedResults.data.summary.exportId);assert.equal((await api(lan,'/admin/receipt','POST',receiptAgain.data.receipt,at)).status,200);
+  const scorePath=`/reports/${c.id}/rooms/${room.id}/students/${student[1]}/score-versions`,scoreBody={expectedVersion:0,score:7,maxScore:10,reason:'Xác nhận điểm gốc kiểm thử'};
+  assert.equal((await api(office,scorePath,'POST',scoreBody)).status,401);
+  assert.equal((await api(office,scorePath,'POST',scoreBody,ot)).status,200);
+  assert.equal((await api(office,scorePath,'POST',{...scoreBody,expectedVersion:1,score:8,reason:'Biên bản phúc khảo kiểm thử'},ot)).status,200);
+  assert.equal((await api(office,scorePath,'POST',scoreBody,ot)).status,409);
+  const versionDetail=await api(office,scorePath.replace('/score-versions',''),'GET',undefined,ot);assert.deepEqual(versionDetail.data.scoreVersions.map(v=>v.score),[7,8]);assert.equal(versionDetail.data.correct,1);
   const downloadedAfterResults=await api(office,reexportPath,'POST',{},ot);assert.equal(downloadedAfterResults.status,200);assert.equal(downloadedAfterResults.data.bundleId,package1.data.bundleId);
   const roomAfterResults=(await api(office,'/state','GET',undefined,ot)).data.campaigns.find(x=>x.id===c.id).rooms.find(x=>x.id===room.id);assert.equal(roomAfterResults.exports.length,1);assert(roomAfterResults.exports[0].importedAt);
   assert.notEqual((await api(office,'/results/import','POST',results.data.envelope,ot)).status,200,'Re-downloading must not permit duplicate results');
@@ -160,7 +197,7 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   assert.equal(reportRoom.imported,true,`Results must be imported for ${room.code}`);
   assert.deepEqual(reportRoom.results.map(r=>r.studentCode).sort(),roster.map(r=>r[1]).sort(),`Complete roster must match ${room.code}`);
   assert(reportRoom.results.some(r=>r.status==='ABSENT'&&r.answered===0),`Missing ABSENT in ${room.code}: ${JSON.stringify(reportRoom.results.map(({status,answered})=>({status,answered})))}`);assert(reportRoom.results.some(r=>r.status==='DISQUALIFIED'&&r.answered===0));assert(reportRoom.incidents.some(i=>i.message.includes('[GIẢ LẬP]')&&i.category==='Vi phạm quy chế'&&i.attachments.length===1));
-  const studentResult=reportRoom.results.find(r=>r.studentCode===student[1]);assert(studentResult&&studentResult.correct>=1,'answer in shuffled position still grades correctly');
+  const studentResult=reportRoom.results.find(r=>r.studentCode===student[1]);assert(studentResult&&studentResult.correct>=1,'answer in shuffled position still grades correctly');assert.deepEqual(studentResult.recordedScore,{score:8,maxScore:10,version:2});
   if(true){const path=`/reports/${c.id}/rooms/${room.id}/students/${student[1]}`;assert.equal((await api(office,path)).status,401);const detail=await api(office,path,'GET',undefined,ot);assert.equal(detail.status,200,JSON.stringify(detail.data));assert.equal(detail.data.displayedOrderRecorded,true);assert.equal(detail.data.questions[0].id,q.id);assert.equal(detail.data.questions[0].options[shownCorrect].selected,true);assert.equal(detail.data.questions[0].options[shownCorrect].correct,true);assert(detail.data.events.some(e=>e.action==='ANSWER_SAVED'&&e.previousDisplayChoice===(shownCorrect+1)%4&&e.displayChoice===shownCorrect));assert(detail.data.events.some(e=>e.action==='QUESTION_VIEWED'));assert(detail.data.enteredAt&&detail.data.submittedAt);}
   const files=reportRoom.incidents.find(x=>x.id===incident.data.id);assert(files,'Expected original incident in imported room');assert.equal(files.attachments.length,2);
   const evidence=await api(office,`/incidents/${incident.data.id}/attachment?index=1`,'GET',undefined,ot);
@@ -178,11 +215,11 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
    const last=secondRoster.at(-1);suspendedCode=last[1];
    const login=await api(lan,'/auth','POST',{code:suspendedCode,pin:last[5]});assert.equal(login.status,200);const st=login.data.token;
    const a=await api(lan,'/student/attempt','GET',undefined,st);assert.equal(a.status,200);suspendedQuestion=a.data.questions[0].id;
-   assert.equal((await api(lan,'/student/answer','POST',{questionId:suspendedQuestion,choice:0},st)).status,200);
+   assert.equal((await api(lan,'/student/answer','POST',{questionId:suspendedQuestion,choice:0,expectedVersion:0},st)).status,200);
    const suspension={category:'Đình chỉ',message:'Đình chỉ do vi phạm quy chế thi',studentCode:suspendedCode};
    assert.notEqual((await api(lan,'/admin/incident','POST',suspension,at)).status,200);
    const suspended=await api(lan,'/admin/incident','POST',{...suspension,confirm:`DISQUALIFY_${suspendedCode}`},at);assert.equal(suspended.status,200,JSON.stringify(suspended.data));
-   assert.equal((await api(lan,'/student/entry','GET',undefined,st)).status,403);assert.equal((await api(lan,'/student/answer','POST',{questionId:suspendedQuestion,choice:1},st)).status,403);assert.equal((await api(lan,'/auth','POST',{code:suspendedCode,pin:last[5]})).status,403);
+   assert.equal((await api(lan,'/student/entry','GET',undefined,st)).status,403);assert.equal((await api(lan,'/student/answer','POST',{questionId:suspendedQuestion,choice:1,expectedVersion:1},st)).status,403);assert.equal((await api(lan,'/auth','POST',{code:suspendedCode,pin:last[5]})).status,403);
   }
   const liveFill=spawnSync(process.execPath,[...baseArgs,'--apply','--scenario=live','--confirm=SIMULATE_LAN_RESULTS'],{cwd:pgRoot,encoding:'utf8'});assert.equal(liveFill.status,0,liveFill.stderr);
   const during=(await api(lan,'/room','GET',undefined,at)).data;assert(during.students.some(x=>x.status==='IN_PROGRESS'&&!x.online&&x.lastSeenAt));assert(during.summary.notConnected>0);

@@ -18,10 +18,10 @@ export default function(){
   const qs=attempt.json('questions');let heartbeatAt=Date.now();
   for(let i=0;i<qs.length;i++){
     const q=qs[i],choice=(n+i)%4;
-    const a=call('answer','/student/answer','POST',{questionId:q.id,choice},token);requireCheck(a,'answer saved',r=>r.status===200&&r.json('saved')===true);
+    const a=call('answer','/student/answer','POST',{questionId:q.id,choice,expectedVersion:0},token);requireCheck(a,'answer saved',r=>r.status===200&&r.json('saved')===true&&r.json('version')===1);
     if(Date.now()-heartbeatAt>=10000){const h=call('heartbeat','/student/heartbeat','POST',{visibility:'visible'},token);requireCheck(h,'heartbeat 200',r=>r.status===200);heartbeatAt=Date.now();}
     sleep(1+((i+n)%3));
   }
   const reread=call('attempt','/student/attempt','GET',null,token);requireCheck(reread,'all displayed answers persisted',r=>r.status===200&&qs.every((q,i)=>r.json('answers')[q.id]===(n+i)%4));
-  const finish=call('submit','/student/submit','POST',{},token);requireCheck(finish,'submitted',r=>r.status===200&&r.json('status')==='SUBMITTED');submitted.add(1);
+  const finish=call('submit','/student/submit','POST',{},token);requireCheck(finish,'submitted',r=>r.status===200&&r.json('status')==='SUBMITTED'&&r.json('result.total')===questions&&r.json('result.answered')===questions&&!r.json('questions'));submitted.add(1);
 }

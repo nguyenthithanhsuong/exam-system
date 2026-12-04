@@ -14,13 +14,14 @@ const schemas={
  'POST /api/auth':{body:object({code:{...string,maxLength:50},pin:{...string,format:'password',maxLength:200}}),response:tokenResponse},
  'POST /api/auth/refresh':{body:object({refreshToken:{...string,maxLength:256}}),response:tokenResponse},
  'POST /api/auth/logout':{response:object({ok:bool})},
- 'POST /api/student/answer':{body:object({questionId:string,choice:{...integer,minimum:0,maximum:3}})},
+ 'POST /api/student/answer':{body:object({questionId:string,choice:{...integer,minimum:0,maximum:3},expectedVersion:{...integer,minimum:0}},['questionId','choice','expectedVersion']),response:object({saved:bool,version:integer})},
  'POST /api/student/navigate':{body:object({questionId:string})},
  'POST /api/student/mark':{body:object({questionId:string,marked:bool})},
  'POST /api/student/heartbeat':{body:object({visibility:{...string,enum:['visible','hidden','blurred','unknown']}},[])},
  'POST /api/admin/release-student-login':{body:object({studentCode:string,reason:string})},
  'POST /api/admin/close':{body:object({reason:string,confirm:string,force:bool},['confirm'])},
- 'POST /api/student/submit':{body:object({},[])},
+ 'POST /api/reports/:id/rooms/:roomId/students/:studentCode/score-versions':{body:object({expectedVersion:{...integer,minimum:0},score:{type:'number',minimum:0,maximum:1000},maxScore:{type:'number',minimum:0.01,maximum:1000},reason:{...string,minLength:8,maxLength:1000}})},
+ 'POST /api/student/submit':{body:object({},[]),response:object({status:string,submittedAt:{...string,format:'date-time'},result:object({correct:integer,answered:integer,total:integer})})},
 };
 export const contractFor=r=>schemas[r.method+' '+r.path];
 export function groupFor(path){const p=path.split('/')[2];if(p==='auth'||p==='me')return 'Auth';if(['questions','subjects','matrices'].includes(p))return 'QuestionBank';if(['campaigns','papers','students','proctors','roster'].includes(p))return 'ExamPlanning';if(p==='student')return 'StudentExam';if(['admin','room','incidents'].includes(p))return 'RoomOperations';if(['reports','results','export','secure','credentials'].includes(p))return 'ExchangeResults';return 'System';}

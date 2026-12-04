@@ -23,6 +23,16 @@ try {
   foreach ($part in @('shared','examples','docs','tests','scripts')) {
     if (Test-Path -LiteralPath (Join-Path $root $part)) { Copy-Item -LiteralPath (Join-Path $root $part) -Destination $base -Recurse }
   }
+  # Include the new frontend source, not its dependencies or exported build.
+  $web = Join-Path $root 'frontend'
+  if (Test-Path -LiteralPath $web) {
+    $webTo = Join-Path $base 'frontend'
+    New-Item -ItemType Directory -Force $webTo | Out-Null
+    foreach ($name in @('package.json','package-lock.json','next.config.ts','next-env.d.ts','tsconfig.json','postcss.config.mjs')) {
+      if (Test-Path (Join-Path $web $name)) { Copy-Item -LiteralPath (Join-Path $web $name) -Destination $webTo }
+    }
+    foreach ($name in @('app','components','lib')) { Copy-Item -LiteralPath (Join-Path $web $name) -Destination $webTo -Recurse }
+  }
   # Copy only source from PostgreSQL cutover; never copy installed/generated/secret data.
   $pg = Join-Path $root 'postgres'
   if (Test-Path -LiteralPath $pg) {
@@ -39,7 +49,7 @@ try {
     }
   }
   Copy-Item -LiteralPath (Join-Path $root 'README.md') -Destination $base
-  foreach ($name in @('HuongDanCaiDat.txt','TECHSTACK_AUDIT_20261202.md','THAY_DOI_VA_KIEM_THU.md','.gitignore')) { if (Test-Path (Join-Path $root $name)) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $base } }
+  foreach ($name in @('HuongDanKiemThuCuoi.txt','RELEASE_CANDIDATE_STATUS.md','RELEASE_SOURCE_TESTS.txt','HuongDanCaiDat.txt','TECHSTACK_AUDIT_20261202.md','THAY_DOI_VA_KIEM_THU.md','.gitignore')) { if (Test-Path (Join-Path $root $name)) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $base } }
   Copy-Item -LiteralPath (Join-Path $root 'package.json') -Destination $base
   if (Test-Path -LiteralPath (Join-Path $root 'package-lock.json')) { Copy-Item -LiteralPath (Join-Path $root 'package-lock.json') -Destination $base }
   # Explicitly avoid copying runtime outputs and real envs even if they exist.

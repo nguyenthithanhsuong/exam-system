@@ -17,3 +17,10 @@
 **/playwright-report/
 **/.next*/
 **/*.log
+
+/frontend/out/
+/frontend/*.tsbuildinfo
+
+frontend/out/
+frontend/.next/
+frontend/*.tsbuildinfo

@@ -5,7 +5,7 @@ export async function readJson(req, maxSize = 3_000_000) {
     if (size > maxSize) throw Object.assign(Error('Gói gửi lên vượt giới hạn'), { status: 413 });
     chunks.push(chunk);
   }
-  try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); }
+  try { const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); if (!body || typeof body !== 'object' || Array.isArray(body)) throw Error('Expected JSON object'); return body; }
   catch { throw Object.assign(Error('JSON không hợp lệ'), { status: 400 }); }
 }
 export function respond(res, status, data) {

@@ -19,7 +19,7 @@ test('Postgres schema defines every repository table and StoreRevision',()=>{
  for(const [app,tables] of [['khao-thi',officeTables],['thi',lanTables]]){
   const prisma=readFileSync(new URL(`../${app}/schema.prisma`,import.meta.url),'utf8');
   assert.match(prisma,/provider = "postgresql"/);for(const t of [...tables,'AuthSession','StoreRevision'])assert(prisma.includes(`model ${t} {`),t);
-  const migration=readFileSync(new URL(`../${app}/migrations/20261202000000_store_revision_indexes/migration.sql`,import.meta.url),'utf8')+(app==='thi'?readFileSync(new URL(`../thi/migrations/20261202010000_normalize_attempt_answers/migration.sql`,import.meta.url),'utf8'):'');
+  const migration=readFileSync(new URL(`../${app}/migrations/20261202000000_store_revision_indexes/migration.sql`,import.meta.url),'utf8')+(app==='thi'?readFileSync(new URL(`../thi/migrations/20261202010000_normalize_attempt_answers/migration.sql`,import.meta.url),'utf8')+readFileSync(new URL(`../thi/migrations/20261203000000_answer_versions_presence/migration.sql`,import.meta.url),'utf8'):readFileSync(new URL(`../khao-thi/migrations/20261203000000_assignment_integrity_score_versions/migration.sql`,import.meta.url),'utf8')+readFileSync(new URL(`../khao-thi/migrations/20261203010000_campaign_subject_schedule/migration.sql`,import.meta.url),'utf8'));
   for(const t of tables)assert(migration.includes(`ON "${t}" FOR EACH STATEMENT`),t);
  }
 });

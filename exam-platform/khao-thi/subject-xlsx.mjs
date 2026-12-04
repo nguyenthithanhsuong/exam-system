@@ -49,7 +49,7 @@ export function planSubjectsImport(rows,subjects){const errors=[],incoming=new M
  if(!incoming.has(code))incoming.set(code,{code,name,outcomes:[]});const item=incoming.get(code);if(item.name!==name){errors.push(`Dòng ${n}: tên môn ${code} không thống nhất`);continue;}item.outcomes.push({code:cdr,title});
  }
  for(const item of incoming.values()){
- const existing=subjects.find(s=>s.code===item.code);if(existing&&existing.name!==item.name){errors.push(`Môn ${item.code} đã có tên khác: ${existing.name}`);continue;}
+ const existing=subjects.find(s=>s.code===item.code);if(existing?.archivedAt){errors.push(`Môn ${item.code} đã lưu trữ`);continue;}if(existing&&existing.name!==item.name){errors.push(`Môn ${item.code} đã có tên khác: ${existing.name}`);continue;}
  if(!existing)addedSubjects++;
  for(const o of item.outcomes){const old=existing?.outcomes.find(x=>x.code===o.code);if(old&&old.title!==o.title)errors.push(`Môn ${item.code}, CĐR ${o.code}: tên hiện có khác Excel`);else if(old)unchanged++;else addedOutcomes++;}
  }

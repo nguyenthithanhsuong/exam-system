@@ -19,7 +19,17 @@ test('load fixture verifies exact shuffled original answers, submitted status an
   assert.deepEqual(verifyRows(attempts,answers,students,questions),{students,questions,submitted:2,answers:6});
   assert.throws(()=>verifyRows(attempts,answers.slice(1),students,questions),/answer count/);
   assert.throws(()=>verifyRows(attempts,[{...answers[0],choice:(answers[0].choice+1)%4},...answers.slice(1)],students,questions),/incorrect stored answer/);
-  assert.throws(()=>verifyRows([{...attempts[0],status:'AUTO_SUBMITTED'},attempts[1]],answers,students,questions),/SUBMITTED/);
+  // Assert structured fields rather than parsing Node's colorized assertion diff.
+  for(const status of ['AUTO_SUBMITTED','IN_PROGRESS','WAITING']){
+    assert.throws(()=>verifyRows([{...attempts[0],status},attempts[1]],answers,students,questions),error=>{
+      assert.equal(error.code,'ERR_ASSERTION');
+      assert.equal(error.actual,status);
+      assert.equal(error.expected,'SUBMITTED');
+      assert.match(error.message,/manual submission/);
+      return true;
+    });
+  }
+  assert.throws(()=>verifyRows([{...attempts[0],submittedAt:null},attempts[1]],answers,students,questions),/missing submission timestamp/);
 });
 test('isolated load stack never publishes ports or uses normal environment/volumes; runner cleans only a random explicit project',()=>{
   const compose=read('../load/isolated.compose.yaml'),runner=read('../load/run-isolated.mjs'),script=read('../load/isolated-exam.js');

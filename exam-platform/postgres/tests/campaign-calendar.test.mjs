@@ -28,9 +28,20 @@ test('Postgres codec persists the calendar and both subject schedules; archive u
 });
 test('campaign editor shows two date-only fields, subject schedule includes end time and legacy range can be inferred',()=>{
  const html=readFileSync(new URL('../../khao-thi/public/index.html',import.meta.url),'utf8');const form=html.split('id="form-campaign"')[1].split('</form>')[0];
- assert.match(form,/name="plannedStartDate" type="date"/);assert.match(form,/name="plannedEndDate" type="date"/);assert.doesNotMatch(form,/name="durationMinutes"|type="datetime-local"/);
+ assert.match(form,/<input\b(?=[^>]*name="plannedStartDate")(?=[^>]*type="date")[^>]*>/);assert.match(form,/<input\b(?=[^>]*name="plannedEndDate")(?=[^>]*type="date")[^>]*>/);assert.doesNotMatch(form,/name="durationMinutes"|type="datetime-local"/);
  const src=readFileSync(new URL('../../khao-thi/public/app.js',import.meta.url),'utf8');const code=src.slice(src.indexOf('function campaignSessions('),src.indexOf('function readCampaignSessionRows('));
- const ctx=vm.createContext({});vm.runInContext(code,ctx);assert.equal(ctx.campaignDateLabel({subjectIds:ids,subjectExams:sessions}),'05/12/2026 – 08/12/2026');assert.equal(ctx.campaignDateLabel({subjectIds:ids,subjectExams:sessions,...bounds}),'04/12/2026 – 09/12/2026');
+ const ctx=vm.createContext({});vm.runInContext(code,ctx);assert.equal(ctx.campaignDateLabel({subjectIds:ids,subjectExams:sessions}),'05-12-2026 – 08-12-2026');assert.equal(ctx.campaignDateLabel({subjectIds:ids,subjectExams:sessions,...bounds}),'04-12-2026 – 09-12-2026');
  assert.equal(ctx.parseSchoolDatetime('2026-12-05T08:00'),Date.parse('2026-12-05T01:00:00Z'));assert.equal(ctx.localDatetime(Date.parse('2026-12-05T01:00:00.123Z')),'2026-12-05T08:00:00.123');
  assert.match(src,/data-session-end type="datetime-local"/);assert.match(src,/subjectSessions:readCampaignSessionRows\(\)/);
+});
+
+import {normalizeOfficeSnapshot,campaignSubjectRows} from '../campaign-subject-codec.mjs';
+test('normalized membership keeps both subject and schedule order, legacy metadata and original timestamp',()=>{
+ const c={id:'c',subjectIds:ids,subjectExams:[{...sessions[1],legacyNote:'retain'},sessions[0]],students:[],proctors:[],rooms:[]};
+ const rows=encodeOffice({subjects:[],questions:[],matrices:[],campaigns:[c],papers:[],imports:[],audits:[]});
+ assert.equal(rows.CampaignSubject.length,2);assert(!Object.hasOwn(JSON.parse(rows.Campaign[0].data),'subjectIds'));assert(!Object.hasOwn(JSON.parse(rows.Campaign[0].data),'subjectExams'));
+ const restored=decodeOffice(rows).campaigns[0];assert.deepEqual(restored.subjectIds,c.subjectIds);assert.deepEqual(restored.subjectExams,c.subjectExams);
+ const old={...rows,Campaign:[{...rows.Campaign[0],data:JSON.stringify(c)}]};delete old.CampaignSubject;
+ assert.deepEqual(normalizeOfficeSnapshot(old).CampaignSubject,rows.CampaignSubject);
+ assert.throws(()=>campaignSubjectRows({...c,subjectExams:[sessions[0]]}),/không khớp/);
 });

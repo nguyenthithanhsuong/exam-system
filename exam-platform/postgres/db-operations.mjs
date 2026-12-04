@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { connect } from './client.mjs';
 import { officeTables, lanTables, readTables, replaceTables, canonical, options } from './tables.mjs';
 import { decodeOffice } from './office-codec.mjs';
+import {normalizeOfficeSnapshot} from './campaign-subject-codec.mjs';
 import { decodeLan, encodeLan, emptyRoomState, normalizeLanSnapshot } from './lan-codec.mjs';
 import {pruneEvidence} from './evidence-storage.mjs';
 import { campaignSchedule } from './archive-policy.mjs';
@@ -32,7 +33,8 @@ function cascadePlan(current,now){
   if(reason)blocked.push({id:c.id,code:c.code,reason});else targets.push({id:c.id,code:c.code});
  }
  const ids=new Set(targets.map(t=>t.id));const desired=structuredClone(current);const o=desired['khao-thi'];
- for(const t of ['Campaign','Student','Proctor','CampaignOperator','ExamRoom','RoomStudent','RoomProctor','ExamPaper','ResultImport'])o[t]=o[t].filter(r=>!ids.has(t==='Campaign'?r.id:r.campaignId));
+ for(const t of ['Campaign','CampaignSubject','Student','Proctor','CampaignOperator','ExamRoom','RoomStudent','RoomProctor','ExamPaper','ResultImport'])o[t]=o[t].filter(r=>!ids.has(t==='Campaign'?r.id:r.campaignId));
+ const retainedImports=new Set(o.ResultImport.map(r=>r.id));o.ResultVersion=o.ResultVersion.filter(r=>retainedImports.has(r.resultImportId));
  // Retain audit logs as historical evidence; remove draft sections only when all current exams are selected.
  if(targets.length&&targets.length===data.campaigns.length){const d=o.AppMeta.find(r=>r.key==='ui-drafts');if(d){const value=JSON.parse(d.value);for(const k of ['campaigns','papers','rooms'])delete value.sections?.[k];d.value=JSON.stringify(value);}}
  const l=desired.thi;if(ids.has(s.bundle?.campaign?.id)){Object.assign(l,encodeLan(emptyRoomState()));}
@@ -53,7 +55,7 @@ const dbs={};try{
  let desired,plan;
  if(action.startsWith('cascade')){plan=cascadePlan(current,Date.now());desired=plan.desired;const token=hash({ ...current, ...Object.fromEntries(Object.entries(desired).map(([a,r])=>['target-'+a,r]))});console.log(JSON.stringify({targets:plan.targets,blocked:plan.blocked,token,before:Object.fromEntries(names.map(a=>[a,count(current[a])])),after:Object.fromEntries(names.map(a=>[a,count(desired[a])]))},null,2));if(action==='cascade-apply'&&(opt('confirm')!=='CASCADE_EXAMS'||opt('plan')!==token))throw Error('Preview again and confirm exact token');}
  else if(action==='clean'){if(opt('confirm')!=='CLEAN_TEST_DATA')throw Error('Confirmation required');desired=Object.fromEntries(names.map(a=>[a,empty(kinds[a])]));}
- else {if(opt('confirm')!=='RESTORE_TEST_SNAPSHOT')throw Error('Confirmation required');const f=JSON.parse(readFileSync(baseline,'utf8'));if(f.version!==1||hash(f.state)!==f.hash)throw Error('Invalid snapshot');desired=Object.fromEntries(names.map(a=>{const stored={...f.state[a],EvidenceFile:f.state[a].EvidenceFile||[]};return [a,a==='thi'?normalizeLanSnapshot(stored):stored];}));}
+ else {if(opt('confirm')!=='RESTORE_TEST_SNAPSHOT')throw Error('Confirmation required');const f=JSON.parse(readFileSync(baseline,'utf8'));if(f.version!==1||hash(f.state)!==f.hash)throw Error('Invalid snapshot');desired=Object.fromEntries(names.map(a=>{const stored={...f.state[a],EvidenceFile:f.state[a].EvidenceFile||[]};if(a==='khao-thi'&&!Array.isArray(stored.ResultVersion)){if(current[a].ResultVersion.length)throw Error('Old snapshot has no score history; refuse to discard recorded versions');stored.ResultVersion=[];}return [a,a==='thi'?normalizeLanSnapshot(stored):normalizeOfficeSnapshot(stored)];}));}
  if(mutation){if(current['khao-thi']&&!action.startsWith('cascade')&&decodeOffice(current['khao-thi']).campaigns.some(c=>{const w=campaignSchedule(c);return !w||w.some(x=>x.start<=Date.now()&&Date.now()<x.end)||!!c.exportedAt&&w.some(x=>x.end>Date.now());}))throw Error('Active or unscheduled campaign: refuse clean/restore');if(current.thi&&liveRoom(decodeLan(current.thi),Date.now())&&!action.startsWith('cascade'))throw Error('Active/possibly active LAN session: refuse clean/restore');
  const safety=join(folder,`safety-${Date.now()}.json`);write(safety,current);console.log(`Safety backup: ${safety}`);
  const changed=[];try{for(const a of names){await replaceTables(dbs[a],kinds[a],current[a],desired[a]);changed.push(a);}}

@@ -10,12 +10,12 @@ function fixture(){
  const c={id:'c1',code:'KY1',name:'Kỳ 1',durationMinutes:90,subjectIds:['s1','s2','s3'],subjectExams:['s1','s2','s3'].map(subjectId=>({subjectId})),rooms:[room('r1','s1','p1'),room('r2',null,'p2','locked',[{}])],proctors:[]};
  const c2={...c,id:'c2',code:'KY2',rooms:[]};
  const state={campaigns:[c,c2],papers:[{id:'p1',campaignId:'c1',subjectId:'s1',status:'LOCKED',title:'Đề 1'},{id:'p2',campaignId:'c1',subjectId:'s2',status:'LOCKED',title:'Đề 2'}]};
- const elements={'room-campaign':{value:'c1'},'room-subject':{value:'s1'},'auto-rooms':{},'list-rooms':{innerHTML:'',folds:[],querySelectorAll(){return this.folds;}},'export-rooms':{innerHTML:'',folds:[],querySelectorAll(){return this.folds;}},'handoff-search':{value:''}};
+ const elements={'room-campaign':{value:'c1'},'room-subject':{value:'s1'},'auto-rooms':{},'list-rooms':{innerHTML:'',folds:[],querySelectorAll(){return this.folds;}},'export-rooms':{innerHTML:'',folds:[],querySelectorAll(){return this.folds;}},'handoff-search':{value:''},'sort-rooms':{value:'old'},'students-file':{type:'file'},'proctors-file':{type:'file'},'load-csv':{},'load-proctors':{}};
  const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const context=vm.createContext({state,el:id=>elements[id],val:id=>elements[id].value,html,byId:(xs,id)=>xs.find(x=>x.id===id),nameOf:id=>id,fmt:String,sortItems:xs=>xs,table:(headers,rows)=>`<table><thead>${headers.map(x=>`<th>${x}</th>`).join('')}</thead><tbody>${rows.join('')}</tbody></table>`,row:items=>`<tr>${items.map(x=>`<td>${x}</td>`).join('')}</tr>`});
+ const context=vm.createContext({state,collator:new Intl.Collator('vi',{numeric:true}),el:id=>elements[id],val:id=>elements[id].value,html,byId:(xs,id)=>xs.find(x=>x.id===id),nameOf:id=>id,fmt:String,sortItems:xs=>xs,table:(headers,rows)=>`<table><thead>${headers.map(x=>`<th>${x}</th>`).join('')}</thead><tbody>${rows.join('')}</tbody></table>`,row:items=>`<tr>${items.map(x=>`<td>${x}</td>`).join('')}</tr>`});
  vm.runInContext(source.slice(source.indexOf('function roomSubjectId('),source.indexOf("document.addEventListener('click',e=>{",source.indexOf('function drawExport('))),context);
  const call=(fn,...args)=>context[fn](...args);
- return {c,c2,elements,call};
+ return {c,c2,elements,call,context,state};
 }
 test('assigned subjects are hidden from the allocation picker; reset and switching campaigns restore eligible subjects',()=>{
  const {c,elements,call}=fixture(),picker=elements['room-subject'];
@@ -39,4 +39,19 @@ test('handoff is a flat eight-column table, filters by room and retains export c
 test('package timing is based on planned subject schedule, including exact start and end boundaries',()=>{
  const {call}=fixture(),session={plannedStart:'2026-11-27T07:00:00Z',durationMinutes:45},start=Date.parse(session.plannedStart);
  assert.equal(call('packageTiming',session,start-1).label,'Chưa diễn ra');assert.equal(call('packageTiming',session,start).label,'Đang diễn ra');assert.equal(call('packageTiming',session,start+45*60000).label,'Đã diễn ra');assert.equal(call('packageTiming',{},start).label,'Chưa có lịch');
+});
+
+test('published campaign keeps unfinished subject allocation enabled and tells admin to reuse shared roster',()=>{
+ const {c,elements,call}=fixture();c.exportedAt='2026-12-04T01:00:00Z';c.students=[{code:'SV1'}];c.proctors=[{code:'GT1'},{code:'GT2'}];
+ elements['roster-output']={textContent:'',classList:{toggle(){}}};
+ call('renderRoomSubjects','s3');assert.equal(elements['auto-rooms'].disabled,false);assert.match(elements['room-subject'].innerHTML,/value="s3"/);assert.match(elements['roster-output'].textContent,/không nhập lại Excel/);
+});
+
+test('sort by subject exam date and retain independently collapsed package groups',()=>{
+ const {c,elements,call,context,state}=fixture();c.subjectExams[0].plannedStart='2026-12-09T08:00:00Z';c.subjectExams[1].plannedStart='2026-12-07T08:00:00Z';
+ elements['sort-rooms'].value='date-asc';call('drawRoom');assert(elements['list-rooms'].innerHTML.indexOf('c1:s2')<elements['list-rooms'].innerHTML.indexOf('c1:s1'));
+ elements['sort-rooms'].value='date-desc';call('drawRoom');assert(elements['list-rooms'].innerHTML.indexOf('c1:s1')<elements['list-rooms'].innerHTML.indexOf('c1:s2'));
+ c.subjectExams.forEach(x=>delete x.plannedStart);state.imports=[{id:'receipt1',campaignId:'c1',roomId:'r1',hasReceipt:true}];call('drawExport');assert.match(elements['export-rooms'].innerHTML,/data-result-receipt="receipt1"/);
+ vm.runInContext(`handoffFolds.set(JSON.stringify(['c1','s1']),false)`,context);call('drawExport');assert.doesNotMatch(elements['export-rooms'].innerHTML,/data-export="c1:r1"/);assert.match(elements['export-rooms'].innerHTML,/data-export="c1:r2"/);
+ elements['handoff-search'].value='r2';call('drawExport');elements['handoff-search'].value='';call('drawExport');assert.doesNotMatch(elements['export-rooms'].innerHTML,/data-export="c1:r1"/);
 });
