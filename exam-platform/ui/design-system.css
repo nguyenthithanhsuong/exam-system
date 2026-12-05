@@ -1,3 +1,3 @@
 ﻿/* UHS shared foundation. Offline assets, one token source, no copied CSS. */
-@import url('./tokens.css');
-@import url('./components.css');
+@import url("./tokens.css");
+@import url("./components.css");

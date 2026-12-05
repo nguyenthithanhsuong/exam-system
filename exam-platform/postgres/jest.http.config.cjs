@@ -1,1 +1,6 @@
-module.exports={testEnvironment:'node',testMatch:['**/integration/*.http.cjs'],transform:{},testTimeout:30000};
+module.exports = {
+  testEnvironment: "node",
+  testMatch: ["**/integration/*.http.cjs"],
+  transform: {},
+  testTimeout: 30000,
+};
