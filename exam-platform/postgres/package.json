@@ -1,0 +1,73 @@
+{
+  "name": "exam-platform-postgres",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d --wait office-db lan-db",
+    "db:down": "docker compose down",
+    "db:generate": "prisma generate --config khao-thi/prisma.config.ts && prisma generate --config thi/prisma.config.ts",
+    "db:migrate": "prisma migrate deploy --config khao-thi/prisma.config.ts && prisma migrate deploy --config thi/prisma.config.ts",
+    "studio:khao-thi": "prisma studio --config khao-thi/prisma.config.ts --port 5555",
+    "studio:thi": "prisma studio --config thi/prisma.config.ts --port 5556",
+    "dev:khao-thi": "node launch.mjs khao-thi",
+    "dev:thi": "node launch.mjs thi",
+    "test:static": "node --test tests/*.test.mjs",
+    "simulate:lan:preview": "tsx simulate-lan.mjs --preview",
+    "simulate:lan:apply": "tsx simulate-lan.mjs --apply",
+    "setup:env": "node setup-env.mjs",
+    "docker:apps:up": "docker compose --profile apps up -d --build --wait",
+    "api:khao-thi": "tsx start.mjs khao-thi",
+    "api:thi": "tsx start.mjs thi",
+    "db:status": "tsx db-operations.mjs status",
+    "db:snapshot": "tsx db-operations.mjs snapshot",
+    "db:clean": "tsx db-operations.mjs clean",
+    "db:seed": "tsx db-operations.mjs seed",
+    "db:cascade:preview": "tsx db-operations.mjs cascade-preview",
+    "db:cascade:apply": "tsx db-operations.mjs cascade-apply",
+    "seed:admin": "node seed-office-admin.mjs",
+    "seed:admin:apply": "node seed-office-admin.mjs --apply --confirm=SEED_OFFICE_ADMIN",
+    "test:jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand",
+    "test:real": "node run-real-tests.mjs",
+    "test:load": "docker compose --profile load run --rm k6",
+    "docker:status": "docker compose --profile apps ps",
+    "docker:logs": "docker compose --profile apps logs --tail=80 office-app lan-app",
+    "db:validate": "prisma validate --config khao-thi/prisma.config.ts && prisma validate --config thi/prisma.config.ts",
+    "typecheck:backend": "tsc -p tsconfig.backend.json",
+    "test:load:exam": "docker compose --profile load run --rm -e DEMO_ONLY -e SUBMIT k6 run /scripts/exam.js",
+    "db:inspect": "tsx inspect-db.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.6.3",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/platform-express": "12.6.3",
+    "@nestjs/swagger": "12.0.2",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "argon2": "0.45.2",
+    "dotenv": "18.0.8",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "12.6.3",
+    "@types/node": "^24.0.0",
+    "jest": "30.5.2",
+    "playwright-core": "1.57.0",
+    "prisma": "7.10.1",
+    "socket.io-client": "^4.8.1",
+    "supertest": "7.3.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    },
+    "ws": "8.23.0"
+  }
+}

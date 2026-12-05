@@ -1,0 +1,9 @@
+.env
+node_modules/
+generated/
+.next-office/
+.next-lan/
+web/.next-office/
+web/.next-lan/
+web/next-env.d.ts
+load/credentials.json

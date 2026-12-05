@@ -20,8 +20,8 @@ if (!process.stdin.isTTY || !process.stdout.isTTY) {
 const platform = join(root, 'exam-platform');
 const prototype = join(root, 'prototype');
 const specs = [
-  { id:'office', title:'KHAO THI', port:3000, endpoint:'/api/health', expected:'khao-thi', cmd:process.execPath, args:['--env-file=khao-thi/.env','khao-thi/server.mjs'], cwd:platform, env:join(platform,'khao-thi','.env') },
-  { id:'exam', title:'THI LAN', port:3001, endpoint:'/api/health', expected:'thi', cmd:process.execPath, args:['--env-file=thi/.env','thi/server.mjs'], cwd:platform, env:join(platform,'thi','.env') },
+  { id:'office', title:'KHAO THI', port:3000, endpoint:'/api/health', expected:'khao-thi', cmd:process.execPath, args:['postgres/launch.mjs','khao-thi'], cwd:platform, env:join(platform,'khao-thi','.env') },
+  { id:'exam', title:'THI LAN', port:3001, endpoint:'/api/health', expected:'thi', cmd:process.execPath, args:['postgres/launch.mjs','thi'], cwd:platform, env:join(platform,'thi','.env') },
   { id:'proto', title:'PROTOTYPE (WEB + API)', port:4000, endpoint:'/', cmd:process.execPath, args:['scripts/dev-prototype.mjs'], cwd:prototype, env:join(prototype,'.env') },
 ];
 const selectedSpecs=specs.filter(s=>mode==='all'||(mode==='system'&&s.id!=='proto')||(mode==='prototype'&&s.id==='proto')||(mode==='faculty'&&s.id==='office')||(mode==='testing'&&s.id==='exam'));
@@ -105,7 +105,7 @@ let dockerStatus='not checked',dockerDetails=[];
 function queryDocker(){
   const projects=[
     {label:'PROTOTYPE (Postgres/pgAdmin)',cwd:prototype,args:['compose','ps','-a','--format','json']},
-    {label:'SYSTEM (Khao Thi/Thi LAN)',cwd:platform,args:['compose','-f','compose.yaml','ps','-a','--format','json']},
+    {label:'SYSTEM (Khao Thi/Thi LAN)',cwd:join(platform,'postgres'),args:['compose','--profile','apps','ps','-a','--format','json']},
   ];
   return Promise.all(projects.map(project=>new Promise(resolve=>{
     const child=execFile('docker',project.args,{cwd:project.cwd,windowsHide:true,timeout:5000,maxBuffer:1024*1024},(err,out)=>{

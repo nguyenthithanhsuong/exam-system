@@ -40,11 +40,11 @@ jobs:
       - name: Check dependencies
         run: npm audit --audit-level=high
       - name: Full native regression on isolated temporary databases
-        run: npm run check
+        run: npm run check:legacy
       - name: Install Chromium for browser checks
         run: npx playwright-core install --with-deps chromium
       - name: Browser interactions and responsive layouts
-        run: npm run test:ui
+        run: npm run test:ui:legacy
       - name: Upload fictional test screenshots and report
         if: always()
         uses: actions/upload-artifact@v4
@@ -113,30 +113,55 @@ jobs:
       - name: Create ephemeral test credentials and storage
         run: |
           npm --prefix exam-platform run setup
-          node exam-platform/scripts/prepare-docker.mjs
-          sudo chown -R 1000:1000 exam-platform/khao-thi/data exam-platform/thi/data
+          node exam-platform/postgres/setup-env.mjs
       - name: Validate independent Compose project
         run: |
           docker compose -f exam-platform/compose.yaml config --quiet
-          test "$(docker compose -f exam-platform/compose.yaml config --format json | node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).name')" = 'exam-platform-system'
+          test "$(docker compose -f exam-platform/compose.yaml config --format json | node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).name')" = 'exam-platform-postgres-candidate'
       - name: Build and start both services
-        run: docker compose -f exam-platform/compose.yaml up -d --build --wait
+        run: docker compose --env-file exam-platform/postgres/.env -f exam-platform/postgres/compose.yaml --profile apps up -d --build --wait
       - name: "Real HTTP smoke: both apps, separate ports"
         run: |
-          node -e "Promise.all([[3000,'khao-thi'],[3001,'thi']].map(async ([p,app])=>{let r=await fetch('http://127.0.0.1:'+p+'/api/health');let j=await r.json();if(!r.ok||j.app!==app)throw Error(app+' unhealthy')})).catch(e=>{console.error(e);process.exitCode=1})"
+          node -e "Promise.all([[3000,'khao-thi'],[3001,'thi']].map(async ([p,app])=>{let r=await fetch('http://127.0.0.1:'+p+'/api/health');let j=await r.json();if(!r.ok||j.app!==app||j.database!=='postgresql')throw Error(app+' unhealthy')})).catch(e=>{console.error(e);process.exitCode=1})"
+      - name: k6 smoke against Docker LAN app
+        working-directory: exam-platform
+        run: npm run test:load
       - name: Show Compose status
         if: always()
-        run: docker compose -f exam-platform/compose.yaml ps -a
+        run: docker compose --env-file exam-platform/postgres/.env -f exam-platform/postgres/compose.yaml --profile apps ps -a
       - name: Check packaged UHS assets on both services
         run: |
           node --input-type=module -e "for(const p of [3000,3001])for(const [path,mime]of [['/ui/assets/uhs-emblem.png','image/png'],['/ui/assets/InterVariable.woff2','font/woff2'],['/ui/components.js','text/javascript']]){const r=await fetch('http://127.0.0.1:'+p+path);if(!r.ok||!r.headers.get('content-type').startsWith(mime))throw Error('Missing image asset '+p+path);await r.arrayBuffer()}"
       - name: Stop only Exam Platform project (preserve data)
         if: always()
-        run: docker compose -f exam-platform/compose.yaml down
+        run: docker compose --env-file exam-platform/postgres/.env -f exam-platform/postgres/compose.yaml --profile apps down
+
+  postgres-cutover:
+    name: 'Required - PostgreSQL, NestJS and real integration'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: exam-platform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run pg:prepare
+      - run: npm --prefix postgres audit --audit-level=high
+      - run: npm run check
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run test:ui
+      - name: Stop test databases (preserve volumes)
+        if: always()
+        run: npm run docker:down
 
   delivery:
     name: 'Required - clean handover package and independent setup'
-    needs: [frontend-regression, khao-thi, thi-lan, docker-system]
+    needs: [frontend-regression, khao-thi, thi-lan, docker-system, postgres-cutover]
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -156,7 +181,8 @@ jobs:
             $names = @($zip.Entries | ForEach-Object FullName)
             if ($names | Where-Object { $_ -match '(^|/)prototype/|(^|/)\.env$|(^|/)(data|outputs)/[^/]+\.(json|jsonl)$' }) { throw 'Unsafe delivery contents' }
             if (-not ($names | Where-Object { $_ -match 'khao-thi/server.mjs$' })) { throw 'Missing Khao Thi' }
-            if (-not ($names | Where-Object { $_ -match 'thi/server.mjs$' })) { throw 'Missing Thi LAN' }
+            if (-not ($names | Where-Object { $_ -match 'thi/server.mjs$' })) { throw 'Missing Thi LAN legacy reference' }
+            if (-not ($names | Where-Object { $_ -match 'postgres/start.mjs$' })) { throw 'Missing PostgreSQL/Nest runtime' }
           } finally { $zip.Dispose() }
       - uses: actions/upload-artifact@v4
         with:

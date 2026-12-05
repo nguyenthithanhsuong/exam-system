@@ -1,0 +1,89 @@
+HUONG DAN CAI DAT — EXAM PLATFORM (02/12/2026)
+Khao thi + Thi LAN, Windows PowerShell, Node 24.15+ (<25), Docker Desktop.
+Bản này dành cho phát triển/kiểm thử; chưa nghiệm thu thi thật.
+
+1. KIỂM TRA VÀ CÀI MỚI (ở exam-platform)
+    node -v
+    docker compose version
+    npm ci
+    npm run setup
+    npm --prefix postgres run setup:env
+    npm --prefix postgres ci
+    npm run db:up
+    npm --prefix postgres run db:generate
+    npm run db:migrate
+Không chạy setup/seed lại nếu đã có tài khoản/dữ liệu. Giữ các .env.
+
+2. CẬP NHẬT TỪ BẢN POSTGRESQL CŨ
+Dừng cả app và Studio; giữ PostgreSQL. Kiểm tra Docker volumes và pg_dump
+cả hai DB, xác nhận file backup tồn tại trước khi migrate. Giữ project name
+exam-platform-postgres-candidate để không tạo volume mới nhầm lẫn.
+    npm run db:up
+    npm --prefix postgres run db:generate
+    npm run db:migrate
+    npm run db:inspect
+    npm run check
+    npm run test:ui
+Không cần reset, clean, seed lại, hoặc import SQLite. Nếu migrate thất bại,
+không xóa migration/volume; lưu log và xử lý lỗi trước khi chạy app.
+
+3. CHẠY APP
+Hai PowerShell ở exam-platform:
+    npm run dev:khao-thi        http://localhost:3000
+    npm run dev:thi             http://localhost:3001
+Swagger: /docs ở mỗi app.
+Hoặc chạy app bằng Docker: npm run docker:up; npm run docker:status.
+Dừng Docker: npm run docker:down (không dùng -v).
+Không chạy dev server và Docker app cùng port.
+
+4. DATABASE
+    npm run studio:khao-thi     http://localhost:5555
+    npm run studio:thi          http://localhost:5556
+    npm run db:status
+    npm run db:inspect
+PostgreSQL office: 127.0.0.1:5545, exam_office.
+PostgreSQL LAN: 127.0.0.1:5546, exam_lan.
+Không sửa StoreRevision hoặc vô hiệu hóa trigger. App giữ một gói LAN hiện hành.
+
+5. TÀI KHOẢN
+    npm run seed:admin          xem trạng thái
+    npm run seed:admin:apply    tạo lần đầu nếu chưa có
+Khảo thí username khaothi; mật khẩu hiển thị một lần. ADMIN LAN dùng mã
+ADMIN và ROOM_ADMIN_TOKEN trong thi/.env. PIN sinh viên theo Excel phòng.
+Giữ EXAM_TRANSFER_KEY khớp ở hai app, không tự đổi khi còn gói cũ/PIN vault.
+Khóa bí mật và cấu hình lưu .env; không gửi file này cho người khác.
+
+6. KẾT NỐI LAN
+Chạy dev: THI_HOST=0.0.0.0 trong thi/.env; restart Thi LAN.
+Chạy Docker: THI_BIND_IP=IP máy chủ (hoặc 0.0.0.0) trong postgres/.env.
+Windows Firewall chỉ cho phép mạng nội bộ cần thiết. Dùng ipconfig tìm IP.
+Máy sinh viên truy cập http://IP-MAY-CHU:3001, không cài Node/Docker.
+HTTP LAN không mã hóa transport; cần TLS và mạng được quản lý khi nghiệm thu.
+
+7. NGHIỆP VỤ
+Khảo thí nhập môn/CĐR, câu hỏi, ma trận, tạo kỳ thi/môn/đề, khóa đề đúng barem,
+phân phòng, khóa phân công, xuất gói thi JSON mã hóa và PIN Excel.
+Thi LAN nhập gói -> xác nhận -> mở ca -> sinh viên làm bài -> xử lý sự cố,
+đình chỉ nếu cần -> kết thúc -> xuất kết quả JSON -> Khảo thí nhập -> đối soát.
+PIN không đổi khi xuất lại. Không tự sửa JSON mã hóa. Kết quả gồm nhật ký và
+chi tiết bài làm trong phạm vi dữ liệu đã ghi nhận.
+
+8. SEED/TEST
+Chỉ dùng DB demo, sau khi xác nhận không có dữ liệu cần giữ:
+    npm run seed:examples:preview
+    npm run seed:examples:apply
+    npm run seed:examples:verify
+Không bắt buộc seed lại sau migration.
+    npm run test:load
+    npm run test:load:exam
+k6 cần app Docker và credentials demo theo postgres/load/exam.js.
+    npm --prefix postgres audit --omit=dev
+    npm --prefix postgres audit
+Không tự npm audit fix --force.
+
+9. CLEAN SOURCE
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\retire-legacy.ps1
+Xem trước. Khi đã backup source, thêm -Apply để chuyển file legacy ra ngoài repo.
+Không đụng .env, data, outputs, DB volumes, Prototype source hoặc GreenPlus.
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-delivery.ps1
+Đóng ZIP source sau khi retire. Không gửi backup .env, PIN, dữ liệu thật.

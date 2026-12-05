@@ -1,0 +1,101 @@
+name: exam-platform-postgres-candidate
+services:
+  office-db:
+    image: postgres:16
+    networks: [office_net]
+    environment:
+      POSTGRES_USER: exam_office
+      POSTGRES_PASSWORD: ${OFFICE_PG_PASSWORD:?set OFFICE_PG_PASSWORD}
+      POSTGRES_DB: exam_office
+    ports:
+      - "127.0.0.1:5545:5432"
+    volumes:
+      - office_db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U exam_office -d exam_office']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  lan-db:
+    image: postgres:16
+    networks: [lan_net]
+    environment:
+      POSTGRES_USER: exam_lan
+      POSTGRES_PASSWORD: ${LAN_PG_PASSWORD:?set LAN_PG_PASSWORD}
+      POSTGRES_DB: exam_lan
+    ports:
+      - "127.0.0.1:5546:5432"
+    volumes:
+      - lan_db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U exam_lan -d exam_lan']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  office-app:
+    profiles: [apps]
+    networks: [office_net]
+    build:
+      context: ..
+      dockerfile: postgres/Dockerfile
+    env_file:
+      - path: ../khao-thi/.env
+        format: raw
+    environment:
+      KHAO_THI_DATABASE_URL: ${OFFICE_CONTAINER_DATABASE_URL:?set OFFICE_CONTAINER_DATABASE_URL}
+      KHAO_THI_PORT: 3000
+      EXAM_WEB_HOST: 0.0.0.0
+    command: [sh, -c, 'node wait-for-db.mjs khao-thi && npx --no-install prisma migrate deploy --config khao-thi/prisma.config.ts && exec node launch.mjs khao-thi']
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      office-db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(async r=>process.exit(r.ok&&(await r.json()).database==='postgresql'?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  lan-app:
+    profiles: [apps]
+    networks: [lan_net]
+    build:
+      context: ..
+      dockerfile: postgres/Dockerfile
+    env_file:
+      - path: ../thi/.env
+        format: raw
+    environment:
+      THI_DATABASE_URL: ${LAN_CONTAINER_DATABASE_URL:?set LAN_CONTAINER_DATABASE_URL}
+      THI_PORT: 3001
+      EXAM_WEB_HOST: 0.0.0.0
+    command: [sh, -c, 'node wait-for-db.mjs thi && npx --no-install prisma migrate deploy --config thi/prisma.config.ts && exec node launch.mjs thi']
+    ports:
+      - "${THI_BIND_IP:-127.0.0.1}:3001:3001"
+    depends_on:
+      lan-db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/api/health').then(async r=>process.exit(r.ok&&(await r.json()).database==='postgresql'?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  k6:
+    profiles: [load]
+    image: grafana/k6:0.58.0
+    networks: [lan_net]
+    volumes:
+      - ./load:/scripts:ro
+    environment:
+      BASE_URL: http://lan-app:3001
+    command: [run, /scripts/smoke.js]
+volumes:
+  office_db:
+  lan_db:
+networks:
+  office_net:
+  lan_net:

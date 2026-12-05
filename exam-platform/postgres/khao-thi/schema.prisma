@@ -1,0 +1,227 @@
+// PostgreSQL compatibility schema for Khảo thí (candidate).
+// Complex nested snapshots and PIN hashes are in `data` (JSON string) columns.
+// Use the app UI/API for writes that must pass examination business rules.
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/khao-thi"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Subject {
+  id String @id
+  code String
+  name String
+  data String
+  questions Question[]
+  campaigns CampaignSubject[]
+}
+
+model Question {
+  id String @id
+  subjectId String
+  outcomeCode String
+  difficulty Int
+  type String
+  stem String
+  version Int
+  data String
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  @@index([subjectId], map: "Question_subject_idx")
+  @@index([subjectId, outcomeCode, difficulty], map: "Question_subjectId_outcomeCode_difficulty_idx")
+}
+
+model ExamMatrix {
+  id String @id
+  code String
+  name String
+  archivedAt String?
+  data String
+  @@index([code], map: "ExamMatrix_code_idx")
+}
+
+model Campaign {
+  id String @id
+  code String
+  name String
+  plannedStart String?
+  durationMinutes Int?
+  exportedAt String?
+  data String
+  subjects CampaignSubject[]
+  students Student[]
+  proctors Proctor[]
+  operators CampaignOperator[]
+  rooms ExamRoom[]
+  papers ExamPaper[]
+  @@index([code], map: "Campaign_code_idx")
+}
+
+model CampaignSubject {
+  id String @id
+  campaignId String
+  subjectId String
+  position Int
+  schedulePosition Int
+  plannedStart String?
+  durationMinutes Int
+  metadata String
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  @@unique([campaignId, subjectId])
+  @@index([subjectId])
+}
+
+model Student {
+  id String @id
+  campaignId String
+  code String
+  name String
+  className String?
+  data String
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  assignments RoomStudent[]
+  @@unique([campaignId, code])
+}
+
+model Proctor {
+  id String @id
+  campaignId String
+  code String
+  name String
+  data String
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  assignments RoomProctor[]
+  @@unique([campaignId, code])
+}
+
+model CampaignOperator {
+  id String @id
+  campaignId String
+  code String
+  name String
+  data String
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  @@index([campaignId], map: "CampaignOperator_campaignId_idx")
+}
+
+model ExamRoom {
+  id String @id
+  campaignId String
+  code String
+  physicalCode String
+  lockedAt String?
+  data String
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  students RoomStudent[]
+  proctors RoomProctor[]
+  @@unique([id, campaignId])
+  @@index([campaignId], map: "ExamRoom_campaign_idx")
+}
+
+model RoomStudent {
+  id String @id
+  roomId String
+  campaignId String
+  studentCode String
+  position Int
+  room ExamRoom @relation(fields: [roomId, campaignId], references: [id, campaignId], onDelete: Cascade)
+  student Student @relation(fields: [campaignId, studentCode], references: [campaignId, code], onDelete: Restrict)
+  @@unique([roomId, studentCode])
+  @@index([roomId], map: "RoomStudent_roomId_idx")
+  @@index([campaignId, studentCode], map: "RoomStudent_campaignId_studentCode_idx")
+}
+
+model RoomProctor {
+  id String @id
+  roomId String
+  campaignId String
+  proctorCode String
+  position Int
+  room ExamRoom @relation(fields: [roomId, campaignId], references: [id, campaignId], onDelete: Cascade)
+  proctor Proctor @relation(fields: [campaignId, proctorCode], references: [campaignId, code], onDelete: Restrict)
+  @@unique([roomId, proctorCode])
+  @@index([roomId], map: "RoomProctor_roomId_idx")
+  @@index([campaignId, proctorCode], map: "RoomProctor_campaignId_proctorCode_idx")
+}
+
+model ExamPaper {
+  id String @id
+  campaignId String
+  title String
+  status String
+  data String
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  @@index([campaignId, status], map: "ExamPaper_campaignId_status_idx")
+}
+
+model ResultImport {
+  id String @id
+  campaignId String
+  roomId String?
+  exportId String?
+  receivedAt String?
+  data String
+  scoreVersions ResultVersion[]
+  @@index([campaignId], map: "ResultImport_campaign_idx")
+  @@index([roomId], map: "ResultImport_roomId_idx")
+  @@index([exportId], map: "ResultImport_exportId_idx")
+}
+
+model AuditLog {
+  id String @id
+  at String?
+  action String?
+  data String
+  @@index([at], map: "AuditLog_at_idx")
+}
+
+model AppMeta {
+  key String @id
+  value String
+}
+
+// Refresh sessions are independent of exported exam snapshots.
+model AuthSession {
+  id String @id
+  code String
+  role String
+  bundleId String?
+  expiresAt DateTime
+  refreshHash String
+  credentialTag String
+  @@index([expiresAt])
+  @@index([role, code])
+}
+
+// Content-addressed evidence storage inside the school's PostgreSQL instance.
+model EvidenceFile {
+  id String @id
+  base64 String
+  byteLength Int
+}
+
+// Monotonic revision maintained by database triggers.
+model StoreRevision {
+  id Int @id
+  revision BigInt @default(0)
+}
+
+// Explicitly recorded numeric scores, separate from immutable imported MCQ results.
+model ResultVersion {
+  id String @id
+  resultImportId String
+  studentCode String
+  version Int
+  scoreHundredths Int
+  maxScoreHundredths Int
+  kind String
+  reason String
+  actor String
+  createdAt String
+  resultImport ResultImport @relation(fields: [resultImportId], references: [id], onDelete: Restrict)
+  @@unique([resultImportId, studentCode, version])
+}

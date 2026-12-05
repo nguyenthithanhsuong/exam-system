@@ -3,7 +3,7 @@ const fileOperations=new Set([
  '/api/subjects/import/preview','/api/subjects/import/apply','/api/questions/import',
  '/api/questions/import/word','/api/questions/import/excel','/api/questions/import/draft/commit',
  '/api/matrices/import/excel','/api/roster/import/excel','/api/results/import',
- '/api/results/import/preview','/api/secure/exchange.xlsx','/api/secure/exchange/decode',
+ '/api/results/import/preview','/api/results/receipt/recover','/api/secure/exchange.xlsx','/api/secure/exchange/decode',
  '/api/credentials/export.xlsx','/api/admin/import','/api/admin/import-xlsx',
  '/api/admin/receipt','/api/admin/receipt-xlsx','/api/admin/export-results','/api/admin/export-results-xlsx',
 ]);

@@ -1,0 +1,610 @@
+TAP version 13
+# Subtest: validate recorded answer detail, exact question and option permutations
+ok 1 - validate recorded answer detail, exact question and option permutations
+  ---
+  duration_ms: 1.861923
+  type: 'test'
+  ...
+# Subtest: suspended attempt keeps evidence separate from graded answers and filters timeline by student
+ok 2 - suspended attempt keeps evidence separate from graded answers and filters timeline by student
+  ---
+  duration_ms: 1.458043
+  type: 'test'
+  ...
+# Subtest: legacy result preserves final answers without inventing displayed order or timeline
+ok 3 - legacy result preserves final answers without inventing displayed order or timeline
+  ---
+  duration_ms: 0.213652
+  type: 'test'
+  ...
+# Subtest: JWT access expiration, rotation, revocation, app isolation and refresh replay
+ok 4 - JWT access expiration, rotation, revocation, app isolation and refresh replay
+  ---
+  duration_ms: 2.78692
+  type: 'test'
+  ...
+# Subtest: student refresh policy blocks released session and registry does not prolong absolute expiry
+ok 5 - student refresh policy blocks released session and registry does not prolong absolute expiry
+  ---
+  duration_ms: 0.601929
+  type: 'test'
+  ...
+# Subtest: calendar range is date-only, validates every independent subject in school time and leaves legacy API accepted
+ok 6 - calendar range is date-only, validates every independent subject in school time and leaves legacy API accepted
+  ---
+  duration_ms: 2.44829
+  type: 'test'
+  ...
+# Subtest: Postgres codec persists the calendar and both subject schedules; archive uses actual subject deadlines
+ok 7 - Postgres codec persists the calendar and both subject schedules; archive uses actual subject deadlines
+  ---
+  duration_ms: 2.187805
+  type: 'test'
+  ...
+# Subtest: campaign editor shows two date-only fields, subject schedule includes end time and legacy range can be inferred
+ok 8 - campaign editor shows two date-only fields, subject schedule includes end time and legacy range can be inferred
+  ---
+  duration_ms: 2.571215
+  type: 'test'
+  ...
+# Subtest: normalized membership keeps both subject and schedule order, legacy metadata and original timestamp
+ok 9 - normalized membership keeps both subject and schedule order, legacy metadata and original timestamp
+  ---
+  duration_ms: 0.690664
+  type: 'test'
+  ...
+# Subtest: Existing LAN integration workflow on async compatibility handlers (mock Prisma)
+ok 10 - Existing LAN integration workflow on async compatibility handlers (mock Prisma)
+  ---
+  duration_ms: 4106.482094
+  type: 'test'
+  ...
+# Subtest: default commands target PostgreSQL launcher and PostgreSQL maintenance
+ok 11 - default commands target PostgreSQL launcher and PostgreSQL maintenance
+  ---
+  duration_ms: 2.228217
+  type: 'test'
+  ...
+# Subtest: Backend-first launch preserves original static UI and removes Next from runtime
+ok 12 - Backend-first launch preserves original static UI and removes Next from runtime
+  ---
+  duration_ms: 2.193358
+  type: 'test'
+  ...
+# Subtest: Swagger inventory contains unique declared method/path pairs and critical routes
+ok 13 - Swagger inventory contains unique declared method/path pairs and critical routes
+  ---
+  duration_ms: 0.269467
+  type: 'test'
+  ...
+# Subtest: Monorepo launcher targets PostgreSQL
+ok 14 - Monorepo launcher targets PostgreSQL # SKIP Root launcher is not part of standalone source ZIP
+  ---
+  duration_ms: 0.091148
+  type: 'test'
+  ...
+# Subtest: database integrity inspection is scoped to the two expected local databases and uses SELECT only
+ok 15 - database integrity inspection is scoped to the two expected local databases and uses SELECT only
+  ---
+  duration_ms: 1.784536
+  type: 'test'
+  ...
+# Subtest: bounded command captures success and reports nonzero exit
+ok 16 - bounded command captures success and reports nonzero exit
+  ---
+  duration_ms: 60.293737
+  type: 'test'
+  ...
+# Subtest: bounded command terminates hung CLI even if it ignores SIGTERM
+ok 17 - bounded command terminates hung CLI even if it ignores SIGTERM
+  ---
+  duration_ms: 255.406102
+  type: 'test'
+  ...
+# Subtest: cleanup checks are limited to exact isolated project; all three must be empty
+ok 18 - cleanup checks are limited to exact isolated project; all three must be empty
+  ---
+  duration_ms: 1.104178
+  type: 'test'
+  ...
+# Subtest: LAN evidence is deduplicated in a separate table, exact bytes survive export and legacy read
+ok 19 - LAN evidence is deduplicated in a separate table, exact bytes survive export and legacy read
+  ---
+  duration_ms: 3.440548
+  type: 'test'
+  ...
+# Subtest: Office evidence stays with archived results; cascade removes only unreferenced files
+ok 20 - Office evidence stays with archived results; cascade removes only unreferenced files
+  ---
+  duration_ms: 1.300044
+  type: 'test'
+  ...
+# Subtest: Next export exposes only approved pages and static assets for each app
+ok 21 - Next export exposes only approved pages and static assets for each app
+  ---
+  duration_ms: 0.898548
+  type: 'test'
+  ...
+# Subtest: Next inline hydration only has exact script hashes; no unsafe-inline/eval script policy
+ok 22 - Next inline hydration only has exact script hashes; no unsafe-inline/eval script policy
+  ---
+  duration_ms: 1.155656
+  type: 'test'
+  ...
+# Subtest: Next serving validates method, app, and missing build; HEAD does not send body
+ok 23 - Next serving validates method, app, and missing build; HEAD does not send body
+  ---
+  duration_ms: 2.630353
+  type: 'test'
+  ...
+# Subtest: load config rejects non-isolated database URL and out-of-range sizes
+ok 24 - load config rejects non-isolated database URL and out-of-range sizes
+  ---
+  duration_ms: 5.251234
+  type: 'test'
+  ...
+# Subtest: load fixture verifies exact shuffled original answers, submitted status and detects missing/incorrect data
+ok 25 - load fixture verifies exact shuffled original answers, submitted status and detects missing/incorrect data
+  ---
+  duration_ms: 7.255862
+  type: 'test'
+  ...
+# Subtest: isolated load stack never publishes ports or uses normal environment/volumes; runner cleans only a random explicit project
+ok 26 - isolated load stack never publishes ports or uses normal environment/volumes; runner cleans only a random explicit project
+  ---
+  duration_ms: 0.956074
+  type: 'test'
+  ...
+# Subtest: compiled Next export is app-scoped, and old routes are untouched
+ok 27 - compiled Next export is app-scoped, and old routes are untouched
+  ---
+  duration_ms: 5.690116
+  type: 'test'
+  ...
+# Subtest: Next HTML is not cached and inline bootstrap scripts have CSP hashes
+ok 28 - Next HTML is not cached and inline bootstrap scripts have CSP hashes
+  ---
+  duration_ms: 2.654711
+  type: 'test'
+  ...
+# Subtest: compiled asset allowlist rejects traversal, private files and writes
+ok 29 - compiled asset allowlist rejects traversal, private files and writes
+  ---
+  duration_ms: 2.51504
+  type: 'test'
+  ...
+# Subtest: paper list filters by selected campaign, status and search together and preserves the selection
+ok 30 - paper list filters by selected campaign, status and search together and preserves the selection
+  ---
+  duration_ms: 9.516297
+  type: 'test'
+  ...
+# Subtest: campaign ordering is natural, preserves original paper order in state and resets a removed campaign selection
+ok 31 - campaign ordering is natural, preserves original paper order in state and resets a removed campaign selection
+  ---
+  duration_ms: 1.554378
+  type: 'test'
+  ...
+# Subtest: paper list has separate labelled campaign picker and sort mode wired to existing list renderer
+ok 32 - paper list has separate labelled campaign picker and sort mode wired to existing list renderer
+  ---
+  duration_ms: 0.195235
+  type: 'test'
+  ...
+# Subtest: new selection, reopened snapshot and explicit template override use matching preview/save matrices
+ok 33 - new selection, reopened snapshot and explicit template override use matching preview/save matrices
+  ---
+  duration_ms: 3.833131
+  type: 'test'
+  ...
+# Subtest: stale saved paper, wrong subject, locked paper and frozen room cannot randomize
+ok 34 - stale saved paper, wrong subject, locked paper and frozen room cannot randomize
+  ---
+  duration_ms: 1.88616
+  type: 'test'
+  ...
+# Subtest: composer identity row, editor before bank and toast style preserve intended structure
+ok 35 - composer identity row, editor before bank and toast style preserve intended structure
+  ---
+  duration_ms: 0.647128
+  type: 'test'
+  ...
+# Subtest: refresh survives registry restart, expires and never persists plaintext
+ok 36 - refresh survives registry restart, expires and never persists plaintext
+  ---
+  duration_ms: 6.179957
+  type: 'test'
+  ...
+# Subtest: conditional rotation rejects concurrent replay; role revocation preserves admin
+ok 37 - conditional rotation rejects concurrent replay; role revocation preserves admin
+  ---
+  duration_ms: 1.573287
+  type: 'test'
+  ...
+# Subtest: credential changes invalidate old access and refresh sessions
+ok 38 - credential changes invalidate old access and refresh sessions
+  ---
+  duration_ms: 0.612546
+  type: 'test'
+  ...
+# Subtest: report subject IDs distinguish reused physical rooms and include subjects without rooms
+ok 39 - report subject IDs distinguish reused physical rooms and include subjects without rooms
+  ---
+  duration_ms: 2.153494
+  type: 'test'
+  ...
+# Subtest: archived subjects come from paper snapshots, not live papers or shared room codes
+ok 40 - archived subjects come from paper snapshots, not live papers or shared room codes
+  ---
+  duration_ms: 0.61511
+  type: 'test'
+  ...
+# Subtest: Postgres schema defines every repository table and StoreRevision
+ok 41 - Postgres schema defines every repository table and StoreRevision
+  ---
+  duration_ms: 2.287386
+  type: 'test'
+  ...
+# Subtest: office codec retains question answer, Vietnamese text and history
+ok 42 - office codec retains question answer, Vietnamese text and history
+  ---
+  duration_ms: 1.275767
+  type: 'test'
+  ...
+# Subtest: LAN codec keeps submissions, presence, marks, logs and attachments
+ok 43 - LAN codec keeps submissions, presence, marks, logs and attachments
+  ---
+  duration_ms: 1.382769
+  type: 'test'
+  ...
+# Subtest: repository refuses stale data; successful changes do not remove history
+ok 44 - repository refuses stale data; successful changes do not remove history
+  ---
+  duration_ms: 7.628675
+  type: 'test'
+  ...
+# Subtest: failure in second table rolls back first table changes in mock transaction
+ok 45 - failure in second table rolls back first table changes in mock transaction
+  ---
+  duration_ms: 0.505974
+  type: 'test'
+  ...
+# Subtest: archive requires complete room results and every subject deadline
+ok 46 - archive requires complete room results and every subject deadline
+  ---
+  duration_ms: 0.480876
+  type: 'test'
+  ...
+# Subtest: revision cache reads table contents once, skips unchanged reads, reloads external edits, rejects stale mutation
+ok 47 - revision cache reads table contents once, skips unchanged reads, reloads external edits, rejects stale mutation
+  ---
+  duration_ms: 2.744497
+  type: 'test'
+  ...
+# Subtest: LAN hot path never fetches historical archives; close appends archive and clears attempts atomically
+ok 48 - LAN hot path never fetches historical archives; close appends archive and clears attempts atomically
+  ---
+  duration_ms: 4.149599
+  type: 'test'
+  ...
+# Subtest: answers normalize old snapshot with Unicode identifiers, preserve original indices and reject invalid values
+ok 49 - answers normalize old snapshot with Unicode identifiers, preserve original indices and reject invalid values
+  ---
+  duration_ms: 0.924176
+  type: 'test'
+  ...
+# Subtest: login throttle expires, resets on success, and bounds tracking
+ok 50 - login throttle expires, resets on success, and bounds tracking
+  ---
+  duration_ms: 0.313784
+  type: 'test'
+  ...
+# Subtest: scoped student save preserves other attempts, prior audit and archived packages, and rolls back on failure
+ok 51 - scoped student save preserves other attempts, prior audit and archived packages, and rolls back on failure
+  ---
+  duration_ms: 12.459955
+  type: 'test'
+  ...
+# Subtest: cache hit uses only the direct revision read, cache miss still uses a transaction
+ok 52 - cache hit uses only the direct revision read, cache miss still uses a transaction
+  ---
+  duration_ms: 0.413655
+  type: 'test'
+  ...
+# Subtest: question-scoped save never removes a different saved answer
+ok 53 - question-scoped save never removes a different saved answer
+  ---
+  duration_ms: 0.805256
+  type: 'test'
+  ...
+# Subtest: LAN refresh reuse is explicit; default refresh discards unsaved mutations and external revision always reloads
+ok 54 - LAN refresh reuse is explicit; default refresh discards unsaved mutations and external revision always reloads
+  ---
+  duration_ms: 0.928873
+  type: 'test'
+  ...
+# Subtest: assigned subjects are hidden from the allocation picker; reset and switching campaigns restore eligible subjects
+ok 55 - assigned subjects are hidden from the allocation picker; reset and switching campaigns restore eligible subjects
+  ---
+  duration_ms: 6.274058
+  type: 'test'
+  ...
+# Subtest: assigned room sections preserve collapse state and expose reset only for unlocked subject groups
+ok 56 - assigned room sections preserve collapse state and expose reset only for unlocked subject groups
+  ---
+  duration_ms: 2.640309
+  type: 'test'
+  ...
+# Subtest: handoff is a flat eight-column table, filters by room and retains export controls
+ok 57 - handoff is a flat eight-column table, filters by room and retains export controls
+  ---
+  duration_ms: 13.613818
+  type: 'test'
+  ...
+# Subtest: package timing is based on planned subject schedule, including exact start and end boundaries
+ok 58 - package timing is based on planned subject schedule, including exact start and end boundaries
+  ---
+  duration_ms: 1.672667
+  type: 'test'
+  ...
+# Subtest: readiness retries a startup failure and checks the expected app and database
+ok 59 - readiness retries a startup failure and checks the expected app and database
+  ---
+  duration_ms: 24.714589
+  type: 'test'
+  ...
+# Subtest: readiness never accepts another app and reports bounded startup timeout
+ok 60 - readiness never accepts another app and reports bounded startup timeout
+  ---
+  duration_ms: 51.062516
+  type: 'test'
+  ...
+# Subtest: readiness fails immediately on server exit
+ok 61 - readiness fails immediately on server exit
+  ---
+  duration_ms: 0.669521
+  type: 'test'
+  ...
+# Subtest: one-call delta includes only changed rows; no arbitrary tables or audit edits
+ok 62 - one-call delta includes only changed rows; no arbitrary tables or audit edits
+  ---
+  duration_ms: 1.42977
+  type: 'test'
+  ...
+# Subtest: one SQL call uses bound parameters, preserves untouched cached rows, rejects stale revisions
+ok 63 - one SQL call uses bound parameters, preserves untouched cached rows, rejects stale revisions
+  ---
+  duration_ms: 1.247685
+  type: 'test'
+  ...
+# Subtest: Office: malformed/non-object JSON and oversized request rejected
+ok 64 - Office: malformed/non-object JSON and oversized request rejected
+  ---
+  duration_ms: 7.759654
+  type: 'test'
+  ...
+# Subtest: LAN: malformed/non-object JSON and oversized request rejected
+ok 65 - LAN: malformed/non-object JSON and oversized request rejected
+  ---
+  duration_ms: 2.331793
+  type: 'test'
+  ...
+# Subtest: answer version CAS accepts retry but rejects stale/out-of-order write without altering saved answer
+ok 66 - answer version CAS accepts retry but rejects stale/out-of-order write without altering saved answer
+  ---
+  duration_ms: 2.233074
+  type: 'test'
+  ...
+# Subtest: student summary exposes only aggregate result for terminal submitted attempts
+ok 67 - student summary exposes only aggregate result for terminal submitted attempts
+  ---
+  duration_ms: 0.717164
+  type: 'test'
+  ...
+# Subtest: manual score versions preserve original result, require reason, reject stale versions and scale changes
+ok 68 - manual score versions preserve original result, require reason, reject stale versions and scale changes
+  ---
+  duration_ms: 0.859889
+  type: 'test'
+  ...
+# Subtest: office codec retains more than 1000 audit events and score history
+ok 69 - office codec retains more than 1000 audit events and score history
+  ---
+  duration_ms: 12.401477
+  type: 'test'
+  ...
+# Subtest: database readiness retries transient connection errors within budget and fails fast for invalid credentials
+ok 70 - database readiness retries transient connection errors within budget and fails fast for invalid credentials
+  ---
+  duration_ms: 1.229426
+  type: 'test'
+  ...
+# Subtest: submitted result authorization is restricted to matching bundle and terminal submission
+ok 71 - submitted result authorization is restricted to matching bundle and terminal submission
+  ---
+  duration_ms: 0.184969
+  type: 'test'
+  ...
+# Subtest: current recorded score is separate from original grade and has no private reason in summary
+ok 72 - current recorded score is separate from original grade and has no private reason in summary
+  ---
+  duration_ms: 0.407394
+  type: 'test'
+  ...
+# Subtest: exact wording ignores placement, reordered choices, Unicode composition, case and whitespace
+ok 73 - exact wording ignores placement, reordered choices, Unicode composition, case and whitespace
+  ---
+  duration_ms: 1.579763
+  type: 'test'
+  ...
+# Subtest: near wording is not exact and unrelated wording produces no warning
+ok 74 - near wording is not exact and unrelated wording produces no warning
+  ---
+  duration_ms: 0.450419
+  type: 'test'
+  ...
+# Subtest: school date display keeps canonical ISO date and time including leap-day and rejects invalid calendar
+ok 75 - school date display keeps canonical ISO date and time including leap-day and rejects invalid calendar
+  ---
+  duration_ms: 0.630191
+  type: 'test'
+  ...
+# Subtest: archived result progress exposes subject ID only, not paper snapshot or answers
+ok 76 - archived result progress exposes subject ID only, not paper snapshot or answers
+  ---
+  duration_ms: 0.270017
+  type: 'test'
+  ...
+# Subtest: legacy DRAFT composite paper migrates to subject-owned drafts; preserved published paper stays immutable
+ok 77 - legacy DRAFT composite paper migrates to subject-owned drafts; preserved published paper stays immutable
+  ---
+  duration_ms: 2.193337
+  type: 'test'
+  ...
+# Subtest: offline Excel and Word question files round-trip full Vietnamese labels and answers
+ok 78 - offline Excel and Word question files round-trip full Vietnamese labels and answers
+  ---
+  duration_ms: 14.159059
+  type: 'test'
+  ...
+# Subtest: Docker installs dependencies and generates Prisma as node without recursive ownership changes
+ok 79 - Docker installs dependencies and generates Prisma as node without recursive ownership changes
+  ---
+  duration_ms: 1.201301
+  type: 'test'
+  ...
+# Subtest: Exam Platform has independent database services, networks and volumes
+ok 80 - Exam Platform has independent database services, networks and volumes
+  ---
+  duration_ms: 1.004565
+  type: 'test'
+  ...
+# Subtest: Prototype uses a different Compose project
+ok 81 - Prototype uses a different Compose project # SKIP Prototype not in standalone ZIP
+  ---
+  duration_ms: 0.087922
+  type: 'test'
+  ...
+# Subtest: Docker images do not contain secrets, private data, or Prototype sources
+ok 82 - Docker images do not contain secrets, private data, or Prototype sources
+  ---
+  duration_ms: 0.3119
+  type: 'test'
+  ...
+# Subtest: McMIX-Pro imports per-question C/D, inline A option and <br> separator without technical question IDs
+ok 83 - McMIX-Pro imports per-question C/D, inline A option and <br> separator without technical question IDs
+  ---
+  duration_ms: 10.133781
+  type: 'test'
+  ...
+# Subtest: McMIX-Pro correct answer preference: underline before A tag, colors then default A
+ok 84 - McMIX-Pro correct answer preference: underline before A tag, colors then default A
+  ---
+  duration_ms: 1.882759
+  type: 'test'
+  ...
+# Subtest: McMIX-Pro can read A/B/C/D on one paragraph, and validates missing C/D
+ok 85 - McMIX-Pro can read A/B/C/D on one paragraph, and validates missing C/D
+  ---
+  duration_ms: 2.436524
+  type: 'test'
+  ...
+# Subtest: generated Word uses McMIX-Pro C and D for every question and roundtrips mixed levels
+ok 86 - generated Word uses McMIX-Pro C and D for every question and roundtrips mixed levels
+  ---
+  duration_ms: 2.0423
+  type: 'test'
+  ...
+# Subtest: McMIX-Pro without file subject can use subject selected in the import UI
+ok 87 - McMIX-Pro without file subject can use subject selected in the import UI
+  ---
+  duration_ms: 1.653053
+  type: 'test'
+  ...
+# Subtest: legacy labeled Word remains readable with or without the former lecturer line
+ok 88 - legacy labeled Word remains readable with or without the former lecturer line
+  ---
+  duration_ms: 2.001098
+  type: 'test'
+  ...
+# Subtest: public Word defaults to UHS / VNU-HCM, omits list count, and shows correct subject start/end times
+ok 89 - public Word defaults to UHS / VNU-HCM, omits list count, and shows correct subject start/end times
+  ---
+  duration_ms: 36.833845
+  type: 'test'
+  ...
+# Subtest: each existing page has a canonical URL and only known paths match
+ok 90 - each existing page has a canonical URL and only known paths match
+  ---
+  duration_ms: 1.793234
+  type: 'test'
+  ...
+# Subtest: initial canonical URL replaces, navigation pushes, history traversal never pushes
+ok 91 - initial canonical URL replaces, navigation pushes, history traversal never pushes
+  ---
+  duration_ms: 0.881669
+  type: 'test'
+  ...
+# Subtest: LAN role and attempt readiness constrain direct links and back/forward
+ok 92 - LAN role and attempt readiness constrain direct links and back/forward
+  ---
+  duration_ms: 0.161714
+  type: 'test'
+  ...
+# Subtest: shared routing module is explicitly public; LAN logo uses the same emblem as Office
+ok 93 - shared routing module is explicitly public; LAN logo uses the same emblem as Office
+  ---
+  duration_ms: 0.53732
+  type: 'test'
+  ...
+# Subtest: question import startup resets local review without reading or deleting shared staging
+ok 94 - question import startup resets local review without reading or deleting shared staging
+  ---
+  duration_ms: 2.055159
+  type: 'test'
+  ...
+# Subtest: request budget caps bursts, resets at the boundary, isolates clients and bounds memory
+ok 95 - request budget caps bursts, resets at the boundary, isolates clients and bounds memory
+  ---
+  duration_ms: 1.595777
+  type: 'test'
+  ...
+# Subtest: file limiter ignores forged proxies, protects uploads and leaves heartbeat/answer/polling unaffected
+ok 96 - file limiter ignores forged proxies, protects uploads and leaves heartbeat/answer/polling unaffected
+  ---
+  duration_ms: 0.408716
+  type: 'test'
+  ...
+# Subtest: UHS visual identity stays local and keeps the khao-thi authentication contract
+ok 97 - UHS visual identity stays local and keeps the khao-thi authentication contract
+  ---
+  duration_ms: 2.932643
+  type: 'test'
+  ...
+# Subtest: UHS visual identity stays local and keeps the thi authentication contract
+ok 98 - UHS visual identity stays local and keeps the thi authentication contract
+  ---
+  duration_ms: 1.528045
+  type: 'test'
+  ...
+1..98
+# tests 98
+# suites 0
+# pass 96
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 4223.477588
+
+--- Chromium layout isolated ---
+width 1600 identity [{'top': 251.50404357910156, 'left': 316, 'right': 708.328125}, {'top': 251.50404357910156, 'left': 720.328125, 'right': 1112.65625}, {'top': 249.50404357910156, 'left': 1124.65625, 'right': 1517}] actions [{'top': 712.609375, 'left': 974.25, 'right': 1277.265625}, {'top': 712.609375, 'left': 1285.265625, 'right': 1415.328125}, {'top': 712.609375, 'left': 1423.328125, 'right': 1544}]
+width 1366 identity [{'top': 252.87049865722656, 'left': 316, 'right': 630.328125}, {'top': 252.87049865722656, 'left': 642.328125, 'right': 956.65625}, {'top': 250.87049865722656, 'left': 968.65625, 'right': 1283}] actions [{'top': 712.609375, 'left': 740.25, 'right': 1043.265625}, {'top': 712.609375, 'left': 1051.265625, 'right': 1181.328125}, {'top': 712.609375, 'left': 1189.328125, 'right': 1310}]
+width 1100 identity [{'top': 293.9864501953125, 'left': 296, 'right': 528.328125}, {'top': 293.9864501953125, 'left': 540.328125, 'right': 772.65625}, {'top': 291.9864501953125, 'left': 784.65625, 'right': 1016.984375}] actions [{'top': 703.40625, 'left': 269, 'right': 522}, {'top': 703.40625, 'left': 530, 'right': 783}, {'top': 703.40625, 'left': 791, 'right': 1044}]
+width 900 identity [{'top': 294, 'left': 68, 'right': 309.65625}, {'top': 294, 'left': 321.65625, 'right': 563.328125}, {'top': 292, 'left': 575.328125, 'right': 817}] actions [{'top': 703.40625, 'left': 41, 'right': 303.328125}, {'top': 703.40625, 'left': 311.328125, 'right': 573.671875}, {'top': 703.40625, 'left': 581.671875, 'right': 844}]
+width 390 identity [{'top': 278.59375, 'left': 48, 'right': 327}, {'top': 366.59375, 'left': 48, 'right': 327}, {'top': 454.59375, 'left': 48, 'right': 327}] actions [{'top': 710.328125, 'left': 29, 'right': 129.328125}, {'top': 710.328125, 'left': 137.328125, 'right': 237.671875}, {'top': 710.328125, 'left': 245.671875, 'right': 346}]
+PASS question editor above bank and save button inside form (Chromium DOM)
+PASS toast khao-thi False {'color': 'rgb(18, 97, 59)', 'button': 'rgb(18, 97, 59)', 'right': '16px', 'top': '16px', 'animation': 'qa-toast-pop'}
+PASS toast khao-thi True {'color': 'rgb(180, 35, 24)', 'button': 'rgb(180, 35, 24)', 'right': '16px', 'top': '16px', 'animation': 'qa-toast-pop'}
+PASS toast thi False {'color': 'rgb(18, 97, 59)', 'button': 'rgb(18, 97, 59)', 'right': '16px', 'top': '16px', 'animation': 'qa-toast-pop'}
+PASS toast thi True {'color': 'rgb(180, 35, 24)', 'button': 'rgb(180, 35, 24)', 'right': '16px', 'top': '16px', 'animation': 'qa-toast-pop'}

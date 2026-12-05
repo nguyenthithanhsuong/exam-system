@@ -1,11 +1,12 @@
 // V2 business model: one campaign contains subject sessions; each paper contains exactly one subject.
 export function normalizeSessions(subjects,source,fallback={}) {
-  if(!Array.isArray(subjects)||!subjects.length||subjects.length>50||new Set(subjects).size!==subjects.length)throw Error('Cần chọn 1–50 môn duy nhất');
+  if(!Array.isArray(subjects)||!subjects.length||subjects.length>50||new Set(subjects).size!==subjects.length)scheduleError('Cần chọn 1–50 môn duy nhất');
   const raw=Array.isArray(source)?source:subjects.map(subjectId=>({subjectId,plannedStart:fallback.plannedStart||null,durationMinutes:fallback.durationMinutes||45}));
-  if(raw.length!==subjects.length||new Set(raw.map(x=>x.subjectId)).size!==subjects.length||raw.some(s=>!subjects.includes(s.subjectId)))throw Error('Lịch môn thi không khớp các môn kỳ thi');
+  if(raw.length!==subjects.length||new Set(raw.map(x=>x.subjectId)).size!==subjects.length||raw.some(s=>!subjects.includes(s.subjectId)))scheduleError('Lịch môn thi không khớp các môn kỳ thi');
   return raw.map(s=>{
-    const d=Number(s.durationMinutes);if(!Number.isInteger(d)||d<1||d>240)throw Error('Thời lượng từng môn phải từ 1–240 phút');
-    if(s.plannedStart&&!Number.isFinite(Date.parse(s.plannedStart)))throw Error('Giờ thi của môn không hợp lệ');
+    const d=Number(s.durationMinutes);if(!Number.isInteger(d)||d<1||d>240)scheduleError('Thời lượng từng môn phải từ 1–240 phút');
+    if(s.plannedStart&&!Number.isFinite(Date.parse(s.plannedStart)))scheduleError('Giờ thi của môn không hợp lệ');
+    if(s.plannedEnd!=null&&(!s.plannedStart||Date.parse(s.plannedEnd)!==Date.parse(s.plannedStart)+d*60000))scheduleError('Giờ kết thúc không khớp thời lượng môn thi');
     return {subjectId:s.subjectId,plannedStart:s.plannedStart||null,durationMinutes:d};
   });
 }
@@ -38,3 +39,25 @@ export function upgradeCampaignModel(data,createId){
  return {changed,warnings};
 }
 export function sessionFor(c,subjectId){return c.subjectExams?.find(s=>s.subjectId===subjectId)||null;}
+
+// Campaign calendar dates are administrative bounds, not an exam timer.
+// School dates are interpreted in Asia/Ho_Chi_Minh (UTC+07:00).
+const scheduleError=message=>{const e=new Error(message);e.status=400;throw e;};
+const schoolDate=ms=>new Date(ms+7*3600000).toISOString().slice(0,10);
+function validDate(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const ms=Date.parse(value+'T00:00:00Z');return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===value;
+}
+export function campaignCalendar(body,sessions,current={}){
+ const explicit=body.plannedStartDate!==undefined||body.plannedEndDate!==undefined;
+ if(!explicit&&current.plannedStartDate==null&&current.plannedEndDate==null)return {};
+ const plannedStartDate=body.plannedStartDate!==undefined?body.plannedStartDate:current.plannedStartDate;
+ const plannedEndDate=body.plannedEndDate!==undefined?body.plannedEndDate:current.plannedEndDate;
+ if(!validDate(plannedStartDate)||!validDate(plannedEndDate)||plannedEndDate<plannedStartDate)scheduleError('Khoảng ngày dự kiến kỳ thi không hợp lệ');
+ for(const session of sessions){
+  const start=Date.parse(session.plannedStart||''),minutes=Number(session.durationMinutes);
+  if(!Number.isFinite(start)||!Number.isInteger(minutes)||minutes<1||minutes>240)scheduleError('Cần đặt lịch và thời lượng hợp lệ cho từng môn thi');
+  if(schoolDate(start)<plannedStartDate||schoolDate(start+minutes*60000)>plannedEndDate)scheduleError('Lịch môn thi phải nằm trong khoảng ngày dự kiến của kỳ thi');
+ }
+ return {plannedStartDate,plannedEndDate};
+}
