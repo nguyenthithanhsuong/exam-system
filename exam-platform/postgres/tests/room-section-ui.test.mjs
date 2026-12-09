@@ -103,7 +103,7 @@ function fixture() {
     source.slice(
       source.indexOf("function roomSubjectId("),
       source.indexOf(
-        "document.addEventListener('click',e=>{",
+        'document.addEventListener("click", (e) => {',
         source.indexOf("function drawExport("),
       ),
     ),

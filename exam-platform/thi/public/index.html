@@ -37,8 +37,39 @@
         <div class="auth-form-wrap lan-auth-form-wrap">
             <div class="lan-mobile-brand"><span class="brand-badge"><img alt="" aria-hidden="true"
                         src="/ui/assets/uhs-emblem.png" /></span><span>UHS · Thi LAN</span></div>
+            <section aria-labelledby="entry-heading" class="lan-entry" id="lan-entry">
+                <div class="lan-entry-topbar"><span class="auth-chip">CỔNG THI TRÊN MẠNG LAN</span>
+                    <button class="btn secondary" data-entry-action="global" type="button">Đăng nhập với vai trò khác</button>
+                </div>
+                <div id="entry-lobby">
+                    <h2 id="entry-heading">Chọn phòng thi</h2>
+                    <p class="lan-entry-intro">Chọn phòng được phân công để tiếp tục.</p>
+                    <div aria-label="Năm phòng thi" class="lan-room-grid" id="public-room-list"></div>
+                </div>
+                <div class="hidden" id="entry-room-roles">
+                    <button class="lan-entry-back" data-entry-action="back-room" type="button">← Danh sách phòng</button>
+                    <span class="lan-entry-kicker">PHÒNG ĐÃ CHỌN</span>
+                    <h2 id="entry-room-title">Chọn vai trò</h2>
+                    <p class="lan-entry-intro" id="entry-room-summary"></p>
+                    <div class="lan-role-grid">
+                        <button class="lan-choice-card" data-entry-action="proctor" type="button"><span class="lan-choice-icon" aria-hidden="true">G</span><strong>Giảng viên</strong><small>Đăng nhập để giám sát phòng thi</small></button>
+                        <button class="lan-choice-card" data-entry-action="student" type="button"><span class="lan-choice-icon" aria-hidden="true">S</span><strong>Sinh viên</strong><small>Đăng nhập để vào làm bài</small></button>
+                    </div>
+                </div>
+                <div class="hidden" id="entry-global-roles">
+                    <button class="lan-entry-back" data-entry-action="back-lobby" type="button">← Danh sách phòng</button>
+                    <span class="lan-entry-kicker">TRUY CẬP HỆ THỐNG</span>
+                    <h2>Chọn vai trò đăng nhập</h2>
+                    <p class="lan-entry-intro">Chọn tài khoản quản lý được cấp cho bạn.</p>
+                    <div class="lan-role-grid">
+                        <button class="lan-choice-card" data-entry-action="admin" type="button"><span class="lan-choice-icon" aria-hidden="true">A</span><strong>Đăng nhập hệ thống</strong><small>Quản trị thiết bị và sự cố</small></button>
+                        <button class="lan-choice-card" data-entry-action="chair" type="button"><span class="lan-choice-icon" aria-hidden="true">C</span><strong>Chủ tịch</strong><small>Theo dõi và điều hành kỳ thi</small></button>
+                    </div>
+                </div>
+            </section>
             <form aria-describedby="room-auth-error" autocomplete="on" class="auth-card lan-login-card" id="room-login">
                 <span class="auth-chip">CỔNG THI TRÊN MẠNG LAN</span>
+                <button class="lan-entry-back" data-entry-action="back-login" type="button">← Quay lại chọn vai trò</button>
                 <h2 id="room-auth-title">Đăng nhập phòng thi</h2>
                 <div class="field"><label for="room-login-code">Mã đăng nhập</label><input autocomplete="username"
                         autofocus="" id="room-login-code" maxlength="50" name="code" placeholder="Nhập mã được cấp"
@@ -49,6 +80,7 @@
                             type="password" /><button aria-label="Hiện mã truy cập" aria-pressed="false"
                             class="lan-pin-toggle" id="toggle-pin" type="button">Hiện</button></div>
                 </div>
+                <div class="field hidden"><label for="room-login-role">Role</label><select id="room-login-role" name="role"><option value="STUDENT">Student</option><option value="PROCTOR">Proctor</option><option value="CHAIR">Chair</option><option value="ADMIN">Admin</option></select></div>
                 <p aria-live="polite" class="auth-error hidden" id="room-auth-error" role="alert"></p>
                 <button class="btn lan-login-submit" type="submit"><span>Vào hệ thống</span><svg aria-hidden="true"
                         class="icon">
@@ -303,10 +335,14 @@
             </section>
             <section class="hidden" data-page="admin">
                 <div class="panel">
-                    <h2>Nhập gói thi cho phòng LAN</h2>
-                    <div class="field"><label>Gói thi bảo mật xuất từ Khảo thí (JSON hoặc Excel)</label><input
-                            accept=".json,.xlsx" id="package-file" type="file" /></div>
-                    <div class="actions"><button class="btn" id="import-package">Xem trước gói thi</button></div>
+                    <h2>Nhập gói thi cho Thi LAN</h2>
+                    <p>Chọn tối đa 5 gói cùng lúc. Các gói được lưu chờ phân phòng; Admin hoặc Chủ tịch có thể gán phòng sau.</p>
+                    <div class="field"><label for="package-file">Gói thi bảo mật xuất từ Khảo thí (JSON, Excel hoặc ZIP)</label><input
+                            accept=".json,.xlsx,.zip" id="package-file" multiple="" type="file" /></div>
+                    <div class="actions"><button class="btn" id="import-package" type="button">Xem trước gói đã chọn</button></div>
+                    <div class="lan-pending-package-list" id="admin-pending-packages"></div>
+                    <div class="hidden" id="issued-role-credentials"></div>
+                    <div class="hidden" id="issued-proctor-credentials"></div>
                 </div>
                 <div class="panel">
                     <h2>Trạng thái phòng thi</h2>
@@ -375,7 +411,7 @@
                 type="button">Đóng</button>
         </div>
         <div id="lan-import-summary"></div>
-        <div class="actions"><button class="btn" id="lan-import-confirm" type="button">Xác nhận nhập gói thi</button>
+        <div class="actions"><button class="btn" id="lan-import-confirm" type="button">Nhập các gói vào danh sách chờ</button>
         </div>
     </dialog>
     <dialog aria-labelledby="lan-student-detail-title" class="lan-preview-dialog" id="lan-student-detail">

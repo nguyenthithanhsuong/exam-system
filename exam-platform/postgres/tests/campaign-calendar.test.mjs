@@ -158,7 +158,7 @@ test("campaign editor shows two date-only fields, subject schedule includes end 
     "2026-12-05T08:00:00.123",
   );
   assert.match(src, /data-session-end type="datetime-local"/);
-  assert.match(src, /subjectSessions:readCampaignSessionRows\(\)/);
+  assert.match(src, /subjectSessions:\s*readCampaignSessionRows\(\)/);
 });
 
 import {

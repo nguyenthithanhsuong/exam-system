@@ -58,7 +58,8 @@
     "test:load": "npm --prefix postgres run test:load",
     "test:load:exam": "npm --prefix postgres run test:load:exam",
     "db:inspect": "npm --prefix postgres run db:inspect",
-    "test:source": "node --test tests/*.test.mjs"
+    "test:source": "node --test tests/*.test.mjs",
+    "test:roles": "npm --prefix postgres run test:real -- --roles"
   },
   "devDependencies": {
     "playwright-core": "1.57.0",

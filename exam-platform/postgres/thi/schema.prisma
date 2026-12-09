@@ -83,6 +83,7 @@ model AuthSession {
   code String
   role String
   bundleId String?
+  campaignId String?
   expiresAt DateTime
   refreshHash String
   credentialTag String

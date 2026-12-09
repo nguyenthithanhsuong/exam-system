@@ -62,16 +62,17 @@ function fixture() {
     options: (arr, label) =>
       arr.map((c) => `<option value="${c.id}">${label(c)}</option>`).join(""),
     nameOf: (id) => id,
+    sortItems: (xs) => xs,
     row: (items) => items,
     table: (headers, rows) => rows,
   });
   vm.runInContext(
     src.slice(
-      src.indexOf("const newestFirst="),
-      src.indexOf("const subjectPaper="),
+      src.indexOf("const newestFirst ="),
+      src.indexOf("const subjectPaper ="),
     ) +
       src.slice(
-        src.indexOf("function drawPapers(){"),
+        src.indexOf("function drawPapers() {"),
         src.indexOf("function roomSubjectId("),
       ),
     ctx,
@@ -115,11 +116,11 @@ test("campaign ordering is natural, preserves original paper order in state and 
 test("paper list has separate labelled campaign picker and sort mode wired to existing list renderer", () => {
   assert.match(
     markup,
-    /<label for="paper-list-campaign">Kỳ thi<\/label><select id="paper-list-campaign">/,
+    /<label for="paper-list-campaign">Kỳ thi<\/label>\s*<select[^>]*id="paper-list-campaign"[^>]*>/,
   );
   assert.match(markup, /<option value="campaign">Kỳ thi A–Z<\/option>/);
   assert.match(
     src,
-    /\['paper-status','paper-list-campaign'\]\.forEach\(id=>el\(id\)\.addEventListener\('change',drawPapers\)\)/,
+    /\[['"]paper-status['"],\s*['"]paper-list-campaign['"]\]\.forEach\(\s*\(?id\)?\s*=>\s*el\(id\)\.addEventListener\(['"]change['"],\s*drawPapers\)/,
   );
 });

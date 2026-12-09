@@ -11,17 +11,23 @@ const fromRow = (r) => ({
   code: r.code,
   role: r.role,
   bundleId: r.bundleId,
+  ...(r.campaignId == null ? {} : { campaignId: r.campaignId }),
   exp: new Date(r.expiresAt).getTime(),
   refreshHash: r.refreshHash,
 });
-const toRow = (s) => ({
-  id: s.sid,
-  code: s.code,
-  role: s.role,
-  bundleId: s.bundleId ?? null,
-  expiresAt: new Date(s.exp),
-  refreshHash: s.refreshHash,
-});
+const toRow = (s, app) => {
+  const row = {
+    id: s.sid,
+    code: s.code,
+    role: s.role,
+    bundleId: s.bundleId ?? null,
+    expiresAt: new Date(s.exp),
+    refreshHash: s.refreshHash,
+  };
+  // Only the Thi LAN schema has campaign-scoped sessions (for Chair).
+  if (app === "thi") row.campaignId = s.campaignId ?? null;
+  return row;
+};
 export function createPersistentRegistry(model, app, secret, options = {}) {
   if (!model) throw Error("AuthSession migration required");
   const clock = options.clock ?? Date.now;
@@ -46,7 +52,9 @@ export function createPersistentRegistry(model, app, secret, options = {}) {
           status: 503,
         });
       const result = core().create(identity);
-      await model.create({ data: { ...toRow(result.session), credentialTag } });
+      await model.create({
+        data: { ...toRow(result.session, app), credentialTag },
+      });
       return result;
     },
     async access(token, opts = {}) {

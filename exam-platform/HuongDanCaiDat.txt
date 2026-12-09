@@ -43,7 +43,10 @@ Không chạy dev server và Docker app cùng port.
     npm run db:inspect
 PostgreSQL office: 127.0.0.1:5545, exam_office.
 PostgreSQL LAN: 127.0.0.1:5546, exam_lan.
-Không sửa StoreRevision hoặc vô hiệu hóa trigger. App giữ một gói LAN hiện hành.
+Thi LAN exposes five room slots (default M1-M5), configured with LAN_ROOM_CODES in thi/.env.
+Root shows the public room lobby; /login is the hidden Admin/Chair entry; /admin and /chutich are role dashboards.
+Room sign-in uses /M1, with /M1/giamthi and /M1/sinhvien for fixed-role entry.
+Do not edit StoreRevision or disable its trigger. Thi LAN stores five isolated room snapshots.
 
 5. TÀI KHOẢN
     npm run seed:admin          xem trạng thái

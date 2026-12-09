@@ -31,7 +31,7 @@ if (k1 && k2 && k1 !== k2) {
   if (!existsSync(room)) {
     writeFileSync(
       room,
-      `# LOCAL DEV ONLY; do not commit\nTHI_HOST=127.0.0.1\nTHI_PORT=3001\nROOM_ADMIN_TOKEN=${randomBytes(32).toString("hex")}\nEXAM_TRANSFER_KEY=${shared}\n`,
+      `# LOCAL DEV ONLY; do not commit\nTHI_HOST=127.0.0.1\nTHI_PORT=3001\nLAN_ROOM_CODES=M1,M2,M3,M4,M5\nROOM_ADMIN_TOKEN=${randomBytes(32).toString("hex")}\nEXAM_TRANSFER_KEY=${shared}\n`,
       { mode: 0o600, flag: "wx" },
     );
     console.log("Created", room);

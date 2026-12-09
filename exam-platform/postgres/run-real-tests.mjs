@@ -356,7 +356,7 @@ try {
       `${app}/prisma.config.ts`,
     ]);
   }
-  run(["--test", join(root, "integration/flow.mjs")]);
+  run(["--test", join(root, process.argv.includes("--roles") ? "integration/lan-roles.mjs" : "integration/flow.mjs")]);
 } catch (e) {
   failure = e;
   console.error(e.message);

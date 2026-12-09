@@ -18,6 +18,8 @@ import {
   digestEnvelope,
 } from "./secure.mjs";
 import { readJson, respond, fail } from "./io.mjs";
+import { decodeExamFile } from "../shared/exam-file.mjs";
+import { normalizeExamMedia } from "../shared/exam-media.mjs";
 import { recoverReceiptChecksum, receiptFor } from "./receipt-recovery.mjs";
 import { publicRoom } from "./store.mjs";
 import { openOfficeStore } from "../postgres/stores.mjs";
@@ -825,6 +827,7 @@ function normalizeQuestion(body) {
     stem: required(body.stem, "nội dung câu hỏi", 1600),
     choices: body.choices.map((x) => text(x, 500)),
     correctIndex,
+    attachments: normalizeExamMedia(body.attachments || []),
   };
 }
 
@@ -837,6 +840,7 @@ const questionContentSignature = (q) =>
     q.stem,
     q.choices,
     q.correctIndex,
+    q.attachments || [],
   ]);
 function checkImportItems(items) {
   if (!Array.isArray(items) || items.length > 12_000)
@@ -1204,6 +1208,7 @@ async function roomBundle(
           stem: q.stem,
           choices: q.choices,
           correctIndex: q.correctIndex,
+          attachments: q.attachments || [],
         };
       }),
     },
@@ -1229,6 +1234,74 @@ async function roomBundle(
     })),
   };
   return { bundleId, envelope: seal("exam-package", content) };
+}
+async function exportRoomPackage(c, room) {
+  if (room.exports?.length) {
+    if (room.exports.length !== 1)
+      fail("Phòng có nhiều mã gói cũ; cần đối soát trước khi tải lại", 409);
+    const previous = room.exports[0];
+    if (!previous.bundleId || !previous.paperId || !previous.at)
+      fail("Thiếu thông tin gói đã phát hành; không thể tải lại an toàn", 409);
+    let envelope = previous.packageEnvelope;
+    if (envelope) {
+      let content;
+      try {
+        content = unseal("exam-package", envelope);
+      } catch {
+        fail("Không mở được gói đã lưu. Kiểm tra khóa EXAM_TRANSFER_KEY cũ.", 409);
+      }
+      if (
+        content.bundleId !== previous.bundleId ||
+        content.campaign?.id !== c.id ||
+        content.room?.id !== room.id ||
+        content.paper?.id !== previous.paperId
+      )
+        fail("Gói đã lưu không khớp phòng thi", 409);
+    } else {
+      if (!room.lockedAt)
+        fail("Phòng cũ chưa khóa; không thể tái tạo gói an toàn", 409);
+      envelope = (await roomBundle(c, room, previous)).envelope;
+      previous.packageEnvelope = envelope;
+    }
+    data.audits.push({
+      at: new Date().toISOString(),
+      action: "PACKAGE_REDOWNLOADED",
+      bundleId: previous.bundleId,
+      roomId: room.id,
+    });
+    return {
+      bundleId: previous.bundleId,
+      campaignCode: c.code,
+      roomCode: room.code,
+      envelope,
+      reexport: true,
+    };
+  }
+  const at = new Date().toISOString();
+  const { bundleId, envelope } = await roomBundle(c, room, null, at);
+  const paper = getPaper(c, room);
+  room.lockedAt ||= at;
+  room.exports.push({
+    bundleId,
+    paperId: paper.id,
+    at,
+    importedAt: null,
+    packageEnvelope: envelope,
+  });
+  c.exportedAt ||= at;
+  data.audits.push({
+    at,
+    action: "PACKAGE_EXPORTED",
+    bundleId,
+    roomId: room.id,
+  });
+  return {
+    bundleId,
+    campaignCode: c.code,
+    roomCode: room.code,
+    envelope,
+    reexport: false,
+  };
 }
 function questionsForResult(c, room, matching) {
   const paper = getPaper(c, room, matching);
@@ -2385,9 +2458,31 @@ async function handle(req, res) {
       const body = await readJson(
         req,
         ["/api/results/import", "/api/results/import/preview"].includes(path)
-          ? RESULT_MAX_JSON
+          ? Math.ceil(RESULT_MAX_JSON * 1.4)
+          : path === "/api/questions" || /^\/api\/questions\/[^/]+$/.test(path)
+            ? 12_000_000
           : 3_000_000,
       );
+      const isResultExchange =
+        path === "/api/results/import" ||
+        path === "/api/results/import/preview";
+      if (
+        isResultExchange &&
+        typeof body.examFileBase64 === "string" &&
+        body.examFileBase64.length > Math.ceil(RESULT_MAX_JSON * 1.4)
+      )
+        fail("Tệp .exam quá lớn");
+      let resultEnvelope = body;
+      if (isResultExchange && typeof body.examFileBase64 === "string") {
+        try {
+          const decoded = decodeExamFile("exam-result", Buffer.from(body.examFileBase64, "base64"));
+          // Preserve the original signed envelope: LAN verifies its checksum in the receipt.
+          resultEnvelope = decoded?.format === "exam-transfer-v1"
+            ? decoded : seal("exam-result", decoded); // older .exam payloads remain readable
+        } catch {
+          fail("Tệp .exam không hợp lệ hoặc sai khóa trao đổi", 400);
+        }
+      }
       const scorePath = path.match(
         /^\/api\/reports\/([^/]+)\/rooms\/([^/]+)\/students\/([^/]+)\/score-versions$/,
       );
@@ -2980,6 +3075,32 @@ async function handle(req, res) {
           c.rooms.push(...newRooms);
           return { rooms: newRooms, subjectId, allRoomCount: c.rooms.length };
         });
+      const campaignZip = path.match(/^\/api\/campaigns\/([^/]+)\/export\.zip$/);
+      if (campaignZip)
+        return (async () => {
+          const c = getCampaign(campaignZip[1]);
+          const eligible = c.rooms.filter((room) => room.students.length && papersForRoom(c, room).length);
+          if (!eligible.length) fail("Kỳ thi chưa có phòng đủ điều kiện xuất gói");
+          if (eligible.length > 100) fail("Một lần chỉ xuất tối đa 100 gói thi", 413);
+          const files = {};
+          let totalBytes = 0;
+          for (const room of eligible) {
+            const result = await exportRoomPackage(c, room);
+            const safe = (value) => String(value || "").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 60);
+            const name = `goi-thi-${safe(c.code)}-${safe(room.code)}-${result.bundleId}.json`;
+            const content = JSON.stringify(result.envelope, null, 2);
+            totalBytes += Buffer.byteLength(content);
+            if (totalBytes > 100_000_000) fail("Tổng dung lượng ZIP vượt 100 MB", 413);
+            files[name] = content;
+          }
+          await persist();
+          const zip = zipOffice(files);
+          res.statusCode = 200;
+          res.setHeader("Content-Type", "application/zip");
+          res.setHeader("Content-Disposition", `attachment; filename="goi-thi-${String(c.code).replace(/[^A-Za-z0-9_-]/g, "_")}.zip"`);
+          res.setHeader("Content-Length", zip.length);
+          return res.end(zip);
+        })();
       const exp = path.match(/^\/api\/export\/([^/]+)\/([^/]+)$/);
       if (exp)
         return jsonRoute(res, async () => {
@@ -3065,18 +3186,18 @@ async function handle(req, res) {
           };
         });
       if (path === "/api/results/import/preview")
-        return respond(res, 200, previewResultImport(body));
+        return respond(res, 200, previewResultImport(resultEnvelope));
       const importResult = path === "/api/results/import";
       if (importResult)
         return jsonRoute(res, () => {
-          previewResultImport(body);
-          const p = unseal("exam-result", body),
+          previewResultImport(resultEnvelope);
+          const p = unseal("exam-result", resultEnvelope),
             { c, room, matching, results } = validateResult(p);
           if (data.imports.some((x) => x.exportId === p.exportId))
             fail("Gói kết quả đã được nhập trước đó");
           if (matching.importedAt)
             fail("Phòng này đã nhập kết quả của gói thi khác");
-          const checksum = digestEnvelope(body);
+          const checksum = digestEnvelope(resultEnvelope);
           const record = {
             id: createId(),
             exportId: p.exportId,

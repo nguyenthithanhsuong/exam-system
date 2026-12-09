@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { routes } from "../routes.mjs";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 test("default commands target PostgreSQL launcher and PostgreSQL maintenance", () => {
@@ -25,7 +25,7 @@ test("Backend-first launch preserves original static UI and removes Next from ru
   for (const a of ["khao-thi", "thi"])
     assert.match(
       read(`../../${a}/postgres-runtime.mjs`),
-      /join\(here,'public',asset\)/,
+      /join\(here,\s*['"]public['"],\s*asset\)/,
     );
 });
 test("Swagger inventory contains unique declared method/path pairs and critical routes", () => {
@@ -45,18 +45,3 @@ test("Swagger inventory contains unique declared method/path pairs and critical 
   );
 });
 
-test(
-  "Monorepo launcher targets PostgreSQL",
-  {
-    skip: !existsSync(new URL("../../../scripts/dev-tabs.mjs", import.meta.url))
-      ? "Root launcher is not part of standalone source ZIP"
-      : false,
-  },
-  () => {
-    for (const a of ["khao-thi", "thi"])
-      assert.match(
-        read("../../../scripts/dev-tabs.mjs"),
-        new RegExp(`postgres/launch.mjs','${a}'`),
-      );
-  },
-);

@@ -49,9 +49,10 @@ try {
     }
   }
   Copy-Item -LiteralPath (Join-Path $root 'README.md') -Destination $base
-  foreach ($name in @('HuongDanKiemThuCuoi.txt','RELEASE_CANDIDATE_STATUS.md','RELEASE_SOURCE_TESTS.txt','HuongDanCaiDat.txt','TECHSTACK_AUDIT_20261202.md','THAY_DOI_VA_KIEM_THU.md','.gitignore')) { if (Test-Path (Join-Path $root $name)) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $base } }
+  foreach ($name in @('FILE_SYSTEM_MAP.md','AUDIT_BASELINE_20261209.md','HuongDanKiemThuCuoi.txt','RELEASE_CANDIDATE_STATUS.md','RELEASE_SOURCE_TESTS.txt','HuongDanCaiDat.txt','TECHSTACK_AUDIT_20261202.md','THAY_DOI_VA_KIEM_THU.md','.gitignore')) { if (Test-Path (Join-Path $root $name)) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $base } }
   Copy-Item -LiteralPath (Join-Path $root 'package.json') -Destination $base
   if (Test-Path -LiteralPath (Join-Path $root 'package-lock.json')) { Copy-Item -LiteralPath (Join-Path $root 'package-lock.json') -Destination $base }
+  if (Test-Path (Join-Path $root '.github')) { Copy-Item -LiteralPath (Join-Path $root '.github') -Destination $base -Recurse -Force }
   # Explicitly avoid copying runtime outputs and real envs even if they exist.
   Get-ChildItem -Path $base -Recurse -Force -File | Where-Object {
     $_.Name -eq '.env' -or $_.Name -eq 'credentials.json' -or ($_.Name -like '.env.*' -and $_.Name -ne '.env.example') -or

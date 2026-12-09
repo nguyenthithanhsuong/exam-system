@@ -117,9 +117,19 @@ export function writeOfficeWorkbook(
     "xl/worksheets/sheet1.xml": sheet,
   });
 }
-export function unzipOffice(buffer) {
+export function unzipOffice(buffer, limits = {}) {
   const b = Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer);
-  if (b.length > 8_000_000) throw Error("File XLSX vượt giới hạn 8 MB");
+  const maxInputBytes = limits.maxInputBytes ?? 8_000_000,
+    maxEntries = limits.maxEntries ?? 80,
+    maxTotalBytes = limits.maxTotalBytes ?? 20_000_000,
+    maxEntryBytes = limits.maxEntryBytes ?? 12_000_000,
+    maxPackedBytes = limits.maxPackedBytes ?? 8_000_000;
+  if (b.length > maxInputBytes)
+    throw Error(
+      limits.maxInputBytes
+        ? "File ZIP vượt giới hạn dung lượng"
+        : "File XLSX vượt giới hạn 8 MB",
+    );
   let e = -1;
   for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) {
     if (b.readUInt32LE(i) === 0x06054b50) {
@@ -131,7 +141,7 @@ export function unzipOffice(buffer) {
   const count = b.readUInt16LE(e + 10),
     size = b.readUInt32LE(e + 12),
     start = b.readUInt32LE(e + 16);
-  if (count > 80 || start + size > e)
+  if (count > maxEntries || start + size > e)
     throw Error("XLSX có cấu trúc không hợp lệ");
   const parts = new Map();
   let p = start,
@@ -149,8 +159,8 @@ export function unzipOffice(buffer) {
     const name = b.toString("utf8", p + 46, p + 46 + nameLen);
     p += 46 + nameLen + extra + comment;
     total += rawSize;
-    if (total > 20_000_000 || rawSize > 12_000_000 || packed > 8_000_000)
-      throw Error("XLSX quá lớn khi giải nén");
+    if (total > maxTotalBytes || rawSize > maxEntryBytes || packed > maxPackedBytes)
+      throw Error("Nội dung ZIP vượt giới hạn giải nén");
     if (local + 30 > b.length || b.readUInt32LE(local) !== 0x04034b50)
       throw Error("XLSX có mục hỏng");
     const n = b.readUInt16LE(local + 26),
@@ -162,7 +172,7 @@ export function unzipOffice(buffer) {
     const data =
       method === 8
         ? inflateRawSync(b.subarray(at, at + packed), {
-            maxOutputLength: 12_000_001,
+            maxOutputLength: maxEntryBytes + 1,
           })
         : b.subarray(at, at + packed);
     if (data.length !== rawSize) throw Error("Kích thước XLSX không khớp");

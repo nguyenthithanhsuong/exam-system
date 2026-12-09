@@ -11,7 +11,7 @@ if (
   Number(process.versions.node.split(".")[0]) !== 24 ||
   Number(process.versions.node.split(".")[1]) < 15
 )
-  throw Error("Use Node 24.15+ as in Prototype");
+  throw Error("Use Node 24.15+ (major 24) for Exam Platform");
 config({ path: join(root, "../", app, ".env") });
 config({ path: join(root, ".env") });
 if (

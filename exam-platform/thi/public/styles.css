@@ -34,6 +34,34 @@
 .lan-login-footer{display:flex;align-items:center;gap:9px;padding-top:17px;margin-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .lan-login-footer .icon{width:16px;height:16px}
 .lan-student-launch{background:linear-gradient(120deg,#fff,var(--soft))}
+#role-gate.lan-lobby-mode{display:block;min-height:100vh;background:linear-gradient(145deg,#f7f8fc,#fff 52%,#f3f5fa)}
+#role-gate.lan-lobby-mode .auth-showcase{display:none}
+#role-gate.lan-lobby-mode .lan-auth-form-wrap{min-height:100vh;align-items:stretch;justify-content:flex-start;padding:clamp(24px,5vw,72px)}
+.lan-entry{position:relative;z-index:1;width:min(1280px,100%);margin:auto}
+.lan-entry-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}
+.lan-entry-topbar .auth-chip{margin:0}
+.lan-entry h2{margin:0 0 8px;color:var(--ink-strong);font-size:clamp(28px,3vw,40px);letter-spacing:-.04em}
+.lan-entry-intro{margin:0 0 24px;color:var(--muted);font-size:15px;line-height:1.6}
+.lan-room-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.lan-room-card{display:flex;min-width:0;min-height:205px;flex-direction:column;align-items:flex-start;gap:10px;padding:19px;text-align:left;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 22px #272f6910;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.lan-room-card:hover{transform:translateY(-3px);border-color:var(--uhs-navy);box-shadow:0 12px 28px #272f691c}
+.lan-room-card:focus-visible,.lan-choice-card:focus-visible{outline:3px solid var(--uhs-green);outline-offset:3px}
+.lan-room-number,.lan-entry-kicker{color:var(--uhs-navy);font-size:12px;font-weight:800;letter-spacing:.1em}
+.lan-room-card strong{font-size:17px;line-height:1.4}
+.lan-room-subject{color:var(--ink);font-size:14px;font-weight:700}
+.lan-room-card small{color:var(--muted);font-size:12px;line-height:1.5}
+.lan-room-open{display:flex;justify-content:space-between;width:100%;margin-top:auto;padding-top:8px;color:var(--uhs-navy);font-size:13px;font-weight:700}
+.lan-room-empty{grid-column:1/-1;padding:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}
+.lan-role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin-top:25px}
+.lan-choice-card{display:grid;grid-template-columns:52px 1fr;align-items:center;column-gap:15px;row-gap:5px;min-height:118px;padding:20px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;box-shadow:0 6px 22px #272f6910;transition:border-color .18s,transform .18s}
+.lan-choice-card:hover{transform:translateY(-2px);border-color:var(--uhs-navy)}
+.lan-choice-icon{grid-row:span 2;display:grid;place-items:center;width:48px;height:48px;color:#fff;background:var(--uhs-navy);border-radius:50%;font-size:19px;font-weight:800}
+.lan-choice-card strong{color:var(--ink-strong);font-size:17px}
+.lan-choice-card small{color:var(--muted);font-size:13px;line-height:1.5}
+.lan-entry-back{display:block;margin:0 0 21px;padding:0;color:var(--uhs-navy);background:none;border:0;font-size:14px;font-weight:700;cursor:pointer}
+.lan-login-card .lan-entry-back{margin:0 0 18px}
+#entry-room-roles,#entry-global-roles{width:min(760px,100%);margin:auto}
+#entry-room-roles h2,#entry-global-roles h2{margin-top:9px}
 #role-nav{display:flex;flex-direction:column;gap:4px}
 #role-nav:empty{display:none}
 #role-nav button{width:100%}
@@ -132,6 +160,10 @@
 @media(max-width:600px){.lan-auth-form-wrap{padding:18px 14px;gap:16px}.lan-login-card{padding:27px 20px}.incident-board-tools{width:100%;justify-content:space-between}.incident-board-tools select{flex:1;max-width:none}.incident-row{flex-wrap:wrap}.incident-row>.icon{margin-left:auto}.incident-detail-grid{grid-template-columns:1fr}.incident-dialog-heading h2{font-size:19px}#incident-detail-dialog{padding:17px}.incident-mini{flex-wrap:wrap}.incident-status{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.lan-auth .auth-showcase::before,.lan-auth .auth-showcase::after,.lan-visual-ring,.lan-visual-core,.lan-visual-orb,.lan-login-card{animation:none!important}}
 
+@media(max-width:1120px){.lan-room-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#role-gate.lan-lobby-mode .lan-auth-form-wrap{padding:23px 18px}.lan-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lan-entry-topbar{align-items:flex-start;margin-bottom:27px}.lan-entry-topbar .btn{max-width:200px;white-space:normal}}
+@media(max-width:520px){.lan-room-grid,.lan-role-grid{grid-template-columns:1fr}.lan-room-card{min-height:165px}.lan-choice-card{min-height:105px}.lan-entry-topbar{flex-wrap:wrap}.lan-entry-topbar .btn{max-width:none}}
+
 
 /* LAN operations: readable, static, high-contrast workstation dashboard. */
 
@@ -206,6 +238,19 @@ body,button,input,select,textarea {font-size:16px;line-height:1.55}
 .lan-package-data{display:grid;grid-template-columns:140px 1fr;gap:11px 15px;font-size:16px}
 .lan-package-data dt{color:#607487;font-weight:700}
 .lan-package-data dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.lan-pending-package-list,.lan-pending-chair{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.lan-pending-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px;margin:14px 0}
+.lan-pending-card{padding:17px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.lan-pending-card h3{margin:6px 0 12px;font-size:17px}
+.lan-pending-card p{margin:6px 0;color:var(--muted);font-size:14px}
+.lan-pending-assign{display:grid;gap:8px;margin-top:15px}
+.lan-pending-assign label{font-size:13px;font-weight:700}
+.lan-pending-assign select{width:100%;min-height:42px}
+.lan-issued-credentials{margin:16px 0;padding:16px;border:1px solid #bbd7c8;border-radius:var(--radius);background:#f2fbf5}
+.lan-issued-credentials h3{margin:0 0 8px}
+.lan-issued-credentials>p{color:var(--muted);font-size:13px}
+.lan-issued-credential{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 0;border-top:1px solid #d9e9de}
+.lan-issued-credential code{padding:3px 7px;border-radius:5px;background:#fff;font-weight:700}
 .lan-detail-tabs{display:flex;gap:8px;margin-bottom:16px}
 #package-detail-dialog{width:min(760px,96vw);max-height:87vh;overflow-y:auto;border:1px solid var(--line);border-radius:14px;padding:22px}
 .lan-audit-item{border-left:4px solid #2b83ae;padding:13px 16px;background:#f5fafe;margin-bottom:10px}
@@ -251,3 +296,5 @@ body,button,input,select,textarea {font-size:16px;line-height:1.55}
 .lan-close-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.lan-close-summary .stat{min-width:0}.lan-close-summary strong{overflow-wrap:anywhere}@media(max-width:650px){.lan-close-summary{grid-template-columns:1fr}}
 
 .incident-inline{border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px;background:var(--surface,white)}.incident-inline.hidden{display:none}.incident-row.selected{outline:2px solid currentColor;outline-offset:-2px}.incident-inline .incident-dialog-heading{margin-bottom:14px}
+
+.exam-question-media{margin:1rem 0;max-width:100%}.exam-question-media img{display:block;max-width:min(100%,760px);max-height:60vh;object-fit:contain;border-radius:10px}.exam-question-media figcaption{margin-top:.35rem;color:var(--muted,#667085);font-size:.875rem}

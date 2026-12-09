@@ -118,15 +118,15 @@ test("isolated load stack never publishes ports or uses normal environment/volum
     /office_db|lan_db|exam_lan|exam_office|host\.docker\.internal/,
   );
   assert.match(compose, /load_data:\/var\/lib\/postgresql\/data/);
-  assert.match(runner, /project='exam-load-'\+randomBytes\(8\)/);
+  assert.match(runner, /project\s*=\s*['"]exam-load-['"]\s*\+\s*randomBytes\(8\)/);
   assert.match(
     runner,
-    /'--env-file',envFile,'-f',join\(root,'load\/isolated\.compose\.yaml'\),'-p',project/,
+    /['"]--env-file['"],\s*envFile,\s*['"]-f['"],\s*join\(root,\s*['"]load\/isolated\.compose\.yaml['"]\),\s*['"]-p['"],\s*project/,
   );
   assert.match(
     runner,
-    /\[\.\.\.compose,'down','--volumes','--remove-orphans'\]/,
+    /\[\.\.\.compose,\s*['"]down['"],\s*['"]--volumes['"],\s*['"]--remove-orphans['"]\]/,
   );
   assert.match(script, /http:\/\/load-app:3001\/api/);
-  assert.match(script, /exam_submitted:\[`count==\$\{students\}`\]/);
+  assert.match(script, /exam_submitted:\s*\[`count==\$\{students\}`\]/);
 });

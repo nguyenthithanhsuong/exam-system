@@ -374,6 +374,13 @@ async function excelBase64(file) {
   return btoa(result);
 }
 async function readResultExchange(file) {
+  if (file.name.toLowerCase().endsWith(".exam")) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let result = "";
+    for (let i = 0; i < bytes.length; i += 8192)
+      result += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    return { examFileBase64: btoa(result) };
+  }
   if (file.name.toLowerCase().endsWith(".xlsx")) {
     const decoded = await api("/secure/exchange/decode", "POST", {
       kind: "result",
@@ -1266,6 +1273,19 @@ function drawExport() {
       .toLocaleLowerCase("vi"),
     container = el("export-rooms"),
     sort = el("sort-export")?.value || "campaign";
+  const zipCampaign = el("handoff-campaign-zip"),
+    previousCampaign = zipCampaign?.value,
+    zipCampaigns = state.campaigns.filter((c) =>
+      c.rooms.some((room) => room.students.length && papersForRoom(c, room).length),
+    );
+  if (zipCampaign) {
+    zipCampaign.innerHTML = zipCampaigns.map((c) =>
+      `<option value="${html(c.id)}">${html(c.code)} · ${html(c.name)}</option>`,
+    ).join("") || '<option value="">Chưa có gói thi khả dụng</option>';
+    if (zipCampaigns.some((c) => c.id === previousCampaign)) zipCampaign.value = previousCampaign;
+    zipCampaign.disabled = !zipCampaigns.length;
+    el("export-campaign-zip").disabled = !zipCampaigns.length;
+  }
   const items = state.campaigns
     .flatMap((c) =>
       c.rooms.map((r) => {
@@ -1628,6 +1648,16 @@ onForm("form-question", async (f) => {
   };
   const original =
     editingQuestion && state.questions.find((q) => q.id === editingQuestion);
+  body.attachments = [
+    ...(original?.attachments || []),
+    ...(await Promise.all(
+      [...el("question-attachments").files].map(async (file) => ({
+        name: file.name,
+        mime: file.type,
+        data: await excelBase64(file),
+      })),
+    )),
+  ];
   const similar =
     original && wordingSignature(original) === wordingSignature(body)
       ? null
@@ -5359,7 +5389,7 @@ async function prepareResultImport() {
   try {
     const files = [...el("result-file").files];
     if (!files.length)
-      throw Error("Hãy chọn ít nhất một gói kết quả JSON/Excel");
+      throw Error("Hãy chọn ít nhất một gói kết quả .exam/JSON/Excel");
     const entries = [],
       seen = new Set(),
       errors = [];
@@ -5440,6 +5470,28 @@ el("subject-open-create").onclick = () => {
 };
 el("handoff-search").oninput = drawExport;
 el("sort-export-direction").onchange = drawExport;
+el("export-campaign-zip").onclick = () =>
+  run(async () => {
+    const campaignId = el("handoff-campaign-zip").value,
+      campaign = byId(state.campaigns, campaignId);
+    if (!campaign) throw Error("Chọn kỳ thi cần xuất");
+    if (!(await confirmUi(`Xuất toàn bộ gói của ${campaign.code} · ${campaign.name} vào một file ZIP?`))) return;
+    const response = await fetch(`/api/campaigns/${encodeURIComponent(campaignId)}/export.zip`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${await officeAccess()}` },
+    });
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw Error(err.error || `Không xuất được gói ZIP (HTTP ${response.status})`);
+    }
+    const blob = await response.blob(), url = URL.createObjectURL(blob), anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `goi-thi-${campaign.code.replace(/[^A-Za-z0-9_-]/g, "_")}.zip`;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notice(`Đã tải ZIP các gói thi của ${campaign.name}`);
+    await refresh();
+  });
 setInterval(() => {
   if (view !== "handoff") return;
   const now = Date.now();

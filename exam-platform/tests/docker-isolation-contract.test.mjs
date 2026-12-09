@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const read = (url) =>
   readFileSync(fileURLToPath(new URL(url, import.meta.url)), "utf8");
@@ -18,21 +18,6 @@ test("Exam Platform has independent database services, networks and volumes", ()
   assert.match(s, /127\.0\.0\.1:3000:3000/);
   assert.match(s, /THI_BIND_IP:-127\.0\.0\.1/);
 });
-test(
-  "Prototype uses a different Compose project",
-  {
-    skip: !existsSync(
-      new URL("../../prototype/docker-compose.yml", import.meta.url),
-    )
-      ? "Prototype not in standalone ZIP"
-      : false,
-  },
-  () => {
-    const p = read("../../prototype/docker-compose.yml");
-    assert.match(p, /^name:\s*exam-system-prototype\s*$/m);
-    assert.match(p, /postgres_data:\s*$/m);
-  },
-);
 test("Docker images do not contain secrets, private data, or Prototype sources", () => {
   const ignore = read("../.dockerignore");
   for (const pattern of ["**/.env", "**/data/", "**/outputs/", "prototype/"]) {

@@ -1,6 +1,6 @@
 # Exam Platform — Khảo thí / Thi LAN
 
-Bản PostgreSQL + NestJS backend-first, cập nhật 02/12/2026. Hai ứng dụng độc lập; không cần Prototype. Chỉ sử dụng môi trường phát triển/kiểm thử cho đến khi nghiệm thu thực tế. Xem `HuongDanCaiDat.txt` và `TECHSTACK_AUDIT_20261202.md`.
+Bản PostgreSQL + NestJS backend-first, cập nhật 02/12/2026. Hai ứng dụng độc lập; không cần Prototype. Chỉ sử dụng môi trường phát triển/kiểm thử cho đến khi nghiệm thu thực tế. Xem `HuongDanCaiDat.txt` và `AUDIT_BASELINE_20261209.md`.
 
 ## Khởi động
 
@@ -24,6 +24,6 @@ Hai PostgreSQL 16 ở 5545 và 5546, volumes độc lập. Các bảng nghiệp 
 
 ## Bàn giao
 
-Kỳ thi -> môn có lịch/thời lượng riêng -> khóa đề theo barem -> phân phòng -> khóa -> xuất gói và PIN -> Thi LAN nhập, mở ca, sinh viên làm bài -> xuất kết quả -> Khảo thí nhập và đối soát. Dùng JSON bảo mật cho gói thi/kết quả chi tiết. Không chỉnh tay gói mã hóa.
+Kỳ thi -> môn có lịch/thời lượng riêng -> khóa đề theo barem -> phân phòng -> khóa -> xuất gói và PIN -> Thi LAN nhập, mở ca, sinh viên làm bài -> xuất kết quả -> Khảo thí nhập và đối soát. Gói thi dùng JSON/ZIP/Excel bảo mật; kết quả mới dùng .exam (giữ tương thích JSON/Excel). Không chỉnh tay gói mã hóa.
 
-`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\retire-legacy.ps1` xem trước việc lưu trữ source cũ bên ngoài repo; thêm `-Apply` để thực hiện. Không xóa dữ liệu/volume. `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-delivery.ps1` đóng gói source sạch sau khi retire. Không gửi .env, backup, PIN hoặc credentials.
+ZIP standalone đã không chứa Prototype. Nếu repo cha vẫn có Prototype, thực hiện theo `AUDIT_BASELINE_20261209.md`; không xóa volume hay dùng `docker system prune`. `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-delivery.ps1` đóng gói source sạch.

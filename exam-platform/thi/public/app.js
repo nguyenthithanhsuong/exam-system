@@ -1,4 +1,4 @@
-import { viewForPath, syncPagePath, lanViewForRole } from "/ui/page-routes.js";
+import { viewForPath, syncPagePath, lanViewForRole, lanRouteForPath, pathForLanRole } from "/ui/page-routes.js";
 import { bar, mountSplitter, initializeUi } from "/ui/components.js";
 const el = (id) => document.getElementById(id),
   html = (s) =>
@@ -14,6 +14,9 @@ const el = (id) => document.getElementById(id),
         })[c],
     );
 const lanSessionKey = "lan_session_v1";
+const lanRoute = () => lanRouteForPath(location.pathname);
+let apiRoomCode = "";
+const roomHeader = () => apiRoomCode || lanRoute()?.roomCode || "";
 function saveLanSession(actor) {
   try {
     sessionStorage.setItem(lanSessionKey, JSON.stringify(actor));
@@ -46,6 +49,8 @@ const newestFirst = (list) =>
   );
 
 const roleMeta = {
+  chair: { label: "Chair", icon: "wrench" },
+  proctor: { label: "Proctor", icon: "alert" },
   student: { label: "Sinh viên", icon: "graduate" },
   admin: { label: "Quản trị và điều hành", icon: "transfer" },
 };
@@ -307,6 +312,7 @@ async function api(path, method = "GET", body, auth) {
       method,
       headers: {
         ...(auth ? { Authorization: `Bearer ${auth}` } : {}),
+        ...(roomHeader() ? { "X-Exam-Room": roomHeader() } : {}),
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -355,6 +361,18 @@ function downloadBase64Excel(name, base64) {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     });
   const url = URL.createObjectURL(blob),
+    a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function downloadExam(name, base64) {
+  const raw = atob(base64),
+    bytes = Uint8Array.from(raw, (c) => c.charCodeAt(0)),
+    url = URL.createObjectURL(
+      new Blob([bytes], { type: "application/vnd.uhs.exam" }),
+    ),
     a = document.createElement("a");
   a.href = url;
   a.download = name;
@@ -451,7 +469,7 @@ function updateExamClock() {
 function renderNavigation() {
   const meta = roleMeta[activeRole];
   if (!meta) return;
-  const nav =
+  let nav =
     activeRole === "admin"
       ? [
           ["admin", "Gói thi", "transfer"],
@@ -461,10 +479,15 @@ function renderNavigation() {
           ["timeline", "Nhật ký quyết định", "book"],
           ["help", "Trợ giúp", "book"],
         ]
+      : activeRole === "proctor"
+        ? [["monitor", "Room monitoring", "wrench"], ["incidents", "Incidents", "alert"]]
+      : activeRole === "chair"
+        ? [["monitor", "Campaign overview", "wrench"], ["incidents", "Incidents", "alert"]]
       : [
           ["student", "Thông tin ca thi", "graduate"],
           ...(hasQuestionsRendered ? [["exam", "Bài thi", "book"]] : []),
         ];
+  if (activeRole === "admin") nav = nav.filter(([view]) => ["admin", "help"].includes(view));
   el("role-nav").innerHTML = nav
     .map(
       ([value, label, icon]) =>
@@ -484,7 +507,7 @@ function renderNavigation() {
     );
 }
 function refreshLanView() {
-  if (activeRole !== "admin") return;
+  if (!activeRole || activeRole === "student") return;
   if (selectedView === "incidents") void on(refreshIncidents);
   if (selectedView === "timeline") void on(refreshAuditLog);
   if (selectedView === "monitor") void on(refreshRoom);
@@ -503,7 +526,7 @@ function showView(historyMode = "push") {
       selectedView
   )
     return;
-  syncPagePath("thi", selectedView, historyMode);
+  if (!lanRoute()) syncPagePath("thi", selectedView, historyMode);
   document
     .querySelectorAll("[data-page]")
     .forEach((x) =>
@@ -548,8 +571,9 @@ window.addEventListener("popstate", () => {
 function enterAuthenticatedRole(result) {
   const role = String(result.role || "").toLowerCase();
   if (!Object.hasOwn(roleMeta, role)) throw Error("Vai trò không được hỗ trợ");
-  users = { student: null, admin: null };
+  users = { student: null, admin: null, chair: null, proctor: null };
   users[role] = result;
+  if (role !== "student") users.admin = result;
   activeRole = role;
   saveLanSession(result);
   selectedView = lanViewForRole(
@@ -557,6 +581,7 @@ function enterAuthenticatedRole(result) {
     role,
     false,
   );
+  if (role === "chair" || role === "proctor") selectedView = "monitor";
   if (selectedView === "results") selectedView = "admin";
   studentRecordingActive = true;
   roomStartedAt = null;
@@ -622,6 +647,8 @@ function resetAuthentication() {
   el("student-exam-status").textContent = "Đang chờ trạng thái phiên thi.";
   closeNav();
   history.replaceState(null, "", "/");
+  apiRoomCode = "";
+  configureLanEntry();
   el("room-login-code").focus();
 }
 el("switch-role").onclick = () =>
@@ -649,14 +676,23 @@ el("room-login").addEventListener("submit", async (e) => {
   e.preventDefault();
   const error = el("room-auth-error");
   error.classList.add("hidden");
+  const roleSelect = el("room-login-role"),
+      route = lanRoute(),
+      fixedRole = route?.view === "proctor-login" ? "PROCTOR" : route?.view === "student-login" ? "STUDENT" : route?.view === "system-admin" ? "ADMIN" : route?.view === "chair" ? "CHAIR" : null;
+  if (fixedRole) roleSelect.value = fixedRole;
   loading(true);
   try {
     const f = new FormData(e.currentTarget),
       r = await api("/auth", "POST", {
         code: f.get("code"),
         pin: f.get("pin"),
+        role: fixedRole || f.get("role"),
       });
-    const requestedView = viewForPath("thi", location.pathname);
+    const previousRoute = lanRoute(), requestedView = viewForPath("thi", location.pathname);
+    if (previousRoute?.view === "global-login" || previousRoute?.view === "room-login") {
+      const destination = pathForLanRole(r.role, roomHeader());
+      if (destination) history.replaceState(null, "", destination);
+    }
     enterAuthenticatedRole(r);
     el("room-login-pin").value = "";
     if (activeRole === "admin") void connectAdminSocket();
@@ -674,6 +710,9 @@ el("room-login").addEventListener("submit", async (e) => {
       } else if (selectedView === "monitor") await refreshRoom();
       else if (selectedView === "incidents") await refreshIncidents();
       else if (selectedView === "timeline") await refreshAuditLog();
+    } else {
+      await refreshLanView();
+      await refreshIncidentBadge();
     }
   } catch (e) {
     if (!activeRole) {
@@ -685,6 +724,27 @@ el("room-login").addEventListener("submit", async (e) => {
   }
 });
 async function refreshAdminStatus() {
+  if (activeRole === "admin") {
+    const [devices, incidentData, pendingData] = await Promise.all([
+      api("/admin/devices", "GET", undefined, adminToken()),
+      api("/admin/system-incidents", "GET", undefined, adminToken()),
+      api("/admin/pending-packages", "GET", undefined, adminToken()),
+    ]);
+    renderPendingPackages(el("admin-pending-packages"), pendingData.packages, pendingData.rooms, "/admin/assign-package");
+    const root = document.querySelector('[data-page="admin"]');
+    root.querySelectorAll(":scope > .panel").forEach((panel, index) => panel.classList.toggle("hidden", index !== 0));
+    let summary = root.querySelector(".role-system-summary");
+    if (!summary) { summary = document.createElement("div"); summary.className = "role-system-summary"; root.prepend(summary); }
+    summary.classList.remove("hidden");
+    summary.innerHTML = `<div class="panel"><h2>Terminal connections by room</h2><div class="tablewrap"><table><thead><tr><th>Room</th><th>Campaign</th><th>Subject</th><th>Assigned candidates</th><th>Connected</th><th>Status</th></tr></thead><tbody>${devices.rooms.map(r => `<tr><td>${html(r.roomCode)}</td><td>${html(r.campaign || "No package")}</td><td>${html(r.subject || "—")}</td><td>${r.assignedDevices}</td><td>${r.connectedDevices}</td><td>${r.active ? r.started ? "Exam active" : "Ready" : "Empty"}</td></tr>`).join("")}</tbody></table></div><h3>Equipment incident reports</h3><div>${incidentData.incidents.map(i => `<div><p>${html(i.roomCode)} · ${html(i.message)} · ${date(i.at)} · ${html(i.status)}</p>${i.status !== "RESOLVED" ? `<input aria-label="Resolution" data-resolution="${html(i.id)}" placeholder="Resolution note (min. 4 chars)"><button class="btn secondary" data-resolve-system="${html(i.id)}" data-room="${html(i.roomCode)}" type="button">Resolve</button>` : `<p>${html(i.resolution || "Resolved")}</p>`}</div>`).join("") || "No reports"}</div></div>`;
+    summary.querySelectorAll("[data-resolve-system]").forEach(button => button.onclick = () => void on(async () => {
+      const field = summary.querySelector(`[data-resolution="${CSS.escape(button.dataset.resolveSystem)}"]`);
+      apiRoomCode = button.dataset.room;
+      await api("/admin/system-incident", "POST", { action: "resolve", incidentId: button.dataset.resolveSystem, resolution: field.value }, adminToken());
+      await refreshAdminStatus();
+    }));
+    return { hasBundle: false };
+  }
   if (!users.admin) throw Error("Cần đăng nhập quản trị");
   const s = await api("/admin/status", "GET", undefined, adminToken());
   const status = s.hasBundle
@@ -849,8 +909,21 @@ function renderRoom(r, id) {
   if (id === "monitor-room") el("room-start").disabled = Boolean(r.startedAt);
 }
 async function refreshRoom() {
+  if (activeRole === "chair" && !apiRoomCode) {
+    const overview = await api("/chair/overview", "GET", undefined, adminToken());
+    el("monitor-room").innerHTML = `<h2>Kỳ thi của bạn</h2><div class="lan-room-overview">${overview.rooms.map(r => `<article class="panel"><h3>${html(r.room.code)} · ${html(r.paper?.subjects?.join(", ") || r.campaign?.name || "Kỳ thi")}</h3><p>${r.summary.online}/${r.summary.total} đang kết nối · ${r.summary.submitted} đã nộp</p><p>${r.startedAt ? "Đang thi" : "Chưa bắt đầu"}</p><button class="btn secondary" data-chair-room="${html(r.room.code)}" type="button">Mở phòng</button></article>`).join("") || "Chưa có phòng nào được phân cho kỳ thi."}</div><section class="lan-pending-chair"><h2>Gói chờ phân phòng</h2><div id="chair-pending-packages"></div></section>`;
+    renderPendingPackages(el("chair-pending-packages"), overview.pendingPackages, overview.configuredRooms, "/chair/assign-package");
+    el("monitor-room").querySelectorAll("[data-chair-room]").forEach(button => button.onclick = () => { apiRoomCode = button.dataset.chairRoom; void on(refreshRoom); });
+    return { hasBundle: overview.rooms.length > 0 || overview.pendingPackages.length > 0 };
+  }
   if (!users.admin) throw Error("Hãy đăng nhập ADMIN");
   const s = await api("/admin/status", "GET", undefined, adminToken());
+  el("room-start").classList.toggle("hidden", activeRole === "proctor");
+  if (activeRole === "proctor") {
+    const decision = el("incident-decision");
+    [...decision.options].forEach(option => option.disabled = option.value !== "record");
+    decision.value = "record";
+  }
   if (!s.hasBundle) {
     latestMonitor = null;
     renderIncidentStudentOptions();
@@ -861,6 +934,14 @@ async function refreshRoom() {
   }
   const r = await api("/room", "GET", undefined, adminToken());
   renderRoom(r, "monitor-room");
+  if (activeRole === "chair") {
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "btn secondary";
+    back.textContent = "Back to campaign overview";
+    back.onclick = () => { apiRoomCode = ""; void on(refreshRoom); };
+    el("monitor-room").prepend(back);
+  }
 }
 function recordNavigation() {
   const actor = users.student,
@@ -997,7 +1078,7 @@ function renderAttempt(result) {
   el("questions").innerHTML = result.questions
     .map(
       (q, i) =>
-        `<article class="lan-question-card ${i !== studentQuestionIndex ? "hidden" : ""}" data-question-card="${i}"><div class="lan-question-heading"><h3>Câu ${i + 1}. ${html(q.stem)}</h3><button type="button" class="btn secondary mark-question" data-mark-question="${html(q.id)}" aria-pressed="${(result.marked || []).includes(q.id)}">${(result.marked || []).includes(q.id) ? "★ Bỏ đánh dấu" : "☆ Đánh dấu câu"}</button></div><p class="muted">${html(q.subjectName)} · ${html(q.outcomeCode)}</p>${q.choices.map((choice, j) => `<label class="qchoice"><input type="radio" name="ans_${html(q.id)}" value="${j}" data-question="${html(q.id)}" ${result.answers?.[q.id] === j ? "checked" : ""}>${"ABCD"[j]}. ${html(choice)}</label>`).join("")}<span id="saved_${html(q.id)}" class="lan-save-state" aria-live="polite"></span></article>`,
+        `<article class="lan-question-card ${i !== studentQuestionIndex ? "hidden" : ""}" data-question-card="${i}"><div class="lan-question-heading"><h3>Câu ${i + 1}. ${html(q.stem)}</h3><button type="button" class="btn secondary mark-question" data-mark-question="${html(q.id)}" aria-pressed="${(result.marked || []).includes(q.id)}">${(result.marked || []).includes(q.id) ? "★ Bỏ đánh dấu" : "☆ Đánh dấu câu"}</button></div><p class="muted">${html(q.subjectName)} · ${html(q.outcomeCode)}</p>${(q.attachments || []).map(a => a.mime.startsWith("image/") ? `<figure class="exam-question-media"><img src="data:${html(a.mime)};base64,${a.data}" alt="${html(a.name)}" loading="lazy"><figcaption>${html(a.name)}</figcaption></figure>` : `<p><a href="data:application/pdf;base64,${a.data}" download="${html(a.name)}">Download ${html(a.name)}</a></p>`).join("")}${q.choices.map((choice, j) => `<label class="qchoice"><input type="radio" name="ans_${html(q.id)}" value="${j}" data-question="${html(q.id)}" ${result.answers?.[q.id] === j ? "checked" : ""}>${"ABCD"[j]}. ${html(choice)}</label>`).join("")}<span id="saved_${html(q.id)}" class="lan-save-state" aria-live="polite"></span></article>`,
     )
     .join("");
   renderQuestionMap();
@@ -1320,8 +1401,12 @@ async function fetchIncidents() {
 async function fetchIncidentData() {
   const role = activeRole,
     actor = users.admin;
-  if (role !== "admin") return [];
-  const r = await api("/admin/incidents", "GET", undefined, adminToken());
+  if (!["admin", "chair", "proctor"].includes(role)) return [];
+  const r = role === "admin"
+    ? await api("/admin/system-incidents", "GET", undefined, adminToken())
+    : role === "chair"
+      ? { incidents: (await api("/chair/overview", "GET", undefined, adminToken())).rooms.flatMap(room => room.incidents.map(item => ({ ...item, roomCode: room.room.code }))) }
+      : await api("/admin/incidents", "GET", undefined, adminToken());
   if (activeRole !== role || users.admin !== actor) return [];
   incidentCache = newestFirst(r.incidents || []);
   const incoming = incidentCache.filter((i) => i.status === "NEW");
@@ -1409,6 +1494,8 @@ function closeIncidentDetail() {
 }
 el("incident-detail-close").onclick = closeIncidentDetail;
 async function openIncidentDetail(id) {
+  const incident = incidentCache.find(item => item.id === id);
+  if (incident?.roomCode && activeRole === "chair") apiRoomCode = incident.roomCode;
   const current = activeRole && users[activeRole];
   if (!current) throw Error("Cần đăng nhập");
   const request = ++incidentDetailRequest,
@@ -1436,7 +1523,7 @@ async function openIncidentDetail(id) {
     .join("");
   el("incident-details").innerHTML =
     `<div class="incident-detail-status">${incidentBadge(i.status)}<span>${date(i.at)}</span></div><div class="incident-detail-grid"><div><small>Loại sự cố</small><strong>${html(i.category)}</strong></div><div><small>Sinh viên</small><strong>${html(i.studentCode || "Toàn phòng")}</strong></div><div><small>Người báo</small><strong>${html(i.reportedBy)}</strong></div><div><small>Cập nhật</small><strong>${date(i.updatedAt)}</strong></div></div><h3>Nội dung</h3><p class="incident-detail-message">${html(i.message)}</p>${i.resolution ? `<h3>Kết quả xử lý</h3><p class="incident-detail-message">${html(i.resolution)}</p>` : ""}${i.attachments?.length || i.attachment ? '<div id="incident-evidence"></div>' : ""}${history ? `<h3>Lịch sử xử lý</h3><ul class="incident-history">${history}</ul>` : ""}`;
-  const allowed = activeRole === "admin";
+  const allowed = activeRole === "admin" || activeRole === "chair";
   el("incident-actions").innerHTML =
     allowed && i.status === "NEW"
       ? '<button class="btn" type="button" id="incident-acknowledge">Tiếp nhận sự cố</button>'
@@ -1655,26 +1742,60 @@ el("close-package").onclick = () =>
   });
 el("admin-status").onclick = () => on(refreshAdminStatus);
 let pendingLanImport = null;
+function renderIssuedCredentials(title, entries, parent = el("issued-role-credentials")) {
+  if (!parent) return;
+  parent.classList.remove("hidden");
+  parent.innerHTML = `<div class="lan-issued-credentials"><h3>${html(title)}</h3><p>Ghi lại và chuyển PIN bảo mật trực tiếp cho đúng người; PIN chỉ hiển thị trong phiên này.</p>${entries.map(entry => `<div class="lan-issued-credential"><strong>${html(entry.label)}</strong><code>${html(entry.code)}</code><span>PIN: <code>${html(entry.pin)}</code></span></div>`).join("")}</div>`;
+}
+function renderPendingPackages(container, packages = [], rooms = [], endpoint) {
+  if (!container) return;
+  if (!packages.length) {
+    container.innerHTML = '<p class="lan-muted-row">Không có gói thi nào đang chờ phân phòng.</p>';
+    return;
+  }
+  const availableRooms = rooms.filter(room => !room.active);
+  container.innerHTML = `<div class="lan-pending-grid">${packages.map(item => `<article class="lan-pending-card"><span class="lan-section-kicker">${html(item.campaignCode || "KỲ THI")}</span><h3>${html(item.campaignName)}</h3><p><strong>Môn:</strong> ${html(item.subjectName || "—")}</p><p><strong>Đề:</strong> ${html(item.paperTitle)} · ${item.studentCount} sinh viên</p><p><strong>Phòng gốc:</strong> ${html(item.physicalCode || item.roomCode || "—")}</p><div class="lan-pending-assign"><label for="assign-room-${html(item.bundleId)}">Gán vào phòng LAN</label><select data-pending-room="${html(item.bundleId)}" id="assign-room-${html(item.bundleId)}"><option value="">Chọn phòng trống</option>${availableRooms.map(room => `<option value="${html(room.code)}">${html(room.code)}</option>`).join("")}</select><button class="btn" data-assign-pending="${html(item.bundleId)}" data-assign-endpoint="${html(endpoint)}" ${availableRooms.length ? "" : "disabled"} type="button">Phân phòng</button></div></article>`).join("")}</div>`;
+  container.querySelectorAll("[data-assign-pending]").forEach(button => {
+    button.onclick = () => void on(async () => {
+      const bundleId = button.dataset.assignPending,
+        roomCode = container.querySelector(`[data-pending-room="${CSS.escape(bundleId)}"]`).value;
+      if (!roomCode) throw Error("Chọn phòng LAN còn trống");
+      apiRoomCode = roomCode;
+      const result = await api(button.dataset.assignEndpoint, "POST", { bundleId, roomCode }, adminToken());
+      const proctorCredentials = result.credentials.proctors.map(person => ({
+        label: person.name,
+        code: person.code,
+        pin: person.pin,
+      }));
+      notice(`Đã phân gói ${result.campaign.name} vào phòng ${result.room.code}`);
+      if (activeRole === "chair") {
+        apiRoomCode = "";
+        await refreshRoom();
+        renderIssuedCredentials(`Giám thị · ${result.room.code}`, proctorCredentials, el("chair-pending-packages"));
+      } else {
+        renderIssuedCredentials(`Giám thị · ${result.room.code}`, proctorCredentials, el("issued-proctor-credentials"));
+        await refreshAdminStatus();
+      }
+    });
+  });
+}
 el("import-package").onclick = () =>
   on(async () => {
-    const file = el("package-file").files[0];
-    if (!file) throw Error("Chọn gói thi JSON hoặc Excel");
-    if (file.size > 9_000_000) throw Error("Gói thi quá lớn");
-    const excel = file.name.toLowerCase().endsWith(".xlsx");
-    if (!excel && !file.name.toLowerCase().endsWith(".json"))
-      throw Error("Chỉ chấp nhận gói thi JSON hoặc XLSX");
-    const payload = excel
-      ? { base64: await fileToBase64(file) }
-      : JSON.parse(await file.text());
-    const preview = await api(
-      excel ? "/admin/package-preview-xlsx" : "/admin/package-preview",
-      "POST",
-      payload,
-      adminToken(),
-    );
-    pendingLanImport = { payload, excel };
-    el("lan-import-summary").innerHTML =
-      `<dl class="lan-package-data"><dt>Kỳ thi</dt><dd>${html(preview.campaignName)}</dd><dt>Môn thi</dt><dd>${html(preview.subjectName)}</dd><dt>Phòng máy</dt><dd>${html(preview.roomCode + " · " + preview.physicalCode)}</dd><dt>Đề thi</dt><dd>${html(preview.paperTitle)}</dd><dt>Sinh viên</dt><dd>${preview.studentCount}</dd><dt>Câu hỏi</dt><dd>${preview.questionCount}</dd><dt>Giám thị</dt><dd>${preview.proctorCount}</dd></dl>`;
+    const files = [...el("package-file").files];
+    if (!files.length || files.length > 5) throw Error("Chọn từ 1 đến 5 gói thi");
+    if (files.some(file => file.name.toLowerCase().endsWith(".zip") ? file.size > 40_000_000 : file.size > 9_000_000) || files.reduce((sum, file) => sum + file.size, 0) > 40_000_000)
+      throw Error("Mỗi gói JSON/Excel tối đa 9 MB; ZIP và tổng dung lượng tối đa 40 MB");
+    const packages = [];
+    for (const file of files) {
+      const name = file.name.toLowerCase();
+      if (name.endsWith(".xlsx")) packages.push({ format: "xlsx", content: await fileToBase64(file) });
+      else if (name.endsWith(".zip")) packages.push({ format: "zip", content: await fileToBase64(file) });
+      else if (name.endsWith(".json")) packages.push({ format: "json", content: JSON.parse(await file.text()) });
+      else throw Error(`Không hỗ trợ file ${file.name}; chỉ nhận JSON, XLSX hoặc ZIP`);
+    }
+    const preview = await api("/admin/package-batch-preview", "POST", { packages }, adminToken());
+    pendingLanImport = packages;
+    el("lan-import-summary").innerHTML = `<div class="lan-pending-grid">${preview.packages.map(item => `<article class="lan-pending-card"><h3>${html(item.campaignName)}</h3><p><strong>Môn:</strong> ${html(item.subjectName || "—")}</p><p><strong>Phòng gốc:</strong> ${html(item.physicalCode || item.roomCode || "—")}</p><p><strong>Đề:</strong> ${html(item.paperTitle)}</p><p>${item.studentCount} sinh viên · ${item.questionCount} câu · ${item.proctorCount} giám thị</p></article>`).join("")}</div><p>Các gói sẽ được nhập vào danh sách chờ, chưa gán phòng LAN.</p>`;
     el("lan-import-preview").showModal();
   });
 el("lan-import-cancel").onclick = () => {
@@ -1684,22 +1805,19 @@ el("lan-import-cancel").onclick = () => {
 el("lan-import-confirm").onclick = () =>
   on(async () => {
     if (!pendingLanImport) throw Error("Chưa xem trước gói thi");
-    const result = await api(
-      pendingLanImport.excel ? "/admin/import-xlsx" : "/admin/import",
-      "POST",
-      pendingLanImport.payload,
-      adminToken(),
-    );
+    const result = await api("/admin/import-batch", "POST", { packages: pendingLanImport }, adminToken());
     pendingLanImport = null;
     el("lan-import-preview").close();
     el("package-file").value = "";
-    notice(
-      `Đã nhập gói ${result.room.code} · ${result.studentCount} sinh viên`,
-    );
+    renderIssuedCredentials("Tài khoản Chủ tịch theo kỳ thi", result.chairCredentials.map(chair => ({
+      label: chair.campaignName,
+      code: chair.code,
+      pin: chair.pin,
+    })));
+    notice(`Đã nhập ${result.packages.length} gói vào danh sách chờ phân phòng`);
     await refreshAdminStatus();
-    selectedView = "monitor";
+    selectedView = "admin";
     showView();
-    await refreshRoom();
   });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-activate-queued]");
@@ -1725,8 +1843,8 @@ el("export-result").onclick = () =>
     if (!(await lanConfirm("Xác nhận xuất kết quả thi để bàn giao Khảo thí?")))
       return;
     const r = await api("/admin/export-results", "POST", {}, adminToken());
-    download(`ket-qua-${r.exportId}.ketqua.json`, r.envelope);
-    notice("Đã xuất file kết quả.");
+    downloadExam(`ket-qua-${r.exportId}.exam`, r.examFileBase64);
+    notice("Đã xuất file kết quả .exam đã nén và mã hóa.");
     el("admin-status").click();
   });
 el("refresh").onclick = () =>
@@ -1782,6 +1900,15 @@ window.setInterval(() => {
       incidentPolling = false;
     });
 }, 2500);
+let staffPolling = false;
+window.setInterval(() => {
+  if (!['chair', 'proctor'].includes(activeRole) || document.hidden || pending || staffPolling) return;
+  staffPolling = true;
+  void (async () => {
+    if (selectedView === "monitor") await refreshRoom();
+    else if (selectedView === "incidents") await refreshIncidents();
+  })().catch(() => {}).finally(() => { staffPolling = false; });
+}, 5000);
 let studentHeartbeatBusy = false;
 function pollStudentHeartbeat() {
   if (
@@ -1974,11 +2101,14 @@ async function restoreLanSession() {
       await loadStudentEntry();
       await refreshStudentIncidents();
       void connectStudentSocket();
-    } else {
+    } else if (activeRole === "admin") {
       await refreshAdminStatus();
       await refreshIncidentBadge();
       refreshLanView();
       void connectAdminSocket();
+    } else {
+      refreshLanView();
+      await refreshIncidentBadge();
     }
   } catch (e) {
     if ([401, 403].includes(e.status)) resetAuthentication();
@@ -2001,4 +2131,97 @@ async function restoreLanSession() {
     el("role-gate").classList.remove("auth-restoring");
   }
 }
+function configureLanEntry() {
+  const route = lanRoute(), form = el("room-login"), entry = el("lan-entry");
+  const lobby = el("entry-lobby"), roomRoles = el("entry-room-roles"), globalRoles = el("entry-global-roles");
+  el("role-gate").classList.toggle("lan-lobby-mode", route?.view === "lobby");
+  entry.querySelector('[data-entry-action="global"]').classList.toggle("hidden", route?.view !== "lobby");
+  const fixedRoles = {
+    "proctor-login": ["PROCTOR", "Đăng nhập giảng viên"],
+    "student-login": ["STUDENT", "Đăng nhập sinh viên"],
+    "system-admin": ["ADMIN", "Đăng nhập hệ thống"],
+    chair: ["CHAIR", "Đăng nhập Chủ tịch"],
+  };
+  const loginRole = fixedRoles[route?.view];
+  entry.classList.add("hidden");
+  form.classList.add("hidden");
+  lobby.classList.add("hidden");
+  roomRoles.classList.add("hidden");
+  globalRoles.classList.add("hidden");
+
+  if (!loginRole) {
+    entry.classList.remove("hidden");
+    if (route?.view === "room-login") {
+      roomRoles.classList.remove("hidden");
+      el("entry-room-title").textContent = `Phòng ${route.roomCode} · Chọn vai trò`;
+      el("entry-room-summary").textContent = "Chọn vai trò được cấp cho bạn trong phòng thi này.";
+    } else if (route?.view === "global-login") {
+      globalRoles.classList.remove("hidden");
+    } else {
+      lobby.classList.remove("hidden");
+      fetch("/api/public/rooms").then(response => {
+        if (!response.ok) throw Error("Không tải được danh sách phòng");
+        return response.json();
+      }).then(({ rooms = [] }) => {
+        el("public-room-list").innerHTML = rooms.map((room, index) => {
+          const code = room.code || room.roomName || `M${index + 1}`;
+          const status = room.active
+            ? `${room.started ? "Đang thi" : "Chưa bắt đầu"} · ${room.submitted}/${room.total} đã nộp`
+            : "Chưa có kỳ thi được phân vào phòng";
+          return `<button aria-label="Vào phòng ${html(code)}" class="lan-room-card" data-entry-action="room" data-room="${html(code)}" type="button"><span class="lan-room-number">PHÒNG ${html(code)}</span><strong>${html(room.campaignName || "Chưa có kỳ thi")}</strong><span class="lan-room-subject">${html(room.subjectName || "Chưa có môn thi")}</span><small>${html(status)}</small><span class="lan-room-open">Vào phòng <span aria-hidden="true">→</span></span></button>`;
+        }).join("") || `<p class="lan-room-empty">Chưa có phòng thi được cấu hình.</p>`;
+      }).catch(() => {
+        el("public-room-list").innerHTML = `<p class="lan-room-empty">Không kết nối được máy chủ để tải danh sách phòng.</p>`;
+      });
+    }
+    return;
+  }
+
+  form.classList.remove("hidden");
+  el("room-login-role").value = loginRole[0];
+  el("room-auth-title").textContent = loginRole[1];
+  const back = form.querySelector('[data-entry-action="back-login"]');
+  back.textContent = route.view === "proctor-login" || route.view === "student-login"
+    ? `← Quay lại chọn vai trò phòng ${route.roomCode}`
+    : "← Quay lại chọn vai trò";
+  if (route.roomCode) {
+    apiRoomCode = route.roomCode;
+  } else {
+    apiRoomCode = "";
+  }
+  fetch("/api/public/rooms").then(response => response.json()).then(({ rooms = [] }) => {
+    const target = el("admin-target-room");
+    if (!target) return;
+    target.innerHTML = rooms.map(room => `<option value="${html(room.code)}">${html(room.roomName)}${room.active ? " · đang có kỳ thi" : " · trống"}</option>`).join("");
+    target.onchange = () => { apiRoomCode = target.value; };
+  }).catch(() => {});
+}
+el("lan-entry").addEventListener("click", event => {
+  const button = event.target.closest("[data-entry-action]");
+  if (!button) return;
+  const route = lanRoute(), action = button.dataset.entryAction;
+  let path = null;
+  if (action === "global") path = "/login";
+  if (action === "room") path = `/${encodeURIComponent(button.dataset.room)}`;
+  if (action === "proctor" && route?.roomCode) path = `/${encodeURIComponent(route.roomCode)}/giamthi`;
+  if (action === "student" && route?.roomCode) path = `/${encodeURIComponent(route.roomCode)}/sinhvien`;
+  if (action === "admin") path = "/admin";
+  if (action === "chair") path = "/chutich";
+  if (action === "back-room" && route?.roomCode) path = `/${encodeURIComponent(route.roomCode)}`;
+  if (action === "back-lobby") path = "/";
+  if (path) {
+    history.pushState(null, "", path);
+    configureLanEntry();
+  }
+});
+el("room-login").querySelector('[data-entry-action="back-login"]').addEventListener("click", () => {
+  const route = lanRoute();
+  const path = ["proctor-login", "student-login"].includes(route?.view) && route.roomCode
+    ? `/${encodeURIComponent(route.roomCode)}`
+    : "/login";
+  history.pushState(null, "", path);
+  configureLanEntry();
+});
+window.addEventListener("popstate", configureLanEntry);
+configureLanEntry();
 void restoreLanSession();

@@ -10,7 +10,7 @@ const source = readFileSync(
 
 test("question import startup resets local review without reading or deleting shared staging", async () => {
   const initializer = source.match(
-    /(?:async )?function loadQuestionImportStage\(\)\{[\s\S]*?\n\}/,
+    /(?:async )?function loadQuestionImportStage\(\)\s*\{[\s\S]*?\n\}/,
   )?.[0];
   assert.ok(initializer, "import startup initializer exists");
   const context = {
@@ -37,7 +37,7 @@ test("question import startup resets local review without reading or deleting sh
   // New uploads still fetch the current server revision and explicitly replace the stage.
   assert.match(
     source,
-    /const latestStage=await api\('\/questions\/import\/draft'\);\s*importUpdatedAt=latestStage.updatedAt;/,
+    /const latestStage\s*=\s*await api\(['"]\/questions\/import\/draft['"]\);\s*importUpdatedAt\s*=\s*latestStage\.updatedAt;/,
   );
-  assert.match(source, /mode:'replace',updatedAt:importUpdatedAt/);
+  assert.match(source, /mode:\s*['"]replace['"],\s*updatedAt:\s*importUpdatedAt/);
 });
