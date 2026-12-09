@@ -67,7 +67,7 @@ HTTP LAN không mã hóa transport; cần TLS và mạng được quản lý khi
 Khảo thí nhập môn/CĐR, câu hỏi, ma trận, tạo kỳ thi/môn/đề, khóa đề đúng barem,
 phân phòng, khóa phân công, xuất gói thi JSON mã hóa và PIN Excel.
 Thi LAN nhập gói -> xác nhận -> mở ca -> sinh viên làm bài -> xử lý sự cố,
-đình chỉ nếu cần -> kết thúc -> xuất kết quả JSON -> Khảo thí nhập -> đối soát.
+đình chỉ nếu cần -> kết thúc -> xuất kết quả .exam -> Khảo thí nhập -> đối soát.
 PIN không đổi khi xuất lại. Không tự sửa JSON mã hóa. Kết quả gồm nhật ký và
 chi tiết bài làm trong phạm vi dữ liệu đã ghi nhận.
 
@@ -85,8 +85,13 @@ k6 cần app Docker và credentials demo theo postgres/load/exam.js.
 Không tự npm audit fix --force.
 
 9. CLEAN SOURCE
-    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\retire-legacy.ps1
-Xem trước. Khi đã backup source, thêm -Apply để chuyển file legacy ra ngoài repo.
-Không đụng .env, data, outputs, DB volumes, Prototype source hoặc GreenPlus.
+Repository chỉ còn Exam Platform. Không cần chạy script retire-legacy cũ.
+Không đụng .env, data, outputs, DB volumes hoặc các dự án khác.
     powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-delivery.ps1
-Đóng ZIP source sau khi retire. Không gửi backup .env, PIN, dữ liệu thật.
+Đóng ZIP source standalone (không gồm CI/launcher ở repo root). Không gửi .env, PIN hoặc dữ liệu thật.
+
+SCRIPT-MATRIX-03: từ exam-platform có đủ test, test:khaothi, test:thi,
+test:frontend, test:backend, test:database và các hậu tố :khaothi/:thi.
+Full cần npm --prefix frontend ci và Chromium (npx --no-install playwright-core install chromium).
+Xem kế hoạch bằng -- --plan; static-only bằng -- --static.
+Root có npm run all / dev / studio với 4/2/2 tab; các lệnh riêng tương ứng.

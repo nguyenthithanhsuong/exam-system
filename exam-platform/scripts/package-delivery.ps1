@@ -52,11 +52,10 @@ try {
   foreach ($name in @('FILE_SYSTEM_MAP.md','AUDIT_BASELINE_20261209.md','HuongDanKiemThuCuoi.txt','RELEASE_CANDIDATE_STATUS.md','RELEASE_SOURCE_TESTS.txt','HuongDanCaiDat.txt','TECHSTACK_AUDIT_20261202.md','THAY_DOI_VA_KIEM_THU.md','.gitignore')) { if (Test-Path (Join-Path $root $name)) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $base } }
   Copy-Item -LiteralPath (Join-Path $root 'package.json') -Destination $base
   if (Test-Path -LiteralPath (Join-Path $root 'package-lock.json')) { Copy-Item -LiteralPath (Join-Path $root 'package-lock.json') -Destination $base }
-  if (Test-Path (Join-Path $root '.github')) { Copy-Item -LiteralPath (Join-Path $root '.github') -Destination $base -Recurse -Force }
   # Explicitly avoid copying runtime outputs and real envs even if they exist.
   Get-ChildItem -Path $base -Recurse -Force -File | Where-Object {
     $_.Name -eq '.env' -or $_.Name -eq 'credentials.json' -or ($_.Name -like '.env.*' -and $_.Name -ne '.env.example') -or
-    $_.Name.EndsWith('.jsonl') -or $_.Name.EndsWith('.log') -or $_.Name -match '\.sqlite(?:-wal|-shm|-journal)?$' -or $_.Name -match '\.(bak|ports-backup|zip|dump)$' -or
+    $_.Name.EndsWith('.jsonl') -or $_.Name.EndsWith('.log') -or $_.Name -match '\.sqlite(?:-wal|-shm|-journal)?$' -or $_.Name -match '\.(bak|ports-backup|zip|dump|exam|tsbuildinfo)$' -or
     $_.FullName -match '[\\/](node_modules|outputs|data|generated|dist|coverage|test-results|playwright-report|\.next[^\\/]*|\.git)[\\/]'
   } | Remove-Item -Force
   if (Test-Path $destination) { throw "File ZIP da ton tai: $destination (khong ghi de)" }

@@ -37,7 +37,9 @@
     "db:validate": "prisma validate --config khao-thi/prisma.config.ts && prisma validate --config thi/prisma.config.ts",
     "typecheck:backend": "tsc -p tsconfig.backend.json",
     "test:load:exam": "docker compose --profile load run --rm -e DEMO_ONLY -e SUBMIT k6 run /scripts/exam.js",
-    "db:inspect": "tsx inspect-db.mjs"
+    "db:inspect": "tsx inspect-db.mjs",
+    "db:validate:khaothi": "prisma validate --config khao-thi/prisma.config.ts",
+    "db:validate:thi": "prisma validate --config thi/prisma.config.ts"
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",

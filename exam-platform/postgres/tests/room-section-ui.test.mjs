@@ -177,7 +177,7 @@ test("handoff is a flat eight-column table, filters by room and retains export c
   );
   assert.match(
     read("styles.css"),
-    /\.package-toolbar\{[^}]*grid-template-columns:minmax\(0,1fr\) minmax\(0,3fr\)/,
+    /\.package-toolbar\{[^}]*grid-template-columns:minmax\(180px,1fr\) repeat\(2,minmax\(0,2fr\)\)/,
   );
 });
 test("package timing is based on planned subject schedule, including exact start and end boundaries", () => {

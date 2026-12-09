@@ -15,6 +15,14 @@ const env = {
   EXAM_PG_NEXT_BROWSER: process.argv.includes("--next-browser") ? "YES" : "NO",
   NODE_ENV: "test",
 };
+const options=process.argv.slice(2);
+const appArg=options.find(a=>a.startsWith('--app='))?.slice(6)||'all';
+if(!['all','khaothi','thi'].includes(appArg)||options.some(a=>!['--app=all','--app=khaothi','--app=thi','--roles','--scoped','--database-only','--browser','--next-browser','--exchange'].includes(a)))throw Error('Invalid real test options');
+const roles=options.includes('--roles'),scoped=options.includes('--scoped'),dbOnly=options.includes('--database-only'),exchange=options.includes('--exchange');
+if(exchange&&(appArg!=='all'||roles||scoped||dbOnly||options.includes('--browser')||options.includes('--next-browser')))throw Error('Exchange requires both isolated DBs');
+if((roles&&appArg==='khaothi')||(scoped&&appArg!=='khaothi')||(appArg!=='all'&&!roles&&!scoped&&!dbOnly)||(options.includes('--next-browser')&&appArg!=='all')||(dbOnly&&(roles||scoped||options.includes('--browser')||options.includes('--next-browser'))))throw Error('Invalid real test scope');
+const selected=roles?['thi']:appArg==='khaothi'?['khao-thi']:appArg==='thi'?['thi']:['khao-thi','thi'];
+env.EXAM_TEST_APP=appArg;
 const created = [];
 let failure = null;
 function run(args) {
@@ -323,6 +331,7 @@ try {
     ["khao-thi", "KHAO_THI_DATABASE_URL", "5545"],
     ["thi", "THI_DATABASE_URL", "5546"],
   ]) {
+    if(!selected.includes(app))continue;
     const base = new URL(env[key]);
     if (
       !["127.0.0.1", "localhost"].includes(base.hostname) ||
@@ -346,8 +355,8 @@ try {
     created.push({ client, name });
     base.pathname = "/" + name;
     env[key] = base.toString();
-    if (app === "thi") await verifyLanUpgrade(env[key]);
-    else await verifyOfficeUpgrade(env[key]);
+    if(dbOnly||(!roles&&!scoped)){if (app === "thi") await verifyLanUpgrade(env[key]);
+    else await verifyOfficeUpgrade(env[key]);}
     run([
       join(root, "node_modules/prisma/build/index.js"),
       "migrate",
@@ -356,7 +365,8 @@ try {
       `${app}/prisma.config.ts`,
     ]);
   }
-  run(["--test", join(root, process.argv.includes("--roles") ? "integration/lan-roles.mjs" : "integration/flow.mjs")]);
+  if(!dbOnly)run(["--test", join(root, roles ? "integration/lan-roles.mjs" : scoped ? "integration/scoped-app.mjs" : exchange ? "integration/exchange-roles.mjs" : "integration/flow.mjs")]);
+  else console.log(`PASS: isolated PostgreSQL schema migration + populated backfill/constraints (${selected.join(", ")})`);
 } catch (e) {
   failure = e;
   console.error(e.message);

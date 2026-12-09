@@ -19,6 +19,7 @@ export async function browserSmoke({
   officePassword,
   adminPin,
   children,
+  scope = "all",
 }) {
   const frontend = [office, lan];
   const executable =
@@ -243,20 +244,14 @@ export async function browserSmoke({
     );
     await p.locator("#handoff-cancel").click();
     await batch.waitFor({ state: "visible" });
-    await p.goto(frontend[1] + "/timeline");
+    if(scope === "khaothi") { assert.deepEqual(errors, []); console.log("Office original UI Playwright passed"); return; }
+    await p.goto(frontend[1] + "/admin");
     assert(await p.locator("#role-gate").isVisible());
     await p.locator("#room-login-code").fill("ADMIN");
     await p.locator("#room-login-pin").fill(adminPin);
     await p.locator('#room-login [type="submit"]').click();
     await p.locator("#role-gate").waitFor({ state: "hidden", timeout: 30000 });
-    assert.equal(new URL(p.url()).pathname, "/timeline");
-    assert(await p.locator("[data-page=timeline]").isVisible());
-    await p.locator("[data-view=monitor]").click();
-    assert.equal(new URL(p.url()).pathname, "/monitor");
-    await p.goBack();
-    assert(await p.locator("[data-page=timeline]").isVisible());
-    await p.goForward();
-    assert(await p.locator("[data-page=monitor]").isVisible());
+    assert(await p.locator("[data-page=admin]").isVisible());
     assert.deepEqual(errors, []);
     console.log(
       "Original UI through NestJS + Playwright basic real UI flow passed",

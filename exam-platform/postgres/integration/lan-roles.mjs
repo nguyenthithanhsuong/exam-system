@@ -9,9 +9,10 @@ import {join} from 'node:path';
 import net from 'node:net';
 import {seal,pinHash} from '../../thi/secure.mjs';
 import {waitForServer} from './server-ready.mjs';
+import {lanRoleBrowser} from './lan-role-browser.mjs';
 import {stopTestServersAndRemoveTemp} from '../../tests/process-cleanup.mjs';
 if(process.env.EXAM_PG_ISOLATED_TEST!=='YES'||!/^\/exam_test_lan_[a-z0-9]+$/.test(new URL(process.env.THI_DATABASE_URL).pathname))throw Error('Isolated database required');
-test('five rooms, two campaigns, four roles and bundle scope', {timeout:180000}, async()=>{
+test('five rooms, two campaigns, four roles and bundle scope', {timeout:360000}, async()=>{
  const listener=net.createServer();await new Promise(r=>listener.listen(0,'127.0.0.1',r));const port=listener.address().port;await new Promise(r=>listener.close(r));
  const key=randomBytes(32).toString('hex'),adminPin=randomBytes(32).toString('hex'),dir=mkdtempSync(join(tmpdir(),'exam-role-')),base=`http://127.0.0.1:${port}`;
  process.env.EXAM_TRANSFER_KEY=key;
@@ -36,6 +37,7 @@ test('five rooms, two campaigns, four roles and bundle scope', {timeout:180000},
  assert.equal((await ok('/room','GET',undefined,proctor,'M5')).room.code,'M1');
  assert.equal((await api('/room/start','POST',{},proctor,'M1')).status,403);
  await ok('/room/start','POST',{},chair,'M1');await ok('/room/start','POST',{},chair,'M2');
+ if(process.env.EXAM_PG_BROWSER==='YES')await lanRoleBrowser(base,[{path:'/admin',role:'ADMIN',code:'ADMIN',pin:adminPin,view:'admin'},{path:'/chutich',role:'CHAIR',code:creds.code,pin:creds.pin,view:'monitor'},{path:'/m1/giamthi',role:'PROCTOR',code:pc.code,pin:pc.pin,view:'monitor'},{path:'/m1/sinhvien',role:'STUDENT',code:'SV1',pin:'TESTPIN001',view:'student'}]);
  const s1=(await ok('/auth','POST',{role:'STUDENT',code:'SV1',pin:'TESTPIN001'},undefined,'M1')).token;
  const s2=(await ok('/auth','POST',{role:'STUDENT',code:'SV1',pin:'TESTPIN001'},undefined,'M2')).token;
  assert.equal((await ok('/student/attempt','GET',undefined,s1,'M2')).questions[0].id,'Q0');

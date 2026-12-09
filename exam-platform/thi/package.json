@@ -7,7 +7,11 @@
     "dev": "node ../postgres/launch.mjs thi",
     "start": "node ../postgres/launch.mjs thi",
     "check": "node --check postgres-runtime.mjs && node --check public/app.js",
-    "studio": "npm --prefix ../postgres run studio:thi"
+    "studio": "npm --prefix ../postgres run studio:thi",
+    "test": "npm --prefix .. run test:thi --",
+    "test:frontend": "npm --prefix .. run test:frontend:thi --",
+    "test:backend": "npm --prefix .. run test:backend:thi --",
+    "test:database": "npm --prefix .. run test:database:thi --"
   },
   "engines": {
     "node": ">=24.15.0 <25"

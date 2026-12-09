@@ -26,4 +26,7 @@ Hai PostgreSQL 16 ở 5545 và 5546, volumes độc lập. Các bảng nghiệp 
 
 Kỳ thi -> môn có lịch/thời lượng riêng -> khóa đề theo barem -> phân phòng -> khóa -> xuất gói và PIN -> Thi LAN nhập, mở ca, sinh viên làm bài -> xuất kết quả -> Khảo thí nhập và đối soát. Gói thi dùng JSON/ZIP/Excel bảo mật; kết quả mới dùng .exam (giữ tương thích JSON/Excel). Không chỉnh tay gói mã hóa.
 
-ZIP standalone đã không chứa Prototype. Nếu repo cha vẫn có Prototype, thực hiện theo `AUDIT_BASELINE_20261209.md`; không xóa volume hay dùng `docker system prune`. `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-delivery.ps1` đóng gói source sạch.
+Repository đã loại bỏ Prototype; xem README ở root và `FILE_SYSTEM_MAP.md`. Không xóa volume hay dùng `docker system prune`. CI repository nằm tại `../.github/workflows/exam-platform-ci.yml`. `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-delivery.ps1` đóng gói source sạch.
+
+## Test matrix (SCRIPT-MATRIX-03)
+Từ `exam-platform/` có đủ 12 lệnh test giống root: `test`, `test:khaothi`, `test:thi`, `test:frontend`, `test:backend`, `test:database` và hậu tố `:khaothi` / `:thi` cho từng tầng. `-- --plan` xem kế hoạch, `-- --static` chỉ static/unit. Full cần Node 24.15+, DB local và Chromium, dependency frontend/backend. `test:exchange` kiểm tra luồng .exam mới; `test:cross` giữ luồng cũ; `test:roles` quyền LAN. Xem root README nếu có và FILE_SYSTEM_MAP.md.

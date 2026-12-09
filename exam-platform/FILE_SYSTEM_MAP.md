@@ -1,5 +1,30 @@
 # Bản đồ chức năng và file — Exam Platform
 
+## Change log — 09/12/2026 — RETIRE-PROTOTYPE-02
+
+Nguồn: repository ZIP `exam-system-source-clean-20261209-223925.zip` (615 file). Giữ nguyên cấp thư mục `exam-platform/`; xóa Prototype khỏi bản source bàn giao, không tác động máy người dùng. Các thay đổi nghiệp vụ/bảo mật của AUDIT-BASELINE-01 đã có trong ZIP mới và được giữ nguyên. Các đường dẫn bắt đầu `../` dưới đây tính từ `exam-platform/`.
+
+| File / thư mục | Thay đổi |
+|---|---|
+| `../prototype/` | Loại bỏ 211 file source Prototype, bản ZIP gốc vẫn giữ nguyên. Không xóa database, volume, container hoặc lịch sử Git. |
+| `../package.json`, `../package-lock.json` | Root chỉ điều phối Exam Platform, bỏ lệnh Prototype, chuyển `db:up` sang PostgreSQL hai app, giữ alias `dev:all`, `dev:system`, `docker:all:up`, Studio. Thêm test:repository, test:roles, test:ui, dev:plain, install:system. |
+| `../scripts/dev-tabs.mjs`, `../scripts/dev.mjs` | Hai launcher chỉ mở Khảo thí/Thi LAN, dùng postgres/launch.mjs, không gọi server legacy; giữ chế độ faculty/testing và tab Status. |
+| `../scripts/sync-ports.mjs` | Chỉ đồng bộ cổng 3000/3001; sao lưu cấu hình trước khi ghi. |
+| `../scripts/check-all.mjs` | Xóa script điều phối advisory cũ; root check:all chạy repository contract rồi check:system. |
+| `../.github/workflows/exam-platform-ci.yml` | Hợp nhất workflow CI, push/PR/manual, kiểm tra source/Jest/Prisma/TS/audit/role/integration/Playwright/Docker/k6/packaging. Không tự deploy. |
+| `../.github/workflows/exam-platform-postgres-v2.yml`, `.github/workflows/exam-platform.yml` | Xóa workflow candidate trùng và workflow nested GitHub không thực thi tại repository root. |
+| `../tests/repository-contract.test.mjs` | Thêm 3 regression test về cách ly source, npm alias/launcher và CI. |
+| `../.gitignore` | Loại bỏ quy tắc reports Prototype; bổ sung quy tắc dữ liệu/credential/build/ZIP. Không untrack hoặc xóa dữ liệu thực tế. |
+| `../README.md`, `../HuongDanCaiDat.txt`, `README.md`, `HuongDanCaiDat.txt` | Hướng dẫn root/platform mới; xóa lệnh legacy không tồn tại; kết quả .exam. |
+| `scripts/package-delivery.ps1` | Standalone không chứa workflow nested, loại thêm file .exam và tsbuildinfo. |
+| `postgres/tests/room-section-ui.test.mjs` | Chỉnh kỳ vọng toolbar 3 nhóm theo HTML/CSS hiện hành (tìm, xuất ZIP, nhập kết quả); không đổi UI. |
+| `examples/Mẫu Tài liệu/` | Khôi phục tên thư mục Unicode hợp lệ cho Windows và khớp generate-templates.mjs; giữ nguyên byte của 7 file mẫu. ZIP gốc chứa dấu hỏi không hợp lệ Windows. |
+| `frontend/tsconfig.tsbuildinfo` | Xóa cache build, có thể tái sinh. |
+| `AUDIT_BASELINE_20261209.md` | Khôi phục báo cáo baseline đã bàn giao trước nhưng thiếu trong ZIP mới. |
+| `FILE_SYSTEM_MAP.md` | Bổ sung changelog hiện tại, giữ nguyên nội dung lịch sử. |
+
+Kiểm tra thực thi tại sandbox Node 22.16.0: repository 3/3, source 106/106, PostgreSQL static 80/81 (tổng 189/190); syntax cả 2 app pass; Studio launcher dry-run pass; YAML parse pass. Một test `postgres/tests/compatibility.test.mjs` còn fail tại fixture `lan-contract.fixture.mjs:30` (`/unknown-route` trả 200 thay vì 404). Không skip, không sửa runtime để ép pass. Cần cập nhật mock/kiểm tra route contract theo 4 role. Chưa chạy Node 24.15, DB thực, Docker, PowerShell packaging, Jest, browser, npm audit hoặc GitHub runner. CI chưa xanh; branch protection cần cập nhật required check mới sau khi xác minh trên GitHub. Không sửa migration, compose project name, schema, dữ liệu, runtime 4 role hay UI nghiệp vụ lần này.
+
 ## Change log — 09/12/2026 — AUDIT-BASELINE-01
 
 Phạm vi: ZIP standalone, giữ hai app `khao-thi/`, `thi/`. Chi tiết kiến trúc, phân quyền, phát hiện, test và blocker xem `AUDIT_BASELINE_20261209.md`. Không sửa migrations/dữ liệu/volumes. Đây là bản chưa nghiệm thu.
@@ -377,3 +402,52 @@ Tên migration gợi ý ý định; SQL trong thư mục migration mới là ngu
 # 11. Phạm vi tài liệu tham khảo người dùng cung cấp
 
 BM-01, hướng dẫn sử dụng UMP và tài liệu giới thiệu QTI là nguồn tham khảo về trường dữ liệu roster, quy trình vận hành và cấu trúc nội dung/câu hỏi. Chúng không tự tạo thêm yêu cầu ngoài phần người dùng đã nêu, cũng không phải nguồn tài khoản/secret để dùng thử. Hiện câu hỏi có thể đính kèm ảnh/PDF theo allowlist; importer ZIP QTI đầy đủ chưa được triển khai.
+
+
+## SCRIPT-MATRIX-03 — 2026-12-09
+
+Baseline: `Exam_System_No_Prototype_Full.zip` (không Prototype).
+
+### Phạm vi và quyết định
+- Root `all` = 4 tab nội bộ (2 dev + 2 Studio); `dev` = 2 dev; `studio` = 2 Studio. Lệnh riêng `dev:khaothi`, `dev:thi`, `studio:khaothi`, `studio:thi` gọi đúng npm dev/studio của app. Giữ alias cũ, bỏ predev hook và tab STATUS. Non-TTY dùng log riêng theo nhãn, không mở cửa sổ khác. Không tự seed, migrate, hoặc xóa DB/volume.
+- Test matrix 12 lệnh theo scope FE/BE/DB × all/Khảo thí/Thi LAN. Inventory tường minh, không bỏ test cũ, kiểm tra file mới chưa phân loại. Shared module chạy trong từng scope; full chạy static mỗi file đúng một lần; API + browser dùng chung fixture khi chạy full. Next/Nest build/typecheck dùng chung package. Cross legacy chỉ chạy scope cả hai app, không ép test một app khởi động cả hai. `--plan` xem kế hoạch, `--static` chỉ chạy static/unit. Runner chạy các nhóm tiếp theo nếu một nhóm fail và trả exit code nonzero.
+- Real tests: `--app=khaothi|thi`, `--database-only`, `--scoped`, `--roles`, `--exchange`. DB local cổng 5545/5546, tên ngẫu nhiên `exam_test_*`, chạy migration và dọn đúng DB tạm trong finally; không ghi DB nghiệp vụ thật. Test Office API/login/seed/refresh/logout, Playwright UI Office; test LAN 5 phòng + 4 role, Playwright login/logout theo từng role; thêm test trao đổi gói thi và `.exam`/biên nhận theo mô hình 4 role. Legacy cross flow vẫn là gate chưa được hiện đại hóa hoàn toàn.
+- CI dùng `npm run test` giống local, giữ audits, Docker smoke, load, integrity, delivery. Tăng timeout từ 60 lên 90 phút vì bổ sung integration.
+- Không sửa source runtime/UI nghiệp vụ, dependencies hoặc lockfiles, schema hay migrations. Không thay đổi cổng và cấu hình DB.
+
+### Kết quả kiểm tra thực tế
+Node 22.16.0; không có Docker và dependencies runtime dự án. 6/6 repository tests pass. Static/unit toàn hệ thống 191 pass/192; 1 fail ở mock `postgres/tests/compatibility.test.mjs` (URL `/unknown-route` trong LAN hiện là room route nên 200 thay vì 404). 10/12 scope static pass, `test` và `test:backend` cùng fail một test đó, không bỏ gate. Các scope có FE LAN tăng thêm 5 static tests. `test:frontend` 35/35, `test:frontend:thi` 17/17, `test:thi` 155/155, `test:khaothi` 88/88, `test:database` 32/32. Plan launcher kiểm tra 4/2/2 và 12 test command. Chưa chạy thực tế Windows tab/Studio, Nest/Prisma/Jest/Chromium, exchange/roles, migration integration, CI; cần kiểm tra trên Node 24.15+ và PostgreSQL. Legacy flow còn giả định single-room/Admin toàn quyền, giữ để báo lỗi thay vì coi là PASS.
+
+### File thêm / sửa
+- `.github/workflows/exam-platform-ci.yml` — sửa
+- `HuongDanCaiDat.txt` — sửa
+- `README.md` — sửa
+- `exam-platform/FILE_SYSTEM_MAP.md` — sửa
+- `exam-platform/HuongDanCaiDat.txt` — sửa
+- `exam-platform/README.md` — sửa
+- `exam-platform/khao-thi/package.json` — sửa
+- `exam-platform/package.json` — sửa
+- `exam-platform/postgres/integration/browser-smoke.mjs` — sửa
+- `exam-platform/postgres/integration/exchange-roles.mjs` — thêm
+- `exam-platform/postgres/integration/lan-role-browser.mjs` — thêm
+- `exam-platform/postgres/integration/lan-roles.mjs` — sửa
+- `exam-platform/postgres/integration/scoped-app.mjs` — thêm
+- `exam-platform/postgres/package.json` — sửa
+- `exam-platform/postgres/run-real-tests.mjs` — sửa
+- `exam-platform/scripts/run-tests.mjs` — thêm
+- `exam-platform/scripts/test-plan.mjs` — thêm
+- `exam-platform/tests/lan-role-ui.test.mjs` — thêm
+- `exam-platform/thi/package.json` — sửa
+- `package.json` — sửa
+- `scripts/dev-tabs.mjs` — sửa
+- `scripts/dev.mjs` — sửa
+- `scripts/service-plan.mjs` — thêm
+- `tests/repository-contract.test.mjs` — sửa
+
+### File xóa
+- `scripts/install-prisma-studio-hooks.cjs` — hook/launcher Studio cũ, thay bằng launcher chung.
+- `scripts/start-prisma-studios.cjs` — hook/launcher Studio cũ, thay bằng launcher chung.
+- `scripts/wait-start-studio.cjs` — hook/launcher Studio cũ, thay bằng launcher chung.
+
+### Áp dụng
+Giải nén changes-only ở repository root đã loại Prototype, xóa đúng 3 file trong DELETE_MANIFEST.txt (không xóa DB). Nếu dùng full, giải nén vào thư mục mới, không copy đè mù vào source đang có. Cài dependencies theo lockfile; chạy `npm run test:repository`, `npm run all -- --plan`, `npm run test -- --static`, sau đó `npm run test` trên môi trường đầy đủ.

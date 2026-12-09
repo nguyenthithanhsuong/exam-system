@@ -2,34 +2,25 @@
 /** Independent processes, one keyboard-driven terminal. No external dependencies. */
 import { spawn, execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { emitKeypressEvents } from 'node:readline';
 import http from 'node:http';
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const mode = process.argv[2] || 'all';
-if (!['all','system','faculty','testing','prototype'].includes(mode)) {
-  console.error('Usage: node scripts/dev-tabs.mjs all|system|faculty|testing|prototype'); process.exit(2);
-}
-if (!process.stdin.isTTY || !process.stdout.isTTY) {
-  console.error('Tabbed UI requires an interactive terminal (PowerShell, Windows Terminal, or VS Code terminal).');
-  console.error(`For non-interactive output use: npm run dev:${mode}`);
-  process.exit(2);
-}
-const platform = join(root, 'exam-platform');
-const prototype = join(root, 'prototype');
-const specs = [
-  { id:'office', title:'KHAO THI', port:3000, endpoint:'/api/health', expected:'khao-thi', cmd:process.execPath, args:['postgres/launch.mjs','khao-thi'], cwd:platform, env:join(platform,'khao-thi','.env') },
-  { id:'exam', title:'THI LAN', port:3001, endpoint:'/api/health', expected:'thi', cmd:process.execPath, args:['postgres/launch.mjs','thi'], cwd:platform, env:join(platform,'thi','.env') },
-  { id:'proto', title:'PROTOTYPE (WEB + API)', port:4000, endpoint:'/', cmd:process.execPath, args:['scripts/dev-prototype.mjs'], cwd:prototype, env:join(prototype,'.env') },
-];
-const selectedSpecs=specs.filter(s=>mode==='all'||(mode==='system'&&s.id!=='proto')||(mode==='prototype'&&s.id==='proto')||(mode==='faculty'&&s.id==='office')||(mode==='testing'&&s.id==='exam'));
-const tabs=[...selectedSpecs.map(s=>s.title),'STATUS'];
-let active=0, stopping=false, statusBusy=false, lastStatus='not checked';
+import { root, servicePlan, npmCommand } from './service-plan.mjs';
+const mode=process.argv[2] || 'all';
+const selectedSpecs=servicePlan(mode).map(s=>({...s,...npmCommand(s.script),cwd:root,env:join(root,'exam-platform',s.app,'.env')}));
+if(process.argv.includes('--plan')){console.log(JSON.stringify(servicePlan(mode)));process.exit(0);}
+if(!process.stdin.isTTY || !process.stdout.isTTY){
+ const child=spawn(process.execPath,[join(root,'scripts/dev.mjs'),mode],{stdio:'inherit',env:process.env});
+ child.on('error',e=>{console.error(e);process.exitCode=1;});
+ child.on('exit',(code,signal)=>{process.exitCode=code??(signal?1:0);});
+ for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>child.kill(signal));
+} else {
+const tabs=selectedSpecs.map(s=>s.title);
+let active=0, stopping=false, statusBusy=false;
 const services=selectedSpecs.map(s=>({...s, process:null, state:'waiting', exit:null, logs:[], partial:['',''], checks:{}}));
 const strip=s=>s.replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'').replace(/\r/g,'');
-export function trimLine(s,n){const chars=[...strip(String(s))];return chars.length>n?chars.slice(0,Math.max(0,n-1)).join('')+'…':chars.join('');}
+function trimLine(s,n){const chars=[...strip(String(s))];return chars.length>n?chars.slice(0,Math.max(0,n-1)).join('')+'…':chars.join('');}
 function append(s, raw){for (const line of String(raw).split('\n')) { s.logs.push(strip(line)); if(s.logs.length>500) s.logs.shift(); } scheduleRender();}
 function connectOutput(s,stream,index){
   stream?.on('data',b=>{
@@ -42,10 +33,9 @@ function connectOutput(s,stream,index){
 function launch(s){
   if(s.process && s.exit===null) return;
   if(!existsSync(s.env)){s.state='NO .env';append(s,`Missing ${s.env}. Run: npm run setup:system / npm run ports:sync`);return;}
-  if(s.id==='proto'&&!existsSync(join(prototype,'node_modules'))){s.state='NOT INSTALLED';append(s,'Prototype dependencies missing. Run: npm --prefix prototype ci');return;}
   s.exit=null;s.state='STARTING';
   try {
-    const child=spawn(s.cmd,s.args,{cwd:s.cwd,env:process.env,stdio:['ignore','pipe','pipe'],windowsHide:true});
+    const child=spawn(s.cmd,s.args,{cwd:s.cwd,env:process.env,stdio:['ignore','pipe','pipe'],windowsHide:true,detached:process.platform!=='win32'});
     s.process=child;
     connectOutput(s,child.stdout,0);connectOutput(s,child.stderr,1);
     child.on('error',e=>{s.state='ERROR';s.exit=1;append(s,`Launch failed: ${e.message}`);});
@@ -57,7 +47,7 @@ function killTree(child){
   if(!child?.pid)return;
   if(process.platform==='win32'){
     execFile('taskkill',['/PID',String(child.pid),'/T','/F'],{windowsHide:true},()=>{});
-  }else{try{child.kill('SIGTERM');}catch{}}
+  }else{try{process.kill(-child.pid,'SIGTERM');}catch{}}
 }
 function stopService(s){if(s.process&&s.exit===null){s.state='STOPPING';killTree(s.process);append(s,'Stop requested.');}}
 function formatAge(){return new Date().toLocaleTimeString('vi-VN',{hour12:false});}
@@ -71,26 +61,16 @@ function render(){
   seq.push('\x1b[H\x1b[2J\x1b[1;36m EXAM SYSTEM / MULTI-APP TERMINAL \x1b[0m'+`   ${now}`);
   seq.push(' '+tabs.map((t,i)=>i===active?`\x1b[7m ${i+1} ${t} \x1b[0m`:` ${i+1} ${t} `).join('  '));
   seq.push('─'.repeat(Math.min(w-1,120)));
-  if(active<services.length){
+  {
     const s=services[active];
     seq.push(` ${colorState(s)}● ${s.state}\x1b[0m    http://localhost:${s.port}    ${s.process?.pid?`PID ${s.process.pid}`:''}`);
-    seq.push(' '+trimLine(`Last lines: ${s.logs.length} / 500 (per-app buffer, no mixed output)`,w-3));
+    seq.push(' '+trimLine(`HTTP: ${s.checks.port||'checking'} | Last lines: ${s.logs.length} / 500 (per-app buffer, no mixed output)`,w-3));
     seq.push('─'.repeat(Math.min(w-1,120)));
     const n=Math.max(2,h-9);for(const l of s.logs.slice(-n))seq.push(' '+trimLine(l,w-3));
-  }else{
-    seq.push(` STATUS SNAPSHOT: ${lastStatus}    (auto refresh every 8s)`);
-    seq.push('─'.repeat(Math.min(w-1,120)));
-    for(const s of services){
-      seq.push(` ${s.title}: ${s.state}`);
-      seq.push(`   Port ${s.port}: ${s.checks.port||'checking'}${s.id==='proto'?'  | API 4001: '+(s.checks.api||'checking'):''}`);
-    }
-    seq.push('');seq.push(` Docker: ${dockerStatus}`);
-    for(const line of dockerDetails.slice(0,Math.max(1,h-14)))seq.push(' '+trimLine(line,w-3));
-    seq.push('');seq.push('Note: reachable HTTP != full business/API readiness.');
   }
   while(seq.length<h-2)seq.push('');
   seq.push('─'.repeat(Math.min(w-1,120)));
-  seq.push(` 1-${tabs.length} / Tab / ← →: switch   R: restart tab   X: stop tab   S: refresh status   Q / Ctrl+C: quit`);
+  seq.push(` 1-${tabs.length} / Tab / ← →: switch   R: restart tab   X: stop tab   S: refresh health   Q / Ctrl+C: quit`);
   process.stdout.write(seq.slice(0,h).join('\n')+'\x1b[J');
 }
 function httpCheck(port,path,expected){return new Promise(resolve=>{
@@ -101,39 +81,17 @@ function httpCheck(port,path,expected){return new Promise(resolve=>{
     });
   });req.on('timeout',()=>req.destroy(new Error('timeout')));req.on('error',()=>resolve('offline'));
 });}
-let dockerStatus='not checked',dockerDetails=[];
-function queryDocker(){
-  const projects=[
-    {label:'PROTOTYPE (Postgres/pgAdmin)',cwd:prototype,args:['compose','ps','-a','--format','json']},
-    {label:'SYSTEM (Khao Thi/Thi LAN)',cwd:join(platform,'postgres'),args:['compose','--profile','apps','ps','-a','--format','json']},
-  ];
-  return Promise.all(projects.map(project=>new Promise(resolve=>{
-    const child=execFile('docker',project.args,{cwd:project.cwd,windowsHide:true,timeout:5000,maxBuffer:1024*1024},(err,out)=>{
-      if(err){resolve({ok:false,lines:[`${project.label}: unavailable (${trimLine(err.message,100)})`]});return;}
-      const rows=out.trim().split('\n').filter(Boolean).map(line=>{
-        try{const x=JSON.parse(line);return `${project.label} | ${x.Name||x.Service||'container'}: ${x.State||x.Status||'unknown'} ${x.Health||''}`;}
-        catch{return `${project.label} | ${line}`;}
-      });
-      resolve({ok:true,lines:rows.length?rows:[`${project.label}: no running containers`]});
-    });
-    child.on('error',e=>resolve({ok:false,lines:[`${project.label}: ${e.message}`]}));
-  }))).then(items=>{
-    dockerStatus=items.every(x=>x.ok)?'Two isolated Compose projects reachable':'Some Docker projects unavailable';
-    dockerDetails=items.flatMap(x=>x.lines);
-  });
-}
 async function refreshStatus(){if(statusBusy)return;statusBusy=true;
   try{await Promise.all(services.map(async s=>{
     s.checks.port=await httpCheck(s.port,s.endpoint,s.expected);
-    if(s.id==='proto')s.checks.api=await httpCheck(4001,'/api/prototype/health','');
     if(s.state==='STARTING' && (s.checks.port.startsWith('HTTP 2') || s.checks.port.startsWith('OK'))) s.state='RUNNING';
-  }));await queryDocker();lastStatus=formatAge();}finally{statusBusy=false;scheduleRender();}
+  }));}finally{statusBusy=false;scheduleRender();}
 }
 function shutdown(code=0){if(stopping)return;stopping=true;clearTimeout(renderTimer);clearInterval(checkTimer);process.stdin.removeAllListeners('keypress');
   if(process.stdin.isTTY)process.stdin.setRawMode(false);
   process.stdout.write('\x1b[?25h\x1b[0m\x1b[2J\x1b[H');
   for(const s of services)stopService(s);
-  setTimeout(()=>process.exit(code),process.platform==='win32'?500:250).unref();
+  setTimeout(()=>{for(const s of services)if(s.process&&s.exit===null&&process.platform!=='win32')try{process.kill(-s.process.pid,'SIGKILL')}catch{};process.exit(code);},2500);
 }
 emitKeypressEvents(process.stdin);
 process.stdin.setRawMode(true);process.stdin.resume();
@@ -142,7 +100,7 @@ process.stdin.on('keypress',(str,key)=>{
   if(key?.ctrl&&key?.name==='c'||str?.toLowerCase()==='q'){shutdown();return;}
   if(key?.name==='tab'||key?.name==='right'){active=(active+1)%tabs.length;render();return;}
   if(key?.name==='left'){active=(active+tabs.length-1)%tabs.length;render();return;}
-  const i=Number(str)-1;if(i>=0&&i<tabs.length){active=i;render();return;}
+  const i=/^[1-4]$/.test(str||'')?Number(str)-1:-1;if(i>=0&&i<tabs.length){active=i;render();return;}
   if(str?.toLowerCase()==='s'){void refreshStatus();return;}
   if(active>=services.length)return;
   if(str?.toLowerCase()==='x')stopService(services[active]);
@@ -152,3 +110,5 @@ process.stdout.on('resize',scheduleRender);
 process.on('SIGINT',()=>shutdown());process.on('SIGTERM',()=>shutdown());
 for(const s of services)launch(s);
 render();const checkTimer=setInterval(()=>{void refreshStatus();},8000);checkTimer.unref();void refreshStatus();
+
+}

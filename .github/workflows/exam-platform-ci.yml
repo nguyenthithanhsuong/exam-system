@@ -1,145 +1,24 @@
-name: Exam Platform - required CI / Prototype - advisory
+name: Exam Platform - required CI
 on:
   push:
-    paths:
-      - 'exam-platform/**'
-      - 'prototype/**'
-      - 'package.json'
-      - 'scripts/**'
-      - '.github/workflows/exam-platform-ci.yml'
   pull_request:
-    paths:
-      - 'exam-platform/**'
-      - 'prototype/**'
-      - 'package.json'
-      - 'scripts/**'
-      - '.github/workflows/exam-platform-ci.yml'
   workflow_dispatch:
+    inputs:
+      load_students:
+        description: Additional isolated student load after smoke (0 skips)
+        type: choice
+        options: ['0', '30', '60']
+        default: '30'
 permissions:
   contents: read
 concurrency:
-  group: exam-ci-${{ github.workflow }}-${{ github.ref }}
+  group: exam-platform-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  frontend-regression:
-    name: 'Required - UHS UI, API, database and security regression'
+  verify:
+    name: Required - Exam Platform validation
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: exam-platform
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: exam-platform/package-lock.json
-      - name: Install test tools without running package scripts
-        run: npm ci --ignore-scripts
-      - name: Check dependencies
-        run: npm audit --audit-level=high
-      - name: Full native regression on isolated temporary databases
-        run: npm run check:legacy
-      - name: Install Chromium for browser checks
-        run: npx playwright-core install --with-deps chromium
-      - name: Browser interactions and responsive layouts
-        run: npm run test:ui:legacy
-      - name: Upload fictional test screenshots and report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: uhs-ui-regression
-          path: |
-            exam-platform/outputs/ui-verified/
-            exam-platform/outputs/ui-exam-flow/
-            exam-platform/outputs/ui-ux/
-            exam-platform/outputs/ui-lan-layout/
-            exam-platform/outputs/ui-feedback/
-          retention-days: 7
-
-  khao-thi:
-    name: 'Required - Khao Thi: syntax + seed + API'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Syntax check (app and CLI)
-        run: |
-          npm --prefix exam-platform/khao-thi run check
-          node --check exam-platform/scripts/demo-office.mjs
-          node --check exam-platform/scripts/setup-env.mjs
-          node --check exam-platform/khao-thi/store.mjs
-          node --check exam-platform/scripts/transfer.mjs
-      - name: Seed / cleanup / export protection (real HTTP server)
-        working-directory: exam-platform
-        run: node --test tests/office-cli.test.mjs tests/office-demo-cleanup.test.mjs
-      - name: Negative cases - isolated LAN integration
-        working-directory: exam-platform
-        run: node --test tests/three-apps-offline.test.mjs tests/office-lifecycle-transfer.test.mjs
-
-  thi-lan:
-    name: 'Required - Thi LAN: syntax + offline end-to-end'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Syntax check
-        run: npm --prefix exam-platform/thi run check
-      - name: Real network test - login, exam, incidents, export, receipt, purge
-        working-directory: exam-platform
-        run: node --test tests/three-apps-offline.test.mjs
-      - name: Port transfer, data minimization and archive lifecycle
-        working-directory: exam-platform
-        run: node --test tests/office-lifecycle-transfer.test.mjs
-      - name: Check app separation and default ports
-        run: node --test exam-platform/tests/default-port-contract.test.mjs
-
-  docker-system:
-    name: 'Required - Docker: isolated Exam Platform containers'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Create ephemeral test credentials and storage
-        run: |
-          npm --prefix exam-platform run setup
-          node exam-platform/postgres/setup-env.mjs
-      - name: Validate independent Compose project
-        run: |
-          docker compose -f exam-platform/compose.yaml config --quiet
-          test "$(docker compose -f exam-platform/compose.yaml config --format json | node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).name')" = 'exam-platform-postgres-candidate'
-      - name: Build and start both services
-        run: docker compose --env-file exam-platform/postgres/.env -f exam-platform/postgres/compose.yaml --profile apps up -d --build --wait
-      - name: "Real HTTP smoke: both apps, separate ports"
-        run: |
-          node -e "Promise.all([[3000,'khao-thi'],[3001,'thi']].map(async ([p,app])=>{let r=await fetch('http://127.0.0.1:'+p+'/api/health');let j=await r.json();if(!r.ok||j.app!==app||j.database!=='postgresql')throw Error(app+' unhealthy')})).catch(e=>{console.error(e);process.exitCode=1})"
-      - name: k6 smoke against Docker LAN app
-        working-directory: exam-platform
-        run: npm run test:load
-      - name: Show Compose status
-        if: always()
-        run: docker compose --env-file exam-platform/postgres/.env -f exam-platform/postgres/compose.yaml --profile apps ps -a
-      - name: Check packaged UHS assets on both services
-        run: |
-          node --input-type=module -e "for(const p of [3000,3001])for(const [path,mime]of [['/ui/assets/uhs-emblem.png','image/png'],['/ui/assets/InterVariable.woff2','font/woff2'],['/ui/components.js','text/javascript']]){const r=await fetch('http://127.0.0.1:'+p+path);if(!r.ok||!r.headers.get('content-type').startsWith(mime))throw Error('Missing image asset '+p+path);await r.arrayBuffer()}"
-      - name: Stop only Exam Platform project (preserve data)
-        if: always()
-        run: docker compose --env-file exam-platform/postgres/.env -f exam-platform/postgres/compose.yaml --profile apps down
-
-  postgres-cutover:
-    name: 'Required - PostgreSQL, NestJS and real integration'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: exam-platform
@@ -148,78 +27,92 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.15.0'
-      - run: npm ci
-      - run: npm run setup
-      - run: npm run pg:prepare
-      - run: npm --prefix postgres audit --audit-level=high
-      - run: npm run check
-      - run: npx playwright-core install --with-deps chromium
-      - run: npm run test:ui
-      - name: Stop test databases (preserve volumes)
+      - name: Repository isolation contract
+        working-directory: .
+        run: |
+          npm run test:repository
+          npm run check:khao-thi
+          npm run check:thi
+      - name: Install locked dependencies and prepare disposable databases
+        run: |
+          npm ci
+          npm run setup
+          npm run pg:prepare
+      - name: Frontend locked dependencies and audits
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend audit --omit=dev
+          npm --prefix frontend audit --audit-level=high
+      - name: Production and development dependency audits
+        run: |
+          npm audit --omit=dev
+          npm --prefix postgres audit --omit=dev
+          npm --prefix postgres audit --audit-level=high
+      - name: Install browser
+        if: ${{ !cancelled() }}
+        run: npx --no-install playwright-core install --with-deps chromium
+      - name: Full FE BE DB test matrix (same command as local)
+        if: ${{ !cancelled() }}
+        working-directory: .
+        run: npm run test
+      - name: Build and start app containers
+        if: ${{ !cancelled() }}
+        working-directory: exam-platform/postgres
+        run: |
+          docker compose --progress plain --profile apps build
+          docker compose --profile apps up -d --no-build --wait --wait-timeout 300
+          docker compose --profile apps ps
+      - name: Health and packaged UI assets
+        if: ${{ !cancelled() }}
+        run: |
+          node --input-type=module -e "for(const [p,a] of [[3000,'khao-thi'],[3001,'thi']]){let r=await fetch('http://127.0.0.1:'+p+'/api/health');let j=await r.json();if(!r.ok||j.app!==a||j.database!=='postgresql')throw Error(a+' unhealthy');for(const asset of ['/ui/assets/uhs-emblem.png','/ui/assets/InterVariable.woff2','/ui/components.js']){r=await fetch('http://127.0.0.1:'+p+asset);if(!r.ok)throw Error(asset);await r.arrayBuffer()}}"
+      - name: Health load and data integrity
+        if: ${{ !cancelled() }}
+        run: |
+          npm run test:load
+          node postgres/db-integrity.mjs
+      - name: Isolated exam smoke
+        if: ${{ !cancelled() }}
+        run: node postgres/load/run-isolated.mjs --students=6 --questions=10
+      - name: Additional isolated exam load
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.load_students != '0' && !cancelled() }}
+        env:
+          LOAD_STUDENTS: ${{ inputs.load_students }}
+        run: node postgres/load/run-isolated.mjs --students="$LOAD_STUDENTS" --questions=40
+      - name: Stop only this runner's exam project
         if: always()
-        run: npm run docker:down
-
+        working-directory: exam-platform/postgres
+        run: |
+          if [ -f .env ]; then docker compose --profile apps down; fi
   delivery:
-    name: 'Required - clean handover package and independent setup'
-    needs: [frontend-regression, khao-thi, thi-lan, docker-system, postgres-cutover]
+    name: Required - clean handover package and independent setup
+    needs: [verify]
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
-      - name: Package handover without Prototype or credentials
+          node-version: '24.15.0'
+      - name: Repository isolation contract
+        run: npm run test:repository
+      - name: Package standalone source
         shell: pwsh
         run: .\exam-platform\scripts\package-delivery.ps1 -Output 'exam-platform-ci-delivery.zip'
-      - name: Validate packaging exclusions
+      - name: Validate standalone source
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.IO.Compression
           $zip = [IO.Compression.ZipFile]::OpenRead('exam-platform-ci-delivery.zip')
           try {
             $names = @($zip.Entries | ForEach-Object FullName)
-            if ($names | Where-Object { $_ -match '(^|/)prototype/|(^|/)\.env$|(^|/)(data|outputs)/[^/]+\.(json|jsonl)$' }) { throw 'Unsafe delivery contents' }
-            if (-not ($names | Where-Object { $_ -match 'khao-thi/server.mjs$' })) { throw 'Missing Khao Thi' }
-            if (-not ($names | Where-Object { $_ -match 'thi/server.mjs$' })) { throw 'Missing Thi LAN legacy reference' }
-            if (-not ($names | Where-Object { $_ -match 'postgres/start.mjs$' })) { throw 'Missing PostgreSQL/Nest runtime' }
+            if ($names | Where-Object { $_ -match '(^|/)(prototype|node_modules|data|outputs|generated|\.github)/|(^|/)\.env(?!\.example$)|\.exam$' }) { throw 'Unsafe delivery contents' }
+            foreach ($path in @('khao-thi/postgres-runtime.mjs','thi/postgres-runtime.mjs','postgres/start.mjs','postgres/package-lock.json','frontend/package-lock.json','FILE_SYSTEM_MAP.md')) {
+              if ($names -notcontains "exam-platform/$path") { throw "Missing $path" }
+            }
           } finally { $zip.Dispose() }
       - uses: actions/upload-artifact@v4
         with:
           name: exam-platform-delivery
           path: exam-platform-ci-delivery.zip
           retention-days: 7
-
-  prototype-advisory:
-    name: 'Advisory only - Prototype (never blocks product CI)'
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: prototype/package-lock.json
-      - name: Install Prototype dependencies
-        working-directory: prototype
-        run: npm ci
-      - name: Generate Prisma client (no production DB required)
-        working-directory: prototype
-        run: npm run db:generate
-      - name: Prototype typecheck, lint, build, tests
-        working-directory: prototype
-        shell: bash
-        run: |
-          set +e
-          failed=0
-          for command in 'npm run typecheck' 'npm run lint' 'npm run build' 'npm run test:unit'; do
-            echo "::group::$command"
-            bash -lc "$command"
-            rc=$?
-            echo "::endgroup::"
-            if [ "$rc" -ne 0 ]; then failed=1; echo "::warning::Prototype command failed: $command ($rc)"; fi
-          done
-          if [ "$failed" -ne 0 ]; then echo 'Prototype: FAIL (advisory, no product CI failure)' >> "$GITHUB_STEP_SUMMARY"; else echo 'Prototype: PASS (advisory)' >> "$GITHUB_STEP_SUMMARY"; fi
-          exit 0

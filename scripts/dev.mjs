@@ -1,49 +1,12 @@
-#!/usr/bin/env node
-import { spawn } from 'node:child_process';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { existsSync } from 'node:fs';
-
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const mode = process.argv[2] || 'all';
-const useTurbo = process.argv.includes('--turbo');
-const modes = new Set(['all', 'system', 'prototype']);
-if (!modes.has(mode)) { console.error('Usage: node scripts/dev.mjs all|system|prototype [--turbo]'); process.exit(2); }
-const office = join(root,'exam-platform','khao-thi');
-const room = join(root,'exam-platform','thi');
-const platform = join(root,'exam-platform');
-const prototype = join(root,'prototype');
-const required = [join(office,'.env'),join(room,'.env')].filter(p => !existsSync(p));
-if (mode !== 'prototype' && required.length) {
- console.error('Missing app configs:', required.join(', '));
- console.error('Run: npm run setup:system');process.exit(1);
+// Non-interactive equivalent of the tabbed launcher; no extra windows.
+import { spawn, execFile } from 'node:child_process';
+import { root, servicePlan, npmCommand } from './service-plan.mjs';
+const specs=servicePlan(process.argv[2]||'dev');
+const children=[];let stopping=false;
+function terminate(p,force=false){if(!p.pid)return;if(process.platform==='win32')execFile('taskkill',['/PID',String(p.pid),'/T','/F'],()=>{});else try{process.kill(-p.pid,force?'SIGKILL':'SIGTERM')}catch{}}
+function stop(code){if(stopping)return;stopping=true;process.exitCode=code;for(const p of children)terminate(p);setTimeout(()=>{for(const p of children)if(p.exitCode===null)terminate(p,true)},2500).unref();}
+for(const spec of specs){const {cmd,args}=npmCommand(spec.script);const p=spawn(cmd,args,{cwd:root,stdio:['ignore','pipe','pipe'],env:process.env,detached:process.platform!=='win32',windowsHide:true});children.push(p);
+ for(const stream of [p.stdout,p.stderr]){let buffer='';stream.setEncoding('utf8');stream.on('data',data=>{buffer+=data;const lines=buffer.split('\n');buffer=lines.pop();for(const line of lines)console.log(`[${spec.title}] ${line}`);});stream.on('end',()=>{if(buffer)console.log(`[${spec.title}] ${buffer}`);});}
+ p.on('error',e=>{console.error(e);stop(1)});p.on('exit',(code,signal)=>{if(!stopping){console.error(`${spec.title} exited (${code??signal})`);stop(code||1);}});
 }
-const defs=[];
-if (mode !== 'prototype') {
- defs.push(['KHAO THI', process.execPath,['--env-file=khao-thi/.env','khao-thi/server.mjs'],platform]);
- defs.push(['THI LAN',process.execPath,['--env-file=thi/.env','thi/server.mjs'],platform]);
-}
-if (mode !== 'system') {
- if(useTurbo) {
-  const turboBin = join(prototype,'node_modules','.bin',process.platform==='win32'?'turbo.cmd':'turbo');
-  if(!existsSync(turboBin)){console.error('Turbo is not installed. Run: npm run install:prototype');process.exit(1);}
-  defs.push(['PROTOTYPE TURBO',process.platform==='win32'?'cmd.exe':turboBin,process.platform==='win32'?['/d','/s','/c',`"${turboBin}" run dev --ui=tui`]:['run','dev','--ui=tui'],prototype]);
- }else{
-  defs.push(['PROTOTYPE',process.execPath,['scripts/dev-prototype.mjs'],prototype]);
- }
-}
-const colors=['\x1b[36m','\x1b[35m','\x1b[33m'];
-const children=[];
-let shuttingDown=false;
-function stop(code=0){if(shuttingDown)return;shuttingDown=true;for(const ch of children)if(ch.exitCode===null) ch.kill();setTimeout(()=>process.exit(code),500).unref();}
-for(const [i,[name,cmd,args,cwd]] of defs.entries()){
- const ch=spawn(cmd,args,{cwd,env:process.env,stdio:useTurbo&&name==='PROTOTYPE TURBO'?'inherit':['ignore','pipe','pipe'],shell:false});
- children.push(ch);
- if(ch.stdout){for(const stream of [ch.stdout,ch.stderr]){
-  let buf='';stream.on('data',chunk=>{buf+=chunk.toString();let ix;while((ix=buf.indexOf('\n'))!==-1){console.log(`${colors[i%colors.length]}[${name}]\x1b[0m ${buf.slice(0,ix)}`);buf=buf.slice(ix+1);}});
- }}
- ch.on('error',e=>{console.error(`[${name}] start failed: ${e.message}`);stop(1);});
- ch.on('exit',code=>{if(!shuttingDown){console.error(`[${name}] exited (${code}). Stopping other apps.`);stop(code||1);}});
-}
-console.log(`Starting ${defs.map(([n])=>n).join(' + ')}. Stop all: Ctrl+C.`);
-for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>stop(0));
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>stop(signal==='SIGINT'?130:143));

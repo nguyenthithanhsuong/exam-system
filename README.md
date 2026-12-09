@@ -1,122 +1,99 @@
-# Exam System — 2 môi trường, 3 ứng dụng trong cùng một repository
+# Exam System — Exam Platform
 
-**`prototype/`** là môi trường nghiên cứu độc lập (Next.js + NestJS + Prisma/PostgreSQL) giữ tất cả tính năng legacy như nhiều loại câu hỏi, Barem, tự luận và phúc khảo. **Không bàn giao** Prototype khi chuyển hệ thống cho phòng Khảo thí.
+Repository chỉ còn sản phẩm Exam Platform (Khảo thí + Thi LAN). Root chứa CLI điều phối và GitHub Actions; không đổi vị trí `exam-platform/` để giữ tương thích đường dẫn cũ. Prototype đã được rút khỏi source, không xóa database hoặc Docker volume nào.
 
-**`exam-platform/`** là sản phẩm triển khai thử, gồm hai ứng dụng **không phụ thuộc vào Prototype**: `khao-thi/` (tạo ngân hàng, ma trận đề, kỳ thi, phân phòng, xuất/nhận gói) và `thi/` (phòng thi LAN nhập gói, giám thị mở thi, sinh viên làm bài, cán bộ vận hành cộng giờ, báo sự cố và trả kết quả). Khi thi offline, app Thi **không gọi API Khảo thí**.
-
-```text
+```
 exam-system/
-  prototype/                  # archive, npm workspace riêng + PostgreSQL riêng
-    apps/api/                 # NestJS / Prisma
-    apps/web/                 # Next.js
-    examples/ scripts/ .env docker-compose.yml package-lock.json
-  exam-platform/              # sản phẩm bàn giao, không có dependency vào prototype
-    khao-thi/                 # độc lập: server.mjs, public/, package.json, .env, data/
-    thi/                      # độc lập: server.mjs, public/, package.json, .env, data/
-    scripts/ examples/ tests/ docs/ package.json
+├── .github/workflows/exam-platform-ci.yml
+├── package.json / package-lock.json
+├── scripts/                         # launcher, Studio, đồng bộ port
+├── tests/repository-contract.test.mjs
+└── exam-platform/
+    ├── khao-thi/                     # Khảo thí
+    ├── thi/                          # Thi LAN
+    ├── postgres/                     # NestJS, Prisma, PostgreSQL, Socket.IO
+    ├── frontend/                     # Next.js export tùy chọn
+    ├── shared/ · ui/ · examples/ · scripts/ · tests/
+    ├── FILE_SYSTEM_MAP.md
+    └── AUDIT_BASELINE_20261209.md
 ```
 
+## Cài đặt / cập nhật
 
-## Chạy nhanh từ repository root (Node.js 24)
-
-```powershell
-npm run setup:system
-npm run ports:sync
-npm run dev:system          # Khảo thí :3000 + Thi LAN :3001
-npm run dev:prototype       # Prototype web :4000 + API :4001 (cần Docker, npm ci riêng)
-npm run dev:all             # cả 3 app, Ctrl+C để dừng
-npm run dev:all:turbo       # Turbo TUI cho Prototype, log riêng cho 2 app hệ thống
-npm run check:system        # required checks
-npm run check:all           # Prototype advisory, lỗi Prototype không làm fail
-```
-
-**Cổng:** Khảo thí http://localhost:3000, Thi LAN http://localhost:3001, Prototype http://localhost:4000, Prototype API http://localhost:4001, pgAdmin http://localhost:5050. `npm run ports:sync` giữ nguyên token/khóa, chỉ cập nhật các biến cổng và URL trong ba file `.env`, tạo backup `*.ports-backup` (đã ignore khỏi Git).
-
-Xem `PORTS_AND_CI.md` về CI yêu cầu cho hệ thống, job advisory Prototype và phạm vi kiểm thử.
-
-## Khởi động từ đầu trên Windows (PowerShell)
-
-Yêu cầu: Node.js **24.15.x** (để chạy cả Prototype và hai app mới), npm, Docker Desktop chỉ cho Prototype. Mở **hai hoặc ba terminal riêng**:
-
-**Terminal 1 — Khảo thí (không cần npm install):**
+Node 24.15+ (<25), Docker Desktop + Compose. Chạy ở **repository root** (thư mục chứa file này):
 
 ```powershell
-cd exam-platform
-node scripts/setup-env.mjs
-node --env-file=khao-thi/.env khao-thi/server.mjs
-```
-
-Truy cập http://localhost:3000; trước lần đăng nhập đầu, chạy `cd exam-platform; npm run seed:admin:apply` để tạo tài khoản `khaothi` và nhận mật khẩu ngẫu nhiên. `OFFICE_ADMIN_TOKEN` chỉ dành cho script/API.
-
-**Terminal 2 — Thi LAN (không cần Khảo thí đang chạy khi thi):**
-
-```powershell
-cd exam-platform
-node --env-file=thi/.env thi/server.mjs
-```
-
-Truy cập http://localhost:4300; mã quản trị là `ROOM_ADMIN_TOKEN` trong `exam-platform/thi/.env`. Hai file `.env` đã có **giá trị local-dev ngẫu nhiên** trong ZIP full để có thể thử ngay; lệnh setup chỉ tạo file thiếu, **không ghi đè khóa**. Không dùng chúng khi triển khai thật.
-
-**Terminal 3 — Prototype (tùy chọn, không cần cho hai app mới):**
-
-```powershell
-cd prototype
+node -v
+docker compose version
 npm ci
-npm run db:up
-npm run db:migrate:status
-# Chỉ sau khi xác nhận đang dùng DB LOCAL TEST:
-npm run db:migrate:deploy
-npm run db:generate
-npm run db:seed
-npm run dev:prototype
+npm run setup:system
+npm run setup:postgres
+npm --prefix exam-platform ci
 ```
 
-Prototype: http://localhost:4000 (web), http://localhost:4001 (API). Xem `prototype/README.md` và `prototype/SETUP.md`.
+`setup:system` không ghi đè `.env` hiện có; `setup:postgres` cài backend, khởi động hai DB và deploy migrations. Nếu cập nhật hệ thống đang có dữ liệu: dừng app/Studio, sao lưu cả hai DB và `.env` hiện hữu, giữ nguyên Compose project name, không reset/seed lại. Tạo admin Khảo thí lần đầu chỉ khi chưa có tài khoản: `npm run seed:system:admin:apply`.
 
-## Seed kiểm thử riêng cho Khảo thí
+## Chạy và kiểm tra (repository root)
 
-Chạy **từ `exam-platform/`**, khi app Khảo thí đã mở ở cổng 4200:
+| Lệnh | Chức năng |
+|---|---|
+| `npm run all` | 4 tab: Dev Khảo thí, Dev Thi LAN, Studio Khảo thí, Studio Thi LAN |
+| `npm run dev` | 2 tab: Dev Khảo thí, Dev Thi LAN |
+| `npm run studio` | 2 tab: Studio Khảo thí, Studio Thi LAN |
+| `npm run dev:khaothi` / `npm run dev:thi` | Chạy riêng ứng dụng tương ứng |
+| `npm run studio:khaothi` / `npm run studio:thi` | Chạy riêng Prisma Studio |
+| `npm run dev:plain` | Log hai app trong terminal không có TTY |
+| `npm run docker:system:up` / `npm run docker:system:down` | Docker app, không xóa volumes |
+| `npm run db:status` / `npm run db:inspect` | Kiểm tra DB |
+
+Tab là tab nội bộ của launcher trong cùng terminal (không tạo cửa sổ Windows Terminal khác). Phím 1–4, Tab, ←/→ chuyển tab; R khởi động lại, X dừng tab, S kiểm tra HTTP, Q/Ctrl+C dừng launcher. Không còn tab STATUS riêng hoặc predev tự mở Studio. Không tự khởi động/reset database hay seed. Alias cũ `dev:all`, `dev:system`, `dev:faculty`, `dev:testing`, `dev:khao-thi`, `studio:khao-thi` vẫn dùng được.
+
+### Test matrix
+
+| Phạm vi | Cả hai app | Khảo thí | Thi LAN |
+|---|---|---|---|
+| FE + BE + DB | `npm run test` | `npm run test:khaothi` | `npm run test:thi` |
+| Frontend | `npm run test:frontend` | `npm run test:frontend:khaothi` | `npm run test:frontend:thi` |
+| Backend | `npm run test:backend` | `npm run test:backend:khaothi` | `npm run test:backend:thi` |
+| Database | `npm run test:database` | `npm run test:database:khaothi` | `npm run test:database:thi` |
+
+Chuẩn bị đầy đủ (Node 24.15+, Docker/DB local, dependency lockfiles, Prisma generated client, Chromium):
 
 ```powershell
-node --env-file=khao-thi/.env scripts/demo-office.mjs --list
-node --env-file=khao-thi/.env scripts/demo-office.mjs --preview
-node --env-file=khao-thi/.env scripts/demo-office.mjs --apply --confirm=SEED_OFFICE_DEMO --output=outputs/demo-office-01.json
+npm ci
+npm run setup:system
+npm run setup:postgres
+npm --prefix exam-platform ci
+npm --prefix exam-platform/frontend ci
+npm --prefix exam-platform exec -- playwright-core install chromium
+npm run test:repository
+npm run test
 ```
 
-Seed tạo 2 môn + 4 CĐR, 36 câu trắc nghiệm một đáp án, ma trận 12 câu, 1 đề khóa, 1 kỳ thi bắt đầu khoảng 5 phút sau seed, 18 sinh viên, 6 giám thị, 3 phòng máy. File output chứa PIN, phải giữ riêng tư và không commit.
+- `-- --plan` in kế hoạch, không chạy test; `-- --static` chỉ test không cần DB/browser thật; không được coi là full PASS.
+- Frontend: static UI, TypeScript, Next build chung, Playwright trên app được chọn. Backend: source/domain/auth, Jest, Nest HTTP thật, 4 role. Database: Prisma validate, repository/CAS, migration/backfill/constraints thực trên DB tạm. Các module dùng chung có thể kiểm tra cả hai app trong scope riêng. Build và typecheck Next/Nest là package chung, không tách giả tạo.
+- `npm run test:exchange` chạy riêng luồng mới xuất gói / nhập 5-room LAN / Chủ tịch / nộp bài / xuất `.exam` / biên nhận. `npm run test:cross` giữ integration cũ để kiểm tra hồi quy, còn cần cập nhật fixture single-room. `npm run test:roles` chạy quyền LAN; `npm run test:ui` tương đương FE; `npm run test:static` toàn bộ static; `npm run check:all` repository + full test.
+- `test` chạy mọi nhóm kể cả khi một nhóm lỗi, tổng hợp exit code khác 0. Không tự chạy tải k6 hoặc audit mạng trong test; CI giữ các gate audit/Docker/k6 độc lập.
+- DB tích hợp tạo `exam_test_office_*`, `exam_test_lan_*` ngẫu nhiên trên localhost 5545/5546, xóa đúng DB đã tạo trong finally. Không seed/clean/reset DB thật. Dùng tài khoản DB local có quyền CREATE DATABASE. FE scoped dùng Nest + PostgreSQL làm fixture, không phải chỉ lint.
+- Legacy mock `compatibility.test.mjs` còn lỗi 200 != 404 vì URL một segment LAN nay là room route. Real legacy flow còn dùng role/fixture cũ; không bỏ khỏi gate, cần cập nhật tiếp khi chạy integration thực tế. Xem FILE_SYSTEM_MAP.md.
 
-**Dọn thử nghiệm (chỉ trước khi xuất bất kỳ gói thi/kết quả):**
+| Dịch vụ | Địa chỉ |
+|---|---|
+| Khảo thí | http://localhost:3000 |
+| Thi LAN | http://localhost:3001 |
+| PostgreSQL Khảo thí | 127.0.0.1:5545 (exam_office) |
+| PostgreSQL Thi LAN | 127.0.0.1:5546 (exam_lan) |
+| Studio Khảo thí | http://localhost:5555 |
+| Studio Thi LAN | http://localhost:5556 |
 
-```powershell
-node --env-file=khao-thi/.env scripts/demo-office.mjs --cleanup --campaign-id=UUID_THUC_TE
-node --env-file=khao-thi/.env scripts/demo-office.mjs --cleanup --campaign-id=UUID_THUC_TE --apply --confirm=DELETE_OFFICE_DEMO
-```
+`npm run db:up` nay chỉ khởi động hai database Exam Platform; `npm run docker:all:up` là alias của `docker:system:up`. Không còn lệnh `*:prototype`. Các lệnh seed chỉ chạy khi chủ động yêu cầu; không nằm trong startup.
 
-Sau khi đã xuất gói hoặc nhận kết quả, cleanup tự từ chối. Không xóa dữ liệu thi thủ công để vượt qua kiểm tra.
+Nếu cần kiểm tra Next.js đang phát triển, chạy `npm --prefix exam-platform/frontend ci` rồi `npm --prefix exam-platform/frontend run build`. UI hiện hành vẫn do NestJS phục vụ. Xem `exam-platform/HuongDanCaiDat.txt`.
 
-## Kiểm thử, bàn giao
+## CI và bàn giao
 
-```powershell
-cd exam-platform
-node --test tests/three-apps-offline.test.mjs
-node --check khao-thi/server.mjs
-node --check thi/server.mjs
-```
+Một workflow root chạy push/PR/manual: kiểm tra cấu trúc, source, Prisma, TypeScript, Jest, npm audit, 4 role, PostgreSQL integration/Playwright, Docker, k6 và đóng gói standalone. Không deploy tự động. Check mới là `Required - Exam Platform validation` và `Required - clean handover package and independent setup`; cần cập nhật branch protection sau khi workflow chạy và kiểm tra các required check cũ. Không tắt gate còn lỗi chỉ để merge.
 
-Luồng: Khảo thí tạo/khóa đề → phát gói mã hóa từng phòng → Thi nhập gói ở máy chủ LAN → giám thị mở thi → sinh viên làm bài → Thi xuất kết quả → Khảo thí nhập kết quả và xuất biên nhận → Thi nhận biên nhận rồi mới cho phép dọn dữ liệu cục bộ.
+ZIP full repository dùng để tiếp tục phát triển; `exam-platform/scripts/package-delivery.ps1` chỉ tạo gói standalone cho vận hành (không mang CI root). Giữ source gốc đã sao lưu ngoài repo. Không dùng `docker system prune`, `docker volume prune` hoặc `docker compose down -v` để dọn Prototype. Dữ liệu cũ không bị động tới.
 
-**Bàn giao:** chỉ đóng gói `exam-platform/khao-thi`, `exam-platform/thi`, `exam-platform/docs`, `exam-platform/examples` cùng hướng dẫn; bỏ `prototype/` và các file `.env` có khóa thật, thư mục `data/`, `outputs/`. Xem `exam-platform/README.md` và lệnh đóng gói ở `exam-platform/scripts/package-delivery.ps1`.
-
-**Giới hạn:** Đây là bản pilot. App mới hiện dùng JSON, chưa có giao dịch database, HA hoặc vận hành nhiều phòng trên mạng thực; phải đánh giá bảo mật, đồng bộ thời gian, mất kết nối, tải đồng thời, khôi phục và quy trình chấm/đối soát trước kỳ thi chính thức.
-
-## Tabbed development terminal
-
-Run `npm run dev:all:tabs` to switch between Khảo thí, Thi LAN, Prototype and a Docker/API status tab in one terminal. `npm run dev:system:tabs` runs only the deliverable apps. See [TABBED_TERMINAL.md](TABBED_TERMINAL.md).
-
-## Giao diện (19/11/2026)
-
-Khảo thí/Thi LAN giữ giao diện thiết kế mới và tài nguyên SVG/CSS local. **Prototype đã phục hồi nguyên bộ giao diện cũ từ `prototype.rar`** (login/sidebar/dashboard/CSS), không dùng UI redesign. Xem `docs/PROTOTYPE_RESTORE_AND_SEEDS_2026-11-19.md` về tài khoản và các lệnh seed.
-
-## Docker độc lập & khắc phục Prisma Prototype
-
-Xem `docs/PROTOTYPE_DOCKER_AND_PRISMA_RECOVERY_2026-11-19.md`. Hai Compose project `exam-system-prototype` và `exam-platform-system` tách riêng. `npm run repair:prototype:prisma` tái sinh client và kiểm tra API trước khi chạy.
+Baseline chưa nghiệm thu thi thật. Xem `exam-platform/FILE_SYSTEM_MAP.md` và báo cáo audit để biết các blocker.

@@ -14,8 +14,15 @@
 **/*.exam-result.json
 **/*.exam-receipt.json
 exam-platform/outputs/
-prototype/reports/
 *.log
 
 # Port sync backups contain sensitive local secrets
 *.ports-backup
+
+**/*.exam
+**/*.sqlite*
+**/*.dump
+**/load/credentials.json
+**/frontend/out/
+**/*.bak
+**/*.zip
