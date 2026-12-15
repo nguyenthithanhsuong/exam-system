@@ -73,6 +73,7 @@ function invalidate(path) {
     notifyStudents = false;
     try {
       for (const socket of io.sockets.sockets.values()) {
+        if (appName === "thi" && socket.data.role === "ADMIN") continue;
         if (socket.data.role === "STUDENT" && !students) continue;
         try {
           const identity = await socketIdentity(socket.handshake.auth?.token);

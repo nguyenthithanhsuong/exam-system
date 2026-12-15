@@ -72,6 +72,12 @@ export function createFrontendHandler(app, { directory = root } = {}) {
       res.end();
       return true;
     }
+    // Retire the stale single-room Admin candidate, including previously built exports.
+    if (app === "thi" && /^\/next\/lan(?:\/|\/index\.html)?$/.test(path)) {
+      res.writeHead(308, { Location: "/admin", "Cache-Control": "no-store" });
+      res.end();
+      return true;
+    }
     if (path === "/next" || /^\/next\/(office|lan|student)$/.test(path)) {
       if (exportFile(path, app)) {
         res.writeHead(308, {

@@ -67,7 +67,7 @@ test("LAN role and attempt readiness constrain direct links and back/forward", (
   assert.equal(lanViewForRole("exam", "student", false), "student");
   assert.equal(lanViewForRole("exam", "student", true), "exam");
   assert.equal(lanViewForRole("exam", "admin", true), "admin");
-  assert.equal(lanViewForRole("timeline", "admin"), "timeline");
+  assert.equal(lanViewForRole("timeline", "admin"), "admin");
   assert.equal(lanViewForRole("monitor", null), null);
 });
 test("shared routing module is explicitly public; LAN logo uses the same emblem as Office", () => {

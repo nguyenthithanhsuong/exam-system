@@ -4,6 +4,7 @@ import { serveUiAsset, uiPolicy } from "../shared/ui-static.mjs";
 import { viewForPath, lanRouteForPath } from "../ui/page-routes.js";
 import { createFileRequestLimiter } from "../shared/request-limits.mjs";
 import { readFileSync } from "node:fs";
+import { validateCampaignKey, assertPackageInKey, assertUniquePackages } from "../shared/campaign-handoff.mjs";
 import { lanRouteAllowed } from "./role-policy.mjs";
 import { createLoginThrottle } from "../shared/login-throttle.mjs";
 import { dirname, join } from "node:path";
@@ -180,8 +181,7 @@ const asRoomStaff = async (req, roles = ["ADMIN", "CHAIR", "PROCTOR"]) => {
     error("Cần quyền nhân sự phòng thi", 401);
   if (
     session.role === "CHAIR" &&
-    new URL(req.url, "http://localhost").pathname !== "/api/chair/overview" &&
-    new URL(req.url, "http://localhost").pathname !== "/api/chair/assign-package" &&
+    !new URL(req.url, "http://localhost").pathname.startsWith("/api/chair/") &&
     session.campaignId !== state.bundle?.campaign?.id
   )
     error("Tài khoản Chủ tịch không thuộc kỳ thi của phòng này", 403);
@@ -537,6 +537,7 @@ async function importBundle(container, preview = false, options = {}) {
   } catch {
     error("Gói thi không hợp lệ hoặc không xác thực được", 400);
   }
+  if (!b || typeof b !== "object" || Array.isArray(b)) error("Gói thi không hợp lệ", 400);
   if (b.bundleId === state.bundle?.bundleId || state.queue?.some((x) => x.bundleId === b.bundleId))
     error("Gói thi đã được nhập hoặc đang trong danh sách chờ", 409);
   if (
@@ -544,8 +545,8 @@ async function importBundle(container, preview = false, options = {}) {
     !b.bundleId ||
     !b.campaign?.id ||
     !b.room?.id ||
-    !b.paper?.questions?.length ||
-    !b.students?.length ||
+    !Array.isArray(b.paper?.questions) || !b.paper.questions.length ||
+    !Array.isArray(b.students) || !b.students.length ||
     !Array.isArray(b.proctors) ||
     b.proctors.length !== 2
   )
@@ -555,12 +556,15 @@ async function importBundle(container, preview = false, options = {}) {
     : String(roomStore.activeRoomCode || "").toUpperCase();
   if (!options.deferAssignment && !roomStore.isConfiguredRoom(targetRoomCode))
     error("Chọn một trong năm phòng LAN trước khi nhập gói", 400);
-  if (await roomStore.hasPackage(b.bundleId))
+  // Batch preview/import performs one authoritative duplicate check in the store.
+  if (!options.deferAssignment && await roomStore.hasPackage(b.bundleId))
     error("This package is already imported in another room", 409);
   if (!options.deferAssignment) {
     await selectRoom(targetRoomCode);
     b.room = { ...b.room, code: targetRoomCode };
   }
+  if ([...b.students,...b.proctors].some(p=>!p || typeof p.code!=="string" || !p.code.trim() || p.code!==p.code.toUpperCase())) error("Mã tài khoản gói thi không hợp lệ");
+  if (b.paper.questions.some(q=>!q || typeof q.id!=="string" || !q.id)) error("Câu hỏi không hợp lệ");
   const allCodes = [
     ...b.students.map((s) => s.code),
     ...b.proctors.map((p) => p.code),
@@ -659,10 +663,11 @@ async function importBundle(container, preview = false, options = {}) {
   };
 }
 
-async function ensureRoleAccounts(bundle, { includeProctors = true } = {}) {
-  const accounts = structuredClone(roomStore.accounts || {});
+async function ensureRoleAccounts(bundle, { includeProctors = true, campaignKey = null, accountSnapshot = null } = {}) {
+  const accounts = structuredClone(accountSnapshot || roomStore.accounts || {});
   accounts.chairs ||= {};
   accounts.proctors ||= {};
+  accounts.campaignKeys ||= {};
   const campaignId = bundle.campaign.id;
   const newChairCode = `CT-${String(bundle.campaign.code || "KYTHI")
     .replace(/[^A-Z0-9-]/gi, "")
@@ -675,6 +680,11 @@ async function ensureRoleAccounts(bundle, { includeProctors = true } = {}) {
   );
   const chairKey = existingChair?.[0] || `${campaignId}:${newChairCode}`;
   let chair = existingChair?.[1] || accounts.chairs[chairKey];
+  if (campaignKey) {
+    const previous=accounts.campaignKeys[campaignId];
+    if(previous && JSON.stringify(previous)!==JSON.stringify(campaignKey)) error("Key kỳ thi đã đăng ký với lịch khác; không được tự thay đổi",409);
+    accounts.campaignKeys[campaignId]=campaignKey;
+  } else if (!chair || !accounts.campaignKeys[campaignId]) error("Admin cần đăng ký key kỳ thi trước",409);
   let chairPin;
   if (!chair || chair.campaignId !== campaignId) {
     chairPin = makePin();
@@ -691,7 +701,7 @@ async function ensureRoleAccounts(bundle, { includeProctors = true } = {}) {
       }),
     };
     accounts.chairs[chairKey] = chair;
-  } else {
+  } else if (campaignKey) {
     chairPin = unseal("lan-role-pin", chair.pinVault).pin;
   }
   const proctors = [];
@@ -722,9 +732,10 @@ async function ensureRoleAccounts(bundle, { includeProctors = true } = {}) {
     }
     proctors.push({ code, name: person.name, pin });
   }
-  await roomStore.saveAccountData(() => accounts);
+  if(!accountSnapshot) await roomStore.saveAccountData(() => accounts);
   return {
-    chair: { code: chair.code, name: chair.name, pin: chairPin },
+    ...(accountSnapshot?{accounts}:{}),
+    chair: campaignKey ? { code: chair.code, name: chair.name, pin: chairPin } : undefined,
     proctors,
   };
 }
@@ -735,19 +746,20 @@ function decodeBatchPackage(item) {
     const bytes = Buffer.from(String(item.content || ""), "base64");
     if (!bytes.length || bytes.length > 9_000_000)
       error("Gói Excel rỗng hoặc vượt giới hạn 9 MB", 413);
-    return decodeExchangeXlsx("package", bytes);
+    try { return decodeExchangeXlsx("package", bytes); } catch { error("Gói Excel không hợp lệ", 400); }
   }
   if (item.format === "zip") {
     const bytes = Buffer.from(String(item.content || ""), "base64");
     if (!bytes.length || bytes.length > 40_000_000)
       error("ZIP rỗng hoặc vượt giới hạn 40 MB", 413);
-    const files = unzipOffice(bytes, {
+    let files;
+    try { files = unzipOffice(bytes, {
       maxInputBytes: 40_000_000,
-      maxEntries: 5,
+      maxEntries: 100,
       maxTotalBytes: 45_000_000,
       maxEntryBytes: 9_000_000,
       maxPackedBytes: 40_000_000,
-    });
+    }); } catch (e) { error(`ZIP không hợp lệ: ${e.message}`,400); }
     const packages = [...files.entries()]
       .filter(([name]) => name.toLowerCase().endsWith(".json"))
       .map(([, content]) => {
@@ -758,18 +770,21 @@ function decodeBatchPackage(item) {
         }
       });
     if (!packages.length || packages.length !== files.size)
-      error("ZIP chỉ được chứa tối đa 5 gói JSON do Khảo thí xuất");
+      error("ZIP chỉ được chứa gói JSON do Khảo thí xuất (tối đa 100)");
     return packages;
   }
   if (item.format === "json") return item.content?.envelope || item.content;
   return item.envelope || item;
 }
 async function verifyReceipt(container) {
-  const ack = unseal("exam-receipt", container),
-    current = state.exports[0];
+  let ack;
+  try { ack = unseal("exam-receipt", container); } catch { error("Biên nhận không hợp lệ", 400); }
+  const current = state.exports[0];
   if (
     !state.bundle ||
     !current ||
+    current.internalOnly ||
+    !ack ||
     ack.version !== 1 ||
     ack.exportId !== current.exportId ||
     ack.bundleId !== state.bundle.bundleId ||
@@ -792,11 +807,12 @@ async function handle(req, res) {
     return respond(res, 200, {
       ok: true,
       app: "thi",
+      sourceRevision: "FINAL-QA-08",
       independent: true,
       hasBundle: roomStore.hasBundle(),
     });
   if (req.method === "GET" && path === "/api/public/rooms")
-    return respond(res, 200, { rooms: await roomStore.roomList() });
+    return respond(res, 200, { rooms: (await roomStore.roomList()).map(({code,active,started})=>({code,active,started})) });
   if (path.startsWith("/api/")) {
     if (
       !["/api/auth", "/api/auth/refresh", "/api/auth/logout"].includes(path)
@@ -858,6 +874,10 @@ async function handle(req, res) {
         configuredRooms,
       });
     }
+    if (req.method === "GET" && path === "/api/chair/results") {
+      const actor=await asRoomStaff(req,["CHAIR"]);
+      return respond(res,200,{results:await roomStore.resultRecords(actor.campaignId)});
+    }
     if (req.method === "GET" && path === "/api/admin/pending-packages") {
       await asRoomStaff(req, ["ADMIN"]);
       return respond(res, 200, {
@@ -874,48 +894,6 @@ async function handle(req, res) {
       await asAdmin(req);
       const summary = await roomStore.adminSystemSummary();
       return respond(res, 200, { incidents: summary.incidents });
-    }
-    if (req.method === "POST" && path === "/api/admin/system-incident") {
-      const body = await readJson(req, 30_000);
-      const admin = await asAdmin(req);
-      if (!state.bundle) error("Chọn phòng đang được quản lý trước khi báo sự cố");
-      if (body.action === "resolve") {
-        const item = state.incidents.find(
-          (incident) =>
-            incident.id === text(body.incidentId, 80) &&
-            incident.category === "Thiết bị",
-        );
-        if (!item) error("Không tìm thấy sự cố thiết bị", 404);
-        const resolution = text(body.resolution, 500);
-        if (resolution.length < 4) error("Ghi cách xử lý ít nhất 4 ký tự");
-        item.status = "RESOLVED";
-        item.resolution = resolution;
-        item.handledBy = admin.code;
-        item.updatedAt = new Date().toISOString();
-        event("SYSTEM_INCIDENT_RESOLVED", { incidentId: item.id });
-        await persist();
-        return respond(res, 200, { id: item.id, status: item.status });
-      }
-      const message = text(body.message, 1200);
-      if (message.length < 4) error("Mô tả sự cố thiết bị ít nhất 4 ký tự");
-      const item = {
-        id: createId(),
-        at: new Date().toISOString(),
-        category: "Thiết bị",
-        message,
-        status: "NEW",
-        reporterRole: "ADMIN",
-        reportedBy: admin.code,
-        roomCode: state.bundle.room.code,
-        attachments: [],
-      };
-      state.incidents.push(item);
-      event("SYSTEM_INCIDENT_REPORTED", {
-        incidentId: item.id,
-        roomCode: item.roomCode,
-      });
-      await persist();
-      return respond(res, 201, { id: item.id, roomCode: item.roomCode });
     }
     if (req.method === "POST" && path === "/api/auth") {
       const ip = String(req.socket.remoteAddress);
@@ -1027,7 +1005,7 @@ async function handle(req, res) {
               ? "Chủ tịch hội đồng"
               : "Giám thị"),
         room: role === "ADMIN" || role === "CHAIR" ? null : state.bundle?.room || null,
-        exam: role === "ADMIN" ? null : state.bundle?.campaign?.name || null,
+        exam: role === "ADMIN" ? null : role === "CHAIR" ? (roomStore.accounts.campaignKeys?.[campaignId]?.campaignName || null) : state.bundle?.campaign?.name || null,
       });
     }
     if (req.method === "POST" && path === "/api/auth/refresh") {
@@ -1076,14 +1054,12 @@ async function handle(req, res) {
       return respond(res, 200, { ok: true });
     }
     if (req.method === "GET" && path === "/api/me") {
+      const session=await sessionFor(req);
+      if(isToken(authHeader(req),process.env.ROOM_ADMIN_TOKEN)) return respond(res,200,{role:"ADMIN",code:"ADMIN",name:"Quản trị kỹ thuật"});
+      if(session?.role==="CHAIR") return respond(res,200,{role:"CHAIR",code:session.code,name:"Chủ tịch hội đồng"});
+      if(session?.role==="PROCTOR") {const u=await asRoomStaff(req,["PROCTOR"]);return respond(res,200,{role:u.role,code:u.code,name:state.bundle.proctors.find(p=>p.code===u.code)?.name});}
       const u = await asUserOrAdmin(req, { allowFinished: true });
-      return respond(res, 200, {
-        role: u.role,
-        code: u.code || "ADMIN",
-        name:
-          state.bundle?.students.find((s) => s.code === u.code)?.name ||
-          "Quản trị",
-      });
+      return respond(res, 200, {role:u.role,code:u.code || "ADMIN",name:u.role==="ADMIN"?"Quản trị kỹ thuật":state.bundle?.students.find(s=>s.code===u.code)?.name});
     }
     if (req.method === "GET" && path === "/api/room") {
       await asRoomStaff(req);
@@ -1256,95 +1232,88 @@ async function handle(req, res) {
           "/api/admin/import-xlsx",
           "/api/admin/package-batch-preview",
           "/api/admin/import-batch",
+          "/api/chair/package-batch-preview",
+          "/api/chair/import-batch",
         ].includes(path)
           ? 60_000_000
           : 3_000_000,
       );
-      if (
-        path === "/api/admin/package-batch-preview" ||
-        path === "/api/admin/import-batch"
-      ) {
-        await asRoomStaff(req, ["ADMIN"]);
-        if (!Array.isArray(body.packages) || body.packages.length < 1 || body.packages.length > 5)
-          error("Chọn từ 1 đến 5 gói thi để nhập cùng lúc");
-        const validated = [], seen = new Set();
-        for (const item of body.packages) {
-          const contents = decodeBatchPackage(item);
-          for (const content of Array.isArray(contents) ? contents : [contents]) {
-            if (validated.length >= 5) error("Mỗi lần chỉ nhập tối đa 5 gói thi");
-            const result = await importBundle(content, true, {
-              deferAssignment: true,
-              includeBundle: true,
-            });
-            if (seen.has(result.bundleId)) error("Danh sách có gói thi bị lặp", 409);
-            seen.add(result.bundleId);
+      if (path === "/api/admin/register-campaign") {
+        await asRoomStaff(req,["ADMIN"]);
+        let key;
+        try { key=validateCampaignKey(unseal("exam-campaign-key",body.envelope || body)); }
+        catch(e) { error(e.status ? e.message : "Key kỳ thi không hợp lệ hoặc sai khóa trao đổi",400); }
+        const credentials=await ensureRoleAccounts({campaign:{id:key.campaignId,code:key.campaignCode},proctors:[]},{includeProctors:false,campaignKey:key});
+        return respond(res,200,{campaignId:key.campaignId,campaignName:key.campaignName,roomCount:key.rooms.length,chair:credentials.chair});
+      }
+      if (path === "/api/chair/package-batch-preview" || path === "/api/chair/import-batch") {
+        const actor=await asRoomStaff(req,["CHAIR"]);
+        const key=roomStore.accounts.campaignKeys?.[actor.campaignId];
+        if(!key) error("Admin cần đăng ký key kỳ thi trước",409);
+        if (!Array.isArray(body.packages) || body.packages.length < 1 || body.packages.length > 100)
+          error("Chọn từ 1 đến 100 gói/file để nhập cùng lúc");
+        const batchStarted = performance.now();
+        const validated=[];
+        for(const item of body.packages) {
+          const contents=decodeBatchPackage(item);
+          for(const content of Array.isArray(contents)?contents:[contents]) {
+            if(validated.length>=100) error("Mỗi lần chỉ nhập tối đa 100 gói thi",413);
+            const result=await importBundle(content,true,{deferAssignment:true,includeBundle:true});
+            assertPackageInKey(result.validatedBundle,key);
             validated.push(result);
           }
         }
-        if (path === "/api/admin/package-batch-preview")
-          return respond(res, 200, {
-            packages: validated.map(({ validatedBundle, ...summary }) => summary),
-          });
-        const importedAt = new Date().toISOString();
-        await roomStore.stagePackages(validated.map((item) => ({
-          bundleId: item.bundleId,
-          campaignId: item.campaignId,
-          campaignCode: item.campaign?.code || "",
-          campaignName: item.campaignName,
-          subjectName: item.subjectName,
-          roomCode: item.roomCode,
-          physicalCode: item.physicalCode,
-          paperTitle: item.paperTitle,
-          studentCount: item.studentCount,
-          questionCount: item.questionCount,
-          proctorCount: item.proctorCount,
-          importedAt,
-          bundle: item.validatedBundle,
-        })));
-        const chairCredentials = new Map();
-        for (const item of validated) {
-          if (!chairCredentials.has(item.campaignId)) {
-            const credentials = await ensureRoleAccounts(item.validatedBundle, {
-              includeProctors: false,
-            });
-            chairCredentials.set(item.campaignId, {
-              campaignId: item.campaignId,
-              campaignName: item.campaignName,
-              ...credentials.chair,
-            });
-          }
+        assertUniquePackages(validated.map(i=>i.validatedBundle));
+        const summaries=validated.map(({validatedBundle,...summary})=>summary);
+        const decodedAt = performance.now();
+        const setBatchTiming = () => res.setHeader("Server-Timing", `validate;dur=${(decodedAt-batchStarted).toFixed(1)}, store;dur=${(performance.now()-decodedAt).toFixed(1)}`);
+        if(path==="/api/chair/package-batch-preview") {
+          await roomStore.validateStagePackages(validated.map(i=>({bundle:i.validatedBundle})));
+          setBatchTiming();
+          return respond(res,200,{packages:summaries});
         }
-        return respond(res, 200, {
-          packages: validated.map(({ validatedBundle, ...summary }) => summary),
-          chairCredentials: [...chairCredentials.values()],
-        });
+        await roomStore.stagePackages(validated.map((item,index)=>({ ...summaries[index],campaignCode:item.campaign?.code||"",importedAt:new Date().toISOString(),bundle:item.validatedBundle })));
+        setBatchTiming();
+        return respond(res,200,{packages:summaries});
       }
-      if (path === "/api/admin/assign-package" || path === "/api/chair/assign-package") {
-        const isChair = path === "/api/chair/assign-package";
-        const actor = await asRoomStaff(req, isChair ? ["CHAIR"] : ["ADMIN"]);
-        const bundleId = text(body.bundleId, 100), roomCode = text(body.roomCode, 32).toUpperCase();
-        const pendingPackage = await roomStore.pendingPackage(bundleId);
-        if (!pendingPackage) error("Không tìm thấy gói thi đang chờ phân phòng", 404);
-        if (isChair && pendingPackage.campaignId !== actor.campaignId)
-          error("Chủ tịch chỉ được phân phòng cho kỳ thi mình phụ trách", 403);
-        if (!roomStore.isConfiguredRoom(roomCode)) error("Phòng đích không nằm trong cấu hình LAN", 400);
-        const assigned = await roomStore.assignPendingPackage(bundleId, roomCode);
+      if (path === "/api/chair/assign-package") {
+        const actor=await asRoomStaff(req,["CHAIR"]);
+        const bundleId=text(body.bundleId,100), roomCode=text(body.roomCode,32).toUpperCase();
+        const pendingPackage=await roomStore.pendingPackage(bundleId);
+        if(!pendingPackage) error("Không tìm thấy gói thi đang chờ phân phòng",404);
+        assertPackageInKey(pendingPackage.bundle,roomStore.accounts.campaignKeys?.[actor.campaignId]);
+        if (!roomStore.isConfiguredRoom(roomCode)) error("Phòng đích không nằm trong cấu hình LAN",400);
+        const assigned=await roomStore.assignPendingPackage(bundleId,roomCode,(bundle,accounts)=>ensureRoleAccounts(bundle,{accountSnapshot:accounts}));
         await selectRoom(roomCode);
-        event("PACKAGE_ASSIGNED_TO_ROOM", {
-          bundleId,
-          roomCode,
-          campaignId: assigned.summary.campaignId,
-          by: actor.code,
-          role: actor.role,
-        });
-        const credentials = await ensureRoleAccounts(state.bundle);
+        event("PACKAGE_ASSIGNED_TO_ROOM",{bundleId,roomCode,campaignId:assigned.summary.campaignId,by:actor.code,role:actor.role});
+        const credentials=assigned.credentials;
         await persist();
-        return respond(res, 200, {
-          bundleId,
-          room: state.bundle.room,
-          campaign: state.bundle.campaign,
-          credentials: { proctors: credentials.proctors },
-        });
+        return respond(res,200,{bundleId,room:state.bundle.room,campaign:state.bundle.campaign,credentials:{proctors:credentials.proctors}});
+      }
+      if (path === "/api/chair/export-result") {
+        const actor=await asRoomStaff(req,["CHAIR"]);
+        const e=await roomStore.releaseArchived(actor.campaignId,text(body.bundleId,100), envelope=>encodeExamFile("exam-result",envelope));
+        return respond(res,200,{exportId:e.exportId,examFileBase64:e.file.toString("base64"),checksum:e.checksum});
+      }
+      if (path === "/api/chair/receipt") {
+        const actor=await asRoomStaff(req,["CHAIR"]);
+        let ack; try {ack=unseal("exam-receipt",body.envelope || body);} catch {error("Biên nhận không hợp lệ",400);}
+        return respond(res,200,await roomStore.acknowledgeArchived(actor.campaignId,ack));
+      }
+      if (path === "/api/staff/notify-device") {
+        const actor=await asRoomStaff(req,["CHAIR","PROCTOR"]);
+        if(state.exports.length) error("Ca đã chốt; không được thay đổi hồ sơ",409);
+        ensureBundle();
+        const message=text(body.message,500);
+        if(message.length<8) error("Mô tả kỹ thuật ít nhất 8 ký tự");
+        const source=body.incidentId ? state.incidents.find(i=>i.id===body.incidentId) : null;
+        if(body.incidentId && !source) error("Không tìm thấy sự cố thuộc ca",404);
+        if(source && state.incidents.some(i=>i.notifyAdmin && i.sourceIncidentId===source.id)) error("Sự cố đã được chuyển Admin",409);
+        const at=new Date().toISOString();
+        const item={id:createId(),at,updatedAt:at,category:"Thiết bị",message,notifyAdmin:true,sourceIncidentId:source?.id||null,reporterRole:actor.role,reportedBy:actor.code,status:"NEW",history:[{at,by:actor.code,status:"NEW"}]};
+        state.incidents.push(item);
+        event("SYSTEM_INCIDENT_REPORTED",{incidentId:item.id,by:actor.code,role:actor.role});
+        await persist(); return respond(res,200,{id:item.id,status:item.status});
       }
       if (path === "/api/admin/package-preview") {
         await asAdmin(req);
@@ -1522,6 +1491,9 @@ async function handle(req, res) {
       }
       if (path === "/api/admin/export-results-xlsx") {
         await asAdmin(req);
+        const candidate=ensureBundle();
+        if(!state.exports.length) buildResult();
+        if(!(await roomStore.releaseReady(candidate,true))) error("Còn ca thi chưa hoàn thành trong phòng vật lý; hãy chốt ca và tiếp tục ca sau",409);
         if (!state.exports.length) {
           const results = buildResult(),
             envelope = seal("exam-result", results),
@@ -1543,6 +1515,9 @@ async function handle(req, res) {
       }
       if (path === "/api/admin/export-results") {
         await asAdmin(req);
+        const candidate=ensureBundle();
+        if(!state.exports.length) buildResult();
+        if(!(await roomStore.releaseReady(candidate,true))) error("Còn ca thi chưa hoàn thành trong phòng vật lý; hãy chốt ca và tiếp tục ca sau",409);
         if (state.exports.length)
           return respond(res, 200, {
             exportId: state.exports[0].exportId,
@@ -2059,17 +2034,16 @@ async function handle(req, res) {
             `Không thể đóng ca: ${active.length} sinh viên chưa nộp và còn thời gian làm bài (bao gồm thời gian cộng thêm).`,
             409,
           );
-        if (!state.exports.length && !body.force)
-          error(
-            "Chưa xuất kết quả. Hãy xuất kết quả trước hoặc xác nhận đóng khẩn cấp.",
-            409,
-          );
-        if (!state.exports.length && reason.length < 8)
-          error("Đóng khẩn cấp phải ghi lý do ít nhất 8 ký tự");
+        if (!state.exports.length) {
+          const results=buildResult(), envelope=seal("exam-result",results);
+          state.exports.push({exportId:results.exportId,envelope,checksum:digestEnvelope(envelope),createdAt:results.exportedAt,internalOnly:true});
+          event("RESULT_FINALIZED_INTERNAL",{exportId:results.exportId});
+          roomStore.state=state;
+        }
         const r = await roomStore.closeBundle(
-          reason || "Đã xuất kết quả và kết thúc ca",
+          reason || "Đã chốt kết quả nội bộ và kết thúc ca",
           body.confirm,
-          !!body.force,
+          false,
         );
         state = roomStore.state;
         await registry.revokeWhere({
@@ -2120,7 +2094,9 @@ async function handle(req, res) {
     error("API không tồn tại", 404);
   }
   if (serveUiAsset(path, req, res)) return;
-  const pageRoute = viewForPath("thi", path) || lanRouteForPath(path);
+  const roomRoute = lanRouteForPath(path);
+  const pageRoute = viewForPath("thi", path) ||
+    (roomRoute && (!roomRoute.roomCode || roomStore.isConfiguredRoom(roomRoute.roomCode)) ? roomRoute : null);
   if (pageRoute && !["GET", "HEAD"].includes(req.method)) {
     res.writeHead(405, { Allow: "GET, HEAD" });
     res.end();

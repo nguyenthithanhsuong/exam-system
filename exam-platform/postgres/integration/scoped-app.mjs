@@ -11,6 +11,7 @@ import {encodeOfficePassword} from '../passwords.mjs';
 import {waitForServer} from './server-ready.mjs';
 import {stopTestServersAndRemoveTemp} from '../../tests/process-cleanup.mjs';
 import {browserSmoke} from './browser-smoke.mjs';
+import {unzipOffice} from '../../shared/office-xlsx.mjs';
 const app=process.env.EXAM_TEST_APP;
 if(app!=='khaothi'||process.env.EXAM_PG_ISOLATED_TEST!=='YES'||!/^\/exam_test_office_[a-f0-9]+$/.test(new URL(process.env.KHAO_THI_DATABASE_URL).pathname))throw Error('Scoped Office test requires dedicated isolated DB');
 test('Office real API: authentication, protected state, seed, refresh rotation, logout and optional original browser', {timeout:240000},async()=>{
@@ -26,6 +27,15 @@ test('Office real API: authentication, protected state, seed, refresh rotation, 
   const login=await api('/auth/login','POST',{username,password});assert.equal(login.status,200);
   const seeded=await api('/demo/seed','POST',{},login.data.token);assert.equal(seeded.status,200,JSON.stringify(seeded.data));
   const state=await api('/state','GET',undefined,login.data.token);assert.equal(state.status,200);assert(state.data.campaigns.some(c=>c.id===seeded.data.campaignId));assert(state.data.subjects.length>0);assert(state.data.questions.length>0);
+  const campaign=state.data.campaigns.find(c=>c.id===seeded.data.campaignId),first=campaign.rooms[0];
+  const batchPath=`${base}/api/campaigns/${campaign.id}/export.zip`;
+  assert.equal((await fetch(batchPath,{method:'POST'})).status,401);
+  const single=await api(`/export/${campaign.id}/${first.id}`,'POST',{},login.data.token);assert.equal(single.status,200,JSON.stringify(single.data));
+  async function downloadBatch(){const response=await fetch(batchPath,{method:'POST',headers:{Authorization:`Bearer ${login.data.token}`},signal:AbortSignal.timeout(60000)});assert.equal(response.status,200,await (response.ok?Promise.resolve(''):response.text()));assert.match(response.headers.get('content-type'),/application\/zip/);return unzipOffice(Buffer.from(await response.arrayBuffer()));}
+  const zip1=await downloadBatch();assert.equal(zip1.size,campaign.rooms.length);assert.deepEqual(JSON.parse([...zip1].find(([name])=>name.endsWith(`-${single.data.bundleId}.json`))[1]),single.data.envelope);
+  const published=(await api('/state','GET',undefined,login.data.token)).data.campaigns.find(c=>c.id===campaign.id);assert(published.rooms.every(r=>r.exports.length===1&&r.lockedAt));
+  const zip2=await downloadBatch();assert.deepEqual([...zip2].sort(),[...zip1].sort());
+  const repeated=(await api('/state','GET',undefined,login.data.token)).data.campaigns.find(c=>c.id===campaign.id);assert.deepEqual(repeated.rooms.map(r=>[r.id,r.exports]).sort(),published.rooms.map(r=>[r.id,r.exports]).sort());
   const refreshed=await api('/auth/refresh','POST',{refreshToken:login.data.refreshToken});assert.equal(refreshed.status,200);
   assert.equal((await api('/auth/refresh','POST',{refreshToken:login.data.refreshToken})).status,401);
   assert.equal((await api('/auth/logout','POST',{},refreshed.data.token)).status,200);

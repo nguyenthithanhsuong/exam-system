@@ -298,3 +298,7 @@ body,button,input,select,textarea {font-size:16px;line-height:1.55}
 .incident-inline{border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px;background:var(--surface,white)}.incident-inline.hidden{display:none}.incident-row.selected{outline:2px solid currentColor;outline-offset:-2px}.incident-inline .incident-dialog-heading{margin-bottom:14px}
 
 .exam-question-media{margin:1rem 0;max-width:100%}.exam-question-media img{display:block;max-width:min(100%,760px);max-height:60vh;object-fit:contain;border-radius:10px}.exam-question-media figcaption{margin-top:.35rem;color:var(--muted,#667085);font-size:.875rem}
+
+/* PERF-ROLE-07: authenticated role indicator, including narrow screens. */
+#active-role-badge { white-space: nowrap; font-weight: 600; min-height: 36px; }
+#active-role-badge.hidden { display: none; }

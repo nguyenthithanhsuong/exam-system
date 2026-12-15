@@ -97,3 +97,9 @@ Một workflow root chạy push/PR/manual: kiểm tra cấu trúc, source, Prism
 ZIP full repository dùng để tiếp tục phát triển; `exam-platform/scripts/package-delivery.ps1` chỉ tạo gói standalone cho vận hành (không mang CI root). Giữ source gốc đã sao lưu ngoài repo. Không dùng `docker system prune`, `docker volume prune` hoặc `docker compose down -v` để dọn Prototype. Dữ liệu cũ không bị động tới.
 
 Baseline chưa nghiệm thu thi thật. Xem `exam-platform/FILE_SYSTEM_MAP.md` và báo cáo audit để biết các blocker.
+
+### Cổng Admin Thi LAN và key kỳ thi
+
+- `http://localhost:3001/admin`: đăng ký key kỳ thi (`.key`), tổng quan thiết bị, thông báo thiết bị từ Chủ tịch/Giám thị. Chủ tịch vào `/chutich` để nhập và điều hành gói thi. `/next/lan/` chuyển hướng về `/admin`.
+- Khảo thí xuất file `key-<ma-ky-thi>.key` (AES-256-GCM envelope hiện hữu, không chứa key bí mật trao đổi). Nếu đã xuất `.examkey.json`, xuất lại từ Khảo thí; không cần sửa DB.
+- `npm run studio:khaothi`, `npm run studio:thi`, `npm run studio`, `npm run all` khởi động Studio nhưng không tự mở tab trình duyệt. Truy cập `http://localhost:5555` hoặc `http://localhost:5556` thủ công.

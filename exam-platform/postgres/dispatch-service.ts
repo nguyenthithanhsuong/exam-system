@@ -28,6 +28,7 @@ export class ExamDispatchService {
       app: this.appName,
       database: "postgresql",
       candidate: true,
+      sourceRevision: "FINAL-QA-08",
       ...(this.runtime.hasBundle
         ? { hasBundle: this.runtime.hasBundle() }
         : {}),

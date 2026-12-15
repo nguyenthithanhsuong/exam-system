@@ -1,3 +1,4 @@
+import { assertUniquePackages, isEquipmentNotice, physical, roomReleaseReady } from "../shared/campaign-handoff.mjs";
 import { emptyRoomState } from "./lan-codec.mjs";
 import { readRuntimeSnapshot, replaceRuntimeTables } from "./tables.mjs";
 
@@ -35,12 +36,12 @@ const unpack = (rows) => {
 
 // Room payloads are isolated by room code in PostgreSQL AppMeta. Writes use the
 // same serializable revision/CAS contract as the normalized runtime store.
-export async function openMultiRoomStore(db, legacyState = emptyRoomState()) {
+export async function openMultiRoomStore(db, legacyState = emptyRoomState(), { initialize = true } = {}) {
   let snapshot = await readRuntimeSnapshot(db, TABLES);
   let data = unpack(snapshot.rows.AppMeta);
   let activeRoomCode = "";
   let activeState = emptyRoomState();
-  if (!Object.keys(data.rooms).length && legacyState?.bundle?.room?.code) {
+  if (initialize && !Object.keys(data.rooms).length && legacyState?.bundle?.room?.code) {
     const code = String(legacyState.bundle.room.code).toUpperCase();
     data.rooms[code] = structuredClone(legacyState);
     const desired = {
@@ -52,12 +53,12 @@ export async function openMultiRoomStore(db, legacyState = emptyRoomState()) {
     snapshot = await replaceRuntimeTables(db, TABLES, snapshot, desired);
   }
   let addedDefaults = false;
-  for (const code of configuredRoomCodes) {
+  for (const code of initialize ? configuredRoomCodes : []) {
     if (data.rooms[code]) continue;
     data.rooms[code] = emptyRoomState();
     addedDefaults = true;
   }
-  for (const [code, room] of Object.entries({ ...data.rooms })) {
+  for (const [code, room] of Object.entries(initialize ? { ...data.rooms } : {})) {
     if (configuredRoomCodes.includes(code)) continue;
     const target = configuredRoomCodes.find(
       (candidate) => !data.rooms[candidate]?.bundle,
@@ -128,6 +129,10 @@ export async function openMultiRoomStore(db, legacyState = emptyRoomState()) {
     };
     snapshot = await replaceRuntimeTables(db, TABLES, snapshot, desired);
   };
+  const canRelease = (bundle, includeCurrent=false) => !!data.accounts.campaignKeys?.[bundle.campaign.id]?.rooms.some(r=>r.roomId===bundle.room.id) && roomReleaseReady(bundle.room.physicalCode,
+    Object.values(data.accounts.campaignKeys || {}),
+    [...(includeCurrent?[bundle]:[]),...data.archived.filter(a=>a.kind==='CLOSED' && a.state?.exports?.length).map(a=>a.state.bundle), ...Object.values(data.rooms).filter(r=>r.bundle && r.exports?.length).map(r=>r.bundle)],
+    data.pendingPackages.map(p=>p.bundle), Object.values(data.rooms).map(r=>r.bundle).filter(Boolean));
   return {
     get initialRoomCode() {
       return configuredRoomCodes[0] || String(legacyState?.bundle?.room?.code || "").toUpperCase();
@@ -185,24 +190,26 @@ export async function openMultiRoomStore(db, legacyState = emptyRoomState()) {
       await refresh();
       return (
         data.pendingPackages.some((item) => item.bundleId === bundleId) ||
+        data.archived.some(item => item.state?.bundle?.bundleId === bundleId) ||
         Object.values(data.rooms).some((room) => room.bundle?.bundleId === bundleId)
       );
     },
+    async validateStagePackages(packages) {
+      await refresh();
+      assertUniquePackages(packages.map(p=>p.bundle), [
+        ...data.pendingPackages.map(p=>p.bundle), ...Object.values(data.rooms).map(r=>r.bundle).filter(Boolean), ...data.archived.map(r=>r.state?.bundle).filter(Boolean),
+      ]);
+    },
     async stagePackages(packages) {
       await refresh();
-      const existing = new Set([
-        ...data.pendingPackages.map((item) => item.bundleId),
-        ...Object.values(data.rooms).map((room) => room.bundle?.bundleId).filter(Boolean),
+      assertUniquePackages(packages.map(p=>p.bundle), [
+        ...data.pendingPackages.map(p=>p.bundle), ...Object.values(data.rooms).map(r=>r.bundle).filter(Boolean),
+        ...data.archived.map(r=>r.state?.bundle).filter(Boolean),
       ]);
-      for (const item of packages) {
-        if (existing.has(item.bundleId))
-          throw Object.assign(Error("Gói thi đã được nhập trước đó"), { status: 409 });
-        existing.add(item.bundleId);
-      }
       data.pendingPackages.push(...structuredClone(packages));
       await persistMetadata();
     },
-    async assignPendingPackage(bundleId, roomCode) {
+    async assignPendingPackage(bundleId, roomCode, prepareAccounts) {
       await refresh();
       const code = String(roomCode || "").toUpperCase();
       if (!configuredRoomCodes.includes(code))
@@ -212,9 +219,15 @@ export async function openMultiRoomStore(db, legacyState = emptyRoomState()) {
         throw Object.assign(Error("Không tìm thấy gói thi đang chờ phân phòng"), { status: 404 });
       if (data.rooms[code]?.bundle)
         throw Object.assign(Error("Phòng đã có gói thi; hãy đóng ca hiện tại trước"), { status: 409 });
-      const [pending] = data.pendingPackages.splice(pendingIndex, 1);
+      const candidate = data.pendingPackages[pendingIndex].bundle;
+      if (Object.values(data.rooms).some(r=>r.bundle && physical(r.bundle.room.physicalCode)===physical(candidate.room.physicalCode)))
+        throw Object.assign(Error("Phòng vật lý đang có ca khác"), {status:409});
+      const pending = data.pendingPackages[pendingIndex];
       const bundle = structuredClone(pending.bundle);
       bundle.room = { ...bundle.room, code };
+      const credentials=prepareAccounts?await prepareAccounts(bundle,data.accounts):null;
+      if(credentials?.accounts) data.accounts=credentials.accounts;
+      data.pendingPackages.splice(pendingIndex,1);
       const previousRoom = data.rooms[code] || emptyRoomState();
       const next = {
         ...emptyRoomState(),
@@ -228,7 +241,7 @@ export async function openMultiRoomStore(db, legacyState = emptyRoomState()) {
       activeRoomCode = code;
       activeState = structuredClone(next);
       await persistMetadata();
-      return { summary: pending, bundle: structuredClone(bundle) };
+      return { summary: pending, bundle: structuredClone(bundle), credentials:credentials?{proctors:credentials.proctors}:undefined };
     },
     async roomForBundle(bundleId) {
       await refresh();
@@ -267,16 +280,17 @@ export async function openMultiRoomStore(db, legacyState = emptyRoomState()) {
           subject: room.bundle?.campaign?.subjectName || null,
           active: !!room.bundle,
           started: !!room.startedAt,
+          plannedStart: room.bundle?.campaign?.plannedStart || null,
           connectedDevices: online,
           assignedDevices: students.length,
           deviceIncidentCount: (room.incidents || []).filter(
-            (incident) => incident.category === "Thiết bị",
+            (incident) => isEquipmentNotice(incident),
           ).length,
         };
       });
-      const incidents = Object.entries(data.rooms).flatMap(([roomCode, room]) =>
+      const incidents = [...Object.entries(data.rooms), ...data.archived.map(a=>[a.roomCode,a.state])].flatMap(([roomCode, room]) =>
         (room.incidents || [])
-          .filter((incident) => incident.category === "Thiết bị")
+          .filter((incident) => isEquipmentNotice(incident))
           .map((incident) => ({
             id: incident.id,
             roomCode,
@@ -284,11 +298,40 @@ export async function openMultiRoomStore(db, legacyState = emptyRoomState()) {
             message: incident.message,
             status: incident.status || "NEW",
             resolution: incident.resolution || null,
-            reporterRole: incident.reporterRole || "STAFF",
+            reporterRole: incident.reporterRole,
+            campaignId: room.bundle?.campaign?.id,
+            bundleId: room.bundle?.bundleId,
           })),
       ).sort((a, b) => String(b.at).localeCompare(String(a.at)));
       return { rooms, incidents };
     },
+    async resultRecords(campaignId) {
+      await refresh();
+      return data.archived.filter(a=>a.kind==='CLOSED' && a.state?.bundle?.campaign?.id===campaignId && a.state.exports?.length).map(a=>({bundleId:a.state.bundle.bundleId,roomCode:a.roomCode,physicalCode:a.state.bundle.room.physicalCode,subjectName:a.state.bundle.campaign.subjectName,exportId:a.state.exports[0].exportId,acknowledged:!!a.state.acknowledged,ready:canRelease(a.state.bundle)}));
+    },
+    async releaseArchived(campaignId,bundleId,prepareFile) {
+      await refresh();
+      const a=data.archived.find(a=>a.kind==='CLOSED' && a.state?.bundle?.bundleId===bundleId && a.state.bundle.campaign.id===campaignId);
+      if(!a?.state.exports?.length) throw Object.assign(Error('Không tìm thấy kết quả đã chốt'),{status:404});
+      if(!canRelease(a.state.bundle)) throw Object.assign(Error('Còn ca thi chưa hoàn thành trong phòng vật lý'),{status:409});
+      const e = a.state.exports[0];
+      const file = await prepareFile(e.envelope);
+      if (e.internalOnly) {
+        e.internalOnly = false;
+        await persistMetadata();
+      }
+      return { ...structuredClone(e), file };
+    },
+    async acknowledgeArchived(campaignId,ack) {
+      await refresh();
+      const a=data.archived.find(a=>a.kind==='CLOSED' && a.state?.bundle?.bundleId===ack.bundleId && a.state.bundle.campaign.id===campaignId);
+      const e=a?.state.exports?.[0];
+      if(!e || e.internalOnly || ack.version!==1 || ack.campaignId!==campaignId || ack.roomId!==a.state.bundle.room.id || ack.exportId!==e.exportId || ack.checksum!==e.checksum) throw Object.assign(Error('Biên nhận không khớp kết quả đã bàn giao'),{status:400});
+      if(a.state.acknowledged) return a.state.acknowledged;
+      a.state.acknowledged={at:new Date().toISOString(),exportId:ack.exportId};
+      await persistMetadata(); return a.state.acknowledged;
+    },
+    async releaseReady(bundle, includeCurrent=false) { await refresh(); return canRelease(bundle, includeCurrent); },
     async saveAccountData(update) {
       return saveAccountData(update);
     },
@@ -346,12 +389,12 @@ export async function openMultiRoomStore(db, legacyState = emptyRoomState()) {
           at: new Date().toISOString(),
           roomCode: code,
           bundleId: previous.bundle.bundleId,
-          exported: previous.exports.length > 0,
+          exported: previous.exports.some(e=>!e.internalOnly),
           emergency: force,
         },
       };
       await save();
-      return { closed: true, roomCode: code, archived: true, exported: previous.exports.length > 0 };
+      return { closed: true, roomCode: code, archived: true, finalized: true, exported: previous.exports.some(e=>!e.internalOnly) };
     },
     dbPath: "postgresql",
     checkDatabase: () => db.$queryRaw`SELECT 1`,

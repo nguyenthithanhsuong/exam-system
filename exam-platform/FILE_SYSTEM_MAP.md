@@ -451,3 +451,200 @@ Node 22.16.0; không có Docker và dependencies runtime dự án. 6/6 repositor
 
 ### Áp dụng
 Giải nén changes-only ở repository root đã loại Prototype, xóa đúng 3 file trong DELETE_MANIFEST.txt (không xóa DB). Nếu dùng full, giải nén vào thư mục mới, không copy đè mù vào source đang có. Cài dependencies theo lockfile; chạy `npm run test:repository`, `npm run all -- --plan`, `npm run test -- --static`, sau đó `npm run test` trên môi trường đầy đủ.
+
+## HOTFIX-CAMPAIGN-ZIP-04 — 2026-12-10
+
+Baseline: `Exam_System_Script_Matrix_Full.zip`. Fix report: `ReferenceError: papersForRoom is not defined` at `khao-thi/postgres-runtime.mjs:3082` when exporting all packages for a campaign.
+
+- `khao-thi/postgres-runtime.mjs` — sửa. POST `/api/campaigns/:campaignId/export.zip` gọi helper backend thay vì `papersForRoom` chỉ có ở frontend. API xuất từng phòng dùng lại cùng `exportRoomPackage`, giữ nguyên route, cấu trúc encrypted JSON, bundleId/PIN và audit.
+- `khao-thi/campaign-export.mjs` — thêm. Chọn gói đã phát hành hoặc phòng có SV, đúng hai giám thị, đề đúng môn được khóa và lịch môn phù hợp; không chọn nhầm đề nháp hoặc phòng chưa gán đề duy nhất. Gói đã phát hành phải qua kiểm tra integrity cũ. Nếu không có phòng đủ điều kiện: HTTP 409. Giữ giới hạn 100 gói/100 MB nội dung JSON. Stage trên bản sao kỳ thi và audit tạm, tạo ZIP trước khi persist một lần; nếu lỗi không công bố các thay đổi dở dang trong bộ nhớ. Nếu DB từ chối ghi, phục hồi state/audit trong bộ nhớ, giữ transaction/CAS cũ. Không đổi schema hay khóa mã hóa.
+- `khao-thi/public/app.js` — sửa. Dropdown và xác nhận ZIP chỉ tính phòng đủ điều kiện; thông báo số phòng dự kiến bỏ qua, gói cũ tải lại. Không sửa layout và không thay đổi lựa chọn đề của các màn hình khác.
+- `tests/campaign-export.test.mjs` — thêm 8 unit/regression tests: eligibility, draft/ambiguous/incomplete, room code trùng, retry, lỗi room, giới hạn, lỗi persist, route wiring.
+- `postgres/tests/campaign-export-http.test.mjs` — thêm 1 HTTP regression test chạy runtime thật với fake Prisma ở thư mục tạm; kiểm tra 401/409, môn A khóa/B nháp, sau đó khóa B, ZIP đủ hai gói, tải lại giữ envelope/metadata và không nhân đôi bản ghi.
+- `postgres/integration/scoped-app.mjs` — sửa. Bổ sung HTTP integration trên DB PostgreSQL cô lập: xuất lẻ rồi batch, ZIP đầy đủ, tải lại, metadata không nhân đôi. Đã syntax-check; chưa chạy real DB.
+- `scripts/test-plan.mjs` — sửa. Phân loại hai file test mới vào backend:khaothi, tự động tham gia `test:khaothi`, `test:backend`, `test` và CI. Không đổi package.json, CI workflow, lockfiles, migrations, cấu hình DB/Docker hay source Thi LAN.
+
+Kết quả chạy Node 22.16.0: 8/8 unit mới + 1/1 HTTP mock mới; `npm run test:repository` 6/6; `npm run test:backend:khaothi -- --static` 47/47; `npm run test:khaothi -- --static` 97/97; `npm run test -- --static` 200/201, còn lỗi legacy `compatibility.test.mjs` (/unknown-route LAN 200 thay vì 404) từ baseline; không tắt gate. Chưa chạy NestJS/PostgreSQL thật, Playwright hoặc CI trên Node 24.15+ do sandbox thiếu Docker/dependencies. Áp dụng changes-only tại repository root và restart Khảo thí; không xóa file, không reset DB, không seed lại dữ liệu. Kiểm tra thủ công với kỳ thi hiện tại và chạy `npm run test:backend:khaothi` trên môi trường DB test riêng.
+
+## HANDOFF-KEY-05 — 2026-12-10
+
+Baseline: `Exam_System_Script_Matrix_Full.zip` + `Exam_System_Hotfix_Campaign_ZIP_Changes_Only.zip`. Chi tiết quyết định nghiệp vụ, giới hạn, checklist và blocker: `HANDOFF_KEY_05.md`.
+
+| File | Thay đổi |
+|---|---|
+| `shared/campaign-handoff.mjs` | Mới: contract key, đối chiếu scope ca, phát hiện trùng, điều kiện bàn giao theo phòng vật lý, lọc thiết bị. |
+| `khao-thi/postgres-runtime.mjs` | Xuất key kỳ thi, khóa manifest sau khi cấp key, giữ export ZIP/gói cũ và .exam/receipt. |
+| `khao-thi/public/index.html`, `khao-thi/public/app.js` | Nút xuất key và chọn kỳ có ca để cấp key trước khi khóa đề. |
+| `thi/postgres-runtime.mjs` | Admin đăng ký key; Chủ tịch preview/import batch/assign, kết quả archive và receipt; staff notify-device; chốt ca nội bộ; chặn xuất trước khi đủ ca; scope danh tính; tối giản lobby. |
+| `thi/role-policy.mjs` | Admin chỉ key + đọc hệ thống/thiết bị; deny route import/assign/purge/incident legacy; Chair scope campaign, staff scope ca. |
+| `postgres/multi-room-store.mjs` | Lưu manifest trong accounts AppMeta, dedup cả archive, gán phòng và credentials một lần lưu, khóa trùng phòng vật lý, resultRecords/releaseArchived/acknowledgeArchived và lọc thiết bị kể cả archive. |
+| `postgres/routes.mjs` | Đăng ký API key, Chair batch/results/receipt, staff notify. |
+| `postgres/start.mjs` | Không gửi invalidation chung cho Admin Thi LAN; UI dùng feed kỹ thuật. |
+| `shared/office-xlsx.mjs` | Reject tên mục ZIP trùng hoặc đường dẫn bất thường. |
+| `thi/public/index.html`, `thi/public/app.js` | Admin cấp Chair; Chair import/assign/close/download/receipt trong overview; notify thiết bị; không auto chuyển Admin sang sự cố thi. |
+| `ui/page-routes.js` | Giới hạn direct-link theo role. |
+| `tests/campaign-handoff.test.mjs` | Mới: 5 unit test contract. |
+| `tests/lan-role-policy.test.mjs`, `tests/page-routes.test.mjs` | Cập nhật ma trận quyền và route contract. |
+| `postgres/tests/campaign-export-http.test.mjs` | Mở rộng HTTP mock cả 2 runtime, 2 ca chung phòng, ZIP 6 gói, role và receipt. |
+| `postgres/integration/lan-roles.mjs`, `postgres/integration/exchange-roles.mjs` | Cập nhật integration thật theo key → Admin register → Chair import/assign. |
+| `scripts/test-plan.mjs` | Đăng ký unit mới và HTTP handoff test dùng chung cả hai app, CI tự nhận từ npm test. |
+| `HANDOFF_KEY_05.md`, `FILE_SYSTEM_MAP.md` | Tài liệu cập nhật, giới hạn và checklist. |
+
+Không thêm/xóa migration, schema, dependencies, Docker volumes. Không xóa file. Chưa rehaul normalized PostgreSQL persistence. Full static còn một lỗi baseline legacy, real DB và browser chưa chạy; xem HANDOFF_KEY_05.md.
+
+Kiểm chứng cuối (Node 22.16.0): repository 6/6; static/unit 240/241; HTTP mock handoff cả hai runtime pass, một lỗi routing legacy còn nguyên. Bổ sung HTTP 400 cho gói/biên nhận không hợp lệ và phân biệt finalized/exported khi đóng ca. Không xác nhận full CI hoặc real PostgreSQL.
+
+## ADMIN-KEY-UI-06 — 2026-12-10
+
+Mục tiêu: Admin có giao diện quản trị kỹ thuật riêng; bỏ controls quản lý gói/điều hành/kết quả cũ. Key xuất `.key`, vẫn dùng AES-256-GCM và xác thực loại `exam-campaign-key`; không thay đổi API contract hay DB. Studio giữ port 5555/5556, không tự mở trình duyệt.
+
+| File (từ repository root) | Thay đổi |
+|---|---|
+| `exam-platform/thi/public/index.html` | Admin chỉ có đăng ký key, thiết bị, thông báo kỹ thuật; loại bỏ panel legacy. |
+| `exam-platform/thi/public/app.js` | Sidebar/brand/header theo role; điều hướng Admin an toàn; loại bỏ handlers legacy; `.key` file validation, thông báo thiết bị. |
+| `exam-platform/ui/page-routes.js` | Cho Admin ba view riêng, cấm điều hướng nghiệp vụ thi. |
+| `exam-platform/khao-thi/public/app.js` | Download ciphertext envelope với đuôi `.key` và MIME octet-stream. |
+| `exam-platform/khao-thi/public/index.html` | Nhãn xuất key `.key`. |
+| `exam-platform/postgres/package.json` | Hai lệnh Studio thêm `--browser none`. |
+| `exam-platform/postgres/frontend-static.mjs` | Redirect `/next/lan/` cũ về `/admin` kể cả build cũ. |
+| `exam-platform/frontend/app/lan/page.tsx` | Candidate Next Admin cũ thay bằng entry chuyển hướng. |
+| `exam-platform/tests/lan-role-ui.test.mjs` | Regression Admin navigation, key extension, Studio. |
+| `exam-platform/postgres/tests/next-static.test.mjs` | Kiểm thử redirect cổng cũ. |
+| `exam-platform/postgres/integration/lan-role-browser.mjs` | Kiểm tra browser Admin, file sai, menu thiết bị, refresh và Chủ tịch. |
+| `exam-platform/postgres/integration/next-browser.mjs` | Smoke test tương thích redirect Admin. |
+| `README.md`, `HuongDanCaiDat.txt` | Hướng dẫn cổng Admin, key, Studio. |
+
+Không migration, không thêm dependency, không xóa file. Key cũ vẫn có cùng cấu trúc envelope ở API; UI mới chỉ nhận `.key`, khuyến nghị xuất lại. Test repository 6/6; static/unit 244/245 (lỗi routing legacy 200/404 có từ trước); focused 17/17, gồm handoff HTTP mock DB. Browser test chưa xác nhận do Chromium bị chặn điều hướng; PostgreSQL/Nest/Next build/Studio trên môi trường thật chưa chạy.
+
+
+## PERF-ROLE-07 — 2026-12-10
+
+Tối ưu import/export, badge role đã xác thực, revision kiểm tra triển khai, SRS as-built và phụ lục truy vết. Xem `TRANSFER_PERFORMANCE_07.md` và `SRS_AS_BUILT.md`.
+
+**File thêm/sửa so với HANDOFF-KEY-05 + ADMIN-KEY-UI-06:**
+
+- `exam-platform/FILE_SYSTEM_MAP.md` — sửa
+- `exam-platform/SOURCE_TRACEABILITY.md` — thêm
+- `exam-platform/SRS_AS_BUILT.md` — thêm
+- `exam-platform/TRANSFER_PERFORMANCE_07.md` — thêm
+- `exam-platform/khao-thi/campaign-export.mjs` — sửa
+- `exam-platform/khao-thi/postgres-runtime.mjs` — sửa
+- `exam-platform/khao-thi/public/app.js` — sửa
+- `exam-platform/khao-thi/room-pins.mjs` — thêm
+- `exam-platform/khao-thi/subject-xlsx.mjs` — sửa
+- `exam-platform/postgres/dispatch-service.ts` — sửa
+- `exam-platform/postgres/integration/lan-role-browser.mjs` — sửa
+- `exam-platform/postgres/tests/campaign-export-http.test.mjs` — sửa
+- `exam-platform/scripts/benchmark-transfer.mjs` — thêm
+- `exam-platform/scripts/test-plan.mjs` — sửa
+- `exam-platform/shared/exam-file.mjs` — sửa
+- `exam-platform/shared/office-xlsx.mjs` — sửa
+- `exam-platform/shared/request-limits.mjs` — sửa
+- `exam-platform/tests/lan-role-ui.test.mjs` — sửa
+- `exam-platform/tests/request-limits.test.mjs` — sửa
+- `exam-platform/tests/room-pins.test.mjs` — thêm
+- `exam-platform/thi/postgres-runtime.mjs` — sửa
+- `exam-platform/thi/public/app.js` — sửa
+- `exam-platform/thi/public/index.html` — sửa
+- `exam-platform/thi/public/styles.css` — sửa
+- `exam-platform/ui/page-routes.js` — sửa
+
+Không xóa file, không đổi schema/migration/dependency lockfile. Full static 254/255; repository 6/6, HTTP handoff mock pass; một lỗi routing legacy còn lại. Benchmark chỉ CPU. Chưa xác nhận PostgreSQL thật, browser, Docker, CI. Bản Changes Only tích lũy từ SCRIPT-MATRIX-03.
+
+## FINAL-QA-08 — 2026-12-10 — Rà soát cuối trước khi cập nhật nghiệp vụ
+
+**Baseline:** `Exam_System_Perf_Role_Full.zip` (PERF-ROLE-07). Patch lần này chỉ chứa diff so với baseline đó; không phải patch tích lũy từ SCRIPT-MATRIX-03. Các mục lịch sử phía trên được giữ nguyên; kết quả kiểm thử dưới đây thay thế kết quả 254/255 của phiên bản trước.
+
+### 1. Phạm vi file thay đổi (repository root)
+
+| File | Thay đổi và lý do |
+|---|---|
+| `exam-platform/khao-thi/postgres-runtime.mjs` | Xử lý lỗi xác thực envelope kết quả cũ tại preview/import, trả HTTP 400 thay vì 500 khi file sai loại hoặc bị sửa. |
+| `exam-platform/thi/postgres-runtime.mjs` | Chỉ phục vụ trang phòng nếu mã phòng thuộc cấu hình LAN; URL không tồn tại trả 404. Chuẩn bị file kết quả trước khi đánh dấu đã bàn giao. Health revision `FINAL-QA-08`. |
+| `exam-platform/postgres/dispatch-service.ts` | Health revision `FINAL-QA-08` cho NestJS. |
+| `exam-platform/postgres/multi-room-store.mjs` | `releaseArchived` tạo binary thành công trước khi persist `internalOnly=false`; tải lại không ghi metadata vô ích; bổ sung tùy chọn không khởi tạo/chuyển phòng khi mở store để đọc dữ liệu giả lập. |
+| `exam-platform/postgres/simulate-lan.mjs` | Dùng multi-room store thực tế thay cho single-room; chọn đúng ca đang thi bằng `--room=M1` nếu có nhiều phòng, preview không tự khởi tạo/chuyển dữ liệu. Giữ guard môi trường và xác nhận apply. |
+| `exam-platform/shared/office-xlsx.mjs` | Kiểm tra EOCD, số entry, danh mục ZIP, đối chiếu local/central header, tên trùng/path nguy hiểm, giới hạn kích thước, CRC, phương thức nén; từ chối ZIP split hoặc encrypted entry không hỗ trợ. Giữ ZIP stored/deflate và data descriptor hợp lệ. |
+| `exam-platform/postgres/integration/flow.mjs` | Đồng bộ fixture PostgreSQL thật với key → Chair → stage/assign → chốt → `.exam` → receipt. Kiểm tra snapshot AppMeta hiện là nguồn dữ liệu LAN, giữ kiểm tra chứng cứ PostgreSQL Khảo thí, session restart, Socket.IO, Jest, browser. Chưa chạy trên PostgreSQL thật. |
+| `exam-platform/postgres/tests/compatibility.test.mjs` | Adapter mock thu hồi session theo role và bundle đúng chính sách. |
+| `exam-platform/postgres/tests/fixtures/lan-contract.fixture.mjs` | Đồng bộ workflow cũ với Chair và 5 phòng; giữ các kiểm tra nghiệp vụ, đáp án, điểm, sự cố, phúc khảo, dữ liệu giả lập và trao đổi kết quả. |
+| `exam-platform/postgres/tests/campaign-export-http.test.mjs` | Tăng coverage ZIP/XLSX, key giả, batch lỗi không ghi dở dang, 6 ca/5 slot, phạm vi kỳ thi, điều kiện chốt, `.exam` lỗi và biên nhận lỗi. |
+| `exam-platform/tests/campaign-export.test.mjs` | Kiểm thử cấu trúc ZIP và điều kiện phát hành. |
+| `exam-platform/tests/exam-file.test.mjs` | Round-trip mã hóa chéo hai app, nonce, sai key, sai kind, tag/IV/ciphertext bị sửa, checksum kết quả. |
+| `exam-platform/tests/room-pins.test.mjs` | Kiểm tra CRC lỗi thật và local/central metadata sai; giữ kiểm tra PIN và ZIP nhanh. |
+| `exam-platform/tests/lan-role-ui.test.mjs` | Đồng bộ expected health revision; cache version asset giao diện vẫn là PERF-ROLE-07 vì không sửa UI lần này. |
+| `exam-platform/FILE_SYSTEM_MAP.md` | Cập nhật bản đồ, lịch sử, bằng chứng kiểm thử, giới hạn và hướng nghiệm thu. |
+
+Không thêm/xóa file runtime, không đổi schema Prisma, migration, dependencies, lockfile, Compose, FE UI hoặc workflow CI. Không reset, seed hoặc ghi vào database nghiệp vụ của người dùng. Fixture chạy trong thư mục tạm.
+
+### 2. Kết quả kiểm thử cuối thực tế
+
+Môi trường chạy: Node.js 22.16.0, npm 10.9.2; không có Docker, PostgreSQL/psql và dependencies dự án đầy đủ. Hai bộ HTTP chạy server runtime thực tế nhưng thay Prisma, persistent auth và Argon2 bằng adapter kiểm thử (scrypt thay Argon2), **không phải** NestJS/PostgreSQL thật.
+
+| Lệnh tại repository root | PASS / tổng | FAIL | Kết quả |
+|---|---:|---:|---|
+| `npm run test:repository` | 6/6 | 0 | PASS |
+| `npm run test:static` | 257/257 | 0 | PASS |
+| `npm run test:khaothi -- --static` | 108/108 | 0 | PASS |
+| `npm run test:thi -- --static` | 204/204 | 0 | PASS |
+| `npm run test:frontend -- --static` | 41/41 | 0 | PASS |
+| `npm run test:backend -- --static` | 184/184 | 0 | PASS |
+| `npm run test:database -- --static` | 32/32 | 0 | PASS |
+| `npm run test:frontend:khaothi -- --static` | 31/31 | 0 | PASS |
+| `npm run test:frontend:thi -- --static` | 23/23 | 0 | PASS |
+| `npm run test:backend:khaothi -- --static` | 57/57 | 0 | PASS |
+| `npm run test:backend:thi -- --static` | 151/151 | 0 | PASS |
+| `npm run test:database:khaothi -- --static` | 20/20 | 0 | PASS |
+| `npm run test:database:thi -- --static` | 30/30 | 0 | PASS |
+| Đọc cấu trúc ZIP của toàn bộ mẫu `.xlsx`/`.docx` trong `examples/` | 181/181 | 0 | PASS (parser, không phải kiểm thử đầy đủ mọi dữ liệu nghiệp vụ trong file) |
+| `npm run test` (không `--static`) | — | — | BLOCKED: runner yêu cầu Node.js 24.15+ (major 24) |
+
+Các scope trùng test; không cộng số lượng. Full static 257/257 gồm cả 2 bài HTTP runtime mock DB. Repository 6/6 riêng. Không skip/disable test lỗi trước đây. Test legacy `compatibility.test.mjs` đã pass sau khi sửa URL và fixture, giữ kiểm tra nghiệp vụ. Full suite, Next build/typecheck, Jest/Supertest, PostgreSQL transaction/migration thật, Playwright, Docker, CI runner, k6 chưa được xác nhận. Đây là QA code trong timebox, không phải chứng nhận an toàn thi thật.
+
+### 3. Khảo thí và Thi LAN — kết nối và nghiệp vụ
+
+Hai app dùng hai PostgreSQL độc lập (`exam_office`/`exam_lan`), không đồng bộ trực tiếp qua DB/network. Trao đổi offline bằng file xác thực/mã hóa; phải provision cùng một `EXAM_TRANSFER_KEY` đủ entropy, dài tối thiểu 32 ký tự, ở hai môi trường. Kiểm thử dùng secret ngẫu nhiên, không đọc/đối chiếu `.env` trên máy người dùng.
+
+| Kịch bản thực tế trong test | Kết quả |
+|---|---|
+| Khảo thí chuẩn bị đề, khóa phòng, xuất PIN và gói; môn nháp không xuất; xuất lại giữ bundle/PIN/envelope | PASS |
+| Khảo thí xuất key kỳ thi; Admin đăng ký; Chair đăng nhập; đăng ký lại giữ tài khoản | PASS |
+| Admin bị cấm nhập/điều hành; Chủ tịch đúng kỳ thi được preview/import; preview không ghi gói | PASS |
+| ZIP thực từ Office nhập LAN, batch trộn valid/tampered bị từ chối toàn bộ; nhập XLSX gói tiếp theo | PASS |
+| Nhập nhiều ngày/6 ca thuộc một kỳ thi, gán 5 phòng hoạt động, ca thứ 6 chờ; không ghi đè phòng bận; cấm Chair truy cập phòng kỳ thi khác | PASS (HTTP tuần tự, không phải load test đồng thời) |
+| Sinh viên đăng nhập, chống đăng nhập trùng, nhận đề đảo thứ tự, lưu đáp án phiên bản, đánh dấu, heartbeat, thu hồi phiên/gia hạn và nộp bài | PASS trong bộ hồi quy mock |
+| Sự cố sinh viên không tự gửi Admin; giám thị thông báo thiết bị có dữ liệu đã giới hạn; role sai bị từ chối | PASS |
+| Chặn đóng ca khi còn SV chưa kết thúc; chốt nội bộ để giải phóng slot; chặn bàn giao khi ca sau chưa nhập/chưa hoàn thành | PASS |
+| Chủ tịch xuất `.exam`, Office preview/import, chấm điểm và phúc khảo, minh chứng; duplicate result bị từ chối | PASS |
+| Office cấp receipt; receipt bị sửa không đánh dấu nhận; đúng checksum mới xác nhận; gói đã lưu trữ không được nhập lại | PASS |
+| URL phòng không có trong cấu hình | PASS: 404 |
+
+### 4. Kết luận bảo mật định dạng file
+
+- `.key`: JSON envelope có phần mở rộng `.key`, `kind=exam-campaign-key`; payload danh sách ca và metadata kỳ thi được AES-256-GCM mã hóa, IV ngẫu nhiên 12 byte, authentication tag 16 byte, AAD ràng buộc loại file. Không phải văn bản thuần; extension/MIME không phải cơ chế bảo mật. Khảo thí seal → LAN unseal và chiều ngược lại đã thử bằng key ngẫu nhiên; sai key/sai kind/IV/tag/ciphertext bị sửa đều bị từ chối. API còn tương thích envelope cũ có cùng cấu trúc; UI yêu cầu `.key`.
+- ZIP: container không tự mã hóa toàn bộ; mỗi gói JSON bên trong là envelope AES-GCM. Tên file và kích thước có thể quan sát được. CRC32 phát hiện lỗi dữ liệu, không thay thế authentication tag. ZIP header bất nhất, duplicate/path sai, size abuse, file thành phần bị sửa: từ chối. XLSX wrapper cũng chứa encrypted envelope, không phải cơ chế mã hóa riêng.
+- `.exam`: binary `UHSXAM01`, nén raw deflate trước lớp AES-256-GCM với key dẫn xuất theo domain riêng, IV 12 byte, tag 16 byte, AAD `UHS-EXAM-1:<kind>`; payload giữ envelope kết quả gốc để bảo toàn checksum phục vụ receipt. Round-trip, sai key, sai kind, cắt file và sửa byte được kiểm thử. Không đổi format, không đổi thuật toán, không hạ độ mạnh bảo mật.
+- Receipt: xác thực envelope `exam-receipt` và khớp `bundleId`, `campaignId`, `roomId`, `exportId`, checksum; test receipt bị sửa và receipt hợp lệ đã chạy.
+- Giới hạn: AES-GCM dùng secret đối xứng; người nắm shared secret có thể tạo envelope hợp lệ. Đây không phải chữ ký số bất đối xứng hay non-repudiation; không thể cam kết chỉ hai ứng dụng đọc được nếu secret bị lộ. Không gửi secret qua chat/log; dùng key ngẫu nhiên đủ mạnh, bảo vệ .env và quyền truy cập máy chủ.
+
+### 5. Rủi ro chưa được nghiệm thu / quyết định giữ nguyên
+
+- P0: Chưa có bằng chứng load test 5 phòng thật, concurrent autosave, restart/crash và transaction PostgreSQL. LAN vẫn lưu snapshot `AppMeta` nên contention/ghi dữ liệu lớn còn là rủi ro; không chuyển schema trong hotfix.
+- P1: TLS chưa bắt buộc, một số cấu hình token quản trị liên quan đến secret; cần hardening triển khai và dependency audit trên Node 24. Không tuyên bố không còn lỗ hổng.
+- P1: Điều kiện bàn giao theo phòng vật lý trên các kỳ thi đã đăng ký key có thể chặn kỳ thi khác ngày/tháng. Cần chốt mô hình đợt bàn giao và hủy/đổi lịch/key; không tự mở rộng chính sách lần này.
+- P1: Preview/confirm còn khả năng tải/parse ZIP hai lần, ZIP xử lý đồng bộ; PERF-ROLE-07 tối ưu vẫn được giữ. Chưa đo thời gian xuất ZIP end-to-end trên máy thật.
+- P1: Real integration fixture đã chỉnh nhưng chưa chạy; những fixture browser/legacy khác cần kiểm chứng khi chạy full CI. SRS/traceability gốc là snapshot PERF-ROLE-07; map này là delta mới nhất.
+
+### 6. Áp dụng và nghiệm thu trên máy thực
+
+Dừng app, giải nén `Exam_System_Final_QA_Changes_Only.zip` tại repository root đã áp dụng PERF-ROLE-07, ghi đè file. Không cần migration/npm ci lại nếu dependencies đã đầy đủ; nếu app chạy trong Docker, build lại image app (giữ volumes). Khởi động lại, kiểm tra:
+
+```powershell
+Invoke-RestMethod http://localhost:3001/api/health | Select-Object app, sourceRevision
+npm run test:repository
+npm run test:static
+```
+
+Expected health: `FINAL-QA-08`. Sau khi chạy Node 24.15+ và PostgreSQL Docker cùng dependencies đã chuẩn bị, chạy `npm run test` (full), kiểm tra CI/Docker/k6 và thử UAT 5 phòng trước khi thi thật. `npm run simulate:lan:preview -- --room=M1 --scenario=full` đọc ca đang thi; chỉ dùng apply có xác nhận trên dữ liệu demo, không dùng trên ca thi thật. Không cần xóa/reset dữ liệu để xác minh.
+
+**Commit đề xuất:** `feat(exam-platform): harden secure exam exchange and finalize cross-app regression coverage`

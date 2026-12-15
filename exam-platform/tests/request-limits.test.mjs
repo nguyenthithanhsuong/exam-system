@@ -58,3 +58,17 @@ test("file limiter ignores forged proxies, protects uploads and leaves heartbeat
     false,
   );
 });
+
+
+test("current campaign ZIP/key and chair import routes use the same bounded file budget", () => {
+  const paths = ["/api/campaigns/C/export.zip", "/api/campaigns/C/handoff-key", "/api/campaigns/C/rooms/R/pins.xlsx", "/api/export/C/R", "/api/chair/package-batch-preview", "/api/chair/import-batch", "/api/chair/export-result", "/api/chair/receipt", "/api/admin/register-campaign", "/api/questions/import/batch", "/api/excel/import/batch"];
+  for (const path of paths) {
+    const limiter = createFileRequestLimiter({limit: 1});
+    const req = {method: "POST", socket: {remoteAddress: "fixture"}};
+    const res = {writeHead(status) { assert.equal(status, 429); }, end() {}};
+    assert.equal(limiter(path, req, res), false, path);
+    assert.equal(limiter(path, req, res), true, path);
+    assert.equal(limiter("/api/student/heartbeat", req, res), false);
+    assert.equal(limiter("/api/student/answer", req, res), false);
+  }
+});

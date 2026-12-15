@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { validateCampaignKey } from "../shared/campaign-handoff.mjs";
 // Independent office application; no imports from Prototype or the LAN exam application.
 import { serveUiAsset, uiPolicy } from "../shared/ui-static.mjs";
 import { wordingSignature } from "../ui/question-policy.js";
@@ -18,6 +19,8 @@ import {
   digestEnvelope,
 } from "./secure.mjs";
 import { readJson, respond, fail } from "./io.mjs";
+import { prepareRoomPins as preparePins } from "./room-pins.mjs";
+import { buildCampaignExport } from "./campaign-export.mjs";
 import { decodeExamFile } from "../shared/exam-file.mjs";
 import { normalizeExamMedia } from "../shared/exam-media.mjs";
 import { recoverReceiptChecksum, receiptFor } from "./receipt-recovery.mjs";
@@ -101,7 +104,14 @@ const officeSessions = createPersistentRegistry(
   },
 );
 const officeStore = await openOfficeStore(db);
-const { data, save: persist } = officeStore;
+const { data } = officeStore;
+const persist = async () => {
+  for (const c of data.campaigns) if(c.handoffKeyPlan) {
+    const current=campaignKeyPlan(c);
+    if(JSON.stringify(current)!==JSON.stringify(c.handoffKeyPlan)) fail("Danh sách ca/lịch đã cấp key kỳ thi; không thể sửa phạm vi đã phát hành",409);
+  }
+  return officeStore.save();
+};
 const upgraded = upgradeCampaignModel(data, createId);
 // One-time, lossless-to-exam-logic migration: attribution is no longer part
 // of the question or exam model. Do not touch questions, answers, schedules or PINs.
@@ -467,98 +477,8 @@ const CREDENTIAL_HEADERS = [
 const ROOM_PIN_HEADERS = ["STT", "MSSV", "Họ", "Tên", "Lớp", "PIN đăng nhập"];
 // PIN rõ chỉ tồn tại trong Excel được tải và phong bì mã hóa tại SQLite.
 // PIN theo sinh viên/kỳ thi, tái sử dụng cho nhiều môn và nhiều phòng ở các ngày khác.
-async function prepareStudentPin(
-  student,
-  campaign,
-  room,
-  preserveLegacy = false,
-) {
-  if (student.pinVault) {
-    let stored;
-    try {
-      stored = unseal("student-pin-vault", student.pinVault);
-    } catch {
-      fail(
-        "Không mở được dữ liệu PIN mã hóa. Hãy kiểm tra EXAM_TRANSFER_KEY cũ; không tự cấp lại PIN.",
-        409,
-      );
-    }
-    if (
-      stored.campaignId !== campaign.id ||
-      stored.studentCode !== student.code ||
-      !stored.pin
-    )
-      fail("Dữ liệu PIN lưu trữ không khớp sinh viên/kỳ thi", 409);
-    if (!student.pinHash || !(await verifyPin(stored.pin, student.pinHash)))
-      fail(
-        "PIN mã hóa không khớp mã xác thực; cần kiểm tra database trước khi xuất.",
-        409,
-      );
-    return stored.pin;
-  }
-  // Gói cũ/test đã cấp PIN trước phân phòng: giữ nguyên hash nếu chỉ xuất gói.
-  if (preserveLegacy && student.pinHash) return null;
-  // Chỉ xuất PIN Excel mới nếu chưa hề phát hành gói sử dụng hash đời cũ.
-  if (
-    campaign.rooms.some(
-      (r) => r.exports?.length && r.students.includes(student.code),
-    )
-  ) {
-    fail(
-      `MSSV ${student.code} đã được phát hành trong gói cũ, không thể lấy lại PIN từ hash. Dùng bảng PIN cũ hoặc xử lý thu hồi gói; không tự đổi PIN.`,
-      409,
-    );
-  }
-  const pin = makePin();
-  student.pinHash = await pinHash(pin);
-  student.pinVault = seal("student-pin-vault", {
-    campaignId: campaign.id,
-    studentCode: student.code,
-    pin,
-  });
-  return pin;
-}
-async function prepareRoomPins(campaign, room, preserveLegacy = false) {
-  if (!room.students?.length)
-    fail("Phòng chưa có sinh viên; hãy phân phòng trước khi xuất PIN", 409);
-  const students = room.students.map(
-    (code) =>
-      campaign.students.find((s) => s.code === code) ||
-      fail("Sinh viên chưa có trong kỳ thi", 409),
-  );
-  // Validate everything first to avoid a partial PIN rotation when old packages exist.
-  for (const student of students) {
-    if (
-      !preserveLegacy &&
-      !student.pinVault &&
-      campaign.rooms.some(
-        (r) => r.exports?.length && r.students.includes(student.code),
-      )
-    )
-      fail(
-        `MSSV ${student.code} đã nằm trong gói cũ; không thể tải lại PIN từ dữ liệu một chiều.`,
-        409,
-      );
-    if (student.pinVault) {
-      const record = unseal("student-pin-vault", student.pinVault);
-      if (
-        record.campaignId !== campaign.id ||
-        record.studentCode !== student.code ||
-        !record.pin ||
-        !student.pinHash ||
-        !(await verifyPin(record.pin, student.pinHash))
-      )
-        fail("Dữ liệu PIN lưu trữ không hợp lệ", 409);
-    }
-  }
-  const entries = [];
-  for (const student of students)
-    entries.push({
-      student,
-      pin: await prepareStudentPin(student, campaign, room, preserveLegacy),
-    });
-  return entries;
-}
+const prepareRoomPins = (campaign, room, preserveLegacy = false, cache = new Map()) =>
+  preparePins(campaign, room, preserveLegacy, { unseal, seal, makePin, pinHash, verifyPin, fail, cache });
 
 const answerIndex = (v) => {
   const i = ["A", "B", "C", "D"].indexOf(String(v).trim().toUpperCase());
@@ -706,7 +626,9 @@ function previewRoomExport(c, room) {
   };
 }
 function previewResultImport(body) {
-  const plain = unseal("exam-result", body);
+  let plain;
+  try { plain = unseal("exam-result", body); }
+  catch { fail("Gói kết quả không hợp lệ hoặc sai khóa trao đổi", 400); }
   const { c, room, matching, results } = validateResult(plain);
   if (
     matching.importedAt ||
@@ -1064,6 +986,11 @@ function roomSubject(c, room) {
     (c.subjectIds.length === 1 ? c.subjectIds[0] : null)
   );
 }
+function campaignKeyPlan(c) {
+  if(!c.subjectIds.every(id=>c.rooms.some(r=>roomSubject(c,r)===id))) fail("Cần phân phòng cho tất cả môn trước khi cấp key kỳ thi",409);
+  return validateCampaignKey({version:1,campaignId:c.id,campaignCode:c.code,campaignName:c.name,
+    rooms:c.rooms.map(r=>{const subjectId=roomSubject(c,r),session=sessionFor(c,subjectId);return {roomId:r.id,physicalCode:r.physicalCode,subjectId,plannedStart:session?.plannedStart,durationMinutes:session?.durationMinutes};})});
+}
 function sameSitting(c, a, b) {
   return roomSubject(c, a) && roomSubject(c, a) === roomSubject(c, b);
 }
@@ -1140,6 +1067,7 @@ async function roomBundle(
   room,
   previous = null,
   exportedAt = new Date().toISOString(),
+  pinCache = new Map(),
 ) {
   const paper = getPaper(c, room, previous);
   if (!paper || paper.status !== "LOCKED")
@@ -1157,7 +1085,7 @@ async function roomBundle(
       "Gói cũ thiếu PIN xác thực đã phát hành; không tự tạo PIN mới khi tải lại.",
       409,
     );
-  await prepareRoomPins(c, room, true); // Không đổi PIN cũ đã cấp. PIN mới có vault để tải Excel trước/sau gói.
+  await prepareRoomPins(c, room, true, pinCache); // Không đổi PIN cũ đã cấp. PIN mới có vault để tải Excel trước/sau gói.
   const proctors = room.proctorCodes.map(
     (code) =>
       c.proctors.find((p) => p.code === code) ||
@@ -1235,7 +1163,7 @@ async function roomBundle(
   };
   return { bundleId, envelope: seal("exam-package", content) };
 }
-async function exportRoomPackage(c, room) {
+async function exportRoomPackage(c, room, audits = data.audits, pinCache = new Map()) {
   if (room.exports?.length) {
     if (room.exports.length !== 1)
       fail("Phòng có nhiều mã gói cũ; cần đối soát trước khi tải lại", 409);
@@ -1260,10 +1188,10 @@ async function exportRoomPackage(c, room) {
     } else {
       if (!room.lockedAt)
         fail("Phòng cũ chưa khóa; không thể tái tạo gói an toàn", 409);
-      envelope = (await roomBundle(c, room, previous)).envelope;
+      envelope = (await roomBundle(c, room, previous, previous.at, pinCache)).envelope;
       previous.packageEnvelope = envelope;
     }
-    data.audits.push({
+    audits.push({
       at: new Date().toISOString(),
       action: "PACKAGE_REDOWNLOADED",
       bundleId: previous.bundleId,
@@ -1278,7 +1206,7 @@ async function exportRoomPackage(c, room) {
     };
   }
   const at = new Date().toISOString();
-  const { bundleId, envelope } = await roomBundle(c, room, null, at);
+  const { bundleId, envelope } = await roomBundle(c, room, null, at, pinCache);
   const paper = getPaper(c, room);
   room.lockedAt ||= at;
   room.exports.push({
@@ -1289,7 +1217,7 @@ async function exportRoomPackage(c, room) {
     packageEnvelope: envelope,
   });
   c.exportedAt ||= at;
-  data.audits.push({
+  audits.push({
     at,
     action: "PACKAGE_EXPORTED",
     bundleId,
@@ -3075,30 +3003,34 @@ async function handle(req, res) {
           c.rooms.push(...newRooms);
           return { rooms: newRooms, subjectId, allRoomCount: c.rooms.length };
         });
+      const campaignKey = path.match(/^\/api\/campaigns\/([^/]+)\/handoff-key$/);
+      if (campaignKey) {
+        const c = getCampaign(campaignKey[1]);
+        const key = campaignKeyPlan(c);
+        if(c.handoffKeyPlan && JSON.stringify(c.handoffKeyPlan)!==JSON.stringify(key)) fail("Key đã phát hành khác danh sách ca hiện tại",409);
+        if(!c.handoffKeyPlan){c.handoffKeyPlan=key;await persist();}
+        return respond(res,200,{envelope:seal("exam-campaign-key",key)});
+      }
       const campaignZip = path.match(/^\/api\/campaigns\/([^/]+)\/export\.zip$/);
       if (campaignZip)
         return (async () => {
           const c = getCampaign(campaignZip[1]);
-          const eligible = c.rooms.filter((room) => room.students.length && papersForRoom(c, room).length);
-          if (!eligible.length) fail("Kỳ thi chưa có phòng đủ điều kiện xuất gói");
-          if (eligible.length > 100) fail("Một lần chỉ xuất tối đa 100 gói thi", 413);
-          const files = {};
-          let totalBytes = 0;
-          for (const room of eligible) {
-            const result = await exportRoomPackage(c, room);
-            const safe = (value) => String(value || "").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 60);
-            const name = `goi-thi-${safe(c.code)}-${safe(room.code)}-${result.bundleId}.json`;
-            const content = JSON.stringify(result.envelope, null, 2);
-            totalBytes += Buffer.byteLength(content);
-            if (totalBytes > 100_000_000) fail("Tổng dung lượng ZIP vượt 100 MB", 413);
-            files[name] = content;
-          }
-          await persist();
-          const zip = zipOffice(files);
+          const timings = {};
+          const zip = await buildCampaignExport({
+            campaign: c,
+            papers: data.papers,
+            resolvePaper: getPaper,
+            exportRoom: exportRoomPackage,
+            audits: data.audits,
+            persist, timings,
+          });
           res.statusCode = 200;
           res.setHeader("Content-Type", "application/zip");
+          res.setHeader("Cache-Control", "no-store");
           res.setHeader("Content-Disposition", `attachment; filename="goi-thi-${String(c.code).replace(/[^A-Za-z0-9_-]/g, "_")}.zip"`);
           res.setHeader("Content-Length", zip.length);
+          res.setHeader("Server-Timing", ["prepare", "zip", "persist"].map(name => `${name};dur=${timings[name].toFixed(1)}`).join(", "));
+          res.setHeader("X-Exam-Package-Count", String(timings.entries));
           return res.end(zip);
         })();
       const exp = path.match(/^\/api\/export\/([^/]+)\/([^/]+)$/);
@@ -3108,82 +3040,7 @@ async function handle(req, res) {
             room =
               c.rooms.find((r) => r.id === exp[2]) ||
               fail("Phòng thi không tồn tại");
-          if (room.exports?.length) {
-            if (room.exports.length !== 1)
-              fail(
-                "Phòng có nhiều mã gói cũ; cần đối soát trước khi tải lại",
-                409,
-              );
-            const previous = room.exports[0];
-            if (!previous.bundleId || !previous.paperId || !previous.at)
-              fail(
-                "Thiếu thông tin gói đã phát hành; không thể tải lại an toàn",
-                409,
-              );
-            let envelope = previous.packageEnvelope;
-            if (envelope) {
-              let content;
-              try {
-                content = unseal("exam-package", envelope);
-              } catch {
-                fail(
-                  "Không mở được gói đã lưu. Kiểm tra khóa EXAM_TRANSFER_KEY cũ.",
-                  409,
-                );
-              }
-              if (
-                content.bundleId !== previous.bundleId ||
-                content.campaign?.id !== c.id ||
-                content.room?.id !== room.id ||
-                content.paper?.id !== previous.paperId
-              )
-                fail("Gói đã lưu không khớp phòng thi", 409);
-            } else {
-              // Older exports stored metadata only. Reconstruct with the original identity and PIN hashes.
-              if (!room.lockedAt)
-                fail("Phòng cũ chưa khóa; không thể tái tạo gói an toàn", 409);
-              envelope = (await roomBundle(c, room, previous)).envelope;
-              previous.packageEnvelope = envelope;
-            }
-            data.audits.push({
-              at: new Date().toISOString(),
-              action: "PACKAGE_REDOWNLOADED",
-              bundleId: previous.bundleId,
-              roomId: room.id,
-            });
-            return {
-              bundleId: previous.bundleId,
-              campaignCode: c.code,
-              roomCode: room.code,
-              envelope,
-              reexport: true,
-            };
-          }
-          const at = new Date().toISOString();
-          const { bundleId, envelope } = await roomBundle(c, room, null, at);
-          const paper = getPaper(c, room);
-          room.lockedAt ||= at;
-          room.exports.push({
-            bundleId,
-            paperId: paper.id,
-            at,
-            importedAt: null,
-            packageEnvelope: envelope,
-          });
-          c.exportedAt ||= at;
-          data.audits.push({
-            at,
-            action: "PACKAGE_EXPORTED",
-            bundleId,
-            roomId: room.id,
-          });
-          return {
-            bundleId,
-            campaignCode: c.code,
-            roomCode: room.code,
-            envelope,
-            reexport: false,
-          };
+          return exportRoomPackage(c, room);
         });
       if (path === "/api/results/import/preview")
         return respond(res, 200, previewResultImport(resultEnvelope));

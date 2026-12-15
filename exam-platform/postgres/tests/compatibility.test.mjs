@@ -48,7 +48,7 @@ export async function connect(app){const tables=app==='khao-thi'?officeTables:la
       );
       writeFileSync(
         join(dir, "postgres", "persistent-auth.mjs"),
-        `import {createSessionRegistry} from './auth-session.mjs';export function createPersistentRegistry(model,app,secret){const r=createSessionRegistry(app,secret);return {...r,revokeWhere:async w=>{for(const [id,s] of r.sessions)if((typeof w.role==='object'?s.role!==w.role.not:s.role===w.role)&&(!w.code||s.code===w.code))r.sessions.delete(id);}};}`,
+        `import {createSessionRegistry} from './auth-session.mjs';export function createPersistentRegistry(model,app,secret){const r=createSessionRegistry(app,secret);return {...r,revokeWhere:async w=>{for(const [id,s] of r.sessions)if((!w.role||(typeof w.role==='object'?(w.role.in?w.role.in.includes(s.role):s.role!==w.role.not):s.role===w.role))&&(!w.bundleId||w.bundleId===s.bundleId)&&(!w.code||s.code===w.code))r.sessions.delete(id);}};}`,
       );
       writeFileSync(
         join(dir, "postgres", "passwords.mjs"),

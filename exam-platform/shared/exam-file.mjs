@@ -28,7 +28,7 @@ export function encodeExamFile(kind, value) {
   const plain = Buffer.from(JSON.stringify(value), "utf8");
   if (!plain.length || plain.length > MAX_PLAIN_BYTES)
     throw Error("Dữ liệu .exam rỗng hoặc quá lớn");
-  const compressed = deflateRawSync(plain, { level: 9 });
+  const compressed = deflateRawSync(plain, { level: 1 });
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", key(), iv);
   cipher.setAAD(Buffer.from(`UHS-EXAM-1:${kind}`));

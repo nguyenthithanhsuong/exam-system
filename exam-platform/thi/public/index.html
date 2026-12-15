@@ -22,8 +22,7 @@
                         ĐHQG-HCM</small></span></div>
             <div class="lan-hero"><span class="lan-hero-label">CỔNG THI NỘI BỘ UHS</span>
                 <h1>Phòng thi UHS<br /><span>trên mạng LAN.</span></h1>
-                <p class="uhs-hero-lead">ADMIN theo dõi và điều hành trên máy chủ phòng thi. Sinh viên mở địa chỉ LAN
-                    của máy chủ và đăng nhập bằng mã/PIN đã cấp.</p>
+                <p class="uhs-hero-lead">Admin đăng ký key kỳ thi và quản trị thiết bị. Chủ tịch điều hành kỳ thi; giám thị và sinh viên đăng nhập theo ca được phân công.</p>
                 <div aria-hidden="true" class="lan-hero-visual">
                     <div class="lan-visual-ring ring-outer"></div>
                     <div class="lan-visual-ring ring-inner"></div>
@@ -62,7 +61,7 @@
                     <h2>Chọn vai trò đăng nhập</h2>
                     <p class="lan-entry-intro">Chọn tài khoản quản lý được cấp cho bạn.</p>
                     <div class="lan-role-grid">
-                        <button class="lan-choice-card" data-entry-action="admin" type="button"><span class="lan-choice-icon" aria-hidden="true">A</span><strong>Đăng nhập hệ thống</strong><small>Quản trị thiết bị và sự cố</small></button>
+                        <button class="lan-choice-card" data-entry-action="admin" type="button"><span class="lan-choice-icon" aria-hidden="true">A</span><strong>Admin</strong><small>Đăng ký key kỳ thi và quản trị thiết bị</small></button>
                         <button class="lan-choice-card" data-entry-action="chair" type="button"><span class="lan-choice-icon" aria-hidden="true">C</span><strong>Chủ tịch</strong><small>Theo dõi và điều hành kỳ thi</small></button>
                     </div>
                 </div>
@@ -94,7 +93,7 @@
     <div class="shell is-locked" id="app-shell" inert="">
         <aside id="sidebar">
             <div class="brand"><span class="brand-badge"><img alt="" aria-hidden="true"
-                        src="/ui/assets/uhs-emblem.png" /></span><span class="brand-copy">Thi LAN<span
+                        src="/ui/assets/uhs-emblem.png" /></span><span class="brand-copy"><span id="role-brand">Thi LAN</span><span
                         class="subtitle">UHS · ĐHQG-HCM</span></span></div>
             <div class="nav-kicker">CHỨC NĂNG</div>
             <nav aria-label="Điều hướng ứng dụng" id="role-nav"></nav>
@@ -113,7 +112,7 @@
                         <h1 id="headline">Phòng thi</h1>
                     </div>
                 </div>
-                <div class="header-actions"><button class="btn secondary" id="refresh" type="button"><svg
+                <div class="header-actions"><span class="user-chip hidden" id="active-role-badge" aria-live="polite"></span><button class="btn secondary" id="refresh" type="button"><svg
                             aria-hidden="true" class="icon">
                             <use href="/icons.svg#refresh"></use>
                         </svg> Làm mới</button><button aria-label="Đăng xuất" class="btn secondary" id="switch-role"
@@ -235,7 +234,7 @@
                                 <option value="visibility">Số lần chuyển hiển thị</option>
                             </select></div>
                     </div>
-                    <div id="monitor-room"></div>
+                    <div id="chair-proctor-credentials" class="hidden"></div><div id="monitor-room"></div>
                 </div>
             </section>
             <section class="hidden" data-page="incident-actions">
@@ -335,53 +334,23 @@
             </section>
             <section class="hidden" data-page="admin">
                 <div class="panel">
-                    <h2>Nhập gói thi cho Thi LAN</h2>
-                    <p>Chọn tối đa 5 gói cùng lúc. Các gói được lưu chờ phân phòng; Admin hoặc Chủ tịch có thể gán phòng sau.</p>
-                    <div class="field"><label for="package-file">Gói thi bảo mật xuất từ Khảo thí (JSON, Excel hoặc ZIP)</label><input
-                            accept=".json,.xlsx,.zip" id="package-file" multiple="" type="file" /></div>
-                    <div class="actions"><button class="btn" id="import-package" type="button">Xem trước gói đã chọn</button></div>
-                    <div class="lan-pending-package-list" id="admin-pending-packages"></div>
+                    <h2>Đăng ký key kỳ thi</h2>
+                    <p>Nhập file .key mã hóa do Khảo thí cấp để đăng ký kỳ thi và tạo tài khoản Chủ tịch. Admin không nhập gói đề thi.</p>
+                    <div class="field"><label for="campaign-key-file">Key kỳ thi (.key)</label><input id="campaign-key-file" type="file" accept=".key" /></div>
+                    <div class="actions"><button class="btn" id="register-campaign-key" type="button">Đăng ký key và cấp tài khoản Chủ tịch</button></div>
                     <div class="hidden" id="issued-role-credentials"></div>
-                    <div class="hidden" id="issued-proctor-credentials"></div>
-                </div>
-                <div class="panel">
-                    <h2>Trạng thái phòng thi</h2>
-                    <p class="lan-synopsis" id="admin-package-details">Chưa có gói thi.</p><button class="btn secondary"
-                        id="show-package-details" type="button">Xem chi tiết gói thi</button>
-                    <div class="actions"><button class="btn secondary" id="admin-status">Cập nhật trạng thái</button>
-                    </div>
-                    <div aria-live="polite" class="grid lan-status-grid" id="admin-info" role="status"></div>
-                </div>
-                <div class="panel" id="lan-result-panel">
-                    <h2>Bàn giao kết quả</h2>
-                    <div class="actions"><button class="btn" id="export-result">Xuất kết quả</button></div>
-                    <p class="lan-disclaimer">File JSON kết quả bao gồm bài làm, danh sách sự cố và nhật ký quyết định.
-                        Lưu và bàn giao an toàn cho Khảo thí.</p>
-                </div>
-                <div class="panel" id="close-session-panel">
-                    <div class="panel-title-row">
-                        <h2>Đóng ca thi hiện hành</h2><span class="tag" id="close-package-state">—</span>
-                    </div>
-                    <div id="close-package-summary" class="lan-close-summary"></div>
-                    <div class="field" id="close-reason-field"><label for="close-reason">Lý do đóng khẩn
-                            cấp</label><textarea id="close-reason"
-                            placeholder="Mô tả lý do khi cần đóng khẩn cấp"></textarea></div>
-                    <div class="field"><label for="close-confirm">Mã xác nhận</label><input autocomplete="off"
-                            id="close-confirm" placeholder="CLOSE_P1" /></div>
-                    <div class="actions"><button class="btn danger" id="close-package" type="button">Đóng ca
-                            thi</button></div>
                 </div>
             </section>
-            <dialog aria-labelledby="package-detail-heading" id="package-detail-dialog">
-                <div class="incident-dialog-heading">
-                    <h2 id="package-detail-heading">Chi tiết gói thi</h2><button class="btn secondary"
-                        id="package-detail-close" type="button">Đóng</button>
+            <section class="hidden" data-page="admin-devices">
+                <div class="panel"><h2>Tổng quan ca thi và thiết bị</h2><p>Thông tin theo dõi kỹ thuật, không có chức năng điều hành ca thi.</p>
+                    <div id="admin-devices-summary" aria-live="polite">Đang tải…</div>
                 </div>
-                <div class="lan-detail-tabs"><button class="btn" id="package-tab-details" type="button">Chi tiết gói
-                        thi</button><button class="btn secondary" id="package-tab-students" type="button">Sinh
-                        viên</button></div>
-                <div id="package-detail-main"></div>
-            </dialog>
+            </section>
+            <section class="hidden" data-page="admin-notices">
+                <div class="panel"><h2>Thông báo thiết bị từ Chủ tịch/Giám thị</h2><p>Chỉ hiển thị các thông báo kỹ thuật được chuyển trực tiếp cho Admin.</p>
+                    <div id="admin-device-notices" aria-live="polite">Đang tải…</div>
+                </div>
+            </section>
             <div aria-live="assertive" class="urgent-incident-toast hidden" id="urgent-incident-toast" role="alert">
             </div>
             <section class="hidden" data-page="results"></section>
@@ -404,7 +373,7 @@
             </section>
         </main>
     </div>
-    <script src="/app.js" type="module"></script>
+    <script src="/app.js?v=perf-role-07" type="module"></script>
     <dialog aria-labelledby="lan-import-title" class="lan-preview-dialog" id="lan-import-preview">
         <div class="panel-title-row">
             <h2 id="lan-import-title">Xem trước gói thi</h2><button class="btn secondary" id="lan-import-cancel"

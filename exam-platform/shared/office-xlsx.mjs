@@ -1,6 +1,6 @@
 // Local-only XLSX reader/writer for the four-column UHS subject/CĐR interchange.
 // No runtime packages, remote scripts, macros, or spreadsheet formula evaluation.
-import { deflateRawSync, inflateRawSync } from "node:zlib";
+import { deflateRawSync, inflateRawSync, crc32 as nativeCrc32 } from "node:zlib";
 import { createHash } from "node:crypto";
 const HEADERS = ["Mã", "Tên Môn", "CDR", "Tên CDR"];
 const esc = (s) =>
@@ -26,23 +26,16 @@ const unesc = (s) =>
           )
         : { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[named],
   );
-function crc32(b) {
-  let c = ~0;
-  for (const v of b) {
-    c ^= v;
-    for (let j = 0; j < 8; j++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
-  }
-  return ~c >>> 0;
-}
-export function zipOffice(files) {
+// Native CRC avoids eight JS bit operations per byte. Preserve ZIP method 8.
+export function zipOffice(files, { level = 6 } = {}) {
   const parts = [],
     center = [];
   let offset = 0;
   for (const [name, txt] of Object.entries(files)) {
     const data = Buffer.from(txt),
-      packed = deflateRawSync(data),
+      packed = deflateRawSync(data, { level }),
       filename = Buffer.from(name),
-      crc = crc32(data);
+      crc = nativeCrc32(data);
     const local = Buffer.alloc(30);
     local.writeUInt32LE(0x04034b50);
     local.writeUInt16LE(20, 4);
@@ -132,7 +125,7 @@ export function unzipOffice(buffer, limits = {}) {
     );
   let e = -1;
   for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) {
-    if (b.readUInt32LE(i) === 0x06054b50) {
+    if (b.readUInt32LE(i) === 0x06054b50 && i + 22 + b.readUInt16LE(i + 20) === b.length) {
       e = i;
       break;
     }
@@ -141,15 +134,18 @@ export function unzipOffice(buffer, limits = {}) {
   const count = b.readUInt16LE(e + 10),
     size = b.readUInt32LE(e + 12),
     start = b.readUInt32LE(e + 16);
-  if (count > maxEntries || start + size > e)
+  if (b.readUInt16LE(e + 4) !== 0 || b.readUInt16LE(e + 6) !== 0 ||
+      b.readUInt16LE(e + 8) !== count || count > maxEntries || start + size !== e)
     throw Error("XLSX có cấu trúc không hợp lệ");
   const parts = new Map();
   let p = start,
     total = 0;
   for (let i = 0; i < count; i++) {
-    if (p + 46 > b.length || b.readUInt32LE(p) !== 0x02014b50)
+    if (p + 46 > start + size || b.readUInt32LE(p) !== 0x02014b50)
       throw Error("Danh mục XLSX hỏng");
-    const method = b.readUInt16LE(p + 10),
+    const flags = b.readUInt16LE(p + 8),
+      method = b.readUInt16LE(p + 10),
+      crc = b.readUInt32LE(p + 16),
       packed = b.readUInt32LE(p + 20),
       rawSize = b.readUInt32LE(p + 24),
       nameLen = b.readUInt16LE(p + 28),
@@ -158,26 +154,35 @@ export function unzipOffice(buffer, limits = {}) {
       local = b.readUInt32LE(p + 42);
     const name = b.toString("utf8", p + 46, p + 46 + nameLen);
     p += 46 + nameLen + extra + comment;
+    if (p > start + size) throw Error("Danh mục ZIP vượt kích thước khai báo");
     total += rawSize;
     if (total > maxTotalBytes || rawSize > maxEntryBytes || packed > maxPackedBytes)
       throw Error("Nội dung ZIP vượt giới hạn giải nén");
-    if (local + 30 > b.length || b.readUInt32LE(local) !== 0x04034b50)
+    if ((flags & 1) || local + 30 > start || b.readUInt32LE(local) !== 0x04034b50)
       throw Error("XLSX có mục hỏng");
     const n = b.readUInt16LE(local + 26),
       x = b.readUInt16LE(local + 28),
       at = local + 30 + n + x;
-    if (at + packed > b.length) throw Error("XLSX thiếu dữ liệu");
+    if (at + packed > start || b.readUInt16LE(local + 6) !== flags ||
+        b.readUInt16LE(local + 8) !== method ||
+        b.toString("utf8", local + 30, local + 30 + n) !== name ||
+        (!(flags & 8) && (b.readUInt32LE(local + 14) !== crc ||
+          b.readUInt32LE(local + 18) !== packed || b.readUInt32LE(local + 22) !== rawSize)))
+      throw Error("ZIP header không khớp hoặc thiếu dữ liệu");
     if (method !== 0 && method !== 8)
       throw Error("Phương thức nén XLSX không hỗ trợ");
     const data =
       method === 8
         ? inflateRawSync(b.subarray(at, at + packed), {
-            maxOutputLength: maxEntryBytes + 1,
+            maxOutputLength: Math.max(1, rawSize + 1),
           })
         : b.subarray(at, at + packed);
     if (data.length !== rawSize) throw Error("Kích thước XLSX không khớp");
+    if (nativeCrc32(data) !== crc) throw Error("CRC32 ZIP không khớp");
+    if (!name || name.includes("\0") || parts.has(name) || name.split(/[\\/]/).includes("..") || /^[/\\]|^[A-Za-z]:/.test(name)) throw Error("ZIP có tên mục trùng hoặc không hợp lệ");
     parts.set(name, data.toString("utf8"));
   }
+  if (p !== start + size) throw Error("Danh mục ZIP không khớp kích thước");
   return parts;
 }
 function xmlText(xml) {

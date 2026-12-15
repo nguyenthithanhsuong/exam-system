@@ -3,7 +3,7 @@
 // Does not contact the network, email students, or overwrite completed submissions.
 import { createHash, randomUUID } from "node:crypto";
 import { connect } from "./client.mjs";
-import { openLanStore } from "./stores.mjs";
+import { openMultiRoomStore } from "./multi-room-store.mjs";
 const args = process.argv.slice(2);
 const has = (x) => args.includes(x),
   option = (name) =>
@@ -18,7 +18,7 @@ if (
   throw Error("Chế độ giả lập không hợp lệ");
 if (has("--help")) {
   console.log(
-    "Sử dụng: npm run simulate:lan:preview --\n          npm run simulate:lan:apply -- --confirm=SIMULATE_LAN_RESULTS\nChế độ: --scenario=mixed (mặc định), --scenario=live (có SV đang mất kết nối), --scenario=full (nộp đủ)",
+    "Sử dụng: npm run simulate:lan:preview --\n          npm run simulate:lan:apply -- --confirm=SIMULATE_LAN_RESULTS\nPhòng: --room=M1 (bắt buộc nếu nhiều phòng đang thi)\nChế độ: --scenario=mixed (mặc định), --scenario=live (có SV đang mất kết nối), --scenario=full (nộp đủ)",
   );
   process.exit(0);
 }
@@ -44,8 +44,15 @@ if (process.env.EXAM_PG_COMPAT !== "YES") {
   )
     throw Error("Simulation requires local LAN demo PostgreSQL");
 }
-const store = await openLanStore(await connect("thi"));
+const db = await connect("thi");
+const store = await openMultiRoomStore(db, undefined, { initialize: false });
 try {
+  const active = (await store.roomList()).filter(r => store.isConfiguredRoom(r.code) && r.active && r.started);
+  const requestedRoom = option("room")?.trim().toUpperCase();
+  if (!requestedRoom && active.length !== 1) throw Error("Chỉ định --room=M1 (mã phòng LAN) khi không có đúng một ca đang thi");
+  const target = requestedRoom || active[0].code;
+  if (!active.some(r => r.code === target)) throw Error("Phòng được chọn không có ca đang thi");
+  await store.select(target);
   const s = store.state;
   if (!s.bundle || !s.startedAt)
     throw Error("Cần có một gói thi đã mở ca trước khi giả lập");

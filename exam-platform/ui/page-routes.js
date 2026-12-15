@@ -15,6 +15,8 @@ const views = Object.freeze({
   ]),
   thi: Object.freeze([
     "admin",
+    "admin-devices",
+    "admin-notices",
     "monitor",
     "incident-actions",
     "incidents",
@@ -93,18 +95,23 @@ export function syncPagePath(
   history[replace ? "replaceState" : "pushState"](null, "", path);
 }
 export function lanViewForRole(requested, role, hasQuestions = false) {
-  if (["admin", "chair", "proctor"].includes(role))
-    return [
-      "admin",
-      "monitor",
-      "incident-actions",
-      "incidents",
-      "timeline",
-      "help",
-    ].includes(requested)
-      ? requested
-      : "admin";
+  if (role === "admin") return ["admin","admin-devices","admin-notices"].includes(requested) ? requested : "admin";
+  if (["chair","proctor"].includes(role)) return ["monitor","incident-actions","incidents","help",...(role==="chair"?["timeline"]:[])].includes(requested) ? requested : "monitor";
   if (role === "student")
     return requested === "exam" && hasQuestions ? "exam" : "student";
   return null;
+}
+
+// Session storage is only a credential cache, never an authority for role UI.
+export function verifiedLanActor(prior, me) {
+  const role = String(me?.role || "").toUpperCase();
+  if (!["ADMIN", "CHAIR", "PROCTOR", "STUDENT"].includes(role) ||
+      role !== String(prior?.role || "").toUpperCase() ||
+      !me?.code || me.code !== prior.code) {
+    throw Object.assign(Error("Phiên đăng nhập không khớp"), { status: 401 });
+  }
+  return { ...prior, role, code: me.code, name: me.name || prior.name };
+}
+export function lanRoleBadge(role) {
+  return ({ADMIN: "Admin", CHAIR: "Chủ tịch", PROCTOR: "Giám thị", STUDENT: "Sinh viên"})[String(role || "").toUpperCase()] || "";
 }

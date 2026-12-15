@@ -1,6 +1,7 @@
 // Local-only XLSX reader/writer for the four-column UHS subject/CĐR interchange.
 // No runtime packages, remote scripts, macros, or spreadsheet formula evaluation.
-import { deflateRawSync, inflateRawSync } from "node:zlib";
+import { zipOffice, unzipOffice } from "../shared/office-xlsx.mjs";
+export { zipOffice, unzipOffice };
 import { createHash } from "node:crypto";
 const HEADERS = ["Mã", "Tên Môn", "CDR", "Tên CDR"];
 const esc = (s) =>
@@ -26,54 +27,6 @@ const unesc = (s) =>
           )
         : { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[named],
   );
-function crc32(b) {
-  let c = ~0;
-  for (const v of b) {
-    c ^= v;
-    for (let j = 0; j < 8; j++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
-  }
-  return ~c >>> 0;
-}
-export function zipOffice(files) {
-  const parts = [],
-    center = [];
-  let offset = 0;
-  for (const [name, txt] of Object.entries(files)) {
-    const data = Buffer.from(txt),
-      packed = deflateRawSync(data),
-      filename = Buffer.from(name),
-      crc = crc32(data);
-    const local = Buffer.alloc(30);
-    local.writeUInt32LE(0x04034b50);
-    local.writeUInt16LE(20, 4);
-    local.writeUInt16LE(8, 8);
-    local.writeUInt32LE(crc, 14);
-    local.writeUInt32LE(packed.length, 18);
-    local.writeUInt32LE(data.length, 22);
-    local.writeUInt16LE(filename.length, 26);
-    parts.push(local, filename, packed);
-    const cd = Buffer.alloc(46);
-    cd.writeUInt32LE(0x02014b50);
-    cd.writeUInt16LE(20, 4);
-    cd.writeUInt16LE(20, 6);
-    cd.writeUInt16LE(8, 10);
-    cd.writeUInt32LE(crc, 16);
-    cd.writeUInt32LE(packed.length, 20);
-    cd.writeUInt32LE(data.length, 24);
-    cd.writeUInt16LE(filename.length, 28);
-    cd.writeUInt32LE(offset, 42);
-    center.push(cd, filename);
-    offset += local.length + filename.length + packed.length;
-  }
-  const cs = Buffer.concat(center);
-  const end = Buffer.alloc(22);
-  end.writeUInt32LE(0x06054b50);
-  end.writeUInt16LE(Object.keys(files).length, 8);
-  end.writeUInt16LE(Object.keys(files).length, 10);
-  end.writeUInt32LE(cs.length, 12);
-  end.writeUInt32LE(offset, 16);
-  return Buffer.concat([...parts, cs, end]);
-}
 const base = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`;
 export function writeOfficeWorkbook(
   headers,
@@ -106,59 +59,6 @@ export function writeOfficeWorkbook(
       `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Aptos"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Aptos"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1D436F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfApplyFill="1" xfApplyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellXfs></styleSheet>`,
     "xl/worksheets/sheet1.xml": sheet,
   });
-}
-export function unzipOffice(buffer) {
-  const b = Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer);
-  if (b.length > 8_000_000) throw Error("File XLSX vượt giới hạn 8 MB");
-  let e = -1;
-  for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) {
-    if (b.readUInt32LE(i) === 0x06054b50) {
-      e = i;
-      break;
-    }
-  }
-  if (e < 0) throw Error("File không phải XLSX hợp lệ");
-  const count = b.readUInt16LE(e + 10),
-    size = b.readUInt32LE(e + 12),
-    start = b.readUInt32LE(e + 16);
-  if (count > 80 || start + size > e)
-    throw Error("XLSX có cấu trúc không hợp lệ");
-  const parts = new Map();
-  let p = start,
-    total = 0;
-  for (let i = 0; i < count; i++) {
-    if (p + 46 > b.length || b.readUInt32LE(p) !== 0x02014b50)
-      throw Error("Danh mục XLSX hỏng");
-    const method = b.readUInt16LE(p + 10),
-      packed = b.readUInt32LE(p + 20),
-      rawSize = b.readUInt32LE(p + 24),
-      nameLen = b.readUInt16LE(p + 28),
-      extra = b.readUInt16LE(p + 30),
-      comment = b.readUInt16LE(p + 32),
-      local = b.readUInt32LE(p + 42);
-    const name = b.toString("utf8", p + 46, p + 46 + nameLen);
-    p += 46 + nameLen + extra + comment;
-    total += rawSize;
-    if (total > 20_000_000 || rawSize > 12_000_000 || packed > 8_000_000)
-      throw Error("XLSX quá lớn khi giải nén");
-    if (local + 30 > b.length || b.readUInt32LE(local) !== 0x04034b50)
-      throw Error("XLSX có mục hỏng");
-    const n = b.readUInt16LE(local + 26),
-      x = b.readUInt16LE(local + 28),
-      at = local + 30 + n + x;
-    if (at + packed > b.length) throw Error("XLSX thiếu dữ liệu");
-    if (method !== 0 && method !== 8)
-      throw Error("Phương thức nén XLSX không hỗ trợ");
-    const data =
-      method === 8
-        ? inflateRawSync(b.subarray(at, at + packed), {
-            maxOutputLength: 12_000_001,
-          })
-        : b.subarray(at, at + packed);
-    if (data.length !== rawSize) throw Error("Kích thước XLSX không khớp");
-    parts.set(name, data.toString("utf8"));
-  }
-  return parts;
 }
 function xmlText(xml) {
   return unesc(

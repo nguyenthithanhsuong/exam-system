@@ -13,7 +13,7 @@ export const routes = {
     ),
     ...map(
       "POST",
-      `questions/export.xlsx questions/export.docx auth/login auth/refresh auth/logout secure/exchange.xlsx secure/exchange/decode campaigns/:campaignId/export.zip campaigns/:campaignId/rooms/:roomId/pins.xlsx credentials/export.xlsx questions/import/batch questions/import/word questions/import/excel matrices/import/excel excel/import/batch roster/import/excel questions/import/draft/commit subjects/import/preview subjects/import/apply demo/seed demo/cleanup subjects matrices matrices/:id/clone matrices/:id/archive questions questions/import campaigns campaigns/:id/rooms/reset campaigns/:id/archive papers/preview papers papers/:id/lock campaigns/:campaignId/rooms/:roomId/lock campaigns/:campaignId/subjects/:subjectId/rooms/lock campaigns/:campaignId/students/:studentId/reissue-pin campaigns/:id/students campaigns/:id/proctors campaigns/:id/rooms/auto export/:campaignId/:roomId results/import/preview results/import results/receipt/recover reports/:id/rooms/:roomId/students/:studentCode/score-versions`,
+      `questions/export.xlsx questions/export.docx auth/login auth/refresh auth/logout secure/exchange.xlsx secure/exchange/decode campaigns/:campaignId/handoff-key campaigns/:campaignId/export.zip campaigns/:campaignId/rooms/:roomId/pins.xlsx credentials/export.xlsx questions/import/batch questions/import/word questions/import/excel matrices/import/excel excel/import/batch roster/import/excel questions/import/draft/commit subjects/import/preview subjects/import/apply demo/seed demo/cleanup subjects matrices matrices/:id/clone matrices/:id/archive questions questions/import campaigns campaigns/:id/rooms/reset campaigns/:id/archive papers/preview papers papers/:id/lock campaigns/:campaignId/rooms/:roomId/lock campaigns/:campaignId/subjects/:subjectId/rooms/lock campaigns/:campaignId/students/:studentId/reissue-pin campaigns/:id/students campaigns/:id/proctors campaigns/:id/rooms/auto export/:campaignId/:roomId results/import/preview results/import results/receipt/recover reports/:id/rooms/:roomId/students/:studentCode/score-versions`,
     ),
     ...map("PUT", `ui-drafts questions/import/draft`),
     ...map(
@@ -25,11 +25,11 @@ export const routes = {
   thi: [
     ...map(
       "GET",
-      `health public/rooms chair/overview admin/devices admin/system-incidents admin/pending-packages me room admin/package-details admin/audit student/entry student/attempt student/incidents admin/incidents incidents/:id admin/status`,
+      `health public/rooms chair/overview admin/devices admin/system-incidents admin/pending-packages chair/results me room admin/package-details admin/audit student/entry student/attempt student/incidents admin/incidents incidents/:id admin/status`,
     ),
     ...map(
       "POST",
-      `auth auth/refresh auth/logout admin/system-incident admin/package-preview admin/package-batch-preview admin/import-batch admin/assign-package chair/assign-package admin/release-student-login student/heartbeat student/incidents incidents/status admin/import admin/package-preview-xlsx admin/import-xlsx admin/export-results-xlsx admin/export-results admin/receipt-xlsx admin/receipt admin/cancel-package admin/activate-queued admin/remove-queued admin/purge room/start student/answer student/mark student/navigate student/submit admin/incident admin/extend-room admin/force-stop admin/close admin/extend`,
+      `auth auth/refresh auth/logout admin/register-campaign chair/export-result chair/receipt chair/package-batch-preview chair/import-batch staff/notify-device admin/system-incident admin/package-preview admin/package-batch-preview admin/import-batch admin/assign-package chair/assign-package admin/release-student-login student/heartbeat student/incidents incidents/status admin/import admin/package-preview-xlsx admin/import-xlsx admin/export-results-xlsx admin/export-results admin/receipt-xlsx admin/receipt admin/cancel-package admin/activate-queued admin/remove-queued admin/purge room/start student/answer student/mark student/navigate student/submit admin/incident admin/extend-room admin/force-stop admin/close admin/extend`,
     ),
   ],
 };

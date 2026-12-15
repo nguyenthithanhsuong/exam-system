@@ -357,10 +357,10 @@ async function run(action) {
     loading(false);
   }
 }
-const download = (name, object) => {
+const download = (name, object, mime = "application/json") => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob([JSON.stringify(object, null, 2)], { type: "application/json" }),
+    new Blob([JSON.stringify(object, null, 2)], { type: mime }),
   );
   a.download = name;
   a.click();
@@ -1118,6 +1118,20 @@ function papersForRoom(c, r = null) {
     (p) => p.campaignId === c.id && (!subject || p.subjectId === subject),
   );
 }
+function canExportCampaignRoom(c, r) {
+  if (r.exports?.length) return true;
+  if (!r.students?.length || r.proctorCodes?.length !== 2) return false;
+  const candidates = papersForRoom(c, r);
+  const p = r.paperId
+    ? candidates.find((paper) => paper.id === r.paperId)
+    : candidates.filter((paper) => !paper.legacyMultiSubject).length === 1
+      ? candidates.find((paper) => !paper.legacyMultiSubject)
+      : null;
+  return Boolean(p && p.status === "LOCKED" && !p.legacyMultiSubject &&
+    roomSubjectId(c, r) && new Set(p.matrix.map((row) => row.subjectId)).size === 1 &&
+    c.subjectExams?.some((session) => session.subjectId === p.subjectId &&
+      (c.subjectIds.length === 1 || session.plannedStart)));
+}
 function paperPicker(c, r, place) {
   const papers = papersForRoom(c, r),
     assigned = r.paperId || (papers.length === 1 ? papers[0].id : "");
@@ -1267,6 +1281,7 @@ function campaignLifecycleMarkup(c) {
     .join("");
 }
 const handoffFolds = new Map();
+let campaignZipBusy = false;
 function drawExport() {
   const keyword = (el("handoff-search")?.value || "")
       .trim()
@@ -1276,7 +1291,7 @@ function drawExport() {
   const zipCampaign = el("handoff-campaign-zip"),
     previousCampaign = zipCampaign?.value,
     zipCampaigns = state.campaigns.filter((c) =>
-      c.rooms.some((room) => room.students.length && papersForRoom(c, room).length),
+      c.rooms.length > 0,
     );
   if (zipCampaign) {
     zipCampaign.innerHTML = zipCampaigns.map((c) =>
@@ -1284,7 +1299,8 @@ function drawExport() {
     ).join("") || '<option value="">Chưa có gói thi khả dụng</option>';
     if (zipCampaigns.some((c) => c.id === previousCampaign)) zipCampaign.value = previousCampaign;
     zipCampaign.disabled = !zipCampaigns.length;
-    el("export-campaign-zip").disabled = !zipCampaigns.length;
+    el("export-campaign-zip").disabled = campaignZipBusy || !zipCampaigns.length;
+    el("export-campaign-key").disabled = !zipCampaigns.length;
   }
   const items = state.campaigns
     .flatMap((c) =>
@@ -5470,12 +5486,30 @@ el("subject-open-create").onclick = () => {
 };
 el("handoff-search").oninput = drawExport;
 el("sort-export-direction").onchange = drawExport;
+el("export-campaign-key").onclick = () => run(async () => {
+  const campaign=byId(state.campaigns,el("handoff-campaign-zip").value);
+  if(!campaign) throw Error("Chọn kỳ thi");
+  if(!(await confirmUi("Xuất key chứa toàn bộ ca đã phân phòng? Chốt danh sách và lịch trước khi cấp key. Key không chứa đề hoặc PIN."))) return;
+  const r=await api(`/campaigns/${encodeURIComponent(campaign.id)}/handoff-key`,"POST",{});
+  download(`key-${campaign.code.replace(/[^A-Za-z0-9_-]/g,"_")}.key`,r.envelope,"application/octet-stream");
+  notice("Đã xuất key kỳ thi để Admin cấp tài khoản Chủ tịch");
+});
 el("export-campaign-zip").onclick = () =>
   run(async () => {
     const campaignId = el("handoff-campaign-zip").value,
       campaign = byId(state.campaigns, campaignId);
     if (!campaign) throw Error("Chọn kỳ thi cần xuất");
-    if (!(await confirmUi(`Xuất toàn bộ gói của ${campaign.code} · ${campaign.name} vào một file ZIP?`))) return;
+    const eligible = campaign.rooms.filter((room) => canExportCampaignRoom(campaign, room));
+    if (!eligible.length) throw Error("Kỳ thi chưa có phòng đủ điều kiện xuất gói");
+    const skipped = campaign.rooms.length - eligible.length;
+    if (!(await confirmUi(`Xuất ${eligible.length}/${campaign.rooms.length} gói của ${campaign.code} · ${campaign.name} vào một file ZIP? ${skipped ? `${skipped} phòng chưa đủ điều kiện sẽ được bỏ qua. ` : ""}Gói đã phát hành được tải lại.`))) return;
+    if (campaignZipBusy) return;
+    campaignZipBusy = true;
+    const zipButton = el("export-campaign-zip");
+    zipButton.disabled = true;
+    zipButton.setAttribute("aria-busy", "true");
+    zipButton.textContent = "Đang tạo ZIP…";
+    try {
     const response = await fetch(`/api/campaigns/${encodeURIComponent(campaignId)}/export.zip`, {
       method: "POST",
       headers: { Authorization: `Bearer ${await officeAccess()}` },
@@ -5491,6 +5525,12 @@ el("export-campaign-zip").onclick = () =>
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     notice(`Đã tải ZIP các gói thi của ${campaign.name}`);
     await refresh();
+    } finally {
+      campaignZipBusy = false;
+      zipButton.removeAttribute("aria-busy");
+      zipButton.textContent = "Tải ZIP các gói thi";
+      zipButton.disabled = !el("handoff-campaign-zip").value;
+    }
   });
 setInterval(() => {
   if (view !== "handoff") return;

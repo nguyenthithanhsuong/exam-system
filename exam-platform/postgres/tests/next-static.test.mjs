@@ -80,3 +80,10 @@ test("compiled asset allowlist rejects traversal, private files and writes", (t)
   assert.equal(request(root, "/next/student/", "thi", "HEAD").body, undefined);
   assert.equal(request(join(root, "missing"), "/next/student/").status, 503);
 });
+
+test("old Next LAN Admin entry redirects to canonical role portal", (t)=>{
+ const root=fixture(t);
+ for(const p of ["/next/lan","/next/lan/","/next/lan/index.html"]){
+ const r=request(root,p);assert.equal(r.status,308);assert.equal(r.headers.Location,"/admin");assert.equal(r.headers["Cache-Control"],"no-store");
+ }
+});

@@ -13,7 +13,7 @@ import {stopTestServersAndRemoveTemp} from '../../tests/process-cleanup.mjs';
 import {readRoomPinsWorkbook} from '../../khao-thi/subject-xlsx.mjs';
 if(process.env.EXAM_PG_ISOLATED_TEST!=='YES'||!/^\/exam_test_office_[a-f0-9]+$/.test(new URL(process.env.KHAO_THI_DATABASE_URL).pathname)||!/^\/exam_test_lan_[a-f0-9]+$/.test(new URL(process.env.THI_DATABASE_URL).pathname))throw Error('Isolated pair of test DBs required');
 async function freePort(){const p=net.createServer();await new Promise(r=>p.listen(0,'127.0.0.1',r));const n=p.address().port;await new Promise(r=>p.close(r));return n;}
-test('Office package -> LAN Admin stages/assigns -> Chair opens -> student submits -> Chair exports .exam -> Office receipt', {timeout:300000},async()=>{
+test('Office key -> LAN Admin registers -> Chair stages/assigns and opens -> student submits -> Chair exports .exam -> Office receipt', {timeout:300000},async()=>{
  const secret=()=>randomBytes(32).toString('hex'),key=secret(),ot=secret(),pin=secret(),dir=mkdtempSync(join(tmpdir(),'exam-exchange-qa-')),op=await freePort(),lp=await freePort(),office=`http://127.0.0.1:${op}`,lan=`http://127.0.0.1:${lp}`,children=[];
  function start(app,env){const p=spawn(process.execPath,['--import','tsx',join(import.meta.dirname,'../start.mjs'),app],{cwd:join(import.meta.dirname,'..'),env:{...process.env,EXAM_TRANSFER_KEY:key,PG_CANDIDATE_HOST:'127.0.0.1',THI_TLS_CERT:'',THI_TLS_KEY:'',NODE_ENV:'test',...env},stdio:'inherit'});children.push(p);return p;}
  async function api(base,path,method='GET',body,token,room){const r=await fetch(base+'/api'+path,{method,headers:{...(token?{Authorization:`Bearer ${token}`}:{ }),...(room?{'X-Exam-Room':room}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(30000)});return {status:r.status,data:await r.json()};}
@@ -26,10 +26,12 @@ test('Office package -> LAN Admin stages/assigns -> Chair opens -> student submi
   const pins=await fetch(`${office}/api/campaigns/${c.id}/rooms/${room.id}/pins.xlsx`,{method:'POST',headers:{Authorization:`Bearer ${ot}`}});assert.equal(pins.status,200);const roster=readRoomPinsWorkbook(Buffer.from(await pins.arrayBuffer()));assert(roster.length>0);
   const pkg=await ok(office,`/export/${c.id}/${room.id}`,'POST',{},ot),admin=(await ok(lan,'/auth','POST',{role:'ADMIN',code:'ADMIN',pin})).token;
   const payload={packages:[{format:'json',content:pkg.envelope}]};
-  const preview=await ok(lan,'/admin/package-batch-preview','POST',payload,admin);assert.equal(preview.packages[0].bundleId,pkg.bundleId);
-  const staged=await ok(lan,'/admin/import-batch','POST',payload,admin),cred=staged.chairCredentials[0];
-  await ok(lan,'/admin/assign-package','POST',{bundleId:pkg.bundleId,roomCode:'M1'},admin);
+  const handoff=await ok(office,`/campaigns/${c.id}/handoff-key`,'POST',{},ot);
+  const cred=(await ok(lan,'/admin/register-campaign','POST',handoff.envelope,admin)).chair;
   const chair=(await ok(lan,'/auth','POST',{role:'CHAIR',code:cred.code,pin:cred.pin})).token;
+  const preview=await ok(lan,'/chair/package-batch-preview','POST',payload,chair);assert.equal(preview.packages[0].bundleId,pkg.bundleId);
+  await ok(lan,'/chair/import-batch','POST',payload,chair);
+  await ok(lan,'/chair/assign-package','POST',{bundleId:pkg.bundleId,roomCode:'M1'},chair);
   assert.equal((await api(lan,'/room/start','POST',{},admin,'M1')).status,403);
   await ok(lan,'/room/start','POST',{},chair,'M1');
   const student=roster[0],token=(await ok(lan,'/auth','POST',{role:'STUDENT',code:student[1],pin:student[5]},undefined,'M1')).token;
@@ -37,11 +39,11 @@ test('Office package -> LAN Admin stages/assigns -> Chair opens -> student submi
   await ok(lan,'/student/answer','POST',{questionId:q.id,choice,expectedVersion:0},token,'M1');
   const submitted=await ok(lan,'/student/submit','POST',{},token,'M1');assert.equal(submitted.result.correct,1);
   await ok(lan,'/admin/force-stop','POST',{confirm:'STOP_M1',reason:'Isolated regression fixture only'},chair,'M1');
-  const exported=await ok(lan,'/admin/export-results','POST',{},chair,'M1');assert(exported.examFileBase64);
+  await ok(lan,'/admin/close','POST',{confirm:'CLOSE_M1'},chair,'M1');
+  const exported=await ok(lan,'/chair/export-result','POST',{bundleId:pkg.bundleId},chair);assert(exported.examFileBase64);
   const resultBody={examFileBase64:exported.examFileBase64};await ok(office,'/results/import/preview','POST',resultBody,ot);
   const received=await ok(office,'/results/import','POST',resultBody,ot);assert.equal(received.summary.exportId,exported.exportId);
-  await ok(lan,'/admin/receipt','POST',received.receipt,chair,'M1');
+  await ok(lan,'/chair/receipt','POST',received.receipt,chair);
   assert.notEqual((await api(office,'/results/import','POST',resultBody,ot)).status,200);
-  await ok(lan,'/admin/close','POST',{confirm:'CLOSE_M1'},chair,'M1');
  }finally{await stopTestServersAndRemoveTemp(children,dir);}
 });

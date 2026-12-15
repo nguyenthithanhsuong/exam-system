@@ -30,3 +30,6 @@ Dấu / ở trên phân tách các lệnh, không nhập nguyên dòng.
 Thêm -- --plan để xem kế hoạch, -- --static để chỉ chạy static/unit.
 Không coi static pass là full test pass. Xem README và FILE_SYSTEM_MAP.md.
 Không xóa các DB/volume. Dừng app/Studio trước khi thay source.
+
+Studio không tự mở trình duyệt: truy cập http://localhost:5555 (Khảo thí) và http://localhost:5556 (Thi LAN) khi cần.
+Admin Thi LAN: http://localhost:3001/admin; đăng ký file .key từ Khảo thí. Chủ tịch: http://localhost:3001/chutich.

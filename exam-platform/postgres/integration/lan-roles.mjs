@@ -23,12 +23,14 @@ test('five rooms, two campaigns, four roles and bundle scope', {timeout:360000},
  await waitForServer(base,p,'thi');
  const admin=(await ok('/auth','POST',{role:'ADMIN',code:'ADMIN',pin:adminPin})).token;
  const bundles=Array.from({length:5},(_,i)=>({version:1,bundleId:`B${i}`,campaign:{id:i<4?'A':'B',code:i<4?'A':'B',name:'Fixture',durationMinutes:30,subjectId:'S',subjectName:'QA',plannedStart:new Date().toISOString()},room:{id:`R${i}`,code:`R${i}`,physicalCode:`LAB${i}`,subjectId:'S'},paper:{id:`P${i}`,title:'Fixture',questions:[{id:`Q${i}`,subjectId:'S',subjectName:'QA',outcomeCode:'C1',difficulty:1,stem:'Question',choices:['a','b','c','d'],correctIndex:1}]},students:[{code:'SV1',name:'Student',pinHash:pinHash('TESTPIN001')}],proctors:[{code:'GT1',name:'Proctor 1'},{code:'GT2',name:'Proctor 2'}]}));
- const payload={packages:bundles.map(b=>({format:'json',content:seal('exam-package',b)}))};
- const preview=await ok('/admin/package-batch-preview','POST',payload,admin);assert.equal(preview.packages.length,5);
- const staged=await ok('/admin/import-batch','POST',payload,admin);assert.equal(staged.chairCredentials.length,2);
- const creds=staged.chairCredentials.find(x=>x.campaignId==='A'),chair=(await ok('/auth','POST',{role:'CHAIR',code:creds.code,pin:creds.pin})).token;
+ const payload=bs=>({packages:bs.map(b=>({format:'json',content:seal('exam-package',b)}))});
+ const register=async id=>{const bs=bundles.filter(b=>b.campaign.id===id);const r=await ok('/admin/register-campaign','POST',seal('exam-campaign-key',{version:1,campaignId:id,campaignCode:id,campaignName:'Fixture',rooms:bs.map(b=>({roomId:b.room.id,physicalCode:b.room.physicalCode,subjectId:b.campaign.subjectId,plannedStart:b.campaign.plannedStart,durationMinutes:b.campaign.durationMinutes}))}),admin);return r.chair;};
+ const creds=await register('A'),credB=await register('B'),chair=(await ok('/auth','POST',{role:'CHAIR',code:creds.code,pin:creds.pin})).token,chairB=(await ok('/auth','POST',{role:'CHAIR',code:credB.code,pin:credB.pin})).token;
+ assert.equal((await api('/admin/import-batch','POST',payload(bundles),admin)).status,403);
+ assert.equal((await api('/chair/import-batch','POST',payload(bundles),chair)).status,403);
+ for(const [id,token] of [['A',chair],['B',chairB]]) {const bs=bundles.filter(b=>b.campaign.id===id);assert.equal((await ok('/chair/package-batch-preview','POST',payload(bs),token)).packages.length,bs.length);await ok('/chair/import-batch','POST',payload(bs),token);}
  assert.equal((await api('/chair/assign-package','POST',{bundleId:'B4',roomCode:'M5'},chair)).status,403);
- const assigned=[];for(let i=0;i<5;i++)assigned.push(await ok('/admin/assign-package','POST',{bundleId:`B${i}`,roomCode:`M${i+1}`},admin));
+ const assigned=[];for(let i=0;i<5;i++)assigned.push(await ok('/chair/assign-package','POST',{bundleId:`B${i}`,roomCode:`M${i+1}`},i<4?chair:chairB));
  const overview=await ok('/chair/overview','GET',undefined,chair);assert.equal(overview.rooms.length,4);assert(overview.rooms.every(r=>r.campaign.id==='A'&&!r.paper.questions));
  assert.equal((await api('/room','GET',undefined,chair,'M5')).status,403);
  assert.equal((await api('/admin/devices','GET',undefined,chair)).status,403);
