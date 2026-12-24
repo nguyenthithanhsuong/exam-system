@@ -1,4 +1,3 @@
-// Compare wording independently of curriculum placement and option order.
 export const normalizeWording = (value) =>
   String(value ?? "")
     .normalize("NFC")
@@ -20,7 +19,6 @@ function overlap(x, y) {
 }
 const choiceWords = (q) =>
   words((q.choices || []).map(normalizeWording).sort().join(" "));
-// Inverted token index avoids re-normalizing the full bank for each visible/imported question.
 export function createQuestionMatcher(bank) {
   const records = [],
     byWord = new Map(),
@@ -47,8 +45,6 @@ export function createQuestionMatcher(bank) {
     if (!stem.size) {
       for (const r of records) if (!r.stem.size) candidates.add(r);
     } else {
-      // Dice >= .75 implies the other stem shares at least .6 of our unique tokens.
-      // At least one of the rarest n-ceil(.6*n)+1 must be present in a matching stem.
       const tokens = [...stem].sort(
         (a, b) => (byWord.get(a)?.length || 0) - (byWord.get(b)?.length || 0),
       );

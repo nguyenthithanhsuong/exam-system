@@ -19,6 +19,7 @@ COPY --chown=node:node frontend/package*.json ./
 USER node
 RUN npm ci --no-audit --no-fund
 COPY --chown=node:node frontend/ ./
+COPY --chown=node:node ui/ ../ui/
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 # Keep the Prisma CLI/tsx and test dependencies for the existing deployment

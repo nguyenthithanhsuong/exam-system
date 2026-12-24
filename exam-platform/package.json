@@ -6,6 +6,10 @@
     "node": ">=24.15.0 <25"
   },
   "scripts": {
+    "dev": "node scripts/dev-live.mjs",
+    "all": "node scripts/dev-live.mjs --all",
+    "studio": "node scripts/dev-live.mjs --studio",
+    "build:all": "npm --prefix frontend run build",
     "setup": "node scripts/setup-env.mjs",
     "examples:templates:generate": "node scripts/generate-templates.mjs",
     "dev:khao-thi": "npm --prefix postgres run dev:khao-thi --",

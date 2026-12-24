@@ -1,4 +1,3 @@
-// Bound expensive file operations without throttling exam answers or heartbeats.
 const fileOperations = new Set([
   "/api/subjects/import/preview",
   "/api/subjects/import/apply",
@@ -28,10 +27,8 @@ const fileOperations = new Set([
   "/api/chair/receipt",
   "/api/admin/register-campaign",
 ]);
-// The campaign and room IDs are dynamic; use exact route shapes, not a broad
-// /api prefix that could throttle student answers or heartbeats.
 const fileRoutePatterns = [
-  /^\/api\/campaigns\/[^/]+\/(?:export\.zip|handoff-key)$/,
+  /^\/api\/campaigns\/[^/]+\/(?:export\.zip|pins\.zip|handoff-key)$/,
   /^\/api\/campaigns\/[^/]+\/rooms\/[^/]+\/pins\.xlsx$/,
   /^\/api\/export\/[^/]+\/[^/]+$/,
 ];
@@ -77,8 +74,14 @@ export function createRequestBudget({
 export function createFileRequestLimiter(options = {}) {
   const consume = createRequestBudget(options);
   return (path, req, res) => {
-    if (req.method !== "POST" || !(fileOperations.has(path) || fileRoutePatterns.some(pattern => pattern.test(path)))) return false;
-    // Direct LAN/local connection only. Untrusted forwarding headers cannot reset the budget.
+    if (
+      req.method !== "POST" ||
+      !(
+        fileOperations.has(path) ||
+        fileRoutePatterns.some((pattern) => pattern.test(path))
+      )
+    )
+      return false;
     const result = consume(req.socket.remoteAddress || "local");
     if (result.allowed) return false;
     res.writeHead(429, {

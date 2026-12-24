@@ -1,4 +1,3 @@
-// Demo room only. One unique student credential per VU. Does not submit unless explicitly enabled.
 import http from "k6/http";
 import { check, sleep, fail } from "k6";
 import { SharedArray } from "k6/data";

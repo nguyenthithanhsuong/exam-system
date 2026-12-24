@@ -1,6 +1,10 @@
 // Local-only XLSX reader/writer for the four-column UHS subject/CĐR interchange.
 // No runtime packages, remote scripts, macros, or spreadsheet formula evaluation.
-import { deflateRawSync, inflateRawSync, crc32 as nativeCrc32 } from "node:zlib";
+import {
+  deflateRawSync,
+  inflateRawSync,
+  crc32 as nativeCrc32,
+} from "node:zlib";
 import { createHash } from "node:crypto";
 const HEADERS = ["Mã", "Tên Môn", "CDR", "Tên CDR"];
 const esc = (s) =>
@@ -125,7 +129,10 @@ export function unzipOffice(buffer, limits = {}) {
     );
   let e = -1;
   for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) {
-    if (b.readUInt32LE(i) === 0x06054b50 && i + 22 + b.readUInt16LE(i + 20) === b.length) {
+    if (
+      b.readUInt32LE(i) === 0x06054b50 &&
+      i + 22 + b.readUInt16LE(i + 20) === b.length
+    ) {
       e = i;
       break;
     }
@@ -134,8 +141,13 @@ export function unzipOffice(buffer, limits = {}) {
   const count = b.readUInt16LE(e + 10),
     size = b.readUInt32LE(e + 12),
     start = b.readUInt32LE(e + 16);
-  if (b.readUInt16LE(e + 4) !== 0 || b.readUInt16LE(e + 6) !== 0 ||
-      b.readUInt16LE(e + 8) !== count || count > maxEntries || start + size !== e)
+  if (
+    b.readUInt16LE(e + 4) !== 0 ||
+    b.readUInt16LE(e + 6) !== 0 ||
+    b.readUInt16LE(e + 8) !== count ||
+    count > maxEntries ||
+    start + size !== e
+  )
     throw Error("XLSX có cấu trúc không hợp lệ");
   const parts = new Map();
   let p = start,
@@ -156,18 +168,27 @@ export function unzipOffice(buffer, limits = {}) {
     p += 46 + nameLen + extra + comment;
     if (p > start + size) throw Error("Danh mục ZIP vượt kích thước khai báo");
     total += rawSize;
-    if (total > maxTotalBytes || rawSize > maxEntryBytes || packed > maxPackedBytes)
+    if (
+      total > maxTotalBytes ||
+      rawSize > maxEntryBytes ||
+      packed > maxPackedBytes
+    )
       throw Error("Nội dung ZIP vượt giới hạn giải nén");
-    if ((flags & 1) || local + 30 > start || b.readUInt32LE(local) !== 0x04034b50)
+    if (flags & 1 || local + 30 > start || b.readUInt32LE(local) !== 0x04034b50)
       throw Error("XLSX có mục hỏng");
     const n = b.readUInt16LE(local + 26),
       x = b.readUInt16LE(local + 28),
       at = local + 30 + n + x;
-    if (at + packed > start || b.readUInt16LE(local + 6) !== flags ||
-        b.readUInt16LE(local + 8) !== method ||
-        b.toString("utf8", local + 30, local + 30 + n) !== name ||
-        (!(flags & 8) && (b.readUInt32LE(local + 14) !== crc ||
-          b.readUInt32LE(local + 18) !== packed || b.readUInt32LE(local + 22) !== rawSize)))
+    if (
+      at + packed > start ||
+      b.readUInt16LE(local + 6) !== flags ||
+      b.readUInt16LE(local + 8) !== method ||
+      b.toString("utf8", local + 30, local + 30 + n) !== name ||
+      (!(flags & 8) &&
+        (b.readUInt32LE(local + 14) !== crc ||
+          b.readUInt32LE(local + 18) !== packed ||
+          b.readUInt32LE(local + 22) !== rawSize))
+    )
       throw Error("ZIP header không khớp hoặc thiếu dữ liệu");
     if (method !== 0 && method !== 8)
       throw Error("Phương thức nén XLSX không hỗ trợ");
@@ -179,8 +200,15 @@ export function unzipOffice(buffer, limits = {}) {
         : b.subarray(at, at + packed);
     if (data.length !== rawSize) throw Error("Kích thước XLSX không khớp");
     if (nativeCrc32(data) !== crc) throw Error("CRC32 ZIP không khớp");
-    if (!name || name.includes("\0") || parts.has(name) || name.split(/[\\/]/).includes("..") || /^[/\\]|^[A-Za-z]:/.test(name)) throw Error("ZIP có tên mục trùng hoặc không hợp lệ");
-    parts.set(name, data.toString("utf8"));
+    if (
+      !name ||
+      name.includes("\0") ||
+      parts.has(name) ||
+      name.split(/[\\/]/).includes("..") ||
+      /^[/\\]|^[A-Za-z]:/.test(name)
+    )
+      throw Error("ZIP có tên mục trùng hoặc không hợp lệ");
+    parts.set(name, limits.binary ? Buffer.from(data) : data.toString("utf8"));
   }
   if (p !== start + size) throw Error("Danh mục ZIP không khớp kích thước");
   return parts;

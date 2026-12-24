@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node ../postgres/launch.mjs khao-thi",
     "start": "node ../postgres/launch.mjs khao-thi",
-    "check": "node --check postgres-runtime.mjs && node --check public/app.js",
+    "check": "node --check postgres-runtime.mjs && node --check ../frontend/runtime/office-controller.js",
     "studio": "npm --prefix ../postgres run studio:khao-thi",
     "test": "npm --prefix .. run test:khaothi --",
     "test:frontend": "npm --prefix .. run test:frontend:khaothi --",

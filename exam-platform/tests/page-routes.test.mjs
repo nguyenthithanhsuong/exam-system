@@ -11,7 +11,7 @@ import { serveUiAsset } from "../shared/ui-static.mjs";
 const pages = (app) =>
   [
     ...readFileSync(
-      new URL(`../${app}/public/index.html`, import.meta.url),
+      new URL(`../tests/fixtures/ui-baseline/${app}.html`, import.meta.url),
       "utf8",
     ).matchAll(/data-page="([a-z-]+)"/g),
   ].map((m) => m[1]);
@@ -25,7 +25,7 @@ test("each existing page has a canonical URL and only known paths match", () => 
   assert.equal(viewForPath("khao-thi", "/subject"), "subjects");
   for (const path of [
     "/api/state",
-    "/next/office/",
+    "/office/",
     "/.env",
     "/subjects/private",
     "/subjects/../admin",
@@ -70,29 +70,11 @@ test("LAN role and attempt readiness constrain direct links and back/forward", (
   assert.equal(lanViewForRole("timeline", "admin"), "admin");
   assert.equal(lanViewForRole("monitor", null), null);
 });
-test("shared routing module is explicitly public; LAN logo uses the same emblem as Office", () => {
-  let status, body;
-  const res = {
-    writeHead(s) {
-      status = s;
-    },
-    end(b) {
-      body = b;
-    },
-  };
-  assert.equal(
-    serveUiAsset("/ui/page-routes.js", { method: "GET" }, res),
-    true,
-  );
-  assert.equal(status, 200);
-  assert.match(body.toString(), /viewForPath/);
-  assert.equal(
-    serveUiAsset("/ui/page-routes.js", { method: "POST" }, res),
-    true,
-  );
-  assert.equal(status, 405);
+test("workflow helpers are bundled, not independently served; LAN logo remains local", () => {
+  for (const name of ["components","question-tree","local-date","question-policy","page-routes"])
+    assert.equal(serveUiAsset("/ui/"+name+".js", {method:"GET"}, {}),false);
   const lan = readFileSync(
-    new URL("../thi/public/index.html", import.meta.url),
+    new URL("../tests/fixtures/ui-baseline/thi.html", import.meta.url),
     "utf8",
   );
   assert.doesNotMatch(lan, /src="\/favicon\.svg"/);

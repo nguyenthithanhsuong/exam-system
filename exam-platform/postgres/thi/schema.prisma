@@ -1,8 +1,8 @@
-// Independent PostgreSQL compatibility schema for one Thi LAN room.
-// CanceledPackage contains a sensitive recoverable snapshot; protect the database.
+// Independent PostgreSQL compatibility schema for Thi LAN rooms.
+// CanceledPackage and LanArchive contain sensitive recoverable snapshots; protect the database.
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/thi"
+  provider     = "prisma-client"
+  output       = "../generated/thi"
   moduleFormat = "esm"
 }
 
@@ -11,122 +11,212 @@ datasource db {
 }
 
 model RoomSession {
-  id Int @id
-  bundleId String?
+  id         Int     @id
+  bundleId   String?
   campaignId String?
-  roomCode String?
-  startedAt String?
-  data String
+  roomCode   String?
+  startedAt  String?
+  data       String
 }
 
 model StudentAttempt {
-  id String @id
-  status String
-  enteredAt String?
+  id          String          @id
+  status      String
+  enteredAt   String?
   submittedAt String?
-  data String
-  answers AttemptAnswer[]
+  data        String
+  answers     AttemptAnswer[]
+
   @@index([status], map: "StudentAttempt_status_idx")
 }
 
 model RoomIncident {
-  id String @id
-  at String
-  category String?
+  id          String  @id
+  at          String
+  category    String?
   studentCode String?
-  reportedBy String?
-  data String
+  reportedBy  String?
+  data        String
+
   @@index([studentCode, at], map: "RoomIncident_studentCode_at_idx")
 }
 
 model RoomAudit {
-  id String @id
-  at String?
+  id     String  @id
+  at     String?
   action String?
-  data String
+  data   String
+
   @@index([action, at], map: "RoomAudit_action_at_idx")
 }
 
 model ResultExport {
-  id String @id
-  exportId String
+  id        String  @id
+  exportId  String
   createdAt String?
-  checksum String?
-  data String
+  checksum  String?
+  data      String
+
   @@index([exportId], map: "ResultExport_exportId_idx")
 }
 
 model CanceledPackage {
-  id String @id
-  bundleId String
-  campaignId String?
-  roomCode String?
-  canceledAt String
-  reason String
-  startedAt String?
-  attemptCount Int
+  id                String  @id
+  bundleId          String
+  campaignId        String?
+  roomCode          String?
+  canceledAt        String
+  reason            String
+  startedAt         String?
+  attemptCount      Int
   resultExportCount Int
-  data String
+  data              String
+
   @@index([campaignId], map: "CanceledPackage_campaignId_idx")
   @@index([bundleId], map: "CanceledPackage_bundleId_idx")
   @@index([canceledAt], map: "CanceledPackage_canceledAt_idx")
 }
 
 model AppMeta {
-  key String @id
+  key   String @id
   value String
 }
 
 // Refresh sessions are independent of exported exam snapshots.
 model AuthSession {
-  id String @id
-  code String
-  role String
-  bundleId String?
-  campaignId String?
-  expiresAt DateTime
-  refreshHash String
+  id            String   @id
+  code          String
+  role          String
+  bundleId      String?
+  campaignId    String?
+  expiresAt     DateTime
+  refreshHash   String
   credentialTag String
+
   @@index([expiresAt])
   @@index([role, code])
+  @@index([campaignId], map: "AuthSession_campaignId_idx")
 }
 
 // Content-addressed evidence storage inside the school's PostgreSQL instance.
 model EvidenceFile {
-  id String @id
-  base64 String
+  id         String @id
+  base64     String
   byteLength Int
 }
 
 // Monotonic revision maintained by database triggers.
 model StoreRevision {
-  id Int @id
+  id       Int    @id
   revision BigInt @default(0)
 }
 
 // Original choice index, not the student's shuffled display position.
 model AttemptAnswer {
-  id String @id
-  attemptId String
+  id         String         @id
+  attemptId  String
   questionId String
-  choice Int
-  version Int @default(0)
-  attempt StudentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  choice     Int
+  version    Int            @default(0)
+  attempt    StudentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
   @@unique([attemptId, questionId])
 }
 
 // Live connection state per student, independent of the room's immutable question bundle.
 model StudentPresence {
-  id String @id
-  hasPresence Boolean
-  hasLogin Boolean
-  lastSeenAt String?
-  firstSeenAt String?
-  visibility String?
+  id                String  @id
+  hasPresence       Boolean
+  hasLogin          Boolean
+  lastSeenAt        String?
+  firstSeenAt       String?
+  visibility        String?
   visibilityChanges Int?
-  loginHash String?
-  loginBundleId String?
-  loginExpiresAt Float?
-  loginAt String?
-  loginLastSeenAt String?
+  loginHash         String?
+  loginBundleId     String?
+  loginExpiresAt    Float?
+  loginAt           String?
+  loginLastSeenAt   String?
+}
+
+// ---------------------------------------------------------------------------
+// Normalized Thi LAN Multi-Room Tables (replaces monolithic AppMeta JSON blob)
+// ---------------------------------------------------------------------------
+
+model LanRoom {
+  code           String  @id
+  bundleId       String?
+  campaignId     String?
+  roomId         String?
+  physicalCode   String?
+  startedAt      String?
+  studentCount   Int     @default(0)
+  submittedCount Int     @default(0)
+  updatedAt      String?
+  data           String
+
+  @@index([bundleId], map: "LanRoom_bundleId_idx")
+  @@index([campaignId], map: "LanRoom_campaignId_idx")
+  @@index([physicalCode], map: "LanRoom_physicalCode_idx")
+}
+
+model LanPendingPackage {
+  bundleId     String  @id
+  campaignId   String?
+  roomId       String?
+  physicalCode String?
+  subjectName  String?
+  stagedAt     String?
+  summary      String
+  bundle       String
+
+  @@index([campaignId], map: "LanPendingPackage_campaignId_idx")
+  @@index([physicalCode], map: "LanPendingPackage_physicalCode_idx")
+}
+
+model LanCampaignKey {
+  campaignId String  @id
+  updatedAt  String?
+  data       String
+}
+
+model LanAccount {
+  id         String  @id
+  scope      String
+  accountKey String
+  code       String?
+  bundleId   String?
+  roomCode   String?
+  campaignId String?
+  data       String
+
+  @@unique([scope, accountKey], map: "LanAccount_scope_accountKey_key")
+  @@index([scope, roomCode], map: "LanAccount_scope_roomCode_idx")
+  @@index([bundleId], map: "LanAccount_bundleId_idx")
+  @@index([campaignId], map: "LanAccount_campaignId_idx")
+}
+
+model LanArchive {
+  id             String  @id
+  seq            Int     @default(0)
+  kind           String
+  roomCode       String
+  bundleId       String?
+  campaignId     String?
+  physicalCode   String?
+  reason         String  @default("")
+  at             String
+  exportId       String?
+  internalOnly   Boolean @default(false)
+  acknowledgedAt String?
+  data           String
+
+  @@index([kind, campaignId], map: "LanArchive_kind_campaignId_idx")
+  @@index([bundleId], map: "LanArchive_bundleId_idx")
+  @@index([roomCode, at], map: "LanArchive_roomCode_at_idx")
+}
+
+model LanRoomMeta {
+  key   String @id
+  value String
 }

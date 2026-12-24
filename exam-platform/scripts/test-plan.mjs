@@ -3,7 +3,7 @@
 const source='tests/',pg='postgres/tests/';
 const catalog=[];
 const add=(prefix,layer,scope,names)=>names.split(' ').forEach(name=>catalog.push({file:prefix+name+'.test.mjs',layer,scope}));
-add(source,'frontend','shared','page-routes uhs-visual-identity');
+add(source,'frontend','shared','page-routes uhs-visual-identity live-gateway react-parity dev-tabs');
 add(source,'frontend','thi','lan-role-ui');
 add(source,'backend','khaothi','mcmix-pro-format official-word-header question-import-startup campaign-export room-pins');
 add(source,'backend','thi','lan-role-policy campaign-handoff');
@@ -17,7 +17,7 @@ add(pg,'backend','thi','attempt-detail');
 add(pg,'backend','shared','auth-session persistent-auth cutover-contract server-ready student-exam-domain campaign-export-http');
 add(pg,'backend','cross','compatibility');
 add(pg,'database','shared','db-integrity docker-command evidence-storage isolated-load repository');
-add(pg,'database','thi','revision-cache student-delta');
+add(pg,'database','thi','revision-cache student-delta multi-room-normalized');
 export const layers=['frontend','backend','database'];
 export const apps=['khaothi','thi'];
 export const testCatalog=catalog;

@@ -1,4 +1,3 @@
-// k6 script: one synthetic student per VU, one complete exam, no real-room access.
 import http from "k6/http";
 import { check, fail, sleep } from "k6";
 import { Counter } from "k6/metrics";
@@ -58,7 +57,6 @@ function requireCheck(r, description, predicate) {
 export default function () {
   const n = __VU,
     code = "LOAD-SV-" + String(n).padStart(3, "0");
-  // All users log in together; subsequent answers and heartbeats are paced.
   const login = call("login", "/auth", "POST", { code, pin: seed + "-" + n });
   requireCheck(
     login,

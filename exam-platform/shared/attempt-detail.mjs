@@ -1,4 +1,3 @@
-// Result protocol v1, optional additive detail. No credentials or correct answers are exposed to students.
 export const terminalStatus = (status) =>
   ["SUBMITTED", "AUTO_SUBMITTED", "ABSENT", "DISQUALIFIED"].includes(status);
 export const RESULT_MAX_CIPHERTEXT = 32_000_000;

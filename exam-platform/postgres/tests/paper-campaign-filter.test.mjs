@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 const src = readFileSync(
-  new URL("../../khao-thi/public/app.js", import.meta.url),
+  new URL("../../frontend/runtime/office-controller.js", import.meta.url),
   "utf8",
 );
 const markup = readFileSync(
-  new URL("../../khao-thi/public/index.html", import.meta.url),
+  new URL("../../tests/fixtures/ui-baseline/khao-thi.html", import.meta.url),
   "utf8",
 );
 function fixture() {

@@ -1,4 +1,3 @@
-/** Small shared browser components; all stateful work stays with each app. */
 export const escapeHtml = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -27,7 +26,6 @@ export function allocationStatus(available, allocated) {
   };
 }
 
-/** Keep one viewport action bar and reserve its measured height in its page. */
 export function mountActionBar(bar) {
   const page = bar.closest("[data-page]");
   page.classList.add("has-action-bar");
@@ -87,10 +85,6 @@ export function initializeUi(root = document) {
   });
 }
 
-/** One editable picker for searching AND choosing an existing option.
- * The original select owns the value so application validation/drafts keep working.
- * Typing filters choices; only an explicit choice changes the committed value.
- */
 export function mountSearchableSelect(select) {
   const root = document.createElement("div");
   root.className = "searchable-select";
@@ -306,7 +300,6 @@ export function mountSplitter(
   } catch {}
   const apply = (next, persist = true) => {
     percentage = Math.max(22, Math.min(55, next));
-    // CSSOM property assignment is compatible with style-src 'self'; no style attribute template.
     container.style.setProperty("--workspace-split", `${percentage}%`);
     divider.setAttribute("aria-valuenow", String(Math.round(percentage)));
     if (persist)

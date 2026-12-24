@@ -1,4 +1,3 @@
-// Bounded, expiring per-source login limiter. No credential storage.
 export function createLoginThrottle({
   limit = 7,
   windowMs = 15 * 60_000,

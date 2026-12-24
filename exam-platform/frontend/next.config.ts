@@ -1,5 +1,14 @@
-import type { NextConfig } from 'next';
-// Static Next App Router export: the existing independent Nest servers host the
-// compiled assets on the same origin. No DB or server secret enters this project.
-const config: NextConfig = {output:'export',basePath:'/next',trailingSlash:true,images:{unoptimized:true},poweredByHeader:false};
+import type { NextConfig } from "next";
+import { resolve } from "node:path";
+const workspaceRoot = resolve(process.cwd(), "..");
+const config: NextConfig = {
+  ...(process.env.EXAM_LIVE_DEV === "1" ? { distDir: ".next-live" } : { output: "export" as const }),
+  turbopack: { root: workspaceRoot },
+  outputFileTracingRoot: workspaceRoot,
+  trailingSlash: true,
+  images: { unoptimized: true },
+  poweredByHeader: false,
+  // The remaining imperative workflow modules have one lifecycle per document.
+  reactStrictMode: false,
+};
 export default config;

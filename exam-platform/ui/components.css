@@ -1,4 +1,3 @@
-/* Shared primitives, navigation, authentication and workspaces for both apps. */
 * {
   box-sizing: border-box;
 }
@@ -1345,7 +1344,6 @@ dialog::backdrop {
   top: 12px;
 }
 
-/* Form sections share one rhythm, including collapsible editor headings. */
 .editor-fold {
   margin: 0;
   padding: 0;
@@ -1463,7 +1461,6 @@ small {
   font-size: 14px;
 }
 
-/* Search and selection are one control; all options come from the native select. */
 .searchable-select {
   position: relative;
   min-width: 0;
@@ -1535,7 +1532,6 @@ small {
   opacity: 1;
 }
 
-/* Main question content and actions stay visible without a wide metadata table. */
 #list-questions table {
   min-width: 0;
   table-layout: fixed;
@@ -1592,7 +1588,6 @@ small {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* One action area for review, draft and final save. No independent floating cart. */
 .paper-commit-bar {
   position: fixed;
   left: 272px;
@@ -1957,10 +1952,6 @@ small {
     white-space: normal;
   }
 }
-/* ==================================================
-   UHS - Unified Collapsible Panels
-   Shared by Khảo thí & Thi LAN
-   ================================================== */
 
 :root {
   --panel-border: #cbd2df;
@@ -1970,7 +1961,6 @@ small {
   --panel-header-hover: #eaeef5;
 }
 
-/* Khung section: đầy đủ 4 cạnh */
 .shell main [data-page] details:not(.subject-pick-dropdown):not(dialog *) {
   min-width: 0;
   margin: 12px 0;
@@ -1982,7 +1972,6 @@ small {
   box-sizing: border-box;
 }
 
-/* Header section */
 .shell
   main
   [data-page]
@@ -2010,7 +1999,6 @@ small {
   transition: background-color 0.15s ease;
 }
 
-/* Header hover */
 .shell
   main
   [data-page]
@@ -2019,7 +2007,6 @@ small {
   background: var(--panel-header-hover);
 }
 
-/* Loại bỏ marker mặc định */
 .shell
   main
   [data-page]
@@ -2028,7 +2015,6 @@ small {
   display: none;
 }
 
-/* Icon thu gọn / mở rộng */
 .shell
   main
   [data-page]
@@ -2047,7 +2033,6 @@ small {
   transition: transform 0.15s ease;
 }
 
-/* Section khi mở rộng */
 .shell
   main
   [data-page]
@@ -2055,7 +2040,6 @@ small {
   padding-bottom: var(--panel-padding);
 }
 
-/* Phân cách header và nội dung */
 .shell
   main
   [data-page]
@@ -2075,7 +2059,6 @@ small {
   transform: rotate(45deg);
 }
 
-/* Tiêu đề section */
 .shell
   main
   [data-page]
@@ -2089,7 +2072,6 @@ small {
   color: var(--ink);
 }
 
-/* Căn chữ thu gọn / mở rộng về bên phải */
 .shell
   main
   [data-page]
@@ -2105,18 +2087,15 @@ small {
   font-weight: 500;
 }
 
-/* Khoảng cách giữa nút tạo mới và section */
 .shell main [data-page] .actions + details {
   margin-top: 16px;
 }
 
-/* Hỗ trợ điều hướng bằng bàn phím */
 .shell main [data-page] details > summary:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: -3px;
 }
 
-/* Responsive */
 @media (max-width: 600px) {
   :root {
     --panel-padding: 14px;

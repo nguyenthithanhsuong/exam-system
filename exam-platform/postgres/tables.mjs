@@ -29,7 +29,22 @@ export const lanTables = [
   "AppMeta",
   "EvidenceFile",
 ];
-export const keyFor = (t) => (t === "AppMeta" ? "key" : "id");
+export const lanMultiRoomTables = [
+  "LanRoom",
+  "LanPendingPackage",
+  "LanCampaignKey",
+  "LanAccount",
+  "LanArchive",
+  "LanRoomMeta",
+];
+const TABLE_PRIMARY_KEYS = {
+  AppMeta: "key",
+  LanRoom: "code",
+  LanPendingPackage: "bundleId",
+  LanCampaignKey: "campaignId",
+  LanRoomMeta: "key",
+};
+export const keyFor = (t) => TABLE_PRIMARY_KEYS[t] || "id";
 export const model = (db, t) => db[t[0].toLowerCase() + t.slice(1)];
 export const options = {
   isolationLevel: "Serializable",

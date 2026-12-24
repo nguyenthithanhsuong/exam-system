@@ -1,6 +1,4 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-// Typed boundary for the existing business logic. Do not change public API or
-// allow asynchronous writes to interleave while the legacy state is being updated.
 export interface RuntimePort {
   dispatch(req: IncomingMessage, res: ServerResponse): Promise<void>;
   checkDatabase(): Promise<unknown>;

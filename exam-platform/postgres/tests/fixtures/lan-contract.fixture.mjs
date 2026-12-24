@@ -24,12 +24,13 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   const roomDir=join(dir,'lan');
   const lanProcess=start('thi/compat-http-test.mjs',{THI_PORT:String(lp),LAN_ROOM_CODES:'M1,M2,M3,M4,M5',THI_DATA_DIR:roomDir,ROOM_ADMIN_TOKEN:at,EXAM_TRANSFER_KEY:k});
   await Promise.all([ready(office,officeProcess),ready(lan,lanProcess)]);
-  // Direct URLs serve the original locked UI; they never grant API access.
+  // Direct mock runtime has no Next export. It must fail closed and never grant API access.
   for(const [base,paths,gate] of [[office,['/dashboard','/subjects','/subject','/questions','/matrices','/campaigns','/papers','/rooms','/handoff','/results','/incidents','/help'],'id="auth-gate"'],[lan,['/admin','/monitor','/incident-actions','/incidents','/timeline','/results','/help','/student','/exam'],'id="role-gate"']]){
-    for(const path of paths){const r=await fetch(base+path);assert.equal(r.status,200,path);assert((await r.text()).includes(gate),path);}
+    for(const path of paths){const r=await fetch(base+path);assert.equal(r.status,503,path);assert.match((await r.json()).error,/Frontend React/);}
     assert.equal((await fetch(base+'/unknown-route')).status,404);
     assert.equal((await fetch(base+paths[0],{method:'POST'})).status,405);
-    const head=await fetch(base+paths[0],{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');
+    const head=await fetch(base+paths[0],{method:'HEAD'});assert.equal(head.status,503);assert.equal(await head.text(),'');
+    assert.equal((await fetch(base+'/app.js')).status,404);
   }
   assert.equal((await api(office,'/state')).status,401);
   assert.equal((await api(lan,'/admin/status')).status,401);

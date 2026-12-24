@@ -6,8 +6,6 @@ import {
 } from "node:crypto";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 
-// .exam is a compact authenticated binary container. The payload is compressed
-// before encryption so that compression remains effective without exposing data.
 const MAGIC = Buffer.from("UHSXAM01", "ascii");
 const HEADER_BYTES = MAGIC.length + 12 + 16;
 const MAX_PLAIN_BYTES = 45_000_000;
@@ -55,7 +53,9 @@ export function decodeExamFile(kind, input) {
     decipher.update(bytes.subarray(HEADER_BYTES)),
     decipher.final(),
   ]);
-  const plain = inflateRawSync(compressed, { maxOutputLength: MAX_PLAIN_BYTES });
+  const plain = inflateRawSync(compressed, {
+    maxOutputLength: MAX_PLAIN_BYTES,
+  });
   if (!plain.length || plain.length > MAX_PLAIN_BYTES)
     throw Error("Nội dung .exam rỗng hoặc quá lớn");
   return JSON.parse(plain.toString("utf8"));

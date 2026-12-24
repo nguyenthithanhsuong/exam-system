@@ -40,10 +40,10 @@ test(
       );
       writeFileSync(
         join(dir, "postgres", "client.mjs"),
-        `import {officeTables,lanTables,keyFor} from './tables.mjs';
+        `import {officeTables,lanTables,lanMultiRoomTables,keyFor} from './tables.mjs';
 import {existsSync,readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs';
 import {join} from 'node:path';
-export async function connect(app){const tables=app==='khao-thi'?officeTables:lanTables,dir=process.env[app==='khao-thi'?'KHAO_THI_DATA_DIR':'THI_DATA_DIR'];mkdirSync(dir,{recursive:true});const file=join(dir,'mock.json');const read=()=>existsSync(file)?JSON.parse(readFileSync(file,'utf8')):Object.fromEntries(tables.map(t=>[t,[]]));const client=rows=>Object.fromEntries(tables.map(t=>[t[0].toLowerCase()+t.slice(1),{findMany:async()=>structuredClone(rows[t]),createMany:async({data})=>rows[t].push(...structuredClone(data)),deleteMany:async({where})=>{let k=keyFor(t);rows[t]=rows[t].filter(x=>!where[k].in.includes(x[k]));},update:async({where,data})=>{let k=keyFor(t);const index=rows[t].findIndex(x=>x[k]===where[k]);const row=rows[t][index];Object.assign(row,structuredClone(data));if(t==='ExamRoom'){rows[t].splice(index,1);rows[t].push(row);}}}]));return {$transaction:async fn=>{const rows=read(),result=await fn(client(rows));const tmp=file+'.'+process.pid;writeFileSync(tmp,JSON.stringify(rows));renameSync(tmp,file);return result;},$disconnect:async()=>{}};}
+export async function connect(app){const tables=app==='khao-thi'?officeTables:[...lanTables,...lanMultiRoomTables],dir=process.env[app==='khao-thi'?'KHAO_THI_DATA_DIR':'THI_DATA_DIR'];mkdirSync(dir,{recursive:true});const file=join(dir,'mock.json');const read=()=>existsSync(file)?JSON.parse(readFileSync(file,'utf8')):Object.fromEntries(tables.map(t=>[t,[]]));const client=rows=>Object.fromEntries(tables.map(t=>[t[0].toLowerCase()+t.slice(1),{findMany:async()=>structuredClone(rows[t]),createMany:async({data})=>rows[t].push(...structuredClone(data)),deleteMany:async({where})=>{let k=keyFor(t);rows[t]=rows[t].filter(x=>!where[k].in.includes(x[k]));},update:async({where,data})=>{let k=keyFor(t);const index=rows[t].findIndex(x=>x[k]===where[k]);const row=rows[t][index];Object.assign(row,structuredClone(data));if(t==='ExamRoom'){rows[t].splice(index,1);rows[t].push(row);}}}]));return {$transaction:async fn=>{const rows=read(),result=await fn(client(rows));const tmp=file+'.'+process.pid;writeFileSync(tmp,JSON.stringify(rows));renameSync(tmp,file);return result;},$disconnect:async()=>{}};}
 `,
       );
       writeFileSync(

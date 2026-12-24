@@ -1,14 +1,16 @@
 // One request-local verification per student/hash/vault; bounded KDF work.
 // No plaintext PIN or verification cache survives the request.
-export async function prepareRoomPins(campaign, room, preserveLegacy, {
+// Every student shares a single canonical PIN (pinHash + pinVault) across the entire campaign.
+export async function prepareCampaignPins(campaign, studentCodes, preserveLegacy, {
   unseal, seal, makePin, pinHash, verifyPin, fail, cache = new Map(), concurrency = 4,
 }) {
-  if (!room.students?.length) fail('Phòng chưa có sinh viên; hãy phân phòng trước khi xuất PIN', 409);
+  if (!Array.isArray(studentCodes) || !studentCodes.length)
+    fail('Kỳ thi chưa phân phòng cho sinh viên; hãy phân phòng trước khi xuất PIN', 409);
   const byCode = new Map(campaign.students.map(s => [s.code, s]));
   const published = new Set(campaign.rooms.filter(r => r.exports?.length).flatMap(r => r.students));
-  const students = room.students.map(code => byCode.get(code) || fail('Sinh viên chưa có trong kỳ thi', 409));
-  if (new Set(students).size !== students.length) fail('Trùng sinh viên trong phòng', 409);
-  const tasks = students.map(student => {
+  const requestedStudents = studentCodes.map(code => byCode.get(code) || fail('Sinh viên chưa có trong kỳ thi', 409));
+  const uniqueStudents = [...new Set(requestedStudents)];
+  const tasks = uniqueStudents.map(student => {
     const previous = cache.get(student);
     if (previous && previous.hash === student.pinHash && previous.vault === student.pinVault && (preserveLegacy || previous.pin !== null)) return {student, cached: previous};
     if (student.pinVault) {
@@ -43,10 +45,16 @@ export async function prepareRoomPins(campaign, room, preserveLegacy, {
     if (failure) throw failure.reason;
     output.push(...group.map(r=>r.value));
   }
-  return output.map(({student,pin,hash,vault}) => {
+  for (const {student,pin,hash,vault} of output) {
     student.pinHash=hash;
     if (vault) student.pinVault=vault;
     cache.set(student,{pin,hash,vault});
-    return {student,pin};
-  });
+  }
+  return requestedStudents.map(student => ({student, pin: cache.get(student).pin}));
+}
+
+export async function prepareRoomPins(campaign, room, preserveLegacy, deps) {
+  if (!room.students?.length) deps.fail('Phòng chưa có sinh viên; hãy phân phòng trước khi xuất PIN', 409);
+  if (new Set(room.students).size !== room.students.length) deps.fail('Trùng sinh viên trong phòng', 409);
+  return prepareCampaignPins(campaign, room.students, preserveLegacy, deps);
 }

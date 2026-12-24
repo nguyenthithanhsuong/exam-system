@@ -115,7 +115,6 @@ async function main() {
   if (get("confirm") !== "SEED_OFFICE_DEMO")
     throw Error("Cần --confirm=SEED_OFFICE_DEMO");
   const output = resolve(get("output", "outputs/demo-office-run.json"));
-  // Reserve an output file before any remote writes to prevent losing generated PINs.
   await mkdir(dirname(output), { recursive: true });
   await writeFile(
     output,

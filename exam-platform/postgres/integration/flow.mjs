@@ -141,7 +141,7 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   assert.equal((await api(lan,'/student/attempt','GET',undefined,token)).data.answers[q.id],shownCorrect);
   if(true){assert.equal((await api(lan,'/student/navigate','POST',{questionId:q.id},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:(shownCorrect+1)%4,expectedVersion:1},token)).status,200);assert.equal((await api(lan,'/student/answer','POST',{questionId:q.id,choice:shownCorrect,expectedVersion:2},token)).status,200);}
   const answerDb=new pg.Client({connectionString:process.env.THI_DATABASE_URL});await answerDb.connect();
-  try{const {rows}=await answerDb.query('SELECT value FROM "AppMeta" WHERE key=$1',['lan-multi-room-v1']);assert.equal(rows.length,1);const stored=JSON.parse(rows[0].value).rooms.M1.attempts[student[1]];assert.equal(stored.answers[q.id],original.correctIndex);assert.equal(stored.answerVersions[q.id],3);}finally{await answerDb.end();}
+  try{const {rows}=await answerDb.query('SELECT data FROM "LanRoom" WHERE code=$1',['M1']);assert.equal(rows.length,1);const stored=JSON.parse(rows[0].data).attempts[student[1]];assert.equal(stored.answers[q.id],original.correctIndex);assert.equal(stored.answerVersions[q.id],3);}finally{await answerDb.end();}
   assert.equal((await api(lan,'/student/heartbeat','POST',{visibility:'visible'},token)).status,200);
   assert.equal((await api(lan,'/student/heartbeat','POST',{visibility:'blurred'},token)).status,200);
   const monitor=await api(lan,'/room','GET',undefined,ct);assert.equal(monitor.status,200);
@@ -215,7 +215,7 @@ test('One LAN package, explicit preview, single login, marked questions, shuffle
   for(const url of [process.env.KHAO_THI_DATABASE_URL]){const db=new pg.Client({connectionString:url});await db.connect();try{const {rows}=await db.query('SELECT "base64", "byteLength" FROM "EvidenceFile"');assert(rows.some(r=>Buffer.from(r.base64,'base64').toString('utf8')==='minh chứng số hai'));assert(rows.every(r=>Buffer.from(r.base64,'base64').length===r.byteLength));}finally{await db.end();}}
 
   const lanDb=new pg.Client({connectionString:process.env.THI_DATABASE_URL});await lanDb.connect();
-  try{const {rows}=await lanDb.query('SELECT value FROM "AppMeta" WHERE key=$1',['lan-multi-room-v1']);const archived=JSON.parse(rows[0].value).archived.find(a=>a.state.bundle.bundleId===package1.data.bundleId);assert(archived);const stored=archived.state.incidents.find(i=>i.id===incident.data.id);assert.equal(Buffer.from(stored.attachments[1].data,'base64').toString('utf8'),'minh chứng số hai');}finally{await lanDb.end();}
+  try{const {rows}=await lanDb.query('SELECT data FROM "LanArchive"');const archived=rows.map(row=>JSON.parse(row.data)).find(a=>a.state.bundle.bundleId===package1.data.bundleId);assert(archived);const stored=archived.state.incidents.find(i=>i.id===incident.data.id);assert.equal(Buffer.from(stored.attachments[1].data,'base64').toString('utf8'),'minh chứng số hai');}finally{await lanDb.end();}
   assert.equal((await api(lan,'/chair/assign-package','POST',{bundleId:second.data.bundleId,roomCode:'M1'},ct)).status,200);
   assert.equal((await api(lan,'/room/start','POST',{},ct)).status,200);
   const livePreview=spawnSync(process.execPath,[...baseArgs,'--room=M1','--preview','--scenario=live'],{cwd:pgRoot,encoding:'utf8',env:{...process.env,LAN_ROOM_CODES:'M1,M2,M3,M4,M5'}});assert.equal(livePreview.status,0,livePreview.stderr);

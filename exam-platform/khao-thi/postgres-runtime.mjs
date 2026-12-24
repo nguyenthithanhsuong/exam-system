@@ -19,8 +19,14 @@ import {
   digestEnvelope,
 } from "./secure.mjs";
 import { readJson, respond, fail } from "./io.mjs";
-import { prepareRoomPins as preparePins } from "./room-pins.mjs";
-import { buildCampaignExport } from "./campaign-export.mjs";
+import {
+  prepareRoomPins as preparePins,
+  prepareCampaignPins as prepareCampaignStudentPins,
+} from "./room-pins.mjs";
+import {
+  buildCampaignExport,
+  buildCampaignPinsExport,
+} from "./campaign-export.mjs";
 import { decodeExamFile } from "../shared/exam-file.mjs";
 import { normalizeExamMedia } from "../shared/exam-media.mjs";
 import { recoverReceiptChecksum, receiptFor } from "./receipt-recovery.mjs";
@@ -479,6 +485,8 @@ const ROOM_PIN_HEADERS = ["STT", "MSSV", "Họ", "Tên", "Lớp", "PIN đăng nh
 // PIN theo sinh viên/kỳ thi, tái sử dụng cho nhiều môn và nhiều phòng ở các ngày khác.
 const prepareRoomPins = (campaign, room, preserveLegacy = false, cache = new Map()) =>
   preparePins(campaign, room, preserveLegacy, { unseal, seal, makePin, pinHash, verifyPin, fail, cache });
+const prepareCampaignPins = (campaign, studentCodes, preserveLegacy = false, cache = new Map()) =>
+  prepareCampaignStudentPins(campaign, studentCodes, preserveLegacy, { unseal, seal, makePin, pinHash, verifyPin, fail, cache });
 
 const answerIndex = (v) => {
   const i = ["A", "B", "C", "D"].indexOf(String(v).trim().toUpperCase());
@@ -1185,6 +1193,18 @@ async function exportRoomPackage(c, room, audits = data.audits, pinCache = new M
         content.paper?.id !== previous.paperId
       )
         fail("Gói đã lưu không khớp phòng thi", 409);
+      for (const pkgStudent of content.students || []) {
+        const member = c.students.find((s) => s.code === pkgStudent.code);
+        if (member) {
+          if (member.pinHash && pkgStudent.pinHash !== member.pinHash)
+            fail(
+              `PIN của sinh viên ${pkgStudent.code} trong gói đã phát hành không khớp PIN chung của kỳ thi`,
+              409,
+            );
+          if (!member.pinHash && pkgStudent.pinHash)
+            member.pinHash = pkgStudent.pinHash;
+        }
+      }
     } else {
       if (!room.lockedAt)
         fail("Phòng cũ chưa khóa; không thể tái tạo gói an toàn", 409);
@@ -1408,6 +1428,11 @@ async function seedDemo() {
       name: `Sinh viên thử ${i}`,
       className: "SE-TEST",
       pinHash: await pinHash(pin),
+      pinVault: seal("student-pin-vault", {
+        campaignId: c.id,
+        studentCode: code,
+        pin,
+      }),
     });
     studentCredentials.push({ code, pin });
   }
@@ -3033,6 +3058,39 @@ async function handle(req, res) {
           res.setHeader("X-Exam-Package-Count", String(timings.entries));
           return res.end(zip);
         })();
+      const campaignPinsZip = path.match(/^\/api\/campaigns\/([^/]+)\/pins\.zip$/);
+      if (campaignPinsZip)
+        return (async () => {
+          const c = getCampaign(campaignPinsZip[1]);
+          const timings = {};
+          const zip = await buildCampaignPinsExport({
+            campaign: c,
+            subjects: data.subjects,
+            resolveSubjectId: roomSubject,
+            preparePins: prepareCampaignPins,
+            writeWorkbook: writeWorkbookWithIntro,
+            roomPinHeaders: ROOM_PIN_HEADERS,
+            audits: data.audits,
+            persist,
+            timings,
+          });
+          res.statusCode = 200;
+          res.setHeader("Content-Type", "application/zip");
+          res.setHeader("Cache-Control", "no-store");
+          res.setHeader(
+            "Content-Disposition",
+            `attachment; filename="pin-sinh-vien-${String(c.code).replace(/[^A-Za-z0-9_-]/g, "_")}.zip"`,
+          );
+          res.setHeader("Content-Length", zip.length);
+          res.setHeader(
+            "Server-Timing",
+            ["prepare", "zip", "persist"]
+              .map((name) => `${name};dur=${timings[name].toFixed(1)}`)
+              .join(", "),
+          );
+          res.setHeader("X-Exam-Student-Count", String(timings.students));
+          return res.end(zip);
+        })();
       const exp = path.match(/^\/api\/export\/([^/]+)\/([^/]+)$/);
       if (exp)
         return jsonRoute(res, async () => {
@@ -4027,16 +4085,10 @@ async function handle(req, res) {
     res.end();
     return;
   }
-  const asset = path === "/" || pageRoute ? "index.html" : path.slice(1);
-  if (
-    ![
-      "index.html",
-      "app.js",
-      "styles.css",
-      "icons.svg",
-      "favicon.svg",
-    ].includes(asset)
-  )
+  if (path === "/" || pageRoute)
+    return respond(res, 503, { error: "Frontend React chưa sẵn sàng. Chạy npm run dev hoặc npm run build:all." });
+  const asset = path.slice(1);
+  if (!["styles.css", "icons.svg", "favicon.svg"].includes(asset))
     return respond(res, 404, { error: "Not found" });
   const content = readFileSync(join(here, "public", asset));
   res.writeHead(200, {

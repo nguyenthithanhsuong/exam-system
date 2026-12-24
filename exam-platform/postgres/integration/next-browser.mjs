@@ -37,85 +37,70 @@ export async function nextBrowserSmoke({
       const r = await p.goto(base + path);
       assert.equal(r.status(), 200, path);
     }
-    async function login(code, password) {
-      if (code) await p.locator("input[name=code]").fill(code);
-      await p.locator("input[name=password]").fill(password);
-      await p.getByRole("button", { name: "Đăng nhập", exact: true }).click();
-      await p.getByRole("button", { name: "Đăng xuất", exact: true }).waitFor();
+    async function lanLogin(code, pin) {
+      await p.locator("#room-login").waitFor({state:"visible"});
+      await p.locator("#room-login-code").fill(code);
+      await p.locator("#room-login-pin").fill(pin);
+      await p.locator("#room-login [type=submit]").click();
+      await p.locator("#role-gate").waitFor({state:"hidden"});
     }
-    assert.equal(
-      (await p.request.get(office + "/next/student/")).status(),
-      404,
-    );
-    assert.equal((await p.request.get(lan + "/next/office/")).status(), 404);
-    await open(office, "/next/office/");
-    await login(officeUsername, officePassword);
-    for (const label of [
-      "Môn học & CĐR",
-      "Ngân hàng câu hỏi",
-      "Ma trận",
-      "Kỳ thi",
-      "Soạn đề",
-      "Phân phòng & gói thi",
-      "Kết quả & phúc khảo",
-    ])
-      await p.getByRole("button", { name: label, exact: true }).click();
-    await p.getByRole("button", { name: "Đăng xuất", exact: true }).click();
-    await p.getByRole("button", { name: "Đăng nhập", exact: true }).waitFor();
-    await open(lan, "/next/lan/");
-    assert.equal(new URL(p.url()).pathname, "/admin");
-    await p.locator("#room-login-code").fill("ADMIN");
-    await p.locator("#room-login-pin").fill(adminPin);
-    await p.locator("#room-login [type=submit]").click();
+    async function lanLogout() {
+      await p.locator("#switch-role").click();
+      await p.locator("#role-gate").waitFor({state:"visible"});
+    }
+    assert.equal((await p.request.get(office + "/student/")).status(), 404);
+    assert.equal((await p.request.get(lan + "/office/")).status(), 404);
+    await open(office, "/office/");
+    await p.locator("#office-user").fill(officeUsername);
+    await p.locator("#office-password").fill(officePassword);
+    await p.locator("#connect").click();
+    await p.locator("#auth-gate").waitFor({state:"hidden"});
+    assert.equal(await p.locator("#nav [data-view]").count(),11);
+    for (const view of ["dashboard","subjects","questions","matrices","campaigns","papers","rooms","handoff","results","incidents","help"]) {
+      await p.locator('#nav [data-view="'+view+'"]').click();
+      await p.locator('[data-page="'+view+'"]').waitFor({state:"visible"});
+      assert.equal(new URL(p.url()).searchParams.get("view"),view);
+    }
+    await p.reload();
+    await p.locator('[data-page="help"]').waitFor({state:"visible"});
+    await p.locator("#office-logout").click();
+    await p.locator("#auth-gate").waitFor({state:"visible"});
+    await open(lan, "/");
+    await p.locator(".lan-room-card").first().waitFor();
+    assert.equal(await p.locator(".lan-room-card").count(),5);
+    await open(lan, "/admin/");
+    await lanLogin("ADMIN",adminPin);
     await p.locator('[data-page="admin"]').waitFor({state:"visible"});
     assert.equal(await p.locator("#role-brand").textContent(), "Admin");
-    p.once("dialog", d=>d.accept());
-    await p.locator("#switch-role").click();
-    await p.locator("#role-gate").waitFor({state:"visible"});
-    await open(lan, "/next/student/");
-    await login(student[1], student[5]);
-    await p.getByText("Số câu đúng", { exact: true }).waitFor();
-    assert.equal(await p.locator("input[type=radio]").count(), 0);
-    await p
-      .getByText("Không được xem lại hoặc sửa bài đã kết thúc.", {
-        exact: true,
-      })
-      .waitFor();
-    p.once("dialog", (d) => d.accept());
-    await p.getByRole("button", { name: "Đăng xuất", exact: true }).click();
-    await p.getByRole("button", { name: "Đăng nhập", exact: true }).waitFor();
+    assert.equal(await p.locator("#role-nav button").count(),3);
+    await lanLogout();
+    await open(lan, "/student/?room=M1");
+    await lanLogin(student[1],student[5]);
+    await p.locator("#student-exam-status").filter({hasText:"Số câu đúng"}).waitFor();
+    assert.equal(await p.locator("#questions input[type=radio]").count(),0);
+    await lanLogout();
     if (activeStudent) {
-      await login(activeStudent[1], activeStudent[5]);
-      p.once("dialog", (d) => d.accept());
-      await p.getByRole("button", { name: "Vào bài thi", exact: true }).click();
-      await p.getByRole("radio").first().waitFor();
-      const ack = p.waitForResponse(
-        (r) =>
-          r.url().endsWith("/api/student/answer") &&
-          r.request().method() === "POST",
-      );
-      await p.getByRole("radio").first().check();
-      assert.equal((await ack).status(), 200);
-      await p.getByText("Đã lưu câu trả lời", { exact: true }).waitFor();
-      await p.getByRole("button", { name: "☆ Đánh dấu", exact: true }).click();
-      await p
-        .getByRole("button", { name: "★ Bỏ đánh dấu", exact: true })
-        .waitFor();
+      await open(lan, "/student/?room=M1");
+      await lanLogin(activeStudent[1],activeStudent[5]);
+      await p.locator("#load-attempt").click();
+      const radio=p.locator("#questions input[type=radio]").first();
+      await radio.waitFor();
+      const ack=p.waitForResponse(r=>r.url().endsWith("/api/student/answer")&&r.request().method()==="POST");
+      await radio.check();
+      assert.equal((await ack).status(),200);
+      await p.getByText("Đã lưu câu trả lời",{exact:true}).waitFor();
+      await p.locator("[data-mark-question]").first().click();
+      await p.getByText("★ Bỏ đánh dấu",{exact:true}).waitFor();
       await p.reload();
-      await p.getByRole("radio").first().waitFor();
-      assert(
-        await p.getByRole("radio").first().isChecked(),
-        "Saved answer must survive reload",
-      );
-      p.once("dialog", (d) => d.accept());
-      await p.getByRole("button", { name: "Nộp bài", exact: true }).click();
-      await p.getByText("Số câu đúng", { exact: true }).waitFor();
-      assert.equal(await p.getByRole("radio").count(), 0);
+      await p.locator("#questions input[type=radio]").first().waitFor();
+      assert(await p.locator("#questions input[type=radio]").first().isChecked(),"Saved answer must survive reload");
+      await p.locator("#submit-exam").click();
+      await p.locator("dialog[open]").getByRole("button",{name:"Xác nhận",exact:true}).click();
+      await p.locator("#student-exam-status").filter({hasText:"Số câu đúng"}).waitFor();
+      assert.equal(await p.locator("#questions input[type=radio]").count(),0);
       await p.reload();
-      await p.getByText("Số câu đúng", { exact: true }).waitFor();
-      p.once("dialog", (d) => d.accept());
-      await p.getByRole("button", { name: "Đăng xuất", exact: true }).click();
-      await p.getByRole("button", { name: "Đăng nhập", exact: true }).waitFor();
+      await p.locator("#student-exam-status").filter({hasText:"Số câu đúng"}).waitFor();
+      await lanLogout();
     }
     assert.deepEqual(
       errors,

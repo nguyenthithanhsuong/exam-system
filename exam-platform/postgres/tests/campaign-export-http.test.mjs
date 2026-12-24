@@ -15,10 +15,10 @@ test('Khảo thí HTTP runtime: campaign key, ZIP, multi-ca LAN handoff, inciden
   try {
     for(const name of ['khao-thi','thi','shared','ui','postgres']) cpSync(join(root,name),join(dir,name),{recursive:true,filter:src=>!/(?:^|[\\/])(?:node_modules|generated|data|outputs|\.next[^\/]*|\.env(?:\..*)?)(?:$|[\\/])/.test(src.slice(root.length))});
     // Same isolated adapter pattern as compatibility.test.mjs; no production DB connection.
-    writeFileSync(join(dir,'postgres','client.mjs'),`import {officeTables,lanTables,keyFor} from './tables.mjs';
+    writeFileSync(join(dir,'postgres','client.mjs'),`import {officeTables,lanTables,lanMultiRoomTables,keyFor} from './tables.mjs';
 import {existsSync,readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs';
 import {join} from 'node:path';
-export async function connect(app){const tables=app==='khao-thi'?officeTables:lanTables,dir=process.env[app==='khao-thi'?'KHAO_THI_DATA_DIR':'THI_DATA_DIR'];mkdirSync(dir,{recursive:true});const file=join(dir,'mock.json');const read=()=>existsSync(file)?JSON.parse(readFileSync(file,'utf8')):Object.fromEntries(tables.map(t=>[t,[]]));const client=rows=>Object.fromEntries(tables.map(t=>[t[0].toLowerCase()+t.slice(1),{findMany:async()=>structuredClone(rows[t]),createMany:async({data})=>rows[t].push(...structuredClone(data)),deleteMany:async({where})=>{let k=keyFor(t);rows[t]=rows[t].filter(x=>!where[k].in.includes(x[k]));},update:async({where,data})=>{let k=keyFor(t);const index=rows[t].findIndex(x=>x[k]===where[k]);const row=rows[t][index];Object.assign(row,structuredClone(data));if(t==='ExamRoom'){rows[t].splice(index,1);rows[t].push(row);}}}]));return {$transaction:async fn=>{const rows=read(),result=await fn(client(rows));const tmp=file+'.'+process.pid;writeFileSync(tmp,JSON.stringify(rows));renameSync(tmp,file);return result;},$disconnect:async()=>{}};}
+export async function connect(app){const tables=app==='khao-thi'?officeTables:[...lanTables,...lanMultiRoomTables],dir=process.env[app==='khao-thi'?'KHAO_THI_DATA_DIR':'THI_DATA_DIR'];mkdirSync(dir,{recursive:true});const file=join(dir,'mock.json');const read=()=>existsSync(file)?JSON.parse(readFileSync(file,'utf8')):Object.fromEntries(tables.map(t=>[t,[]]));const client=rows=>Object.fromEntries(tables.map(t=>[t[0].toLowerCase()+t.slice(1),{findMany:async()=>structuredClone(rows[t]),createMany:async({data})=>rows[t].push(...structuredClone(data)),deleteMany:async({where})=>{let k=keyFor(t);rows[t]=rows[t].filter(x=>!where[k].in.includes(x[k]));},update:async({where,data})=>{let k=keyFor(t);const index=rows[t].findIndex(x=>x[k]===where[k]);const row=rows[t][index];Object.assign(row,structuredClone(data));if(t==='ExamRoom'){rows[t].splice(index,1);rows[t].push(row);}}}]));return {$transaction:async fn=>{const rows=read(),result=await fn(client(rows));const tmp=file+'.'+process.pid;writeFileSync(tmp,JSON.stringify(rows));renameSync(tmp,file);return result;},$disconnect:async()=>{}};}
 `);
     writeFileSync(join(dir,'postgres','persistent-auth.mjs'),`import {createSessionRegistry} from './auth-session.mjs';export function createPersistentRegistry(model,app,secret){const r=createSessionRegistry(app,secret);return {...r,revokeWhere:async w=>{for(const [id,s] of r.sessions)if((!w.bundleId||w.bundleId===s.bundleId)&&(!w.code||w.code===s.code)&&(!w.role||(typeof w.role==='object'?w.role.in?.includes(s.role):w.role===s.role)))r.sessions.delete(id);}};}`);
     writeFileSync(join(dir,'postgres','passwords.mjs'),`export {verifyOfficePassword} from '../khao-thi/office-auth.mjs';export {pinHash as hashPin,verifyPin} from '../thi/secure.mjs';`);
@@ -78,7 +78,18 @@ export async function connect(app){const tables=app==='khao-thi'?officeTables:la
     await lo('/room/start','POST',{},chair);
     const pc=assigned.credentials.proctors[0],proctor=(await lo('/auth','POST',{role:'PROCTOR',code:pc.code,pin:pc.pin})).token;
     const pinRes=await req(path+`/rooms/${roomA.id}/pins.xlsx`,'POST');assert.equal(pinRes.status,200);
-    const roster=(await import('../../khao-thi/subject-xlsx.mjs')).readRoomPinsWorkbook(Buffer.from(await pinRes.arrayBuffer()));
+    const {readRoomPinsWorkbook,readCampaignPinsWorkbook}=await import('../../khao-thi/subject-xlsx.mjs');
+    const roster=readRoomPinsWorkbook(Buffer.from(await pinRes.arrayBuffer()));
+    assert.equal((await req(path+'/pins.zip','POST',undefined,false)).status,401);
+    const pinZipRes=await req(path+'/pins.zip','POST');assert.equal(pinZipRes.status,200);
+    assert.match(pinZipRes.headers.get('content-type'),/application\/zip/);
+    const pinZipEntries=unzipOffice(Buffer.from(await pinZipRes.arrayBuffer()),{binary:true});
+    assert.equal(pinZipEntries.size,3);
+    const masterPins=readCampaignPinsWorkbook(pinZipEntries.get('PIN-ky-thi-ZIP-REGRESSION-tong-hop.xlsx'));
+    const roomPinFiles=[...pinZipEntries.entries()].filter(([name])=>name.startsWith('theo-phong/')).map(([,buf])=>readRoomPinsWorkbook(buf));
+    assert.equal(masterPins.length,1);
+    assert.equal(masterPins[0][6],roster[0][5],'Campaign master PIN must match single-room PIN');
+    for(const rf of roomPinFiles) assert.equal(rf[0][5],roster[0][5],'All room sheets must carry the same shared PIN');
     const student=(await lo('/auth','POST',{role:'STUDENT',code:roster[0][1],pin:roster[0][5]})).token;
     await lo("/student/attempt","GET",undefined,student);
     const incident=await lo('/student/incidents','POST',{category:'Thiết bị',message:'Bàn phím không hoạt động'},student);
@@ -98,7 +109,10 @@ export async function connect(app){const tables=app==='khao-thi'?officeTables:la
     const next=await lo('/chair/import-batch','POST',{packages:[{format:'xlsx',content:Buffer.from(await workbook.arrayBuffer()).toString('base64')}]},chair);
     const bid=next.packages[0].bundleId;
     await lo('/chair/assign-package','POST',{bundleId:bid,roomCode:'M1'},chair);
-    await lo('/room/start','POST',{},chair);await lo('/admin/force-stop','POST',{confirm:'STOP_M1',reason:'QA kết thúc ca thi'},chair);await lo('/admin/close','POST',{confirm:'CLOSE_M1'},chair);
+    await lo('/room/start','POST',{},chair);
+    const secondLogin=await lo('/auth','POST',{role:'STUDENT',code:roster[0][1],pin:roster[0][5]});
+    assert.equal(secondLogin.role,'STUDENT','Same shared campaign PIN must work in the second subject/sitting');
+    await lo('/admin/force-stop','POST',{confirm:'STOP_M1',reason:'QA kết thúc ca thi'},chair);await lo('/admin/close','POST',{confirm:'CLOSE_M1'},chair);
     const records=(await lo('/chair/results','GET',undefined,chair)).results;assert.equal(records.length,2);assert(records.every(r=>r.ready));
     const exported=await lo('/chair/export-result','POST',{bundleId:single.bundleId},chair);
     const brokenExam=Buffer.from(exported.examFileBase64,'base64');brokenExam[brokenExam.length-1]^=1;

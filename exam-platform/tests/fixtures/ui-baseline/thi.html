@@ -22,7 +22,8 @@
                         ĐHQG-HCM</small></span></div>
             <div class="lan-hero"><span class="lan-hero-label">CỔNG THI NỘI BỘ UHS</span>
                 <h1>Phòng thi UHS<br /><span>trên mạng LAN.</span></h1>
-                <p class="uhs-hero-lead">Admin đăng ký key kỳ thi và quản trị thiết bị. Chủ tịch điều hành kỳ thi; giám thị và sinh viên đăng nhập theo ca được phân công.</p>
+                <p class="uhs-hero-lead">Admin đăng ký key kỳ thi và quản trị thiết bị. Chủ tịch điều hành kỳ thi; giám
+                    thị và sinh viên đăng nhập theo ca được phân công.</p>
                 <div aria-hidden="true" class="lan-hero-visual">
                     <div class="lan-visual-ring ring-outer"></div>
                     <div class="lan-visual-ring ring-inner"></div>
@@ -38,7 +39,8 @@
                         src="/ui/assets/uhs-emblem.png" /></span><span>UHS · Thi LAN</span></div>
             <section aria-labelledby="entry-heading" class="lan-entry" id="lan-entry">
                 <div class="lan-entry-topbar"><span class="auth-chip">CỔNG THI TRÊN MẠNG LAN</span>
-                    <button class="btn secondary" data-entry-action="global" type="button">Đăng nhập với vai trò khác</button>
+                    <button class="btn secondary" data-entry-action="global" type="button">Đăng nhập với vai trò
+                        khác</button>
                 </div>
                 <div id="entry-lobby">
                     <h2 id="entry-heading">Chọn phòng thi</h2>
@@ -46,29 +48,40 @@
                     <div aria-label="Năm phòng thi" class="lan-room-grid" id="public-room-list"></div>
                 </div>
                 <div class="hidden" id="entry-room-roles">
-                    <button class="lan-entry-back" data-entry-action="back-room" type="button">← Danh sách phòng</button>
+                    <button class="lan-entry-back" data-entry-action="back-room" type="button">← Danh sách
+                        phòng</button>
                     <span class="lan-entry-kicker">PHÒNG ĐÃ CHỌN</span>
                     <h2 id="entry-room-title">Chọn vai trò</h2>
                     <p class="lan-entry-intro" id="entry-room-summary"></p>
                     <div class="lan-role-grid">
-                        <button class="lan-choice-card" data-entry-action="proctor" type="button"><span class="lan-choice-icon" aria-hidden="true">G</span><strong>Giảng viên</strong><small>Đăng nhập để giám sát phòng thi</small></button>
-                        <button class="lan-choice-card" data-entry-action="student" type="button"><span class="lan-choice-icon" aria-hidden="true">S</span><strong>Sinh viên</strong><small>Đăng nhập để vào làm bài</small></button>
+                        <button class="lan-choice-card" data-entry-action="proctor" type="button"><span
+                                class="lan-choice-icon" aria-hidden="true">G</span><strong>Giảng
+                                viên</strong><small>Đăng nhập để giám sát phòng thi</small></button>
+                        <button class="lan-choice-card" data-entry-action="student" type="button"><span
+                                class="lan-choice-icon" aria-hidden="true">S</span><strong>Sinh viên</strong><small>Đăng
+                                nhập để vào làm bài</small></button>
                     </div>
                 </div>
                 <div class="hidden" id="entry-global-roles">
-                    <button class="lan-entry-back" data-entry-action="back-lobby" type="button">← Danh sách phòng</button>
+                    <button class="lan-entry-back" data-entry-action="back-lobby" type="button">← Danh sách
+                        phòng</button>
                     <span class="lan-entry-kicker">TRUY CẬP HỆ THỐNG</span>
                     <h2>Chọn vai trò đăng nhập</h2>
                     <p class="lan-entry-intro">Chọn tài khoản quản lý được cấp cho bạn.</p>
                     <div class="lan-role-grid">
-                        <button class="lan-choice-card" data-entry-action="admin" type="button"><span class="lan-choice-icon" aria-hidden="true">A</span><strong>Admin</strong><small>Đăng ký key kỳ thi và quản trị thiết bị</small></button>
-                        <button class="lan-choice-card" data-entry-action="chair" type="button"><span class="lan-choice-icon" aria-hidden="true">C</span><strong>Chủ tịch</strong><small>Theo dõi và điều hành kỳ thi</small></button>
+                        <button class="lan-choice-card" data-entry-action="admin" type="button"><span
+                                class="lan-choice-icon" aria-hidden="true">A</span><strong>Admin</strong><small>Đăng ký
+                                key kỳ thi và quản trị thiết bị</small></button>
+                        <button class="lan-choice-card" data-entry-action="chair" type="button"><span
+                                class="lan-choice-icon" aria-hidden="true">C</span><strong>Chủ tịch</strong><small>Theo
+                                dõi và điều hành kỳ thi</small></button>
                     </div>
                 </div>
             </section>
             <form aria-describedby="room-auth-error" autocomplete="on" class="auth-card lan-login-card" id="room-login">
                 <span class="auth-chip">CỔNG THI TRÊN MẠNG LAN</span>
-                <button class="lan-entry-back" data-entry-action="back-login" type="button">← Quay lại chọn vai trò</button>
+                <button class="lan-entry-back" data-entry-action="back-login" type="button">← Quay lại chọn vai
+                    trò</button>
                 <h2 id="room-auth-title">Đăng nhập phòng thi</h2>
                 <div class="field"><label for="room-login-code">Mã đăng nhập</label><input autocomplete="username"
                         autofocus="" id="room-login-code" maxlength="50" name="code" placeholder="Nhập mã được cấp"
@@ -79,7 +92,13 @@
                             type="password" /><button aria-label="Hiện mã truy cập" aria-pressed="false"
                             class="lan-pin-toggle" id="toggle-pin" type="button">Hiện</button></div>
                 </div>
-                <div class="field hidden"><label for="room-login-role">Role</label><select id="room-login-role" name="role"><option value="STUDENT">Student</option><option value="PROCTOR">Proctor</option><option value="CHAIR">Chair</option><option value="ADMIN">Admin</option></select></div>
+                <div class="field hidden"><label for="room-login-role">Role</label><select id="room-login-role"
+                        name="role">
+                        <option value="STUDENT">Student</option>
+                        <option value="PROCTOR">Proctor</option>
+                        <option value="CHAIR">Chair</option>
+                        <option value="ADMIN">Admin</option>
+                    </select></div>
                 <p aria-live="polite" class="auth-error hidden" id="room-auth-error" role="alert"></p>
                 <button class="btn lan-login-submit" type="submit"><span>Vào hệ thống</span><svg aria-hidden="true"
                         class="icon">
@@ -93,8 +112,8 @@
     <div class="shell is-locked" id="app-shell" inert="">
         <aside id="sidebar">
             <div class="brand"><span class="brand-badge"><img alt="" aria-hidden="true"
-                        src="/ui/assets/uhs-emblem.png" /></span><span class="brand-copy"><span id="role-brand">Thi LAN</span><span
-                        class="subtitle">UHS · ĐHQG-HCM</span></span></div>
+                        src="/ui/assets/uhs-emblem.png" /></span><span class="brand-copy"><span id="role-brand">Thi
+                        LAN</span><span class="subtitle">UHS · ĐHQG-HCM</span></span></div>
             <div class="nav-kicker">CHỨC NĂNG</div>
             <nav aria-label="Điều hướng ứng dụng" id="role-nav"></nav>
             <div class="sidebar-foot"><span class="health-dot" id="connection-dot"></span><span
@@ -112,7 +131,8 @@
                         <h1 id="headline">Phòng thi</h1>
                     </div>
                 </div>
-                <div class="header-actions"><span class="user-chip hidden" id="active-role-badge" aria-live="polite"></span><button class="btn secondary" id="refresh" type="button"><svg
+                <div class="header-actions"><span class="user-chip hidden" id="active-role-badge"
+                        aria-live="polite"></span><button class="btn secondary" id="refresh" type="button"><svg
                             aria-hidden="true" class="icon">
                             <use href="/icons.svg#refresh"></use>
                         </svg> Làm mới</button><button aria-label="Đăng xuất" class="btn secondary" id="switch-role"
@@ -234,7 +254,8 @@
                                 <option value="visibility">Số lần chuyển hiển thị</option>
                             </select></div>
                     </div>
-                    <div id="chair-proctor-credentials" class="hidden"></div><div id="monitor-room"></div>
+                    <div id="chair-proctor-credentials" class="hidden"></div>
+                    <div id="monitor-room"></div>
                 </div>
             </section>
             <section class="hidden" data-page="incident-actions">
@@ -335,19 +356,26 @@
             <section class="hidden" data-page="admin">
                 <div class="panel">
                     <h2>Đăng ký key kỳ thi</h2>
-                    <p>Nhập file .key mã hóa do Khảo thí cấp để đăng ký kỳ thi và tạo tài khoản Chủ tịch. Admin không nhập gói đề thi.</p>
-                    <div class="field"><label for="campaign-key-file">Key kỳ thi (.key)</label><input id="campaign-key-file" type="file" accept=".key" /></div>
-                    <div class="actions"><button class="btn" id="register-campaign-key" type="button">Đăng ký key và cấp tài khoản Chủ tịch</button></div>
+                    <p>Nhập file .key mã hóa do Khảo thí cấp để đăng ký kỳ thi và tạo tài khoản Chủ tịch. Admin không
+                        nhập gói đề thi.</p>
+                    <div class="field"><label for="campaign-key-file">Key kỳ thi (.key)</label><input
+                            id="campaign-key-file" type="file" accept=".key" /></div>
+                    <div class="actions"><button class="btn" id="register-campaign-key" type="button">Đăng ký key và cấp
+                            tài khoản Chủ tịch</button></div>
                     <div class="hidden" id="issued-role-credentials"></div>
                 </div>
             </section>
             <section class="hidden" data-page="admin-devices">
-                <div class="panel"><h2>Tổng quan ca thi và thiết bị</h2><p>Thông tin theo dõi kỹ thuật, không có chức năng điều hành ca thi.</p>
+                <div class="panel">
+                    <h2>Tổng quan ca thi và thiết bị</h2>
+                    <p>Thông tin theo dõi kỹ thuật, không có chức năng điều hành ca thi.</p>
                     <div id="admin-devices-summary" aria-live="polite">Đang tải…</div>
                 </div>
             </section>
             <section class="hidden" data-page="admin-notices">
-                <div class="panel"><h2>Thông báo thiết bị từ Chủ tịch/Giám thị</h2><p>Chỉ hiển thị các thông báo kỹ thuật được chuyển trực tiếp cho Admin.</p>
+                <div class="panel">
+                    <h2>Thông báo thiết bị từ Chủ tịch/Giám thị</h2>
+                    <p>Chỉ hiển thị các thông báo kỹ thuật được chuyển trực tiếp cho Admin.</p>
                     <div id="admin-device-notices" aria-live="polite">Đang tải…</div>
                 </div>
             </section>
@@ -380,7 +408,8 @@
                 type="button">Đóng</button>
         </div>
         <div id="lan-import-summary"></div>
-        <div class="actions"><button class="btn" id="lan-import-confirm" type="button">Nhập các gói vào danh sách chờ</button>
+        <div class="actions"><button class="btn" id="lan-import-confirm" type="button">Nhập các gói vào danh sách
+                chờ</button>
         </div>
     </dialog>
     <dialog aria-labelledby="lan-student-detail-title" class="lan-preview-dialog" id="lan-student-detail">

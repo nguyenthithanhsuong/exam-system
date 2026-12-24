@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 const read = (p) =>
-  readFileSync(new URL("../../khao-thi/public/" + p, import.meta.url), "utf8");
+  readFileSync(new URL(p === "app.js" ? "../../frontend/runtime/office-controller.js" : p === "index.html" ? "../../tests/fixtures/ui-baseline/khao-thi.html" : "../../khao-thi/public/" + p, import.meta.url), "utf8");
 const source = read("app.js");
 // Exercise the actual rendering functions with an isolated state and minimal DOM doubles.
 function fixture() {
@@ -177,7 +177,7 @@ test("handoff is a flat eight-column table, filters by room and retains export c
   );
   assert.match(
     read("styles.css"),
-    /\.package-toolbar\{[^}]*grid-template-columns:minmax\(180px,1fr\) repeat\(2,minmax\(0,2fr\)\)/,
+    /\.package-toolbar\s*\{[^}]*grid-template-columns:\s*minmax\(180px,\s*1fr\)\s+repeat\(2,\s*minmax\(0,\s*2fr\)\)/,
   );
 });
 test("package timing is based on planned subject schedule, including exact start and end boundaries", () => {

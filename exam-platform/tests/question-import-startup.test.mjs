@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const source = readFileSync(
-  new URL("../khao-thi/public/app.js", import.meta.url),
+  new URL("../frontend/runtime/office-controller.js", import.meta.url),
   "utf8",
 );
 
@@ -34,10 +34,12 @@ test("question import startup resets local review without reading or deleting sh
   assert.equal(context.importPage, 0);
   assert.equal(context.activeImportSource, "");
   assert.equal(context.renders, 1);
-  // New uploads still fetch the current server revision and explicitly replace the stage.
   assert.match(
     source,
     /const latestStage\s*=\s*await api\(['"]\/questions\/import\/draft['"]\);\s*importUpdatedAt\s*=\s*latestStage\.updatedAt;/,
   );
-  assert.match(source, /mode:\s*['"]replace['"],\s*updatedAt:\s*importUpdatedAt/);
+  assert.match(
+    source,
+    /mode:\s*['"]replace['"],\s*updatedAt:\s*importUpdatedAt/,
+  );
 });

@@ -48,7 +48,7 @@ if (!existsSync(join(root, "generated", app, "client.ts")))
   throw Error("Run npm run pg:prepare first");
 const p = spawn(
   process.execPath,
-  ["--import", "tsx", join(root, "start.mjs"), app],
+  [...(process.env.EXAM_LIVE_DEV === "1" ? ["--watch"] : []), "--import", "tsx", join(root, "start.mjs"), app],
   {
     cwd: root,
     env: {

@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFileSync } from "node:fs";
 const src = readFileSync(
-  new URL("../../khao-thi/public/app.js", import.meta.url),
+  new URL("../../frontend/runtime/office-controller.js", import.meta.url),
   "utf8",
 );
 const markup = readFileSync(
-  new URL("../../khao-thi/public/index.html", import.meta.url),
+  new URL("../../tests/fixtures/ui-baseline/khao-thi.html", import.meta.url),
   "utf8",
 );
 const css = readFileSync(
@@ -123,10 +123,10 @@ test("composer identity row, editor before bank and toast style preserve intende
   );
   assert.match(
     css,
-    /\.qa-notice-toast\{position:fixed;left:auto;right:16px;top:16px/,
+    /\.qa-notice-toast\s*\{[^}]*position:\s*fixed;[\s\S]*?left:\s*auto;[\s\S]*?right:\s*16px;[\s\S]*?top:\s*16px/,
   );
-  assert.match(css, /\.qa-toast-dismiss\{[^}]*color:inherit/);
-  assert.match(css, /@keyframes qa-toast-pop/);
+  assert.match(css, /\.qa-toast-dismiss\s*\{[^}]*color:\s*inherit/);
+  assert.match(css, /@keyframes\s+qa-toast-pop\b/);
   assert.match(src, /data-campaign-paper/);
   assert.match(src, /paper-matrix-toolbar|paperMatrixOverride/);
 });

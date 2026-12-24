@@ -100,6 +100,6 @@ Baseline chưa nghiệm thu thi thật. Xem `exam-platform/FILE_SYSTEM_MAP.md` v
 
 ### Cổng Admin Thi LAN và key kỳ thi
 
-- `http://localhost:3001/admin`: đăng ký key kỳ thi (`.key`), tổng quan thiết bị, thông báo thiết bị từ Chủ tịch/Giám thị. Chủ tịch vào `/chutich` để nhập và điều hành gói thi. `/next/lan/` chuyển hướng về `/admin`.
+- `http://localhost:3001/admin`: đăng ký key kỳ thi (`.key`), tổng quan thiết bị, thông báo thiết bị từ Chủ tịch/Giám thị. Chủ tịch vào `/chutich` để nhập và điều hành gói thi.
 - Khảo thí xuất file `key-<ma-ky-thi>.key` (AES-256-GCM envelope hiện hữu, không chứa key bí mật trao đổi). Nếu đã xuất `.examkey.json`, xuất lại từ Khảo thí; không cần sửa DB.
 - `npm run studio:khaothi`, `npm run studio:thi`, `npm run studio`, `npm run all` khởi động Studio nhưng không tự mở tab trình duyệt. Truy cập `http://localhost:5555` hoặc `http://localhost:5556` thủ công.

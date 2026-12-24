@@ -315,6 +315,7 @@
                                             <option>6</option>
                                         </select></div>
                                 </div>
+                            </div>
                                 <div class="question-editor-section">
                                     <h3>02 · Nội dung câu hỏi</h3>
                                     <div class="field" style="margin-top:12px"><label>Nội dung câu hỏi</label><textarea
@@ -685,23 +686,27 @@ LTP,CLO2,3,3"></textarea></div>
                 </div>
             </section>
             <section class="hidden" data-page="handoff">
-                <div class="panel package-toolbar">
-                    <div class="field"><label for="handoff-search">Tìm gói thi</label><input id="handoff-search"
-                            placeholder="Kỳ thi, môn, phòng..." type="search" /></div>
-                    <div class="package-import">
-                        <div class="field"><label for="handoff-campaign-zip">Xuất nhiều gói theo kỳ thi</label><select
-                                id="handoff-campaign-zip"></select></div>
-                        <button class="btn secondary" id="export-campaign-key" type="button">Xuất key kỳ thi (.key)</button>
-                        <button class="btn" id="export-campaign-zip" type="button">Tải ZIP các gói thi</button>
-                    </div>
-                    <div class="package-import">
-                        <div class="field">
-                            <label for="result-file">Nhập gói kết quả từ phòng thi (.exam / JSON / Excel)</label>
-                                <input accept=".exam,.json,.ketqua,.xlsx" id="result-file" multiple=""
-                                type="file" /></div><button class="btn" id="import-results" type="button">Nhập kết quả
-                            thi</button>
-                    </div>
-                </div>
+                <div class="panel handoff-toolbar">
+    <div class="handoff-col">
+        <label for="handoff-search">Tìm gói thi</label>
+        <input id="handoff-search" type="search" placeholder="Kỳ thi, môn, phòng..." />
+    </div>
+
+    <div class="handoff-col">
+        <label for="handoff-campaign-zip">Xuất nhiều gói theo kỳ thi</label>
+        <select id="handoff-campaign-zip"></select>
+        <div class="handoff-actions">
+            <button class="btn secondary" id="export-campaign-key" type="button">Xuất key (.key)</button>
+            <button class="btn" id="export-campaign-zip" type="button">Tải ZIP gói thi</button>
+        </div>
+    </div>
+
+    <div class="handoff-col">
+        <label for="result-file">Nhập kết quả (.exam / JSON / Excel)</label>
+        <input id="result-file" type="file" accept=".exam,.json,.ketqua,.xlsx" multiple />
+        <button class="btn" id="import-results" type="button">Nhập kết quả thi</button>
+    </div>
+</div>
                 <div class="panel package-list">
                     <h2>Danh sách gói thi</h2>
                     <div class="sort-toolbar"><label for="sort-export">Sắp xếp theo</label><select

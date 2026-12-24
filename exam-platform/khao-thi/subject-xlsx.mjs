@@ -127,13 +127,14 @@ export function readOfficeWorkbook(
     if (rows.length > 20001) throw Error("File vượt quá 20.000 dòng");
   }
   const offset = options.introRows || 0;
+  const introTitles = options.introTitles || ["Mã kỳ thi", "Môn thi", "Phòng thi"];
   if (
     offset &&
-    ["Mã kỳ thi", "Môn thi", "Phòng thi"].some(
+    introTitles.some(
       (title, i) => rows[i]?.[0] !== title,
     )
   )
-    throw Error("Thiếu ba dòng thông tin kỳ thi/môn/phòng trong Excel PIN");
+    throw Error("Thiếu ba dòng thông tin đầu trong Excel PIN");
   if (
     !rows.length ||
     !rows[offset] ||
@@ -254,3 +255,18 @@ export const ROOM_PIN_TABLE_HEADERS = [
 ];
 export const readRoomPinsWorkbook = (bytes) =>
   readOfficeWorkbook(bytes, ROOM_PIN_TABLE_HEADERS, { introRows: 3 });
+
+export const CAMPAIGN_PIN_TABLE_HEADERS = [
+  "STT",
+  "MSSV",
+  "Họ",
+  "Tên",
+  "Lớp",
+  "Các môn & phòng thi",
+  "PIN đăng nhập",
+];
+export const readCampaignPinsWorkbook = (bytes) =>
+  readOfficeWorkbook(bytes, CAMPAIGN_PIN_TABLE_HEADERS, {
+    introRows: 3,
+    introTitles: ["Mã kỳ thi", "Tên kỳ thi", "Phạm vi PIN"],
+  });

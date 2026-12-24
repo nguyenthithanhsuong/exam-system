@@ -1,5 +1,3 @@
-// Authenticated LAN envelope carried INSIDE Excel: XLSX is only a wrapper.
-// No secrets/PIN/answers are stored as readable spreadsheet cells.
 import { writeOfficeWorkbook, readOfficeWorkbook } from "./office-xlsx.mjs";
 const HEADERS = ["Loại gói bảo mật", "Thứ tự", "Nội dung mã hóa"];
 const TYPES = {

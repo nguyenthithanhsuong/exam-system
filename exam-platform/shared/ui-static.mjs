@@ -7,17 +7,6 @@ const sharedFiles = new Map([
   ["/ui/design-system.css", ["design-system.css", "text/css; charset=utf-8"]],
   ["/ui/tokens.css", ["tokens.css", "text/css; charset=utf-8"]],
   ["/ui/components.css", ["components.css", "text/css; charset=utf-8"]],
-  ["/ui/components.js", ["components.js", "text/javascript; charset=utf-8"]],
-  [
-    "/ui/question-tree.js",
-    ["question-tree.js", "text/javascript; charset=utf-8"],
-  ],
-  ["/ui/local-date.js", ["local-date.js", "text/javascript; charset=utf-8"]],
-  [
-    "/ui/question-policy.js",
-    ["question-policy.js", "text/javascript; charset=utf-8"],
-  ],
-  ["/ui/page-routes.js", ["page-routes.js", "text/javascript; charset=utf-8"]],
   ["/ui/assets/uhs-emblem.png", ["assets/uhs-emblem.png", "image/png"]],
   ["/ui/assets/uhs-wordmark.png", ["assets/uhs-wordmark.png", "image/png"]],
   [
@@ -28,7 +17,6 @@ const sharedFiles = new Map([
 export const uiPolicy =
   "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self' blob:";
 
-// Explicit public files only. Never expose the application/server/data directory.
 export function serveUiAsset(path, req, res) {
   const entry = sharedFiles.get(path);
   if (!entry) return false;

@@ -1,10 +1,11 @@
-import { syncLocalDates } from "/ui/local-date.js";
+// Next client workflow module. Called once by the React portal after commit.
+import { syncLocalDates } from "../../ui/local-date.js";
 import {
   wordingSignature,
   similarQuestion,
   createQuestionMatcher,
-} from "/ui/question-policy.js";
-import { viewForPath, syncPagePath } from "/ui/page-routes.js";
+} from "../../ui/question-policy.js";
+import { viewForPath, syncPagePath, portalPath } from "../../ui/page-routes.js";
 import {
   bar,
   mountSplitter,
@@ -12,13 +13,18 @@ import {
   mountSearchableSelect,
   allocationStatus,
   mountActionBar,
-} from "/ui/components.js";
+} from "../../ui/components.js";
 import {
   QuestionTree,
   indexQuestionBank,
   mountBankExplorer,
   showQuestionPreview,
-} from "/ui/question-tree.js";
+} from "../../ui/question-tree.js";
+export function initializeOfficeController() {
+// Catch a mismatched/obsolete document before binding any auth or workflow callbacks.
+for (const id of ["connect", "auth-gate", "app-shell", "sort-export-direction", "handoff-search", "result-progress-table", "result-display"]) {
+  if (!document.getElementById(id)) throw Error("Office React document missing #" + id + ". Reload the current Next frontend.");
+}
 const el = (id) => document.getElementById(id),
   html = (s) =>
     String(s ?? "").replace(
@@ -44,8 +50,10 @@ let state = {
 let resultReport = null,
   resultCampaignId = "",
   resultRequest = 0;
+// Result sections are rendered during the first authenticated refresh.
+const resultFolds = new Map();
 let suggested = [],
-  view = viewForPath("khao-thi", location.pathname) || "dashboard",
+  view = viewForPath("khao-thi", portalPath("khao-thi")) || "dashboard",
   activePaper = null,
   activeCampaign = null,
   editingSubject = null,
@@ -1127,10 +1135,18 @@ function canExportCampaignRoom(c, r) {
     : candidates.filter((paper) => !paper.legacyMultiSubject).length === 1
       ? candidates.find((paper) => !paper.legacyMultiSubject)
       : null;
-  return Boolean(p && p.status === "LOCKED" && !p.legacyMultiSubject &&
-    roomSubjectId(c, r) && new Set(p.matrix.map((row) => row.subjectId)).size === 1 &&
-    c.subjectExams?.some((session) => session.subjectId === p.subjectId &&
-      (c.subjectIds.length === 1 || session.plannedStart)));
+  return Boolean(
+    p &&
+    p.status === "LOCKED" &&
+    !p.legacyMultiSubject &&
+    roomSubjectId(c, r) &&
+    new Set(p.matrix.map((row) => row.subjectId)).size === 1 &&
+    c.subjectExams?.some(
+      (session) =>
+        session.subjectId === p.subjectId &&
+        (c.subjectIds.length === 1 || session.plannedStart),
+    ),
+  );
 }
 function paperPicker(c, r, place) {
   const papers = papersForRoom(c, r),
@@ -1282,6 +1298,9 @@ function campaignLifecycleMarkup(c) {
 }
 const handoffFolds = new Map();
 let campaignZipBusy = false;
+let campaignPinsZipBusy = false;
+const campaignPinsZipBtn = () =>
+  document.querySelector("[data-export-campaign-pins]");
 function drawExport() {
   const keyword = (el("handoff-search")?.value || "")
       .trim()
@@ -1290,16 +1309,23 @@ function drawExport() {
     sort = el("sort-export")?.value || "campaign";
   const zipCampaign = el("handoff-campaign-zip"),
     previousCampaign = zipCampaign?.value,
-    zipCampaigns = state.campaigns.filter((c) =>
-      c.rooms.length > 0,
-    );
+    zipCampaigns = state.campaigns.filter((c) => c.rooms.length > 0);
   if (zipCampaign) {
-    zipCampaign.innerHTML = zipCampaigns.map((c) =>
-      `<option value="${html(c.id)}">${html(c.code)} · ${html(c.name)}</option>`,
-    ).join("") || '<option value="">Chưa có gói thi khả dụng</option>';
-    if (zipCampaigns.some((c) => c.id === previousCampaign)) zipCampaign.value = previousCampaign;
+    zipCampaign.innerHTML =
+      zipCampaigns
+        .map(
+          (c) =>
+            `<option value="${html(c.id)}">${html(c.code)} · ${html(c.name)}</option>`,
+        )
+        .join("") || '<option value="">Chưa có gói thi khả dụng</option>';
+    if (zipCampaigns.some((c) => c.id === previousCampaign))
+      zipCampaign.value = previousCampaign;
     zipCampaign.disabled = !zipCampaigns.length;
-    el("export-campaign-zip").disabled = campaignZipBusy || !zipCampaigns.length;
+    el("export-campaign-zip").disabled =
+      campaignZipBusy || !zipCampaigns.length;
+    const pinsBtn = campaignPinsZipBtn();
+    if (pinsBtn)
+      pinsBtn.disabled = campaignPinsZipBusy || !zipCampaigns.length;
     el("export-campaign-key").disabled = !zipCampaigns.length;
   }
   const items = state.campaigns
@@ -1978,7 +2004,7 @@ document.querySelectorAll("[data-view]").forEach(
       window.scrollTo({ top: 0, behavior: "smooth" });
     }),
 );
-el("connect").onclick = () =>
+const loginOffice = () =>
   run(async () => {
     const res = await fetch("/api/auth/login", {
       method: "POST",
@@ -4602,25 +4628,10 @@ document.addEventListener("visibilitychange", () => {
 });
 
 window.addEventListener("popstate", () => {
-  view = viewForPath("khao-thi", location.pathname) || "dashboard";
+  view = viewForPath("khao-thi", portalPath("khao-thi")) || "dashboard";
   showView("replace");
   window.scrollTo(0, 0);
 });
-if (token()) {
-  run(async () => {
-    try {
-      await refresh();
-      showView("replace");
-    } catch (e) {
-      if ([401, 403].includes(e.status)) clearOfficeSession();
-      authenticated(false);
-      throw e;
-    } finally {
-      el("auth-gate").classList.remove("auth-restoring");
-    }
-  });
-} else el("auth-gate").classList.remove("auth-restoring");
-showView("replace");
 
 function closeEvidence() {
   el("incident-dialog").close();
@@ -4998,7 +5009,7 @@ el("excel-batch-apply").onclick = () =>
         r.reused
           ? `Danh sách ${kind === "students" ? "sinh viên" : "giám thị"} đã có (${r.count}). Giữ nguyên danh sách và PIN; tiếp tục phân phòng môn đã chọn.`
           : kind === "students"
-            ? `Đã nhập ${r.count} sinh viên, chưa cấp PIN. Phân phòng xong, vào Xuất gói → Xuất PIN (Excel) cho từng phòng.`
+            ? `Đã nhập ${r.count} sinh viên. Mỗi sinh viên dùng chung 01 mã PIN cho cả kỳ thi; phân phòng xong vào Gói thi → Tải ZIP PIN sinh viên.`
             : `Đã cập nhật danh sách ${r.count} giám thị (chỉ để phân công, không tạo tài khoản).`,
       );
     }
@@ -5319,7 +5330,7 @@ async function exportRoomStudentPins(id) {
   const [campaignId, roomId] = id.split(":");
   if (
     !(await confirmUi(
-      "Xuất danh sách PIN Excel của phòng này? File chứa mã đăng nhập bí mật, chỉ phát riêng cho từng sinh viên.",
+      "Xuất danh sách PIN Excel của phòng này? Mỗi sinh viên dùng chung 01 mã PIN duy nhất cho toàn bộ các môn trong kỳ thi. File chứa mã bí mật, chỉ phát riêng cho từng sinh viên.",
     ))
   )
     return;
@@ -5347,7 +5358,7 @@ async function exportRoomStudentPins(id) {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(href), 1200);
   notice(
-    `Đã tải Excel PIN cho phòng ${file?.physicalCode || ""}. Tải lại không tự thay đổi PIN.`,
+    `Đã tải Excel PIN cho phòng ${file?.physicalCode || ""} (PIN dùng chung cả kỳ thi; tải lại không tự thay đổi PIN).`,
   );
 }
 document.addEventListener("click", (e) => {
@@ -5486,23 +5497,45 @@ el("subject-open-create").onclick = () => {
 };
 el("handoff-search").oninput = drawExport;
 el("sort-export-direction").onchange = drawExport;
-el("export-campaign-key").onclick = () => run(async () => {
-  const campaign=byId(state.campaigns,el("handoff-campaign-zip").value);
-  if(!campaign) throw Error("Chọn kỳ thi");
-  if(!(await confirmUi("Xuất key chứa toàn bộ ca đã phân phòng? Chốt danh sách và lịch trước khi cấp key. Key không chứa đề hoặc PIN."))) return;
-  const r=await api(`/campaigns/${encodeURIComponent(campaign.id)}/handoff-key`,"POST",{});
-  download(`key-${campaign.code.replace(/[^A-Za-z0-9_-]/g,"_")}.key`,r.envelope,"application/octet-stream");
-  notice("Đã xuất key kỳ thi để Admin cấp tài khoản Chủ tịch");
-});
+el("export-campaign-key").onclick = () =>
+  run(async () => {
+    const campaign = byId(state.campaigns, el("handoff-campaign-zip").value);
+    if (!campaign) throw Error("Chọn kỳ thi");
+    if (
+      !(await confirmUi(
+        "Xuất key chứa toàn bộ ca đã phân phòng? Chốt danh sách và lịch trước khi cấp key. Key không chứa đề hoặc PIN.",
+      ))
+    )
+      return;
+    const r = await api(
+      `/campaigns/${encodeURIComponent(campaign.id)}/handoff-key`,
+      "POST",
+      {},
+    );
+    download(
+      `key-${campaign.code.replace(/[^A-Za-z0-9_-]/g, "_")}.key`,
+      r.envelope,
+      "application/octet-stream",
+    );
+    notice("Đã xuất key kỳ thi để Admin cấp tài khoản Chủ tịch");
+  });
 el("export-campaign-zip").onclick = () =>
   run(async () => {
     const campaignId = el("handoff-campaign-zip").value,
       campaign = byId(state.campaigns, campaignId);
     if (!campaign) throw Error("Chọn kỳ thi cần xuất");
-    const eligible = campaign.rooms.filter((room) => canExportCampaignRoom(campaign, room));
-    if (!eligible.length) throw Error("Kỳ thi chưa có phòng đủ điều kiện xuất gói");
+    const eligible = campaign.rooms.filter((room) =>
+      canExportCampaignRoom(campaign, room),
+    );
+    if (!eligible.length)
+      throw Error("Kỳ thi chưa có phòng đủ điều kiện xuất gói");
     const skipped = campaign.rooms.length - eligible.length;
-    if (!(await confirmUi(`Xuất ${eligible.length}/${campaign.rooms.length} gói của ${campaign.code} · ${campaign.name} vào một file ZIP? ${skipped ? `${skipped} phòng chưa đủ điều kiện sẽ được bỏ qua. ` : ""}Gói đã phát hành được tải lại.`))) return;
+    if (
+      !(await confirmUi(
+        `Xuất ${eligible.length}/${campaign.rooms.length} gói của ${campaign.code} · ${campaign.name} vào một file ZIP? ${skipped ? `${skipped} phòng chưa đủ điều kiện sẽ được bỏ qua. ` : ""}Gói đã phát hành được tải lại.`,
+      ))
+    )
+      return;
     if (campaignZipBusy) return;
     campaignZipBusy = true;
     const zipButton = el("export-campaign-zip");
@@ -5510,21 +5543,28 @@ el("export-campaign-zip").onclick = () =>
     zipButton.setAttribute("aria-busy", "true");
     zipButton.textContent = "Đang tạo ZIP…";
     try {
-    const response = await fetch(`/api/campaigns/${encodeURIComponent(campaignId)}/export.zip`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${await officeAccess()}` },
-    });
-    if (!response.ok) {
-      const err = await response.json().catch(() => ({}));
-      throw Error(err.error || `Không xuất được gói ZIP (HTTP ${response.status})`);
-    }
-    const blob = await response.blob(), url = URL.createObjectURL(blob), anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `goi-thi-${campaign.code.replace(/[^A-Za-z0-9_-]/g, "_")}.zip`;
-    anchor.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    notice(`Đã tải ZIP các gói thi của ${campaign.name}`);
-    await refresh();
+      const response = await fetch(
+        `/api/campaigns/${encodeURIComponent(campaignId)}/export.zip`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${await officeAccess()}` },
+        },
+      );
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw Error(
+          err.error || `Không xuất được gói ZIP (HTTP ${response.status})`,
+        );
+      }
+      const blob = await response.blob(),
+        url = URL.createObjectURL(blob),
+        anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `goi-thi-${campaign.code.replace(/[^A-Za-z0-9_-]/g, "_")}.zip`;
+      anchor.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      notice(`Đã tải ZIP các gói thi của ${campaign.name}`);
+      await refresh();
     } finally {
       campaignZipBusy = false;
       zipButton.removeAttribute("aria-busy");
@@ -5532,6 +5572,65 @@ el("export-campaign-zip").onclick = () =>
       zipButton.disabled = !el("handoff-campaign-zip").value;
     }
   });
+document.addEventListener("click", (e) => {
+  const pinsButton = e.target.closest("[data-export-campaign-pins]");
+  if (!pinsButton || pinsButton.disabled) return;
+  void run(async () => {
+    const campaignId = el("handoff-campaign-zip").value,
+      campaign = byId(state.campaigns, campaignId);
+    if (!campaign) throw Error("Chọn kỳ thi cần xuất PIN");
+    const roomsWithStudents = campaign.rooms.filter(
+      (r) => r.students?.length > 0,
+    );
+    if (!roomsWithStudents.length)
+      throw Error("Kỳ thi chưa có phòng nào được phân sinh viên để xuất PIN");
+    const studentCount = new Set(
+      roomsWithStudents.flatMap((r) => r.students),
+    ).size;
+    if (
+      !(await confirmUi(
+        `Xuất ZIP danh sách PIN sinh viên của ${campaign.code} · ${campaign.name} (${studentCount} sinh viên / ${roomsWithStudents.length} phòng)? Mỗi sinh viên dùng duy nhất 01 mã PIN chung cho tất cả các môn trong kỳ thi (gồm 1 file tổng hợp toàn kỳ thi và các file theo phòng). Tải lại không làm đổi PIN.`,
+      ))
+    )
+      return;
+    if (campaignPinsZipBusy) return;
+    campaignPinsZipBusy = true;
+    pinsButton.disabled = true;
+    pinsButton.setAttribute("aria-busy", "true");
+    pinsButton.textContent = "Đang tạo ZIP PIN…";
+    try {
+      const response = await fetch(
+        `/api/campaigns/${encodeURIComponent(campaignId)}/pins.zip`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${await officeAccess()}` },
+        },
+      );
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw Error(
+          err.error || `Không xuất được ZIP PIN (HTTP ${response.status})`,
+        );
+      }
+      const blob = await response.blob(),
+        url = URL.createObjectURL(blob),
+        anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `pin-sinh-vien-${campaign.code.replace(/[^A-Za-z0-9_-]/g, "_")}.zip`;
+      anchor.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      notice(
+        `Đã tải ZIP PIN sinh viên của ${campaign.name} (01 PIN dùng chung toàn kỳ thi cho mỗi sinh viên)`,
+      );
+      await refresh();
+    } finally {
+      campaignPinsZipBusy = false;
+      pinsButton.removeAttribute("aria-busy");
+      pinsButton.textContent = "Tải ZIP PIN sinh viên";
+      pinsButton.disabled = !el("handoff-campaign-zip").value;
+    }
+  });
+});
 setInterval(() => {
   if (view !== "handoff") return;
   const now = Date.now();
@@ -5582,19 +5681,17 @@ async function renderOfficeIncidents(target = null) {
   }
   const reports = await incidentReports;
   if (request !== incidentRequest || source !== state) return;
-  const incidents = reports
-    .filter(Boolean)
-    .flatMap(({ c, report }) =>
-      (report.rooms || []).flatMap((r) =>
-        (r.incidents || []).map((i) => ({
-          ...i,
-          campaign: c,
-          room: r,
-          subjectId:
-            r.subjectId || r.paperSnapshot?.subjectId || roomSubjectId(c, r),
-        })),
-      ),
-    );
+  const incidents = reports.filter(Boolean).flatMap(({ c, report }) =>
+    (report.rooms || []).flatMap((r) =>
+      (r.incidents || []).map((i) => ({
+        ...i,
+        campaign: c,
+        room: r,
+        subjectId:
+          r.subjectId || r.paperSnapshot?.subjectId || roomSubjectId(c, r),
+      })),
+    ),
+  );
   const code = (val("office-incident-search") || "").toLocaleLowerCase("vi"),
     oldCampaign = target?.campaignId ?? val("incident-campaign-filter"),
     oldSubject = target?.subjectId ?? val("incident-subject-filter"),
@@ -5735,7 +5832,6 @@ function mergedSubjectPreview(labels, rows) {
   );
   return table(labels, body);
 }
-const resultFolds = new Map();
 function renderResultProgress() {
   const keyword = val("result-progress-search").trim().toLocaleLowerCase("vi"),
     sort = val("result-progress-sort"),
@@ -6117,3 +6213,21 @@ new MutationObserver(() => {
   attributes: true,
   attributeFilter: ["open"],
 });
+// Start navigation and auth only after every state binding and UI listener exists.
+showView("replace");
+el("connect").onclick = loginOffice;
+if (token()) {
+  run(async () => {
+    try {
+      await refresh();
+      showView("replace");
+    } catch (e) {
+      if ([401, 403].includes(e.status)) clearOfficeSession();
+      authenticated(false);
+      throw e;
+    } finally {
+      el("auth-gate").classList.remove("auth-restoring");
+    }
+  });
+} else el("auth-gate").classList.remove("auth-restoring");
+}

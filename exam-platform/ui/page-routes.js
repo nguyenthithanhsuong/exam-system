@@ -1,4 +1,3 @@
-// URL contract for the original UI. No page grants API permissions.
 const views = Object.freeze({
   "khao-thi": Object.freeze([
     "dashboard",
@@ -36,8 +35,6 @@ const roomSlug = (value) =>
     .toUpperCase()
     .replace(/[^A-Z0-9-]/g, "");
 
-// LAN URLs identify the scope before authentication. API authorization still
-// binds the resulting session to the campaign or room in PostgreSQL.
 export function lanRouteForPath(path) {
   if (typeof path !== "string" || !path.startsWith("/") || path.includes("%"))
     return null;
@@ -82,6 +79,75 @@ export function pathForView(app, view) {
     ? `/${view}`
     : null;
 }
+function isPortalPath(app, path) {
+  if (typeof path !== "string") return false;
+  if (app === "khao-thi") return /^\/office(?:\/|$)/.test(path);
+  if (app === "thi")
+    return path === "/" || /^\/(?:lan|admin|chair|proctor|student)(?:\/|$)/.test(path);
+  return false;
+}
+// The React shell is one hydrated document per portal. Encode the old
+// logical routes in its query so reload/back/forward keep the correct page.
+export function portalPath(app, location = globalThis.location) {
+  const path = location.pathname;
+  if (!isPortalPath(app, path)) return path;
+  const params = new URLSearchParams(location.search || "");
+  if (app === "khao-thi") {
+    const view = params.get("view");
+    return pathForView(app, view) || "/";
+  }
+  const route = params.get("route");
+  if (route && (lanRouteForPath(route) || viewForPath("thi", route))) return route;
+  if (/^\/admin\/?$/.test(path)) return "/admin";
+  if (/^\/chair\/?$/.test(path)) return "/chutich";
+  const room = params.get("room") || "";
+  if (/^[a-zA-Z0-9-]{1,32}$/.test(room)) {
+    if (/^\/student\/?$/.test(path)) return pathForLanRole("STUDENT", room);
+    if (/^\/proctor\/?$/.test(path)) return pathForLanRole("PROCTOR", room);
+  }
+  return "/";
+}
+export function writePortalPath(app, logicalPath, mode = "push", location = globalThis.location, history = globalThis.history) {
+  let target = logicalPath;
+  if (isPortalPath(app, location.pathname)) {
+    // Retain the exact physical Next page to avoid remounting the workflow.
+    const query = new URLSearchParams();
+    if (app === "khao-thi") {
+      const view = viewForPath(app, logicalPath);
+      if (view) query.set("view", view);
+    } else if (location.pathname !== "/" || logicalPath !== "/") {
+      query.set("route", logicalPath);
+    }
+    const qs = query.toString();
+    target = qs ? location.pathname + "?" + qs : location.pathname;
+  } else if (new URLSearchParams(location.search || "").get("legacy") === "1") {
+    target += "?legacy=1";
+  }
+  if (target !== location.pathname + (location.search || ""))
+    history[mode === "replace" ? "replaceState" : "pushState"](null, "", target);
+}
+// Map old document entry URLs to React. Never route API, docs or assets.
+export function reactEntryForPath(app, path, roomCodes = "M1,M2,M3,M4,M5") {
+  if (app === "khao-thi") {
+    if (path === "/" || path === "/index.html") return "/office/";
+    const view = viewForPath(app, path);
+    return view ? "/office/?view=" + encodeURIComponent(view) : null;
+  }
+  if (app !== "thi") return null;
+  if (path === "/index.html") return "/";
+  if (path === "/" || /^\/(lan|student|admin|chair|proctor)(?:\/|$)/.test(path))
+    return null;
+  const canonical = path.replace(/\/$/, "");
+  if (["/chutich", "/login"].includes(canonical))
+    return "/?route=" + encodeURIComponent(canonical);
+  if (viewForPath("thi", canonical)) return "/";
+  const route = lanRouteForPath(canonical);
+  const allowed = String(roomCodes).toUpperCase().split(",").map(s => s.trim());
+  if (route?.roomCode && (allowed.includes(route.roomCode) ||
+      ["proctor-login", "student-login"].includes(route.view)))
+    return "/?route=" + encodeURIComponent(canonical);
+  return null;
+}
 export function syncPagePath(
   app,
   view,
@@ -90,28 +156,50 @@ export function syncPagePath(
   history = globalThis.history,
 ) {
   const path = pathForView(app, view);
-  if (!path || location.pathname === path) return;
-  const replace = mode === "replace" || !viewForPath(app, location.pathname);
-  history[replace ? "replaceState" : "pushState"](null, "", path);
+  const current = portalPath(app, location);
+  if (!path || current === path) return;
+  const replace = mode === "replace" || !viewForPath(app, current);
+  writePortalPath(app, path, replace ? "replace" : "push", location, history);
 }
 export function lanViewForRole(requested, role, hasQuestions = false) {
-  if (role === "admin") return ["admin","admin-devices","admin-notices"].includes(requested) ? requested : "admin";
-  if (["chair","proctor"].includes(role)) return ["monitor","incident-actions","incidents","help",...(role==="chair"?["timeline"]:[])].includes(requested) ? requested : "monitor";
+  if (role === "admin")
+    return ["admin", "admin-devices", "admin-notices"].includes(requested)
+      ? requested
+      : "admin";
+  if (["chair", "proctor"].includes(role))
+    return [
+      "monitor",
+      "incident-actions",
+      "incidents",
+      "help",
+      ...(role === "chair" ? ["timeline"] : []),
+    ].includes(requested)
+      ? requested
+      : "monitor";
   if (role === "student")
     return requested === "exam" && hasQuestions ? "exam" : "student";
   return null;
 }
 
-// Session storage is only a credential cache, never an authority for role UI.
 export function verifiedLanActor(prior, me) {
   const role = String(me?.role || "").toUpperCase();
-  if (!["ADMIN", "CHAIR", "PROCTOR", "STUDENT"].includes(role) ||
-      role !== String(prior?.role || "").toUpperCase() ||
-      !me?.code || me.code !== prior.code) {
+  if (
+    !["ADMIN", "CHAIR", "PROCTOR", "STUDENT"].includes(role) ||
+    role !== String(prior?.role || "").toUpperCase() ||
+    !me?.code ||
+    me.code !== prior.code
+  ) {
     throw Object.assign(Error("Phiên đăng nhập không khớp"), { status: 401 });
   }
   return { ...prior, role, code: me.code, name: me.name || prior.name };
 }
 export function lanRoleBadge(role) {
-  return ({ADMIN: "Admin", CHAIR: "Chủ tịch", PROCTOR: "Giám thị", STUDENT: "Sinh viên"})[String(role || "").toUpperCase()] || "";
+  return (
+    {
+      ADMIN: "Admin",
+      CHAIR: "Chủ tịch",
+      PROCTOR: "Giám thị",
+      STUDENT: "Sinh viên",
+    }[String(role || "").toUpperCase()] || ""
+  );
 }

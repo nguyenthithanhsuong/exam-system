@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { existsSync } from "node:fs";
 import net from "node:net";
 import assert from "node:assert/strict";
+import { portalPath } from "../../ui/page-routes.js";
 async function freePort() {
   const s = net.createServer();
   await new Promise((r) => s.listen(0, "127.0.0.1", r));
@@ -42,15 +43,15 @@ export async function browserSmoke({
     await p.locator("#office-password").fill(officePassword);
     await p.locator("#connect").click();
     await p.locator("#auth-gate").waitFor({ state: "hidden", timeout: 30000 });
-    assert.equal(new URL(p.url()).pathname, "/subjects");
+    assert.equal(portalPath("khao-thi",new URL(p.url())), "/subjects");
     assert(await p.locator("[data-page=subjects]").isVisible());
     await p.locator("[data-view=questions]").click();
-    assert.equal(new URL(p.url()).pathname, "/questions");
+    assert.equal(portalPath("khao-thi",new URL(p.url())), "/questions");
     await p.goBack();
-    assert.equal(new URL(p.url()).pathname, "/subjects");
+    assert.equal(portalPath("khao-thi",new URL(p.url())), "/subjects");
     assert(await p.locator("[data-page=subjects]").isVisible());
     await p.goForward();
-    assert.equal(new URL(p.url()).pathname, "/questions");
+    assert.equal(portalPath("khao-thi",new URL(p.url())), "/questions");
     await p.reload();
     await p.locator("#auth-gate").waitFor({ state: "hidden", timeout: 30000 });
     assert(await p.locator("[data-page=questions]").isVisible());
@@ -66,7 +67,7 @@ export async function browserSmoke({
     ]) {
       await p.locator(`[data-view="${view}"]`).click();
       assert(await p.locator(`[data-page="${view}"]`).isVisible());
-      assert.equal(new URL(p.url()).pathname, "/" + view);
+      assert.equal(portalPath("khao-thi",new URL(p.url())), "/" + view);
     } // Schedule editor: dates have no clock, each subject has independent time fields.
     await p.locator('[data-view="campaigns"]').click();
     const editor = p.locator('[data-page="campaigns"] .editor-fold');

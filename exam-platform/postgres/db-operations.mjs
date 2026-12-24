@@ -6,6 +6,7 @@ import { connect } from "./client.mjs";
 import {
   officeTables,
   lanTables,
+  lanMultiRoomTables,
   readTables,
   replaceTables,
   canonical,
@@ -29,7 +30,7 @@ const folder = fileURLToPath(
   new URL("../outputs/postgres-testing/", import.meta.url),
 );
 const baseline = join(folder, "snapshot.json");
-const kinds = { "khao-thi": officeTables, thi: lanTables };
+const kinds = { "khao-thi": officeTables, thi: [...lanTables, ...lanMultiRoomTables] };
 const scope = opt("scope");
 if (scope && !Object.hasOwn(kinds, scope)) throw Error("Invalid scope");
 const names = scope ? [scope] : Object.keys(kinds);
@@ -171,6 +172,10 @@ try {
       (tx) => readTables(tx, kinds[a]),
       options,
     );
+  if (current.thi && !["status", "snapshot"].includes(action) &&
+      lanMultiRoomTables.some(t => current.thi[t]?.length)) {
+    throw Error("Normalized LAN data present: automatic clean/restore/cascade is blocked until its multi-room policy is migrated. Use a verified PostgreSQL backup.");
+  }
   if (action === "status")
     console.log(
       JSON.stringify(

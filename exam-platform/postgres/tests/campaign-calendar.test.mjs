@@ -114,7 +114,7 @@ test("Postgres codec persists the calendar and both subject schedules; archive u
 });
 test("campaign editor shows two date-only fields, subject schedule includes end time and legacy range can be inferred", () => {
   const html = readFileSync(
-    new URL("../../khao-thi/public/index.html", import.meta.url),
+    new URL("../../tests/fixtures/ui-baseline/khao-thi.html", import.meta.url),
     "utf8",
   );
   const form = html.split('id="form-campaign"')[1].split("</form>")[0];
@@ -128,7 +128,7 @@ test("campaign editor shows two date-only fields, subject schedule includes end 
   );
   assert.doesNotMatch(form, /name="durationMinutes"|type="datetime-local"/);
   const src = readFileSync(
-    new URL("../../khao-thi/public/app.js", import.meta.url),
+    new URL("../../frontend/runtime/office-controller.js", import.meta.url),
     "utf8",
   );
   const code = src.slice(
