@@ -2336,19 +2336,16 @@ el("question-import-commit").onclick = () =>
       if (i % 100 === 99)
         await new Promise((resolve) => setTimeout(resolve, 0));
     }
-    if (
-      near &&
-      !(await confirmUi(
-        `Cảnh báo: phát hiện câu tương tự ${near.score}%: ${near.stem}. Tiếp tục nhập?`,
-      ))
-    )
-      return;
-    if (
-      !(await confirmUi(
-        `Nhập ${selected.length} câu đang chọn vào ngân hàng? Câu trùng sẽ được bỏ qua.`,
-      ))
-    )
-      return;
+    const warning = near
+  ? `Cảnh báo: phát hiện câu tương tự ${near.score}%: ${near.stem}. `
+  : "";
+
+if (
+  !(await confirmUi(
+    `${warning}Tiếp tục nhập ${selected.length} câu đang chọn vào ngân hàng? Câu trùng sẽ được bỏ qua.`,
+  ))
+)
+  return;
     const result = await api("/questions/import/draft/commit", "POST", {
       updatedAt: importUpdatedAt,
     });
@@ -5281,25 +5278,53 @@ function confirmUi(message) {
 function confirmHandoff(title, content, action) {
   const modal = el("handoff-confirm-dialog");
   if (modal.open) return Promise.resolve(false);
+
   el("handoff-heading").textContent = title;
   el("handoff-preview").innerHTML = content;
   el("handoff-accept").disabled = false;
   el("handoff-accept").textContent = action || "Xác nhận";
+
   return new Promise((resolve) => {
-    let done = false;
-    const finish = (value) => {
-      if (done) return;
-      done = true;
+    let closing = false,
+      completed = false,
+      result = false;
+
+    const cleanup = () => {
       modal.removeEventListener("close", onClose);
+      modal.removeEventListener("cancel", onCancel);
       el("handoff-cancel").onclick = null;
       el("handoff-accept").onclick = null;
-      if (modal.open) modal.close();
-      resolve(value);
     };
-    const onClose = () => finish(false);
+
+    const complete = () => {
+      if (completed) return;
+      completed = true;
+      cleanup();
+      resolve(result);
+    };
+
+    const onClose = () => complete();
+
+    const onCancel = () => {
+      result = false;
+    };
+
+    const finish = (value) => {
+      if (closing || completed) return;
+
+      closing = true;
+      result = value;
+
+      if (modal.open) modal.close();
+      else complete();
+    };
+
     modal.addEventListener("close", onClose, { once: true });
+    modal.addEventListener("cancel", onCancel, { once: true });
+
     el("handoff-cancel").onclick = () => finish(false);
     el("handoff-accept").onclick = () => finish(true);
+
     modal.showModal();
   });
 }

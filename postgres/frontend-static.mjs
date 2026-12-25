@@ -159,7 +159,7 @@ export function createFrontendHandler(app, { directory = root, preferNext = true
     if (!existsSync(directory))
       return sendError(
         503,
-        "Chưa build frontend. Chạy npm --prefix frontend run build.",
+        "Frontend chưa build. Chạy npm run build:all.",
       );
     let actual, info;
     try {
