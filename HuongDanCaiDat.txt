@@ -1,202 +1,94 @@
-﻿HƯỚNG DẪN CÀI ĐẶT NHANH — EXAM-SYSTEM
-Hệ thống Khảo thí và Thi LAN
-Trường Đại học Khoa học Sức khỏe — ĐHQG TP.HCM
-Cập nhật: 28/11/2026
-Dành cho Windows 10/11 (PowerShell)
+HUONG DAN CAI DAT — EXAM SYSTEM — FLATTENED ROOT
+Khao thi + Thi LAN | Windows PowerShell | Node 24.15.x (<25) | Docker Desktop + Compose.
+Ban nay phuc vu phat trien/kiem thu; khong tu dong dong nghia da nghiem thu thi that.
+Tat ca lenh duoi day chay tai repository root (thu muc chua package.json).
 
-MỤC TIÊU
-Cài đặt và sử dụng hai ứng dụng Khảo thí và Thi LAN với backend NestJS,
-REST API, Swagger, PostgreSQL 16 (Docker), Prisma ORM, JWT/refresh token,
-Argon2id và Socket.IO. Frontend hiện vẫn dùng HTML/CSS/JavaScript.
-Không cần cài hoặc chạy Prototype, Next.js, React hay Tailwind.
-Hướng dẫn dùng cho môi trường phát triển/demo; chưa chứng nhận thi thật.
-
-1. CHUẨN BỊ (CHỈ LÀM MỘT LẦN)
-- Cài Node.js 24.15.0 trở lên trong dòng 24.x: https://nodejs.org
-- Cài Docker Desktop và Docker Compose >= 2.30. Mở Docker Desktop.
-- Cài Git nếu dùng git clone; không cần Git nếu nhận ZIP.
-- Word/Excel để soạn hoặc đọc biểu mẫu (không bắt buộc trên máy chủ).
-
-Mở PowerShell và kiểm tra:
+1. CAI DAT / CAP NHAT
     node -v
-    npm -v
-    docker version
     docker compose version
-
-2. LẤY SOURCE, CÀI THƯ VIỆN VÀ KHỞI TẠO DATABASE
-Giải nén ZIP thành thư mục exam-system hoặc clone repository của nhóm.
-Bảo đảm có exam-platform\package.json và exam-platform\postgres\package.json.
-Mở PowerShell tại thư mục exam-system, chạy lần lượt:
-
-    cd .\exam-platform
     npm ci
-    npm run setup
-    npm --prefix postgres ci
-    npm --prefix postgres run setup:env
+    npm run setup:system
+    npm run setup:postgres
+    npm --prefix frontend ci
+    npx --no-install playwright-core install chromium
+
+setup:system chi tao khao-thi/.env va thi/.env neu chua co; khong ghi de secret/cau hinh ton tai.
+setup:postgres cai dependency PostgreSQL, khoi dong hai DB, generate Prisma Client va deploy migrations.
+Neu da co du lieu: dung app/Studio, backup ca hai DB va cac .env truoc khi cap nhat.
+Khong reset/clean/seed lai, khong xoa volume, khong doi EXAM_TRANSFER_KEY khi con goi thi cu.
+
+2. CHAY UNG DUNG
+    npm run all                 # 4 tab: 2 app + 2 Studio
+    npm run dev                 # 2 app
+    npm run studio              # 2 Studio
+    npm run dev:khaothi         # Khảo thí rieng, port 3000
+    npm run dev:thi             # Thi LAN rieng, port 3001
+    npm run studio:khaothi      # Studio Khảo thí, port 5555
+    npm run studio:thi          # Studio Thi LAN, port 5556
+
+Launcher live (gateway + Next.js) neu can kiem thu giao dien Next:
+    npm run dev:live
+    npm run all:live
+    npm run studio:live
+
+Khong chay Docker app va dev server dong thoi tren cung cong.
+Swagger: /docs tren moi app.
+
+3. POSTGRESQL / DOCKER
     npm run db:up
-    npm --prefix postgres run db:generate
-    npm run db:migrate
-
-Dừng nếu bất kỳ lệnh nào báo lỗi. Cần giữ package-lock.json ở cả
-exam-platform và postgres để cài đúng phiên bản dependency.
-
-Có thể thay các bước từ npm --prefix postgres ci trở đi bằng:
-    npm run pg:prepare
-Lệnh này dùng npm install (không phải npm ci), nên ưu tiên các bước trên
-khi đã có lockfile.
-
-Cấu hình được tạo nếu chưa tồn tại:
-    khao-thi\.env
-    thi\.env
-    postgres\.env
-Giữ kín cả ba file. EXAM_TRANSFER_KEY của Khảo thí và Thi LAN phải khớp.
-Không tạo lại postgres\.env nếu database volume cũ còn tồn tại.
-
-Database độc lập:
-    Khảo thí : exam_office, localhost:5545
-    Thi LAN : exam_lan, localhost:5546
-Docker lưu PostgreSQL trong named volumes; không dùng file SQLite làm
-runtime mặc định. Không cần mở cổng database ra mạng LAN.
-
-Nếu đã chuyển dữ liệu sang PostgreSQL và đang sử dụng bình thường:
-KHÔNG import lại, KHÔNG clean, KHÔNG seed lại, KHÔNG tạo lại volume.
-Nếu còn dữ liệu SQLite chưa chuyển, sao lưu và dùng hướng dẫn migration
-trong postgres\README_MIGRATION.md (phần import, không áp dụng các hướng
-dẫn Next.js cũ). Không tự ghi đè database đích.
-
-3. TÀI KHOẢN LẦN ĐẦU
-Vẫn tại exam-platform, kiểm tra tài khoản quản trị Khảo thí:
-    npm run seed:admin
-Nếu chưa có, tạo lần đầu:
-    npm run seed:admin:apply
-    Mã đăng nhập: khaothi
-    Mật khẩu: in một lần trên PowerShell khi tạo.
-
-ADMIN Thi LAN (cán bộ điều hành):
-    Mã: ADMIN
-    PIN/token: ROOM_ADMIN_TOKEN trong thi\.env.
-
-Giữ kín mật khẩu, PIN quản trị, khóa mã hóa, file .env và danh sách PIN.
-Nếu tài khoản đã có thì không chạy lại lệnh tạo lần đầu.
-Sinh viên và giám thị dùng mã và PIN được cấp cho ca thi; không dùng
-chung tài khoản sinh viên mặc định. Không cần SSO.
-
-4. KHỞI ĐỘNG HẰNG NGÀY
-Mở Docker Desktop. Tại exam-platform:
-    npm run db:up
-
-Mở hai cửa sổ PowerShell tại exam-platform:
-    npm run dev:khao-thi
-    npm run dev:thi
-Truy cập lần lượt http://localhost:3000 và http://localhost:3001.
-
-Hoặc chạy cả hai ứng dụng tại thư mục gốc exam-system:
-    npm --prefix exam-platform run db:up
-    npm run dev:system
-Launcher mở thêm hai phiên Prisma Studio trên Windows.
-Dừng ứng dụng và các cửa sổ Studio bằng Ctrl+C khi không dùng.
-
-Kiểm tra API (khi hai ứng dụng đang chạy):
-    Invoke-RestMethod http://localhost:3000/api/health
-    Invoke-RestMethod http://localhost:3001/api/health
-Kết quả phải có database = postgresql.
-Swagger: http://localhost:3000/docs và http://localhost:3001/docs.
-
-TÙY CHỌN: chạy cả app trong Docker thay cho dev trên host.
-Dừng hai dev server trước để tránh trùng port. Tại exam-platform:
-    npm run docker:up
-    npm run docker:status
-    npm run docker:logs
-Dừng Docker stack:
-    npm run docker:down
-Không thêm -v. Lệnh dừng giữ nguyên database volume.
-Deployment toàn bộ app trong Docker vẫn cần nghiệm thu trên máy đích.
-
-5. CHO SINH VIÊN / GIÁM THỊ TRUY CẬP THI LAN
-Với chế độ chạy dev trên máy chủ Thi LAN:
-- Mở exam-platform\thi\.env, đặt THI_HOST=0.0.0.0 và THI_PORT=3001.
-- Restart npm run dev:thi.
-- Chạy ipconfig để xem IPv4 máy chủ.
-- Máy sinh viên/giám thị truy cập http://<IP-MAY-CHU>:3001.
-  Ví dụ: http://192.168.1.20:3001 (thay bằng IP thật).
-- Các máy cùng mạng LAN; Windows Firewall cho phép TCP 3001 trong mạng
-  nội bộ. Không công khai hệ thống demo ra Internet.
-
-Nếu dùng Docker cho cả app, thay vào đó đặt THI_BIND_IP thành địa chỉ
-LAN của máy chủ trong postgres\.env rồi chạy lại npm run docker:up.
-Mặc định Docker chỉ publish Thi LAN trên loopback 127.0.0.1.
-Máy sinh viên chỉ cần trình duyệt, không cần Node.js hoặc Docker.
-
-6. NHẬP DỮ LIỆU VÀ TỔ CHỨC THI
-Biểu mẫu và hướng dẫn:
-    exam-platform\examples\Mẫu Tài liệu\
-    exam-platform\examples\HuongDanSuDung.txt
-
-Quy trình:
-1) Khảo thí: nhập môn/CĐR (Excel), câu hỏi (Word McMIX/Excel), ma trận.
-2) Tạo kỳ thi theo khoảng ngày. Mỗi môn có ngày giờ bắt đầu, kết thúc,
-   thời lượng và đề thi riêng. Soạn đề đúng barem rồi khóa đề.
-3) Nhập danh sách sinh viên, giám thị; phân phòng, gán đề, khóa phân công.
-4) Menu Gói thi: xuất JSON mã hóa và Excel PIN theo từng phòng.
-   PIN được cấp khi xuất gói, không phải khi nhập danh sách sinh viên.
-   Có thể xuất lại gói và Excel PIN mà không thay đổi PIN/mã gói.
-5) Thi LAN: ADMIN nhập gói, xem trước, xác nhận; giám thị mở ca.
-   Sinh viên đăng nhập, vào bài, làm bài và xác nhận nộp bài.
-6) Giám thị theo dõi bài thi, ghi nhận và xử lý sự cố. Đình chỉ sẽ chặn
-   sinh viên tiếp tục làm bài/đăng nhập lại; giữ bài làm làm minh chứng.
-7) Thi LAN kết thúc ca, xuất kết quả JSON mã hóa -> Khảo thí nhập kết
-   quả -> kiểm tra kết quả, bài làm và timeline (nếu có) -> xuất biên
-   nhận JSON -> Thi LAN xác nhận bàn giao.
-8) Xuất danh sách dự thi/kết quả công khai theo chức năng của Khảo thí.
-Không tự chỉnh sửa JSON bảo mật. Dữ liệu cũ không có timeline thì không
-thể phục hồi những thao tác chưa từng được ghi nhận.
-
-7. TÙY CHỌN KHI TEST
-Tại exam-platform, bảo đảm PostgreSQL Docker đang chạy:
-    npm run check
-    npm run test:ui
-    npm --prefix postgres audit --omit=dev
-    npm --prefix postgres audit
-
-Prisma Studio (mở mỗi lệnh ở một cửa sổ PowerShell riêng):
-    npm run studio:khao-thi
-    npm run studio:thi
-Truy cập http://localhost:5555 và http://localhost:5556.
-Không cần chạy web trước nếu database đã migrate.
     npm run db:status
+    npm run db:inspect
+    npm run db:migrate
+    npm run docker:system:up
+    npm run docker:system:status
+    npm run docker:system:down
 
-Nạp dữ liệu mẫu (chỉ demo, mở server Khảo thí trước):
-    npm run seed:examples:preview
-    npm run seed:examples:apply
-    npm run seed:examples:verify
+PostgreSQL Khảo thí: 127.0.0.1:5545 (exam_office).
+PostgreSQL Thi LAN: 127.0.0.1:5546 (exam_lan).
+Studio: http://localhost:5555 va http://localhost:5556.
+GIU NGUYEN Compose project name exam-platform-postgres-candidate va volumes hien tai.
+Lenh docker:system:down khong dung -v. Khong docker volume prune.
 
-Giả lập sinh viên (chỉ ca thi demo đã nhập gói và mở ca):
-    npm run simulate:lan:preview -- --scenario=mixed
-    npm run simulate:lan:apply -- --scenario=mixed --confirm=SIMULATE_LAN_RESULTS
-Có thể thay mixed bằng live hoặc full, tùy mục đích. Không dùng trên
-ca thi thật. Không dùng tham số --data-dir cũ.
+4. CAU HINH / LAN
+    npm run ports:sync
 
-8. CẬP NHẬT SOURCE
-- Dừng Khảo thí, Thi LAN, Studio; không cập nhật giữa ca thi.
-- Sao lưu database PostgreSQL và giữ nguyên các file .env, data, outputs.
-- Copy source mới, không ghi đè các dữ liệu/cấu hình riêng trên máy.
-- Chỉ cài lại dependency khi manifest/lockfile thay đổi; dùng npm ci ở
-  package tương ứng (exam-platform hoặc exam-platform\postgres).
-- Chạy npm --prefix postgres run db:generate và npm run db:migrate nếu
-  Prisma/schema/migration thay đổi. Không import lại dữ liệu đã chuyển.
-- Khởi động lại, Ctrl+F5 trên trình duyệt, kiểm tra đăng nhập/gói thi.
-- Chạy npm run check và npm run test:ui cho bản cập nhật cần nghiệm thu.
+ports:sync tao backup truoc khi doi port trong .env. Khao thi mac dinh 3000; Thi LAN 3001.
+Thi LAN exposes five room slots (mac dinh M1-M5), cau hinh LAN_ROOM_CODES trong thi/.env.
+De mo truy cap LAN, cau hinh THI_HOST/THI_BIND_IP theo cach chay dev/Docker va chi mo Windows Firewall cho mang noi bo can thiet.
+HTTP LAN khong ma hoa transport; can TLS va mang duoc quan ly khi nghiem thu.
 
-9. NẾU GẶP LỖI
-- Missing script: kiểm tra thư mục hiện tại, gõ npm run để xem scripts.
-- Docker không chạy: mở Docker Desktop, chạy docker version, npm run db:up.
-- Prisma Client chưa generate: npm --prefix postgres run db:generate.
-- Studio lỗi: kiểm tra postgres\.env, container, port và migration;
-  không xóa database hoặc volume để sửa lỗi.
-- Web không mở: kiểm tra terminal và cổng 3000/3001.
-- Máy sinh viên không kết nối: kiểm tra THI_HOST/THI_BIND_IP, IP, firewall.
-- Đăng nhập lỗi: kiểm tra mã/mật khẩu/PIN và tài khoản đã được tạo.
-- Gói thi không nhập được: kiểm tra EXAM_TRANSFER_KEY của hai ứng dụng.
-- Không chạy npm audit fix --force; giữ phiên bản đã kiểm thử.
+5. TAI KHOAN VA KHOA
+    npm run seed:admin
+    npm run seed:admin:apply
 
-HOÀN TẤT.
+Chi tao admin lan dau neu chua co tai khoan. Khong seed lai tren DB dang co du lieu.
+Giu EXAM_TRANSFER_KEY khop giua khao-thi/.env va thi/.env; khong tu doi neu da phat hanh goi thi/PIN vault.
+Secret va cau hinh nam trong .env; khong commit va khong gui cho nguoi khac.
+
+6. TEST
+    npm run test:repository
+    npm run test -- --plan
+    npm run test -- --static
+    npm run test
+    npm run test:khaothi
+    npm run test:thi
+    npm run test:frontend
+    npm run test:backend
+    npm run test:database
+
+Test frontend/backend/database co the them hau to :khaothi hoac :thi.
+--plan chi hien ke hoach; --static chi chay suite khong can DB/browser thuc, khong phai full PASS.
+Full test can Node 24.15.x, dependency lockfiles, Prisma Client, DB local va Chromium.
+Repository contract test nam trong tests/repository/ va khong thuoc product test inventory.
+
+7. SEED / DU LIEU MAU
+Cac lenh seed la thao tac chu dong, chi dung voi DB demo sau khi xac nhan khong co du lieu can giu.
+Dung preview/verify truoc apply. Khong seed/reset/clean tren database dang su dung.
+PIN va output nhay cam duoc luu duoi outputs/; khong commit va khong dua vao ZIP.
+
+8. DONG GOI SOURCE STANDALONE
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-delivery.ps1 -Output exam-platform-delivery.zip
+
+ZIP ban giao van co thu muc archive exam-platform/; day la format standalone, khong phai vi tri source trong working tree.
+Script loai .env, credentials, data, outputs, generated clients, cache va repository-only tests.
+Khong gui .env, PIN, credentials hoac du lieu thi that.

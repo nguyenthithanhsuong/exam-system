@@ -1,0 +1,6 @@
+/* UHS production styles are loaded from the exact same assets as the original
+   UI. Tailwind is available with a prefix and WITHOUT Preflight, which would
+   otherwise alter the dimensions, framing, form controls and typography. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities);

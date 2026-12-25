@@ -1,0 +1,94 @@
+# Dedicated disposable load environment. NEVER include the normal compose.yaml.
+# Invoked only by run-isolated.mjs with a random project and fresh credentials.
+services:
+  load-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: exam_load
+      POSTGRES_PASSWORD: ${EXAM_LOAD_DB_PASSWORD:?run isolated load runner}
+      POSTGRES_DB: exam_load
+    volumes:
+      - load_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U exam_load -d exam_load"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  load-app:
+    image: exam-platform-postgres-candidate-lan-app:latest
+    pull_policy: never
+    environment:
+      THI_DATABASE_URL: postgresql://exam_load:${EXAM_LOAD_DB_PASSWORD:?run isolated load runner}@load-db:5432/exam_load
+      ROOM_ADMIN_TOKEN: ${EXAM_LOAD_ADMIN:?run isolated load runner}
+      EXAM_TRANSFER_KEY: ${EXAM_LOAD_TRANSFER:?run isolated load runner}
+      THI_PORT: 3001
+      EXAM_WEB_HOST: 0.0.0.0
+      NODE_ENV: test
+    command:
+      [
+        sh,
+        -c,
+        "node wait-for-db.mjs thi && npx --no-install prisma migrate deploy --config thi/prisma.config.ts && exec node launch.mjs thi",
+      ]
+    depends_on:
+      load-db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          CMD,
+          node,
+          -e,
+          "fetch('http://127.0.0.1:3001/api/health').then(async r=>{const b=await r.json();process.exit(r.ok&&b.ok===true&&b.app==='thi'&&b.database==='postgresql'?0:1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 48
+  fixture:
+    image: exam-platform-postgres-candidate-lan-app:latest
+    pull_policy: never
+    environment:
+      THI_DATABASE_URL: postgresql://exam_load:${EXAM_LOAD_DB_PASSWORD:?run isolated load runner}@load-db:5432/exam_load
+      ROOM_ADMIN_TOKEN: ${EXAM_LOAD_ADMIN:?run isolated load runner}
+      EXAM_TRANSFER_KEY: ${EXAM_LOAD_TRANSFER:?run isolated load runner}
+      EXAM_LOAD_PIN_SEED: ${EXAM_LOAD_PIN_SEED:?run isolated load runner}
+      EXAM_LOAD_STUDENTS: ${EXAM_LOAD_STUDENTS:?run isolated load runner}
+      EXAM_LOAD_QUESTIONS: ${EXAM_LOAD_QUESTIONS:?run isolated load runner}
+      NODE_ENV: test
+    volumes:
+      - type: bind
+        source: ${EXAM_LOAD_ROOT:?run isolated load runner}/load/fixture.mjs
+        target: /srv/exam-platform/postgres/load/fixture.mjs
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${EXAM_LOAD_ROOT:?run isolated load runner}/load/fixture-contract.mjs
+        target: /srv/exam-platform/postgres/load/fixture-contract.mjs
+        read_only: true
+        bind:
+          create_host_path: false
+    command: [node, load/fixture.mjs, prepare]
+  k6:
+    image: grafana/k6:0.58.0
+    environment:
+      BASE_URL: http://load-app:3001
+      EXAM_LOAD_PIN_SEED: ${EXAM_LOAD_PIN_SEED:?run isolated load runner}
+      EXAM_LOAD_STUDENTS: ${EXAM_LOAD_STUDENTS:?run isolated load runner}
+      EXAM_LOAD_QUESTIONS: ${EXAM_LOAD_QUESTIONS:?run isolated load runner}
+    volumes:
+      - type: bind
+        source: ${EXAM_LOAD_ROOT:?run isolated load runner}/load/isolated-exam.js
+        target: /scripts/isolated-exam.js
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${EXAM_LOAD_ROOT:?run isolated load runner}/load/smoke.js
+        target: /scripts/smoke.js
+        read_only: true
+        bind:
+          create_host_path: false
+    command: [run, /scripts/isolated-exam.js]
+volumes:
+  load_data:

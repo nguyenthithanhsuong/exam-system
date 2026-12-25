@@ -13,9 +13,29 @@
 **/*.exam-package.json
 **/*.exam-result.json
 **/*.exam-receipt.json
-exam-platform/outputs/
-prototype/reports/
+outputs/
 *.log
 
 # Port sync backups contain sensitive local secrets
 *.ports-backup
+**/*.exam
+**/*.sqlite*
+**/*.dump
+**/load/credentials.json
+**/frontend/out/
+**/*.bak
+**/*.zip
+# Secret configuration and private runtime exports
+**/*.ports-backup
+**/outputs/
+# Generated dependencies, clients and reports
+**/generated/
+**/test-results/
+**/playwright-report/
+**/.next*/
+**/*.log
+/frontend/out/
+/frontend/*.tsbuildinfo
+frontend/out/
+frontend/.next/
+frontend/*.tsbuildinfo
