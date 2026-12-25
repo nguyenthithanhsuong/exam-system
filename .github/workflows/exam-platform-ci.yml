@@ -19,18 +19,13 @@ jobs:
     name: Required - Exam Platform validation
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    defaults:
-      run:
-        working-directory: exam-platform
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24.15.0'
       - name: Repository isolation contract
-        working-directory: .
         run: |
-          npm run test:repository
           npm run check:khao-thi
           npm run check:thi
       - name: Install locked dependencies and prepare disposable databases
@@ -53,11 +48,10 @@ jobs:
         run: npx --no-install playwright-core install --with-deps chromium
       - name: Full FE BE DB test matrix (same command as local)
         if: ${{ !cancelled() }}
-        working-directory: .
         run: npm run test
       - name: Build and start app containers
         if: ${{ !cancelled() }}
-        working-directory: exam-platform/postgres
+        working-directory: postgres
         run: |
           docker compose --progress plain --profile apps build
           docker compose --profile apps up -d --no-build --wait --wait-timeout 300
@@ -81,7 +75,7 @@ jobs:
         run: node postgres/load/run-isolated.mjs --students="$LOAD_STUDENTS" --questions=40
       - name: Stop only this runner's exam project
         if: always()
-        working-directory: exam-platform/postgres
+        working-directory: postgres
         run: |
           if [ -f .env ]; then docker compose --profile apps down; fi
   delivery:
@@ -94,11 +88,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.15.0'
-      - name: Repository isolation contract
-        run: npm run test:repository
       - name: Package standalone source
         shell: pwsh
-        run: .\exam-platform\scripts\package-delivery.ps1 -Output 'exam-platform-ci-delivery.zip'
+        run: .\scripts\package-delivery.ps1 -Output 'exam-platform-ci-delivery.zip'
       - name: Validate standalone source
         shell: pwsh
         run: |

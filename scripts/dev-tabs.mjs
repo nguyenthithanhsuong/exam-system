@@ -10,7 +10,7 @@ const selectedSpecs = servicePlan(mode).map((s) => ({
   ...s,
   ...npmCommand(s.script),
   cwd: root,
-  env: join(root, "exam-platform", s.app, ".env"),
+  env: join(root, s.app, ".env"),
 }));
 if (process.argv.includes("--plan")) {
   console.log(JSON.stringify(servicePlan(mode)));

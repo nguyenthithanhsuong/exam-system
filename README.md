@@ -1,105 +1,245 @@
-# Exam System — Exam Platform
+# Exam System — Khảo thí + Thi LAN
 
-Repository chỉ còn sản phẩm Exam Platform (Khảo thí + Thi LAN). Root chứa CLI điều phối và GitHub Actions; không đổi vị trí `exam-platform/` để giữ tương thích đường dẫn cũ. Prototype đã được rút khỏi source, không xóa database hoặc Docker volume nào.
+Hệ thống gồm ứng dụng Khảo thí và ứng dụng Thi LAN, sử dụng PostgreSQL, Prisma và frontend Next.js.
 
-```
+> **Phạm vi:** Tài liệu này phục vụ phát triển và kiểm thử trên Windows. Việc cài đặt hoặc chạy thành công không đồng nghĩa hệ thống đã được nghiệm thu cho kỳ thi thật hoặc môi trường production.
+
+## 1. Cấu trúc repository
+
+Repository đã được flatten: các ứng dụng và thư mục dùng chung nằm trực tiếp tại root; working tree không còn cấp `exam-platform/`.
+
+```text
 exam-system/
-├── .github/workflows/exam-platform-ci.yml
-├── package.json / package-lock.json
-├── scripts/                         # launcher, Studio, đồng bộ port
-├── tests/repository-contract.test.mjs
-└── exam-platform/
-    ├── khao-thi/                     # Khảo thí
-    ├── thi/                          # Thi LAN
-    ├── postgres/                     # NestJS, Prisma, PostgreSQL, Socket.IO
-    ├── frontend/                     # Next.js export tùy chọn
-    ├── shared/ · ui/ · examples/ · scripts/ · tests/
-    ├── FILE_SYSTEM_MAP.md
-    └── AUDIT_BASELINE_20261209.md
+├── .github/workflows/       # CI ở repository root
+├── khao-thi/                # Ứng dụng Khảo thí
+├── thi/                     # Ứng dụng Thi LAN
+├── postgres/                # API, PostgreSQL, Prisma, migrations, Docker
+├── frontend/                # Next.js
+├── shared/                  # Logic dùng chung
+├── ui/                      # Design system và assets
+├── examples/                # Template và dữ liệu mẫu
+├── scripts/                 # Launcher và script vận hành/kiểm thử
+├── tests/                   # Product tests
+├── compose.yaml             # Compose entrypoint ở root
+├── package.json             # Manifest tổng hợp
+└── package-lock.json        # Lockfile root
 ```
 
-## Cài đặt / cập nhật
+`postgres/compose.yaml` là cấu hình Compose thuộc package PostgreSQL; `compose.yaml` ở root là entrypoint khi thao tác từ repository root. Không thay đổi Compose project name `exam-platform-postgres-candidate` hoặc tên các volume hiện có. Hai file Compose phải được giữ nhất quán nếu cùng quản lý các database này.
 
-Node 24.15+ (<25), Docker Desktop + Compose. Chạy ở **repository root** (thư mục chứa file này):
+## 2. Yêu cầu môi trường
+
+- Windows 10/11 và PowerShell.
+- Node.js `24.15.x` (nhánh 24, nhỏ hơn 25).
+- npm đi kèm Node.js.
+- Docker Desktop và Docker Compose.
+- Chromium cho các bài kiểm thử browser.
+
+Tất cả lệnh trong tài liệu này chạy tại repository root — thư mục chứa `package.json` — trừ khi có ghi chú khác.
+
+Kiểm tra môi trường:
 
 ```powershell
 node -v
 docker compose version
+```
+
+## 3. Cài đặt lần đầu hoặc cập nhật
+
+```powershell
 npm ci
 npm run setup:system
 npm run setup:postgres
-npm --prefix exam-platform ci
+npm --prefix frontend ci
+npx --no-install playwright-core install chromium
 ```
 
-`setup:system` không ghi đè `.env` hiện có; `setup:postgres` cài backend, khởi động hai DB và deploy migrations. Nếu cập nhật hệ thống đang có dữ liệu: dừng app/Studio, sao lưu cả hai DB và `.env` hiện hữu, giữ nguyên Compose project name, không reset/seed lại. Tạo admin Khảo thí lần đầu chỉ khi chưa có tài khoản: `npm run seed:system:admin:apply`.
+Ý nghĩa:
 
-## Chạy và kiểm tra (repository root)
+- `npm ci`: cài dependencies theo root lockfile.
+- `setup:system`: tạo `khao-thi/.env` và `thi/.env` nếu chưa tồn tại; không ghi đè cấu hình/secret hiện có.
+- `setup:postgres`: chuẩn bị dependencies PostgreSQL, tạo `postgres/.env` nếu cần, khởi động hai database, generate Prisma Client và deploy migrations đang chờ.
+- `npm --prefix frontend ci`: cài dependencies frontend.
+- Lệnh Playwright cài Chromium phục vụ browser tests; chỉ cần thiết khi chạy các suite sử dụng browser.
 
-| Lệnh | Chức năng |
+**Không cần `.env` ở repository root.** Cấu hình/secret ứng dụng nằm trong các file môi trường riêng:
+
+```text
+khao-thi/.env
+thi/.env
+postgres/.env
+```
+
+Không dùng `.env` để lưu ghi chú hoặc thông tin tài khoản bên ngoài không theo định dạng `KEY=VALUE`. Không commit hoặc gửi các file môi trường này.
+
+Trước khi cập nhật một hệ thống đã có dữ liệu:
+
+1. Dừng ứng dụng và Prisma Studio.
+2. Backup riêng cả hai database và các file `.env`.
+3. Xem lại migration sẽ áp dụng.
+4. Không reset/clean/seed lại database đang sử dụng.
+5. Không xóa Docker volumes và không đổi `EXAM_TRANSFER_KEY` khi vẫn còn các gói thi/PIN vault được phát hành bằng key hiện tại.
+
+## 4. Chạy ứng dụng
+
+```powershell
+npm run all                 # 4 tab: 2 app + 2 Prisma Studio
+npm run dev                 # 2 app
+npm run studio              # 2 Prisma Studio
+npm run dev:khaothi         # Khảo thí, port 3000
+npm run dev:thi             # Thi LAN, port 3001
+npm run studio:khaothi      # Studio Khảo thí, port 5555
+npm run studio:thi          # Studio Thi LAN, port 5556
+```
+
+Launcher live (gateway + Next.js) dùng khi cần kiểm thử giao diện Next.js:
+
+```powershell
+npm run dev:live
+npm run all:live
+npm run studio:live
+```
+
+Không chạy Docker app và dev server đồng thời trên cùng port.
+
+Các địa chỉ mặc định:
+
+| Thành phần | Địa chỉ/cổng |
 |---|---|
-| `npm run all` | 4 tab: Dev Khảo thí, Dev Thi LAN, Studio Khảo thí, Studio Thi LAN |
-| `npm run dev` | 2 tab: Dev Khảo thí, Dev Thi LAN |
-| `npm run studio` | 2 tab: Studio Khảo thí, Studio Thi LAN |
-| `npm run dev:khaothi` / `npm run dev:thi` | Chạy riêng ứng dụng tương ứng |
-| `npm run studio:khaothi` / `npm run studio:thi` | Chạy riêng Prisma Studio |
-| `npm run dev:plain` | Log hai app trong terminal không có TTY |
-| `npm run docker:system:up` / `npm run docker:system:down` | Docker app, không xóa volumes |
-| `npm run db:status` / `npm run db:inspect` | Kiểm tra DB |
+| Khảo thí | `http://localhost:3000` |
+| Thi LAN | `http://localhost:3001` |
+| Prisma Studio Khảo thí | `http://localhost:5555` |
+| Prisma Studio Thi LAN | `http://localhost:5556` |
+| Swagger | `/docs` trên API tương ứng |
 
-Tab là tab nội bộ của launcher trong cùng terminal (không tạo cửa sổ Windows Terminal khác). Phím 1–4, Tab, ←/→ chuyển tab; R khởi động lại, X dừng tab, S kiểm tra HTTP, Q/Ctrl+C dừng launcher. Không còn tab STATUS riêng hoặc predev tự mở Studio. Không tự khởi động/reset database hay seed. Alias cũ `dev:all`, `dev:system`, `dev:faculty`, `dev:testing`, `dev:khao-thi`, `studio:khao-thi` vẫn dùng được.
+## 5. PostgreSQL, Docker và Prisma
 
-### Test matrix
+Các lệnh npm tiện ích:
 
-| Phạm vi | Cả hai app | Khảo thí | Thi LAN |
+```powershell
+npm run db:up
+npm run db:status
+npm run db:inspect
+npm run db:migrate
+npm run docker:system:up
+npm run docker:system:status
+npm run docker:system:down
+```
+
+Database mặc định:
+
+| Database | Host | Port | Tên database |
+|---|---|---:|---|
+| Khảo thí | `127.0.0.1` | `5545` | `exam_office` |
+| Thi LAN | `127.0.0.1` | `5546` | `exam_lan` |
+
+Nếu chạy Docker Compose **trực tiếp từ repository root**, chỉ định file môi trường PostgreSQL vì repository không sử dụng `.env` ở root:
+
+```powershell
+docker compose --env-file .\postgres\.env config --quiet
+docker compose --env-file .\postgres\.env up -d
+docker compose --env-file .\postgres\.env ps
+```
+
+`docker:system:down` dùng để dừng các service theo script của dự án; không dùng `-v`. Không chạy `docker volume prune` và không xóa volume database trong quá trình cập nhật thông thường.
+
+Giữ nguyên Compose project name:
+
+```text
+exam-platform-postgres-candidate
+```
+
+Đổi project name có thể khiến Compose tạo volume mới, làm ứng dụng kết nối vào một bộ database rỗng thay vì dữ liệu hiện có.
+
+## 6. Cấu hình port và truy cập LAN
+
+```powershell
+npm run ports:sync
+```
+
+`ports:sync` tạo backup trước khi thay đổi port trong file `.env` ứng dụng. Mặc định Khảo thí dùng port `3000`, Thi LAN dùng port `3001`.
+
+Thi LAN có năm room slots mặc định (`M1`–`M5`), có thể cấu hình bằng `LAN_ROOM_CODES` trong `thi/.env`.
+
+Để mở truy cập LAN:
+
+- Cấu hình `THI_HOST`/`THI_BIND_IP` phù hợp với cách chạy dev hoặc Docker.
+- Chỉ mở Windows Firewall cho mạng nội bộ cần thiết.
+- Kiểm tra địa chỉ bind, định tuyến và khả năng truy cập từ một máy trong LAN trước khi sử dụng.
+- HTTP LAN không mã hóa dữ liệu truyền tải. Khi nghiệm thu hoặc sử dụng trên mạng không hoàn toàn tin cậy, cần cấu hình TLS và mạng được quản lý phù hợp.
+
+## 7. Tài khoản quản trị và transfer key
+
+```powershell
+npm run seed:admin
+npm run seed:admin:apply
+```
+
+Dùng bước đầu để xem/chuẩn bị và chỉ chạy bước apply sau khi kiểm tra đúng môi trường, đúng database và xác nhận đây là lần tạo admin cần thiết. Không seed lại trên database đang có dữ liệu nếu chưa đánh giá tác động.
+
+`EXAM_TRANSFER_KEY` phải khớp giữa `khao-thi/.env` và `thi/.env`. Không tự đổi key nếu đã phát hành gói thi hoặc PIN vault phụ thuộc key hiện tại.
+
+Secret và cấu hình phải nằm trong file môi trường phù hợp, không commit, không đưa vào ZIP bàn giao và không gửi qua chat/email.
+
+## 8. Kiểm thử
+
+Các lệnh chính:
+
+```powershell
+npm run test -- --plan
+npm run test -- --static
+npm run test
+npm run test:khaothi
+npm run test:thi
+npm run test:frontend
+npm run test:backend
+npm run test:database
+```
+
+Có thể chạy riêng phạm vi frontend/backend/database cho từng ứng dụng bằng hậu tố `:khaothi` hoặc `:thi`, ví dụ:
+
+```powershell
+npm run test:frontend:khaothi
+npm run test:backend:thi
+npm run test:database:khaothi
+```
+
+| Phạm vi | Cả hai ứng dụng | Khảo thí | Thi LAN |
 |---|---|---|---|
 | FE + BE + DB | `npm run test` | `npm run test:khaothi` | `npm run test:thi` |
 | Frontend | `npm run test:frontend` | `npm run test:frontend:khaothi` | `npm run test:frontend:thi` |
 | Backend | `npm run test:backend` | `npm run test:backend:khaothi` | `npm run test:backend:thi` |
 | Database | `npm run test:database` | `npm run test:database:khaothi` | `npm run test:database:thi` |
 
-Chuẩn bị đầy đủ (Node 24.15+, Docker/DB local, dependency lockfiles, Prisma generated client, Chromium):
+- `--plan` chỉ hiển thị kế hoạch, không thực thi test.
+- `--static` chỉ chạy các suite được đánh dấu không cần DB/browser thực; không phải kết quả full PASS.
+- Full test có thể cần Node.js 24.15.x, cài dependencies theo lockfile, Prisma Client đã generate, database local đang chạy và Chromium.
+- Khi test database hoặc integration, xác nhận script dùng database cô lập và không trỏ nhầm vào database có dữ liệu cần giữ.
+
+## 9. Seed và dữ liệu mẫu
+
+Các lệnh seed là thao tác chủ động, chỉ dùng trên database demo hoặc môi trường đã xác nhận an toàn.
+
+- Chạy preview/verify và kiểm tra dữ liệu trước khi apply.
+- Không seed/reset/clean trên database đang được sử dụng.
+- PIN và output nhạy cảm được lưu dưới `outputs/`; không commit và không đưa vào ZIP bàn giao.
+
+## 10. Đóng gói source standalone
 
 ```powershell
-npm ci
-npm run setup:system
-npm run setup:postgres
-npm --prefix exam-platform ci
-npm --prefix exam-platform/frontend ci
-npm --prefix exam-platform exec -- playwright-core install chromium
-npm run test:repository
-npm run test
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-delivery.ps1 -Output exam-platform-delivery.zip
 ```
 
-- `-- --plan` in kế hoạch, không chạy test; `-- --static` chỉ test không cần DB/browser thật; không được coi là full PASS.
-- Frontend: static UI, TypeScript, Next build chung, Playwright trên app được chọn. Backend: source/domain/auth, Jest, Nest HTTP thật, 4 role. Database: Prisma validate, repository/CAS, migration/backfill/constraints thực trên DB tạm. Các module dùng chung có thể kiểm tra cả hai app trong scope riêng. Build và typecheck Next/Nest là package chung, không tách giả tạo.
-- `npm run test:exchange` chạy riêng luồng mới xuất gói / nhập 5-room LAN / Chủ tịch / nộp bài / xuất `.exam` / biên nhận. `npm run test:cross` giữ integration cũ để kiểm tra hồi quy, còn cần cập nhật fixture single-room. `npm run test:roles` chạy quyền LAN; `npm run test:ui` tương đương FE; `npm run test:static` toàn bộ static; `npm run check:all` repository + full test.
-- `test` chạy mọi nhóm kể cả khi một nhóm lỗi, tổng hợp exit code khác 0. Không tự chạy tải k6 hoặc audit mạng trong test; CI giữ các gate audit/Docker/k6 độc lập.
-- DB tích hợp tạo `exam_test_office_*`, `exam_test_lan_*` ngẫu nhiên trên localhost 5545/5546, xóa đúng DB đã tạo trong finally. Không seed/clean/reset DB thật. Dùng tài khoản DB local có quyền CREATE DATABASE. FE scoped dùng Nest + PostgreSQL làm fixture, không phải chỉ lint.
-- Legacy mock `compatibility.test.mjs` còn lỗi 200 != 404 vì URL một segment LAN nay là room route. Real legacy flow còn dùng role/fixture cũ; không bỏ khỏi gate, cần cập nhật tiếp khi chạy integration thực tế. Xem FILE_SYSTEM_MAP.md.
+ZIP bàn giao vẫn có thư mục archive `exam-platform/` để tương thích cấu trúc standalone. Đây là cấu trúc bên trong gói bàn giao, không phải vị trí source trong working tree hiện tại.
 
-| Dịch vụ | Địa chỉ |
-|---|---|
-| Khảo thí | http://localhost:3000 |
-| Thi LAN | http://localhost:3001 |
-| PostgreSQL Khảo thí | 127.0.0.1:5545 (exam_office) |
-| PostgreSQL Thi LAN | 127.0.0.1:5546 (exam_lan) |
-| Studio Khảo thí | http://localhost:5555 |
-| Studio Thi LAN | http://localhost:5556 |
+Script đóng gói loại trừ `.env`, credentials, data, outputs, generated clients và cache theo quy tắc của script. Không gửi `.env`, PIN, credentials hoặc dữ liệu thi thật.
 
-`npm run db:up` nay chỉ khởi động hai database Exam Platform; `npm run docker:all:up` là alias của `docker:system:up`. Không còn lệnh `*:prototype`. Các lệnh seed chỉ chạy khi chủ động yêu cầu; không nằm trong startup.
+## 11. Lưu ý bảo mật và vận hành
 
-Nếu cần kiểm tra Next.js đang phát triển, chạy `npm --prefix exam-platform/frontend ci` rồi `npm --prefix exam-platform/frontend run build`. UI hiện hành vẫn do NestJS phục vụ. Xem `exam-platform/HuongDanCaiDat.txt`.
+- Không commit hoặc chia sẻ `.env`, credentials, PIN hoặc dữ liệu thi thật.
+- Không đổi `EXAM_TRANSFER_KEY` khi các gói thi/PIN vault cũ vẫn còn hiệu lực.
+- Không đổi Compose project name `exam-platform-postgres-candidate` hoặc xóa các volume database hiện có.
+- Đường dẫn `/srv/exam-platform/` bên trong Docker image và các định danh/issuer `exam-platform` không phải đường dẫn source trên host; không thay thế hàng loạt chuỗi `exam-platform`.
+- Bản phát triển/kiểm thử không tự động đồng nghĩa đã nghiệm thu thi thật hoặc production. Trước khi triển khai chính thức cần rà soát bảo mật, backup/restore, TLS, phân quyền, giám sát, tải và quy trình vận hành.
 
-## CI và bàn giao
-
-Một workflow root chạy push/PR/manual: kiểm tra cấu trúc, source, Prisma, TypeScript, Jest, npm audit, 4 role, PostgreSQL integration/Playwright, Docker, k6 và đóng gói standalone. Không deploy tự động. Check mới là `Required - Exam Platform validation` và `Required - clean handover package and independent setup`; cần cập nhật branch protection sau khi workflow chạy và kiểm tra các required check cũ. Không tắt gate còn lỗi chỉ để merge.
-
-ZIP full repository dùng để tiếp tục phát triển; `exam-platform/scripts/package-delivery.ps1` chỉ tạo gói standalone cho vận hành (không mang CI root). Giữ source gốc đã sao lưu ngoài repo. Không dùng `docker system prune`, `docker volume prune` hoặc `docker compose down -v` để dọn Prototype. Dữ liệu cũ không bị động tới.
-
-Baseline chưa nghiệm thu thi thật. Xem `exam-platform/FILE_SYSTEM_MAP.md` và báo cáo audit để biết các blocker.
-
-### Cổng Admin Thi LAN và key kỳ thi
-
-- `http://localhost:3001/admin`: đăng ký key kỳ thi (`.key`), tổng quan thiết bị, thông báo thiết bị từ Chủ tịch/Giám thị. Chủ tịch vào `/chutich` để nhập và điều hành gói thi.
-- Khảo thí xuất file `key-<ma-ky-thi>.key` (AES-256-GCM envelope hiện hữu, không chứa key bí mật trao đổi). Nếu đã xuất `.examkey.json`, xuất lại từ Khảo thí; không cần sửa DB.
-- `npm run studio:khaothi`, `npm run studio:thi`, `npm run studio`, `npm run all` khởi động Studio nhưng không tự mở tab trình duyệt. Truy cập `http://localhost:5555` hoặc `http://localhost:5556` thủ công.
+Xem thêm `FILE_SYSTEM_MAP.md` và các báo cáo audit của dự án để biết bản đồ source và các giới hạn/blocker đã được ghi nhận.

@@ -4,8 +4,8 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const specs = [
-  ["exam-platform/khao-thi/.env", { KHAO_THI_PORT: "3000" }],
-  ["exam-platform/thi/.env", { THI_PORT: "3001" }],
+  ["khao-thi/.env", { KHAO_THI_PORT: "3000" }],
+  ["thi/.env", { THI_PORT: "3001" }],
 ];
 for (const [relative, vars] of specs) {
   const file = join(root, relative);
