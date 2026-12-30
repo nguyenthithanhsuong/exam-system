@@ -1,3 +1,6 @@
+import { matrixOutsideQuestions, matrixCellKey } from "../../ui/paper-matrix.js";
+import { readResultZip } from "./result-zip.js";
+import { questionMediaMarkup, installQuestionMedia } from "../../ui/question-media.js";
 // Next client workflow module. Called once by the React portal after commit.
 import { syncLocalDates } from "../../ui/local-date.js";
 import {
@@ -25,6 +28,8 @@ export function initializeOfficeController() {
 for (const id of ["connect", "auth-gate", "app-shell", "sort-export-direction", "handoff-search", "result-progress-table", "result-display"]) {
   if (!document.getElementById(id)) throw Error("Office React document missing #" + id + ". Reload the current Next frontend.");
 }
+installQuestionMedia({allowNewTab:true});
+let questionMediaDraft = [], mediaGeneration = 0;
 const el = (id) => document.getElementById(id),
   html = (s) =>
     String(s ?? "").replace(
@@ -770,7 +775,7 @@ function render() {
     Boolean(val("paper-campaign") && val("paper-subject")) &&
     locked?.status !== "LOCKED";
   for (const id of ["save-paper", "preview"]) el(id).disabled = !canCompose;
-  el("finalize-paper").disabled = false;
+  el("finalize-paper").disabled = !canCompose;
   putSelect(
     "room-campaign",
     newestFirst(activeCampaigns()),
@@ -865,7 +870,7 @@ function drawQuestions() {
       .slice(start, end)
       .map((x) =>
         row([
-          `<span class="question-stem-preview">${html(x.stem)}</span><div class="question-row-meta">${html(nameOf(x.subjectId))} · ${html(x.outcomeCode)} · Mức ${x.difficulty}</div>`,
+          `<span class="question-stem-preview">${html(x.stem)}</span>${questionMediaMarkup(x.attachments)}<div class="question-row-meta">${html(nameOf(x.subjectId))} · ${html(x.outcomeCode)} · Mức ${x.difficulty}</div>`,
           `<div class="question-row-actions"><button class="btn secondary" data-question-view="${html(x.id)}">Xem</button>${activeQuestion(x) ? `<button class="btn secondary" data-question-edit="${html(x.id)}">Sửa</button><button class="btn secondary" data-question-archive="${html(x.id)}">Lưu trữ</button><button class="btn secondary danger" data-question-delete="${html(x.id)}">Xóa</button>` : ""}</div>`,
         ]),
       ),
@@ -1297,6 +1302,7 @@ function campaignLifecycleMarkup(c) {
     .join("");
 }
 const handoffFolds = new Map();
+let renderedHandoffActiveIds = "";
 let campaignZipBusy = false;
 let campaignPinsZipBusy = false;
 let campaignReceiptsZipBusy = false;
@@ -1308,9 +1314,12 @@ function drawExport() {
       .toLocaleLowerCase("vi"),
     container = el("export-rooms"),
     sort = el("sort-export")?.value || "campaign";
+  const currentCampaigns = activeCampaigns();
+  renderedHandoffActiveIds = currentCampaigns.map(c => c.id).join("|");
+  const activeIds = new Set(currentCampaigns.map(c => c.id));
   const zipCampaign = el("handoff-campaign-zip"),
     previousCampaign = zipCampaign?.value,
-    zipCampaigns = state.campaigns.filter((c) => c.rooms.length > 0);
+    zipCampaigns = currentCampaigns.filter((c) => c.rooms.length > 0);
   if (zipCampaign) {
     zipCampaign.innerHTML =
       zipCampaigns
@@ -1318,7 +1327,7 @@ function drawExport() {
           (c) =>
             `<option value="${html(c.id)}">${html(c.code)} · ${html(c.name)}</option>`,
         )
-        .join("") || '<option value="">Chưa có gói thi khả dụng</option>';
+        .join("") || '<option value="">Không có kỳ thi hiện tại có gói thi</option>';
     if (zipCampaigns.some((c) => c.id === previousCampaign))
       zipCampaign.value = previousCampaign;
     zipCampaign.disabled = !zipCampaigns.length;
@@ -1332,21 +1341,25 @@ function drawExport() {
   const receiptSelect = el("receipt-campaign");
   if (receiptSelect) {
     const previousReceiptCampaign = receiptSelect.value;
-    const allCampaigns = new Map([...(state.archivedCampaigns || []), ...state.campaigns].map((campaign) => [campaign.id, campaign]));
-    const receiptCampaigns = [...allCampaigns.values()].map((campaign) => ({
+    const receiptCampaigns = currentCampaigns.map((campaign) => ({
       campaign,
       count: (state.imports || []).filter((item) => item.campaignId === campaign.id && item.hasReceipt).length,
     })).filter((item) => item.count > 0).sort((a, b) => String(a.campaign.code || "").localeCompare(String(b.campaign.code || ""), "vi", { numeric: true }));
-    receiptSelect.innerHTML = receiptCampaigns.map(({ campaign, count }) => `<option value="${html(campaign.id)}">${html(campaign.code)} · ${html(campaign.name)} (${count} biên nhận)</option>`).join("") || '<option value="">Chưa có biên nhận</option>';
+    receiptSelect.innerHTML = receiptCampaigns.map(({ campaign, count }) => `<option value="${html(campaign.id)}">${html(campaign.code)} · ${html(campaign.name)} (${count} biên nhận)</option>`).join("") || '<option value="">Chưa có biên nhận kỳ thi hiện tại</option>';
     if (receiptCampaigns.some(({ campaign }) => campaign.id === previousReceiptCampaign)) receiptSelect.value = previousReceiptCampaign;
     receiptSelect.disabled = !receiptCampaigns.length;
     const receiptButton = el("export-campaign-receipts-zip");
     if (receiptButton) receiptButton.disabled = campaignReceiptsZipBusy || !receiptCampaigns.length;
   }
-  const items = state.campaigns
+  // Keep historical handoff records and receipt recovery available outside the dropdowns.
+  const listedCampaigns = [
+    ...state.campaigns,
+    ...(state.archivedCampaigns || []).filter(c => !state.campaigns.some(x => x.id === c.id)),
+  ];
+  const items = listedCampaigns
     .flatMap((c) =>
-      c.rooms.map((r) => {
-        const sid = roomSubjectId(c, r),
+      (c.rooms || []).map((r) => {
+        const sid = roomSubjectId(c, r) || c.papers?.find(p => p.id === r.paperId || p.id === r.exports?.[0]?.paperId)?.subjectId,
           session =
             c.subjectExams?.find((x) => x.subjectId === sid) ||
             (c.subjectIds.length === 1 ? c : null),
@@ -1409,7 +1422,7 @@ function drawExport() {
   ];
   const grouped = new Map();
   for (const item of items) {
-    const key = JSON.stringify([item.c.id, item.sid]);
+    const key = item.c.id;
     if (!grouped.has(key)) grouped.set(key, []);
     grouped.get(key).push(item);
   }
@@ -1417,24 +1430,28 @@ function drawExport() {
   container.innerHTML = table(
     headers,
     sortedGroups.flatMap(([key, group]) => {
+      const campaign = group[0].c;
+      const past = !activeIds.has(key);
       const open = handoffFolds.get(key) !== false;
-      return [
-        `<tr class="handoff-group-row"><td colspan="8"><button type="button" class="group-toggle" data-handoff-fold="${html(key)}" aria-expanded="${open}">${open ? "▾" : "▸"} ${html(group[0].c.code + " · " + group[0].c.name + " / " + nameOf(group[0].sid))} <span class="tag">${group.length} phòng</span> <span class="tag">${html(lifecycleLabels[subjectLifecycle(group[0].c, group[0].sid).rank])}</span></button></td></tr>`,
-        ...(open ? group : []).map(({ c, r, sid, session, timing, received }) =>
-          row([
-            `<strong>${html(c.code)}</strong><small>${html(c.name)}</small>`,
+      const receiptCount = (state.imports || []).filter(i => i.campaignId === key && i.hasReceipt).length;
+      const subjectCount = new Set(group.map(item => item.sid).filter(Boolean)).size;
+      const receivedCount = group.filter(item => item.received).length;
+      const head = `<button type="button" class="group-toggle" data-handoff-fold="${html(key)}" aria-expanded="${open}">${open ? "▾" : "▸"} ${html(campaign.code)}<small>${html(campaign.name)} · ${subjectCount} môn · ${group.length} phòng</small></button><small>${receivedCount}/${group.length} phòng đã nhận</small>${past ? '<span class="tag">Trong quá khứ</span>' : ""}${receiptCount ? `<button type="button" class="btn secondary" data-handoff-receipts-zip="${html(key)}" ${campaignReceiptsZipBusy ? "disabled" : ""}>Tải ZIP biên nhận (${receiptCount})</button>` : ""}`;
+      if (!open) return [`<tr class="handoff-group-row"><td colspan="8">${head}</td></tr>`];
+      return group.map(({ c, r, sid, session, timing, received }, index) => {
+        const cells = [
             html(nameOf(sid) || "Chưa gán môn"),
-            `<strong>${html(r.code)} · ${html(r.physicalCode)}</strong><small>${r.students.length} sinh viên</small>`,
+            `<strong>${html(r.code)} · ${html(r.physicalCode)}</strong><small>${(r.students || []).length} sinh viên</small>`,
             timing.start == null
               ? "Chưa có lịch"
               : `${html(fmt(new Date(timing.start).toISOString()))}<small>→ ${html(fmt(new Date(timing.end).toISOString()))} · ${html(session.durationMinutes)} phút</small>`,
             `<span class="tag package-time-status" data-planned-start="${timing.start ?? ""}" data-planned-end="${timing.end ?? ""}">${html(lifecycleLabels[roomLifecycle(c, r)])}</span>`,
-            timing.rank === 2
+            !activeIds.has(c.id) || timing.rank === 2
               ? "—"
               : `${paperPicker(c, r, "export")}<button class="btn" data-export="${html(c.id)}:${html(r.id)}" ${!r.exports?.length && !papersForRoom(c, r).length ? "disabled" : ""}>${r.exports?.length ? "Xuất lại gói thi" : "Xuất gói thi"}</button>`,
-            timing.rank === 2
+            !activeIds.has(c.id) || timing.rank === 2
               ? "—"
-              : `<button class="btn secondary" data-export-pins="${html(c.id)}:${html(r.id)}" ${!r.students.length ? "disabled" : ""}>Xuất PIN (Excel)</button>`,
+              : `<button class="btn secondary" data-export-pins="${html(c.id)}:${html(r.id)}" ${!(r.students || []).length ? "disabled" : ""}>Xuất PIN (Excel)</button>`,
             `<span class="tag ${received ? "result-received" : ""}">${received ? "Đã nhận" : "Chưa nhận"}</span>${(
               state.imports || []
             )
@@ -1446,9 +1463,10 @@ function drawExport() {
               .join(
                 "",
               )}${received && !(state.imports || []).some((i) => i.campaignId === c.id && i.roomId === r.id) ? "<small>Không tìm thấy hồ sơ kết quả để xuất biên nhận</small>" : ""}`,
-          ]),
-        ),
-      ];
+
+        ];
+        return `<tr>${index === 0 ? `<td rowspan="${group.length}" class="handoff-campaign-cell">${head}</td>` : ""}${cells.map(cell => `<td>${cell}</td>`).join("")}</tr>`;
+      });
     }),
   );
 }
@@ -1705,16 +1723,7 @@ onForm("form-question", async (f) => {
   };
   const original =
     editingQuestion && state.questions.find((q) => q.id === editingQuestion);
-  body.attachments = [
-    ...(original?.attachments || []),
-    ...(await Promise.all(
-      [...el("question-attachments").files].map(async (file) => ({
-        name: file.name,
-        mime: file.type,
-        data: await excelBase64(file),
-      })),
-    )),
-  ];
+  body.attachments = [...questionMediaDraft];
   const similar =
     original && wordingSignature(original) === wordingSignature(body)
       ? null
@@ -1741,6 +1750,7 @@ onForm("form-question", async (f) => {
   notice(editingQuestion ? "Đã sửa câu hỏi" : "Đã thêm câu hỏi");
   await clearDraft("questions");
   editingQuestion = null;
+  resetQuestionMedia();
   el("form-question").reset();
   syncQuestionEditor();
   await refresh();
@@ -1974,7 +1984,7 @@ el("preview").onclick = () => {
 function showView(historyMode = "push") {
   syncPagePath("khao-thi", view, historyMode);
   if (
-    ["campaigns", "papers", "rooms"].includes(view) &&
+    ["campaigns", "papers", "rooms", "handoff"].includes(view) &&
     renderedActiveCampaignIds !==
       activeCampaigns()
         .map((c) => c.id)
@@ -2159,7 +2169,7 @@ function renderQuestionImport() {
           value: o.code,
           label: `${o.code} · ${o.title}`,
         }));
-        return `<article class="import-question-card" data-import-row="${html(item.rowId)}"><div class="section-inline"><label class="import-question-head"><input type="checkbox" data-import-select="${html(item.rowId)}" ${item.selected ? "checked" : ""}/><strong>${index + 1}. ${html(q.stem)}</strong>${duplicates.has(item.rowId) ? '<span class="tag import-duplicate-label">Trùng · sẽ bỏ qua</span>' : near ? `<span class="tag" title="${html(near.stem)}">Tương tự ${near.score}%</span>` : ""}</label><button type="button" class="btn secondary" data-import-remove="${html(item.rowId)}">Xóa</button></div><div class="field-help">${html(subject?.name || q.subjectCode || q.subjectId)} · ${html(q.outcomeCode)} · Độ khó ${q.difficulty}</div><details><summary>Sửa câu hỏi và đáp án</summary><div class="fields import-edit-fields"><div class="field"><label>Môn học</label><select data-import-field="subjectId">${importSelectOptions(subjects, subject?.id || q.subjectId)}</select></div><div class="field"><label>CĐR / Chương</label><select data-import-field="outcomeCode">${importSelectOptions(outcomes, q.outcomeCode)}</select></div><div class="field"><label>Độ khó</label><select data-import-field="difficulty">${importSelectOptions(
+        return `<article class="import-question-card" data-import-row="${html(item.rowId)}"><div class="section-inline"><label class="import-question-head"><input type="checkbox" data-import-select="${html(item.rowId)}" ${item.selected ? "checked" : ""}/><strong>${index + 1}. ${html(q.stem)}</strong>${duplicates.has(item.rowId) ? '<span class="tag import-duplicate-label">Trùng · sẽ bỏ qua</span>' : near ? `<span class="tag" title="${html(near.stem)}">Tương tự ${near.score}%</span>` : ""}</label><button type="button" class="btn secondary" data-import-remove="${html(item.rowId)}">Xóa</button></div><div class="field-help">${html(subject?.name || q.subjectCode || q.subjectId)} · ${html(q.outcomeCode)} · Độ khó ${q.difficulty}</div>${questionMediaMarkup(q.attachments)}<details><summary>Sửa câu hỏi và đáp án</summary><div class="fields import-edit-fields"><div class="field"><label>Môn học</label><select data-import-field="subjectId">${importSelectOptions(subjects, subject?.id || q.subjectId)}</select></div><div class="field"><label>CĐR / Chương</label><select data-import-field="outcomeCode">${importSelectOptions(outcomes, q.outcomeCode)}</select></div><div class="field"><label>Độ khó</label><select data-import-field="difficulty">${importSelectOptions(
           [1, 2, 3, 4, 5, 6].map((n) => ({
             value: String(n),
             label: `Mức ${n}`,
@@ -2432,6 +2442,39 @@ el("form-question").addEventListener("change", (e) => {
   if (e.target.name === "uiCorrectIndex")
     el("form-question").elements.correctIndex.value = e.target.value;
 });
+function renderQuestionMediaDraft() {
+  const box = document.querySelector("[data-question-media-editor]");
+  if (box) box.innerHTML = questionMediaMarkup(questionMediaDraft, { editor:true });
+}
+function resetQuestionMedia(items = []) {
+  mediaGeneration++;
+  questionMediaDraft = [...items];
+  el("question-attachments").value = "";
+  renderQuestionMediaDraft();
+}
+el("question-attachments").addEventListener("change", () => {
+  const input = el("question-attachments"), files = [...input.files], generation = mediaGeneration;
+  input.value = "";
+  if (!files.length) return;
+  run(async () => {
+    if (questionMediaDraft.length + files.length > 5 ||
+        files.some(f => f.size > 3 * 1024 * 1024 || !["image/png","image/jpeg","image/gif","image/webp","application/pdf"].includes(f.type)) ||
+        questionMediaDraft.reduce((n,a) => n + Math.ceil(a.data.length * 3 / 4),0) + files.reduce((n,f)=>n+f.size,0) > 5 * 1024 * 1024)
+      throw Error("Tối đa 5 ảnh/tệp, 3 MiB mỗi tệp và 5 MiB tổng; chỉ PNG, JPEG, GIF, WebP, PDF.");
+    const save = el("question-save");
+    save.disabled = true; input.disabled = true;
+    try {
+      const added = await Promise.all(files.map(async f => ({name:f.name,mime:f.type,data:await excelBase64(f)})));
+      if (generation === mediaGeneration) { questionMediaDraft.push(...added); renderQuestionMediaDraft(); }
+    } finally { save.disabled = false; input.disabled = false; }
+  });
+});
+document.querySelector("[data-question-media-editor]").addEventListener("click", e => {
+  const button = e.target.closest("[data-question-media-remove]");
+  if (!button) return;
+  questionMediaDraft.splice(Number(button.dataset.questionMediaRemove),1);
+  renderQuestionMediaDraft();
+});
 function syncQuestionEditor() {
   syncCorrectRadio();
   el("cancel-question-edit").textContent = editingQuestion
@@ -2446,6 +2489,7 @@ function syncQuestionEditor() {
 }
 el("cancel-question-edit").onclick = () => {
   editingQuestion = null;
+  resetQuestionMedia();
   syncQuestionEditor();
   el("form-question").reset();
   renderOutcomes();
@@ -2586,6 +2630,7 @@ document.addEventListener("click", (e) => {
     const q = byId(state.questions, b.dataset.questionEdit);
     if (!q) return;
     editingQuestion = q.id;
+    resetQuestionMedia(q.attachments);
     view = "questions";
     showView();
     el("question-create-fold").open = true;
@@ -2809,7 +2854,7 @@ document.addEventListener("click", (e) => {
           .map((id, i) => {
             const q = byId(state.questions, id);
             return q
-              ? `<div class="review-question"><strong>${i + 1}. ${html(q.stem)}</strong><ol type="A">${q.choices.map((choice, j) => `<li class="${q.correctIndex === j ? "correct" : ""}">${html(choice)}${q.correctIndex === j ? " ✓" : ""}</li>`).join("")}</ol></div>`
+              ? `<div class="review-question"><strong>${i + 1}. ${html(q.stem)}</strong>${questionMediaMarkup(q.attachments,{scope:"paper"})}<ol type="A">${q.choices.map((choice, j) => `<li class="${q.correctIndex === j ? "correct" : ""}">${html(choice)}${q.correctIndex === j ? " ✓" : ""}</li>`).join("")}</ol></div>`
               : `<div class="review-question">${i + 1}. Không tìm thấy câu ${html(id)}</div>`;
           })
           .join("")}`;
@@ -3094,6 +3139,44 @@ function drawResultReport() {
   el("result-display").innerHTML =
     `<div class="result-stats"><article><span>Bài đã nhận</span><strong>${total}</strong></article><article><span>Đã dự thi</span><strong>${completed}</strong></article><article><span>Tỷ lệ đúng TB (bài được chấm)</span><strong>${avg.toFixed(1)}%</strong></article><article><span>Sự cố</span><strong>${incidents}</strong></article></div><div class="panel result-overview"><h3>Phân phối trạng thái dự thi</h3>${bars}</div><div class="result-room-table">${table(["Môn thi", "Phòng thi", "Nhập kết quả", "Bài nhận", "Dự thi", "Tỷ lệ đúng TB", "Sự cố", "Chi tiết"], roomRows)}</div>`;
 }
+const studentSearchForm = document.querySelector("[data-result-student-form]");
+let studentSearchRequest = 0;
+studentSearchForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const form = new FormData(studentSearchForm), request = ++studentSearchRequest;
+  const host = document.querySelector("[data-result-student-matches]");
+  run(async () => {
+    const params = new URLSearchParams({code:String(form.get("studentCode")).trim(),name:String(form.get("studentName")).trim()});
+    const found = await api("/reports/student-search?"+params);
+    if (request !== studentSearchRequest) return;
+    host.innerHTML = found.results.length ? table(["Kỳ thi","Môn thi","Phòng","MSSV","Họ tên","Trạng thái","Đúng/Tổng","Điểm","Chi tiết"],found.results.map(r=>row([
+      html(r.campaignName),html(r.subjectName),html(r.roomCode),html(r.studentCode),html(r.studentName),html(statusLabel(r.status)),
+      r.status==="DISQUALIFIED" ? "—" : `${r.correct}/${r.total}`,
+      r.recordedScore ? html(`${r.recordedScore.score}/${r.recordedScore.maxScore}`) : "—",
+      `<button type="button" class="btn secondary" data-result-search-campaign="${html(r.campaignId)}" data-result-search-room="${html(r.roomId)}" data-result-search-code="${html(r.studentCode)}">Chi tiết</button>`
+    ]))) : '<p>Không tìm thấy bài thi đã nhận khớp MSSV và họ tên.</p>';
+  });
+});
+document.querySelector("[data-result-student-matches]").addEventListener("click",e=>{
+  const button=e.target.closest("[data-result-search-campaign]");
+  if(!button) return;
+  run(async()=>{
+    const id=button.dataset.resultSearchCampaign;
+    el("result-campaign").value=id;
+    syncResultSubjects();
+    const request=++resultRequest;
+    const report=await api("/reports/"+encodeURIComponent(id));
+    if(request!==resultRequest) return;
+    if (!Array.from(el("result-campaign").options).some(option=>option.value===id)) {
+      el("result-campaign").add(new Option(report.campaign?.name || id,id));
+      el("result-campaign").value=id;
+    }
+    resultCampaignId=id; resultReport=report;
+    syncResultSubjects(); drawResultReport();
+    openRoomResult(button.dataset.resultSearchRoom);
+    await openStudentResult(button.dataset.resultSearchCode);
+  });
+});
 let viewedResultRoom = null;
 function openRoomResult(id) {
   const r = resultReport?.rooms.find((x) => x.id === id);
@@ -3251,7 +3334,7 @@ async function openStudentResult(code) {
     )
     .join("");
   el("result-student-body").innerHTML =
-    `<div class="result-attempt-meta"><p><strong>Trạng thái:</strong> ${html(statusLabel(d.status))}</p><p><strong>Tổng số câu:</strong> ${d.total}</p><p><strong>Đã làm / đúng / sai:</strong> ${d.status === "DISQUALIFIED" ? "Không chấm bài đình chỉ" : `${d.answered} / ${d.correct} / ${d.wrong}`}</p>${timing}<p><strong>Chuyển hiển thị:</strong> ${d.presence ? d.presence.visibilityChanges : "Chưa có dữ liệu"}</p></div>${!d.displayedOrderRecorded ? '<p class="field-note">Gói cũ không có thứ tự hiển thị cá nhân. Danh sách dưới đây theo đề gốc; không suy diễn lịch sử chưa được ghi.</p>' : ""}${d.status === "DISQUALIFIED" ? '<p class="status error">Bài đình chỉ không tính điểm. Các lựa chọn dưới đây chỉ là minh chứng đã ghi trước khi đình chỉ.</p>' : ""}<h3>Chi tiết câu trả lời</h3><div class="attempt-question-list">${d.questions.map((q) => `<article class="attempt-question"><h4>Câu ${q.number}. ${html(q.stem)}</h4>${q.options.map((o) => `<div class="attempt-option ${o.selected ? "selected" : ""} ${o.correct ? "correct" : ""}"><span>${html(o.letter)}. ${html(o.text)}</span><small>${o.selected ? "Đã chọn " : ""}${o.correct ? "· Đáp án đúng" : ""}</small></div>`).join("")}<p class="field-note">${q.options.some((o) => o.selected) ? "Đã trả lời" : "Chưa trả lời / không có dữ liệu"} · ${q.marked === true ? "Đã đánh dấu" : q.marked === false ? "Không đánh dấu" : "Không có thông tin đánh dấu"} · Lưu cuối: ${q.lastSavedAt ? html(fmt(q.lastSavedAt)) : "—"}</p></article>`).join("") || "Chưa có bản chụp câu hỏi"}</div><h3>Nhật ký bài làm</h3>${table(
+    `<div class="result-attempt-meta"><p><strong>Trạng thái:</strong> ${html(statusLabel(d.status))}</p><p><strong>Tổng số câu:</strong> ${d.total}</p><p><strong>Đã làm / đúng / sai:</strong> ${d.status === "DISQUALIFIED" ? "Không chấm bài đình chỉ" : `${d.answered} / ${d.correct} / ${d.wrong}`}</p>${timing}<p><strong>Chuyển hiển thị:</strong> ${d.presence ? d.presence.visibilityChanges : "Chưa có dữ liệu"}</p></div>${!d.displayedOrderRecorded ? '<p class="field-note">Gói cũ không có thứ tự hiển thị cá nhân. Danh sách dưới đây theo đề gốc; không suy diễn lịch sử chưa được ghi.</p>' : ""}${d.status === "DISQUALIFIED" ? '<p class="status error">Bài đình chỉ không tính điểm. Các lựa chọn dưới đây chỉ là minh chứng đã ghi trước khi đình chỉ.</p>' : ""}<h3>Chi tiết câu trả lời</h3><div class="attempt-question-list">${d.questions.map((q) => `<article class="attempt-question"><h4>Câu ${q.number}. ${html(q.stem)}</h4>${questionMediaMarkup(q.attachments)}${q.options.map((o) => `<div class="attempt-option ${o.selected ? "selected" : ""} ${o.correct ? "correct" : ""}"><span>${html(o.letter)}. ${html(o.text)}</span><small>${o.selected ? "Đã chọn " : ""}${o.correct ? "· Đáp án đúng" : ""}</small></div>`).join("")}<p class="field-note">${q.options.some((o) => o.selected) ? "Đã trả lời" : "Chưa trả lời / không có dữ liệu"} · ${q.marked === true ? "Đã đánh dấu" : q.marked === false ? "Không đánh dấu" : "Không có thông tin đánh dấu"} · Lưu cuối: ${q.lastSavedAt ? html(fmt(q.lastSavedAt)) : "—"}</p></article>`).join("") || "Chưa có bản chụp câu hỏi"}</div><h3>Nhật ký bài làm</h3>${table(
       ["Thời điểm", "Thao tác", "Chi tiết"],
       (d.events || []).map((e) =>
         row([
@@ -3949,17 +4032,19 @@ function renderPaperComparison() {
   el("paper-commit-count").textContent = rows.length
     ? `${formattedNumber(sel.length)} / ${formattedNumber(sum)} câu`
     : `${formattedNumber(sel.length)} câu trong giỏ`;
+  const outside = matrixOutsideQuestions(rows,sel);
+  const outsideIds = new Set(outside.map(q=>q.id));
   let matches = 0;
   if (!rows.length) {
     el("paper-matrix-comparison").innerHTML =
       '<div class="chart-empty">Chọn ma trận đề thi để xem chỉ tiêu.</div>';
   } else {
-    const subjects = [...new Set(rows.map((r) => r.subjectId))];
+    const subjects = [...new Set([...rows,...sel].map((r) => r.subjectId))];
     let matrixTables = "";
     for (const sid of subjects) {
       const outcomeCodes = [
         ...new Set(
-          rows.filter((r) => r.subjectId === sid).map((r) => r.outcomeCode),
+          [...rows,...sel].filter((r) => r.subjectId === sid).map((r) => r.outcomeCode),
         ),
       ];
       matrixTables += `<h4>${html(nameOf(sid))}</h4><div class="tablewrap"><table class="matrix-grid-table paper-compare-grid"><thead><tr><th>CĐR / Chương</th>${[1, 2, 3, 4, 5, 6].map((n) => `<th>M${n}</th>`).join("")}<th>Tổng</th></tr></thead><tbody>${outcomeCodes
@@ -3972,7 +4057,11 @@ function renderPaperComparison() {
                 x.outcomeCode === code &&
                 x.difficulty === d,
             );
-            if (!r) return '<td class="matrix-unused">—</td>';
+            if (!r) {
+              const extra = sel.filter(q=>q.subjectId===sid && q.outcomeCode===code && q.difficulty===d).length;
+              rowTotal += extra;
+              return extra ? `<td class="matrix-shortage"><button type="button" class="matrix-filter-button" data-cell-subject="${html(sid)}" data-cell-outcome="${html(code)}" data-cell-level="${d}"><strong>${extra} / 0</strong><small>Ngoài ma trận</small></button></td>` : '<td class="matrix-unused">—</td>';
+            }
             const actual = sel.filter(
               (q) =>
                 q.subjectId === sid &&
@@ -3995,9 +4084,12 @@ function renderPaperComparison() {
     el("paper-matrix-comparison").innerHTML =
       `<div class="paper-progress"><strong>${sel.length}/${sum} câu</strong><span>${matches}/${rows.length} ô khớp</span></div><div class="bar-track">${bar(sum ? Math.min(100, (sel.length / sum) * 100) : 0, 100, "Tiến độ")}</div>${matrixTables}`;
   }
+  if (rows.length && outside.length) {
+    el("paper-matrix-comparison").insertAdjacentHTML("beforeend", `<div class="matrix-warning" role="alert"><strong>${outside.length} câu ngoài ma trận (chỉ tiêu 0)</strong><ul>${outside.map(q=>`<li>${html(nameOf(q.subjectId))} · ${html(q.outcomeCode)} · M${q.difficulty}: ${html(q.stem)}</li>`).join("")}</ul>Loại khỏi giỏ hoặc cập nhật ma trận trước khi khóa đề.</div>`);
+  }
   const locked = byId(state.papers, activePaper)?.status === "LOCKED";
   const matched =
-    rows.length > 0 && matches === rows.length && sel.length === sum;
+    rows.length > 0 && !outside.length && matches === rows.length && sel.length === sum;
   for (const id of ["save-paper", "paper-review-save"])
     el(id).disabled = locked || !rows.length;
   el("finalize-paper").disabled = false;
@@ -4009,7 +4101,7 @@ function renderPaperComparison() {
       ? "Chọn ma trận trước"
       : matched
         ? "Đã khớp ma trận"
-        : "Chưa khớp ma trận";
+        : outside.length ? `${outside.length} câu ngoài ma trận` : "Chưa khớp ma trận";
   el("matrix-preview").textContent = locked
     ? "Đề đã khóa · Chỉ xem, không chỉnh sửa"
     : !rows.length
@@ -4022,7 +4114,7 @@ function renderPaperComparison() {
     ? basket
         .map(
           (q, i) =>
-            `<div class="basket-entry"><span>${i + 1}. ${html(q.stem)}</span><button class="basket-remove" type="button" data-basket-remove="${html(q.id)}" aria-label="Bỏ câu khỏi giỏ">×</button></div>`,
+            `<div class="basket-entry ${outsideIds.has(q.id) && rows.length ? "matrix-outside" : ""}"><div><span>${i + 1}. ${html(q.stem)}</span>${outsideIds.has(q.id) && rows.length ? '<small class="matrix-warning">Ngoài ma trận</small>' : ""}${questionMediaMarkup(q.attachments,{scope:"paper"})}</div><button class="basket-remove" type="button" data-basket-remove="${html(q.id)}" aria-label="Bỏ câu khỏi giỏ">×</button></div>`,
         )
         .join("") +
       (sel.length > 80
@@ -4103,11 +4195,12 @@ function drawManual() {
   el("paper-bank-count").textContent =
     `${formattedNumber(filtered.length)} câu`;
   const isLocked = byId(state.papers, activePaper)?.status === "LOCKED";
+  const matrixKeys = new Set(matrixForPaper().filter(r=>Number(r.count)>0).map(matrixCellKey));
   el("manual-questions").innerHTML =
     subset
       .map(
         (q) =>
-          `<label class="paper-question"><input type="checkbox" class="manual-choice" value="${html(q.id)}" ${paperChosen.has(q.id) ? "checked" : ""} ${isLocked ? "disabled" : ""}/><div class="paper-question-body"><div class="paper-question-tags"><span>${html(nameOf(q.subjectId))}</span><span>${html(q.outcomeCode)}</span><span>Mức ${q.difficulty}</span></div><p>${html(q.stem)}</p></div></label>`,
+          `<label class="paper-question"><input type="checkbox" class="manual-choice" value="${html(q.id)}" ${paperChosen.has(q.id) ? "checked" : ""} ${isLocked ? "disabled" : ""}/><div class="paper-question-body"><div class="paper-question-tags"><span>${html(nameOf(q.subjectId))}</span><span>${html(q.outcomeCode)}</span><span>Mức ${q.difficulty}</span>${matrixKeys.size && !matrixKeys.has(matrixCellKey(q)) ? '<span class="matrix-warning">Ngoài ma trận</span>' : ""}</div><p>${html(q.stem)}</p></div></label>${questionMediaMarkup(q.attachments,{scope:"paper"})}`,
       )
       .join("") ||
     '<div class="chart-empty">Không có câu hỏi phù hợp với bộ lọc.</div>';
@@ -4326,10 +4419,12 @@ el("paper-review-open").onclick = () => {
   const details = chosen
     .map(
       (q, i) =>
-        `<div class="review-question" data-review-subject="${html(q.subjectId)}" data-review-outcome="${html(q.outcomeCode)}" data-review-level="${q.difficulty}"><strong>${i + 1}. ${html(q.stem)}</strong><small>${html(nameOf(q.subjectId))} · ${html(q.outcomeCode)} · Mức ${q.difficulty}</small><ol type="A">${q.choices.map((x, j) => `<li class="${q.correctIndex === j ? "correct" : ""}">${html(x)} ${q.correctIndex === j ? "✓" : ""}</li>`).join("")}</ol></div>`,
+        `<div class="review-question" data-review-subject="${html(q.subjectId)}" data-review-outcome="${html(q.outcomeCode)}" data-review-level="${q.difficulty}"><strong>${i + 1}. ${html(q.stem)}</strong><small>${html(nameOf(q.subjectId))} · ${html(q.outcomeCode)} · Mức ${q.difficulty}</small>${questionMediaMarkup(q.attachments,{scope:"paper"})}<ol type="A">${q.choices.map((x, j) => `<li class="${q.correctIndex === j ? "correct" : ""}">${html(x)} ${q.correctIndex === j ? "✓" : ""}</li>`).join("")}</ol></div>`,
     )
     .join("");
   const warnings = [];
+  const outside = matrixOutsideQuestions(rows, chosen);
+  if (rows.length && outside.length) warnings.push(`${outside.length} câu ngoài ma trận: cần bỏ khỏi giỏ hoặc sửa ma trận`);
   if (!val("paper-campaign")) warnings.push("Chưa chọn kỳ thi");
   if (!val("paper-subject")) warnings.push("Chưa chọn môn thi");
   if (!el("form-paper").elements.title.value.trim())
@@ -4529,6 +4624,8 @@ async function restoreDrafts() {
       if (q.form?.outcomeCode)
         el("question-outcome").value = q.form.outcomeCode;
       editingQuestion = q.editingQuestion || null;
+      resetQuestionMedia(byId(state.questions, editingQuestion)?.attachments);
+      syncQuestionEditor();
     }
     const c = sections.campaigns?.payload;
     if (c) {
@@ -4732,6 +4829,7 @@ el("question-template-excel").onclick = () =>
     downloadOfficeWorkbook("/questions/template.xlsx", "mau-cau-hoi.xlsx"),
   );
 async function exportQuestionScope(format) {
+  if (format === "xlsx" && !(await confirmUi("Excel chỉ chứa nội dung chữ/đáp án, không giữ ảnh. Chọn Word nếu cần giữ ảnh. Tiếp tục xuất Excel?"))) return;
   const groups = bankIndex();
   if (!groups.length) throw Error("Không có câu hỏi đang sử dụng");
   const dialog = document.createElement("dialog");
@@ -5356,11 +5454,15 @@ async function prepareExport(id) {
   const action = detail.reexport ? "Xuất lại gói thi" : "Xuất gói thi";
   if (!(await confirmHandoff("Xác nhận " + action.toLowerCase(), body, action)))
     return;
-  const result = await api(`/export/${campaignId}/${roomId}`, "POST", {});
-  download(
-    `goi-thi-${result.campaignCode}-${result.roomCode}-${result.bundleId}.goithi.json`,
-    result.envelope,
-  );
+  const result = await api(`/export/${campaignId}/${roomId}`, "POST", { format:"exam" });
+  const prefix = `goi-thi-${result.campaignCode}-${result.roomCode}-${result.bundleId}`;
+  if (result.examFileBase64) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([Uint8Array.from(atob(result.examFileBase64), c => c.charCodeAt(0))], {type:"application/octet-stream"}));
+    a.download = prefix + ".exam";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } else download(prefix + ".goithi.json", result.envelope);
   notice(
     `${result.reexport ? "Đã tải lại gói" : "Đã xuất gói"} ${result.roomCode}; vui lòng lưu file an toàn để chuyển sang máy chủ Thi LAN`,
   );
@@ -5454,9 +5556,17 @@ async function prepareResultImport() {
   if (resultImportBusy) return;
   resultImportBusy = true;
   try {
-    const files = [...el("result-file").files];
+    const selectedFiles = [...el("result-file").files];
+    if (selectedFiles.reduce((n,f)=>n+f.size,0)>300_000_000) throw Error("Tổng file kết quả vượt 300 MB");
+    const files = [];
+    for (const file of selectedFiles) {
+      if (/\.zip$/i.test(file.name)) files.push(...await readResultZip(file));
+      else files.push(file);
+    }
+    if (files.length > 500) throw Error("Tối đa 500 file kết quả mỗi lượt");
+    if (files.reduce((n,f)=>n+f.size,0)>300_000_000) throw Error("Tổng dữ liệu kết quả giải nén vượt 300 MB");
     if (!files.length)
-      throw Error("Hãy chọn ít nhất một gói kết quả .exam/JSON/Excel");
+      throw Error("Hãy chọn ít nhất một gói kết quả .exam/JSON/Excel/ZIP");
     const entries = [],
       seen = new Set(),
       errors = [];
@@ -5467,13 +5577,13 @@ async function prepareResultImport() {
           : 45_000_000;
         if (file.size > maxBytes)
           throw Error(`File kết quả tối đa ${maxBytes / 1_000_000} MB`);
-        const payload = await readResultExchange(file),
+        const payload = await readResultExchange(file.extract ? await file.extract() : file),
           inspection = await api("/results/import/preview", "POST", payload);
         const key = JSON.stringify([inspection.campaignId, inspection.roomId]);
         if (seen.has(key))
           throw Error("Có nhiều file kết quả của cùng phòng trong lượt nhập");
         seen.add(key);
-        entries.push({ file, payload, inspection });
+        entries.push({ file, inspection });
       } catch (e) {
         errors.push(`${file.name}: ${e.message}`);
       }
@@ -5498,8 +5608,9 @@ async function prepareResultImport() {
       return;
     const messages = [];
     let failures = 0;
-    for (const { file, payload } of entries) {
+    for (const { file } of entries) {
       try {
+        const payload = await readResultExchange(file.extract ? await file.extract() : file);
         const result = await api("/results/import", "POST", payload);
         messages.push(`✓ ${file.name}: ${result.summary.received} bài`);
       } catch (e) {
@@ -5539,7 +5650,7 @@ el("handoff-search").oninput = drawExport;
 el("sort-export-direction").onchange = drawExport;
 el("export-campaign-key").onclick = () =>
   run(async () => {
-    const campaign = byId(state.campaigns, el("handoff-campaign-zip").value);
+    const campaign = byId(activeCampaigns(), el("handoff-campaign-zip").value);
     if (!campaign) throw Error("Chọn kỳ thi");
     if (
       !(await confirmUi(
@@ -5562,7 +5673,7 @@ el("export-campaign-key").onclick = () =>
 el("export-campaign-zip").onclick = () =>
   run(async () => {
     const campaignId = el("handoff-campaign-zip").value,
-      campaign = byId(state.campaigns, campaignId);
+      campaign = byId(activeCampaigns(), campaignId);
     if (!campaign) throw Error("Chọn kỳ thi cần xuất");
     const eligible = campaign.rooms.filter((room) =>
       canExportCampaignRoom(campaign, room),
@@ -5584,7 +5695,7 @@ el("export-campaign-zip").onclick = () =>
     zipButton.textContent = "Đang tạo ZIP…";
     try {
       const response = await fetch(
-        `/api/campaigns/${encodeURIComponent(campaignId)}/export.zip`,
+        `/api/campaigns/${encodeURIComponent(campaignId)}/export.zip?format=exam`,
         {
           method: "POST",
           headers: { Authorization: `Bearer ${await officeAccess()}` },
@@ -5612,16 +5723,14 @@ el("export-campaign-zip").onclick = () =>
       zipButton.disabled = !el("handoff-campaign-zip").value;
     }
   });
-el("export-campaign-receipts-zip").onclick = () =>
-  run(async () => {
-    const campaignId = el("receipt-campaign").value;
+async function downloadCampaignReceiptsZip(campaignId, button) {
     const campaign = [...(state.campaigns || []), ...(state.archivedCampaigns || [])].find((item) => item.id === campaignId);
     if (!campaign) throw Error("Chọn kỳ thi cần tải biên nhận");
     const count = (state.imports || []).filter((item) => item.campaignId === campaignId && item.hasReceipt).length;
     if (!count) throw Error("Kỳ thi chưa có biên nhận");
     if (campaignReceiptsZipBusy) return;
     campaignReceiptsZipBusy = true;
-    const button = el("export-campaign-receipts-zip");
+    const originalLabel = button.textContent;
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
     button.textContent = "Đang tạo ZIP biên nhận…";
@@ -5645,16 +5754,27 @@ el("export-campaign-receipts-zip").onclick = () =>
     } finally {
       campaignReceiptsZipBusy = false;
       button.removeAttribute("aria-busy");
-      button.textContent = "Tải ZIP biên nhận Khảo thí";
-      button.disabled = !el("receipt-campaign").value;
+      button.textContent = originalLabel;
+      drawExport();
     }
+}
+el("export-campaign-receipts-zip").onclick = () =>
+  run(async () => {
+    const id = el("receipt-campaign").value;
+    if (!byId(activeCampaigns(), id)) throw Error("Chọn kỳ thi hiện tại hoặc tải biên nhận từ nhóm kỳ thi bên dưới");
+    await downloadCampaignReceiptsZip(id, el("export-campaign-receipts-zip"));
   });
+document.addEventListener("click", e => {
+  const button = e.target.closest("[data-handoff-receipts-zip]");
+  if (!button || button.disabled) return;
+  void run(() => downloadCampaignReceiptsZip(button.dataset.handoffReceiptsZip, button));
+});
 document.addEventListener("click", (e) => {
   const pinsButton = e.target.closest("[data-export-campaign-pins]");
   if (!pinsButton || pinsButton.disabled) return;
   void run(async () => {
     const campaignId = el("handoff-campaign-zip").value,
-      campaign = byId(state.campaigns, campaignId);
+      campaign = byId(activeCampaigns(), campaignId);
     if (!campaign) throw Error("Chọn kỳ thi cần xuất PIN");
     const roomsWithStudents = campaign.rooms.filter(
       (r) => r.students?.length > 0,
@@ -5710,6 +5830,7 @@ document.addEventListener("click", (e) => {
 });
 setInterval(() => {
   if (view !== "handoff") return;
+  if (renderedHandoffActiveIds !== activeCampaigns().map(c => c.id).join("|")) drawExport();
   const now = Date.now();
   document.querySelectorAll(".package-time-status").forEach((tag) => {
     if (!tag.dataset.plannedStart || !tag.dataset.plannedEnd) return;

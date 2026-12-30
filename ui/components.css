@@ -2127,3 +2127,31 @@ small {
     transition: none;
   }
 }
+
+/* Question figures: consistent between bank, review and LAN student. */
+.question-media-group { display:grid; gap:8px; margin:12px 0; min-width:0; }
+.question-media-control { display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:.875rem; }
+.question-media-label { font-weight:600; white-space:nowrap; }
+.question-media-mode-buttons { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px; }
+.question-media-mode-buttons > .btn { min-height:34px; padding:6px 12px; font-size:.875rem; white-space:nowrap; }
+.question-media-mode-buttons > .btn[aria-pressed="true"] { background:var(--primary); border-color:var(--primary); color:#fff; }
+.question-media-mode-buttons > .btn:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.question-media-page-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.question-media-page-toolbar h2 { margin:0; }
+.paper-media-toolbar { justify-content:flex-end; padding:6px 0 10px; }
+.question-media-figure [data-question-media-open][hidden] { display:none !important; }
+.question-media-figure { margin:0; display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0; }
+.question-media-figure img { display:block; width:100%; max-width:100%; height:auto; object-fit:contain; }
+[data-media-mode="half"] .question-media-figure:not(.question-media-editor) img { width:50%; }
+[data-media-mode="popup"] .question-media-figure:not(.question-media-editor) img { display:none; }
+.question-media-editor img { width:auto; max-height:180px; }
+.question-media-dialog { width:min(94vw,1100px); max-height:94vh; overflow:auto; padding:16px; }
+.question-media-dialog img { width:100%; height:auto; object-fit:contain; }
+
+.question-media-group:not([data-media-mode="popup"]) .question-media-figure:not(.question-media-editor) [data-question-media-open] { display:none; }
+.question-media-figure img { cursor:zoom-in; }
+[data-question-media-settings] { margin:8px 0; }
+.matrix-outside { border-left:3px solid #b45309; padding-left:8px; }
+.matrix-warning { color:#92400e; background:#fffbeb; border:1px solid #fcd34d; padding:8px; border-radius:8px; }
+
+.proctor-primary-badge { background: #dcfce7; color: #166534; border: 1px solid #86efac; font-weight: 700; }

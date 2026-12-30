@@ -945,9 +945,11 @@ function OfficePageQuestions() {
                 {"\n                                    "}
                 <div className={"field"}>
                   <label htmlFor={"question-attachments"}>
-                    {"Images or PDF attachments (up\n                                            to five, 3 MB each)"}
+                    {"Ảnh câu hỏi (PNG, JPEG, GIF, WebP) hoặc PDF: tối đa 5 tệp, 3 MiB/tệp, tổng 5 MiB"}
                   </label>
                   <input accept={"image/png,image/jpeg,image/gif,image/webp,application/pdf"} id={"question-attachments"} multiple={true} type={"file"} />
+                  <div data-question-media-editor="" />
+                  <p className="field-note">Xóa ảnh cũ rồi chọn ảnh mới để thay thế. Ảnh mới chỉ được lưu khi bấm lưu câu hỏi.</p>
                 </div>
                 {"\n                                "}
               </div>
@@ -1117,9 +1119,10 @@ function OfficePageQuestions() {
       {"\n                "}
       <div className={"panel question-bank-panel question-zone question-zone-list"}>
         {"\n                    "}
-        <h2>
-          {"Ngân hàng câu hỏi"}
-        </h2>
+        <div className={"section-inline question-media-page-toolbar"}>
+          <h2>{"Ngân hàng câu hỏi"}</h2>
+          <div data-question-media-settings="bank" />
+        </div>
         {"\n                    "}
         <div className={"fields question-filter-grid"}>
           {"\n                        "}
@@ -1539,6 +1542,9 @@ function OfficePagePapers() {
         {"\n                    "}
         <div className={"paper-preview-status"} id={"matrix-preview"} />
         {"\n                    "}
+        <div className={"question-media-page-toolbar paper-media-toolbar"}>
+          <div data-question-media-settings="paper" />
+        </div>
         <div className={"paper-workspace"}>
           {"\n                        "}
           <details className={"paper-section-fold"} open={true}>
@@ -1825,6 +1831,9 @@ function OfficePaperReviewDialog() {
         {"\n                    "}
       </div>
       {"\n                    "}
+      <div className={"question-media-page-toolbar paper-media-toolbar"}>
+        <div data-question-media-settings="paper" />
+      </div>
       <div id={"paper-review-body"} />
       {"\n                    "}
       <div className={"actions align-end paper-review-actions"}>
@@ -2097,10 +2106,10 @@ function OfficePageHandoff() {
           <div className={"field"}>
             {"\n                            "}
             <label htmlFor={"result-file"}>
-              {"Nhập gói kết quả từ phòng thi (.exam / JSON / Excel)"}
+              {"Nhập kết quả phòng/kỳ thi (.exam / JSON / Excel / ZIP)"}
             </label>
             {"\n                            "}
-            <input accept={".exam,.json,.ketqua,.xlsx"} id={"result-file"} multiple={true} type={"file"} />
+            <input accept={".exam,.json,.ketqua,.xlsx,.zip"} id={"result-file"} multiple={true} type={"file"} />
             {"\n                        "}
           </div>
           <button className={"btn"} id={"import-results"} type={"button"}>
@@ -2180,84 +2189,86 @@ function OfficePageResults() {
       {"\n                "}
       <div className={"panel"}>
         {"\n                    "}
-        <h2>
-          {"Tiến độ nhận kết quả theo kỳ thi và môn"}
-        </h2>
-        {"\n                    "}
-        <div className={"sort-toolbar result-progress-tools"}>
-          <input id={"result-progress-search"} type={"search"} aria-label={"Tìm kết quả thi"} placeholder={"Tìm kỳ thi, môn thi..."} />
-          <select id={"result-progress-filter"} aria-label={"Lọc trạng thái"}>
-            {"\n                            "}
-            <option value={""}>
-              {"Tất cả trạng thái"}
-            </option>
-            {"\n                            "}
-            <option>
-              {"Chưa có đề"}
-            </option>
-            {"\n                            "}
-            <option>
-              {"Đang soạn đề"}
-            </option>
-            {"\n                            "}
-            <option>
-              {"Đề đã khóa"}
-            </option>
-            {"\n                            "}
-            <option>
-              {"Đang Phân Phòng"}
-            </option>
-            {"\n                            "}
-            <option>
-              {"Đã phân phòng"}
-            </option>
-            {"\n                            "}
-            <option>
-              {"Đã xuất gói thi"}
-            </option>
-            {"\n                            "}
-            <option>
-              {"Đã nhận kết quả"}
-            </option>
-            {"\n                        "}
-          </select>
-          <select id={"result-progress-sort"} aria-label={"Sắp xếp kết quả"}>
-            {"\n                            "}
-            <option value={"campaign"}>
-              {"Kỳ thi"}
-            </option>
-            {"\n                            "}
-            <option value={"subject"}>
-              {"Môn thi"}
-            </option>
-            {"\n                            "}
-            <option value={"date"}>
-              {"Ngày thi"}
-            </option>
-            {"\n                            "}
-            <option value={"progress"}>
-              {"Tiến độ"}
-            </option>
-            {"\n                            "}
-            <option value={"status"}>
-              {"Trạng thái"}
-            </option>
-            {"\n                        "}
-          </select>
-          <select id={"result-progress-direction"} aria-label={"Chiều sắp xếp"}>
-            {"\n                            "}
-            <option value={"asc"}>
-              {"Tăng dần"}
-            </option>
-            {"\n                            "}
-            <option value={"desc"}>
-              {"Giảm dần"}
-            </option>
-            {"\n                        "}
-          </select>
-        </div>
-        {"\n                    "}
-        <div id={"result-progress-table"} />
+        <details className={"editor-fold"} id={"result-progress-fold"} open={true}>
+          <summary className={"editor-summary"}>
+            <h2>{"Tiến độ nhận kết quả theo kỳ thi và môn"}</h2>
+            <span className={"fold-hint"}>{"Thu gọn / mở rộng"}</span>
+          </summary>
+          <div className={"sort-toolbar result-progress-tools"}>
+            <input id={"result-progress-search"} type={"search"} aria-label={"Tìm kết quả thi"} placeholder={"Tìm kỳ thi, môn thi..."} />
+            <select id={"result-progress-filter"} aria-label={"Lọc trạng thái"}>
+              {"\n                            "}
+              <option value={""}>
+                {"Tất cả trạng thái"}
+              </option>
+              {"\n                            "}
+              <option>
+                {"Chưa có đề"}
+              </option>
+              {"\n                            "}
+              <option>
+                {"Đang soạn đề"}
+              </option>
+              {"\n                            "}
+              <option>
+                {"Đề đã khóa"}
+              </option>
+              {"\n                            "}
+              <option>
+                {"Đang Phân Phòng"}
+              </option>
+              {"\n                            "}
+              <option>
+                {"Đã phân phòng"}
+              </option>
+              {"\n                            "}
+              <option>
+                {"Đã xuất gói thi"}
+              </option>
+              {"\n                            "}
+              <option>
+                {"Đã nhận kết quả"}
+              </option>
+              {"\n                        "}
+            </select>
+            <select id={"result-progress-sort"} aria-label={"Sắp xếp kết quả"}>
+              {"\n                            "}
+              <option value={"campaign"}>
+                {"Kỳ thi"}
+              </option>
+              {"\n                            "}
+              <option value={"subject"}>
+                {"Môn thi"}
+              </option>
+              {"\n                            "}
+              <option value={"date"}>
+                {"Ngày thi"}
+              </option>
+              {"\n                            "}
+              <option value={"progress"}>
+                {"Tiến độ"}
+              </option>
+              {"\n                            "}
+              <option value={"status"}>
+                {"Trạng thái"}
+              </option>
+              {"\n                        "}
+            </select>
+            <select id={"result-progress-direction"} aria-label={"Chiều sắp xếp"}>
+              {"\n                            "}
+              <option value={"asc"}>
+                {"Tăng dần"}
+              </option>
+              {"\n                            "}
+              <option value={"desc"}>
+                {"Giảm dần"}
+              </option>
+              {"\n                        "}
+            </select>
+          </div>
+          {"\n                    "}
+          <div id={"result-progress-table"} />
+        </details>
         {"\n                "}
       </div>
       {"\n                "}
@@ -2306,6 +2317,15 @@ function OfficePageResults() {
           </button>
         </div>
         {"\n                    "}
+        <div data-result-student-search className="panel">
+          <h3>Tìm kết quả theo sinh viên</h3>
+          <form data-result-student-form className="result-filters">
+            <label className="field">MSSV<input name="studentCode" required type="text" placeholder="Nhập đúng MSSV" /></label>
+            <label className="field">Họ tên<input name="studentName" required type="text" placeholder="Nhập đầy đủ họ tên" /></label>
+            <button type="submit" className="btn">Tìm tất cả bài thi</button>
+          </form>
+          <div data-result-student-matches aria-live="polite" />
+        </div>
         <div id={"result-display"} />
         {"\n                "}
       </div>

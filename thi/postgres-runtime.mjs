@@ -46,7 +46,7 @@ import {
   encodeExchangeXlsx,
   decodeExchangeXlsx,
 } from "../shared/exchange-xlsx.mjs";
-import { encodeExamFile } from "../shared/exam-file.mjs";
+import { encodeExamFile, decodeExamFile } from "../shared/exam-file.mjs";
 import { normalizeExamMedia } from "../shared/exam-media.mjs";
 import { unzipOffice, zipOfficeToFile } from "../shared/office-xlsx.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
@@ -278,7 +278,7 @@ const isPast = (code) => {
   return d && now() >= Date.parse(d);
 };
 async function finishExpired() {
-  if (!state.bundle || !state.startedAt) return false;
+  if (roomStore.isArchived || !state.bundle || !state.startedAt) return false;
   let dirty = false;
   for (const [code, a] of Object.entries(state.attempts)) {
     if (a.status === "IN_PROGRESS" && isPast(code)) {
@@ -299,7 +299,7 @@ async function touchStudent(
   { defer = false } = {},
 ) {
   if (
-    !state.bundle ||
+    roomStore.isArchived || !state.bundle ||
     ["SUBMITTED", "AUTO_SUBMITTED", "ABSENT", "DISQUALIFIED"].includes(
       currentStatus(code),
     )
@@ -405,6 +405,7 @@ function monitorData() {
 }
 const currentStatus = (code) => {
   const a = state.attempts[code];
+  if (roomStore.isArchived) return terminalStatus(a?.status) ? a.status : "ABSENT";
   if (a?.status === "DISQUALIFIED") return a.status;
   if (!state.startedAt) return "NOT_STARTED";
   if (a?.status === "SUBMITTED") return "SUBMITTED";
@@ -430,6 +431,7 @@ function publicRoom(actor = null) {
       subjects: [...new Set(b.paper.questions.map((q) => q.subjectName))],
     },
     startedAt: state.startedAt,
+    archived: roomStore.isArchived,
     primaryProctorCode: b.proctors[0]?.code || null,
     proctorRole: actor?.role === "PROCTOR"
       ? (actor.code === b.proctors[0]?.code ? "PRIMARY" : "SECONDARY")
@@ -474,6 +476,7 @@ function ensureAttempt(student) {
 }
 function getAttempt(student) {
   const b = ensureBundle();
+  if (roomStore.isArchived) return resultFor(student) || {status:currentStatus(student),closed:true};
   if (!state.startedAt)
     return { status: "NOT_STARTED", plannedStart: b.campaign.plannedStart };
   const status = currentStatus(student);
@@ -567,7 +570,7 @@ async function autoCloseCompletedSession() {
   // A chair-triggered force-stop must retain the established export/close
   // workflow. Normal completion (all submitted/expired/absent/disqualified)
   // can close automatically; force-stop remains an explicit chair decision.
-  if (state.operatorClosureRequired) return false;
+  if (roomStore.isArchived || state.operatorClosureRequired) return false;
   if (!bundle?.bundleId || !state.startedAt || !bundle.students?.length) return false;
   const completion = sessionCompletion(bundle, (code) => currentStatus(code));
   if (!completion.complete || autoClosingBundles.has(bundle.bundleId)) return false;
@@ -606,10 +609,7 @@ async function autoCloseCompletedSession() {
       false,
     );
     state = roomStore.state;
-    await registry.revokeWhere({
-      bundleId,
-      role: { in: ["STUDENT", "PROCTOR"] },
-    });
+    // Keep existing credentials/tokens valid for the immutable archived session.
     return Boolean(closure?.closed);
   } finally {
     autoClosingBundles.delete(bundleId);
@@ -904,6 +904,12 @@ async function ensureRoleAccounts(
 function decodeBatchPackage(item) {
   if (!item || typeof item !== "object" || Array.isArray(item))
     error("Mỗi mục nhập phải là một gói thi");
+  if (item.format === "exam") {
+    const bytes = Buffer.from(String(item.content || ""), "base64");
+    if (!bytes.length || bytes.length > 9_000_000) error("Gói .exam rỗng hoặc vượt giới hạn 9 MB", 413);
+    try { return decodeExamFile("exam-package", bytes); }
+    catch { error("Gói .exam không hợp lệ hoặc sai khóa chuyển giao", 400); }
+  }
   if (item.format === "xlsx") {
     const bytes = Buffer.from(String(item.content || ""), "base64");
     if (!bytes.length || bytes.length > 9_000_000)
@@ -921,6 +927,7 @@ function decodeBatchPackage(item) {
     let files;
     try {
       files = unzipOffice(bytes, {
+        binary: true,
         maxInputBytes: 40_000_000,
         maxEntries: 100,
         maxTotalBytes: 45_000_000,
@@ -931,16 +938,16 @@ function decodeBatchPackage(item) {
       error(`ZIP không hợp lệ: ${e.message}`, 400);
     }
     const packages = [...files.entries()]
-      .filter(([name]) => name.toLowerCase().endsWith(".json"))
-      .map(([, content]) => {
+      .filter(([name]) => /\.(json|exam)$/i.test(name))
+      .map(([name, content]) => {
         try {
-          return JSON.parse(content);
+          return /\.exam$/i.test(name) ? decodeExamFile("exam-package", content) : JSON.parse(content.toString("utf8"));
         } catch {
-          error("Một gói JSON trong ZIP bị hỏng");
+          error("Một gói JSON/.exam trong ZIP bị hỏng hoặc sai khóa");
         }
       });
     if (!packages.length || packages.length !== files.size)
-      error("ZIP chỉ được chứa gói JSON do Khảo thí xuất (tối đa 100)");
+      error("ZIP chỉ được chứa gói JSON/.exam do Khảo thí xuất (tối đa 100)");
     return packages;
   }
   if (item.format === "json") return item.content?.envelope || item.content;
@@ -987,10 +994,11 @@ async function handle(req, res) {
     });
   if (req.method === "GET" && path === "/api/public/rooms")
     return respond(res, 200, {
-      rooms: (await roomStore.roomList()).map(({ code, active, started }) => ({
+      rooms: (await roomStore.roomList()).map(({ code, active, started, retained }) => ({
         code,
         active,
         started,
+        retained,
       })),
     });
   if (path.startsWith("/api/")) {
@@ -1017,6 +1025,15 @@ async function handle(req, res) {
     );
     await refreshState();
     await finishExpired();
+    // Expiry can archive a session before this request is serviced. Bind the
+    // request back to its original bundle, never the newly promoted room.
+    if (currentSession?.bundleId && state.bundle?.bundleId !== currentSession.bundleId) {
+      if (!(await roomStore.selectForBundle(currentSession.bundleId))) error("Kỳ thi đã đóng hoặc không còn tồn tại",403);
+      state = roomStore.state;
+    }
+    if (roomStore.isArchived && req.method !== "GET" &&
+        !["/api/auth","/api/auth/refresh","/api/auth/logout","/api/student/heartbeat","/api/student/submit"].includes(path))
+      error("Ca thi đã kết thúc; chỉ được xem trạng thái và hồ sơ",409);
     if (req.method === "GET" && path === "/api/chair/overview") {
       const chair = await asRoomStaff(req, ["CHAIR"]);
       const priorRoom = roomStore.activeRoomCode;
@@ -1138,35 +1155,38 @@ async function handle(req, res) {
           target = account;
           campaignId = account.campaignId;
         }
-      } else if (requestedRole === "PROCTOR" && state.bundle) {
-        const account = bundleAssignsProctor(state.bundle, code)
-          ? proctorAccountFor(state.bundle.campaign?.id, code)
-          : null;
-        if (
-          account &&
-          account.campaignId === state.bundle.campaign?.id &&
-          (await fullPin(pin, account.pinHash))
-        ) {
-          role = "PROCTOR";
-          target = account;
-          sessionBundleId = state.bundle.bundleId;
+      } else if (["PROCTOR","STUDENT",""].includes(requestedRole)) {
+        const wanted = requestedRole === "PROCTOR" ? "PROCTOR" : "STUDENT";
+        const requestedBundle = text(body.bundleId,100);
+        const choices = [], blocked = [], checked = new Map();
+        for (const candidate of await roomStore.loginSessions(roomStore.activeRoomCode)) {
+          const bundle = candidate.state.bundle;
+          if (requestedBundle && bundle.bundleId!==requestedBundle) continue;
+          const person = wanted === "PROCTOR"
+            ? (bundleAssignsProctor(bundle,code) ? proctorAccountFor(bundle.campaign.id,code) : null)
+            : bundle.students.find(student=>student.code===code);
+          if (!person?.pinHash) continue;
+          if (!checked.has(person.pinHash)) checked.set(person.pinHash, await fullPin(pin,person.pinHash));
+          if (checked.get(person.pinHash)) {
+            const disqualified = wanted==="STUDENT" && candidate.state.attempts?.[code]?.status==="DISQUALIFIED";
+            (disqualified ? blocked : choices).push({candidate,person,bundle});
+          }
         }
-      } else if (
-        (!requestedRole || requestedRole === "STUDENT") &&
-        state.bundle
-      ) {
-        const b = state.bundle,
-          person = b.students.find((s) => s.code === code);
-        target = person;
-        role = person ? "STUDENT" : null;
-        sessionBundleId = b.bundleId;
+        if ((!choices.length && blocked.length) || (requestedBundle && blocked.some(x=>x.bundle.bundleId===requestedBundle)))
+          error("Sinh viên đã bị đình chỉ thi, không được đăng nhập lại",403);
+        if (!requestedBundle && choices.length > 1) {
+          failedLogins.success(ip);
+          return respond(res,200,{sessionChoices:choices.map(({candidate,bundle})=>({bundleId:bundle.bundleId,
+            campaign:bundle.campaign.name,subject:bundle.campaign.subjectName||bundle.paper?.questions?.[0]?.subjectName,
+            plannedStart:bundle.campaign.plannedStart,finished:candidate.archived}))});
+        }
+        const match = requestedBundle ? choices.find(x=>x.bundle.bundleId===requestedBundle) : choices[0];
+        if (match && await roomStore.selectForBundle(match.bundle.bundleId)) {
+          state=roomStore.state; role=wanted; target=match.person; sessionBundleId=match.bundle.bundleId;
+        }
       }
       if (
-        !role ||
-        (role !== "ADMIN" &&
-          role !== "CHAIR" &&
-          role !== "PROCTOR" &&
-          !(await fullPin(pin, target.pinHash)))
+        !role
       ) {
         failedLogins.failure(ip);
         error("Thông tin đăng nhập không hợp lệ", 401);
@@ -1237,27 +1257,17 @@ async function handle(req, res) {
         200,
         await registry.rotate(
           body.refreshToken,
-          (s) =>
-            s.role === "ADMIN" ||
-            (s.role === "CHAIR" &&
-              Object.values(roomStore.accounts.chairs || {}).some(
-                (account) =>
-                  account.campaignId === s.campaignId &&
-                  account.code === s.code,
-              )) ||
-            (s.role === "PROCTOR" &&
-              s.bundleId === state.bundle?.bundleId &&
-              bundleAssignsProctor(state.bundle, s.code) &&
-              !!proctorAccountFor(state.bundle?.campaign?.id, s.code)) ||
-            canReadSubmission(
-              s,
-              state.bundle?.bundleId,
-              state.attempts[s.code],
-            ) ||
-            (s.role === "STUDENT" &&
-              s.bundleId === state.bundle?.bundleId &&
-              isLoginActive(s.code) &&
-              studentLogin(s.code)?.hash === sessionHash(s.sid)),
+          (s) => {
+            if (s.role==="ADMIN") return true;
+            if (s.role==="CHAIR") return Object.values(roomStore.accounts.chairs || {}).some(a=>a.campaignId===s.campaignId && a.code===s.code);
+            const room=roomStore.sessionState(s.bundleId);
+            if (!room?.bundle) return false;
+            if (s.role==="PROCTOR") return bundleAssignsProctor(room.bundle,s.code) && !!proctorAccountFor(room.bundle.campaign.id,s.code);
+            const a=room.attempts?.[s.code], login=room.studentLogins?.[s.code];
+            if (s.role!=="STUDENT" || a?.status==="DISQUALIFIED" || !room.bundle.students.some(p=>p.code===s.code)) return false;
+            if (canReadSubmission(s,room.bundle.bundleId,a) || roomStore.isArchivedBundle(s.bundleId) || a?.status==="ABSENT") return true;
+            return login?.bundleId===s.bundleId && login.hash===sessionHash(s.sid) && login.expiresAt>now() && now()-Date.parse(login.lastSeenAt||login.loginAt)<90000;
+          },
         ),
       );
     }
@@ -1265,7 +1275,7 @@ async function handle(req, res) {
       const t = authHeader(req),
         session = await registry.access(t, { allowExpired: true });
       if (
-        session?.role === "STUDENT" &&
+        session?.role === "STUDENT" && !roomStore.isArchived && session.bundleId === state.bundle?.bundleId &&
         studentLogin(session.code)?.hash === sessionHash(session.sid)
       ) {
         delete state.studentLogins[session.code];
@@ -1530,6 +1540,7 @@ async function handle(req, res) {
             400,
           );
         }
+        if (roomStore.isClosedCampaign(key.campaignId)) error("Kỳ thi đã đóng; không thể đăng ký lại key cũ",409);
         const credentials = await ensureRoleAccounts(
           {
             campaign: { id: key.campaignId, code: key.campaignCode },
@@ -1698,9 +1709,10 @@ async function handle(req, res) {
         } catch { error("Có biên nhận trong ZIP bị lỗi hoặc sai khóa xác thực", 400); }
         return respond(res, 200, await roomStore.acknowledgeArchivedBatch(actor.campaignId, acknowledgements));
       }
-      if (path === "/api/chair/cancel-campaign") {
+      if (["/api/chair/cancel-campaign","/api/chair/close-campaign"].includes(path)) {
         const actor = await asRoomStaff(req, ["CHAIR"]);
-        const canceled = await roomStore.cancelCampaign(
+        const closing = path === "/api/chair/close-campaign";
+        const canceled = closing ? await roomStore.closeCampaign(actor.campaignId,text(body.confirm,100)) : await roomStore.cancelCampaign(
           actor.campaignId,
           text(body.reason, 500),
           text(body.confirm, 100),
@@ -1709,7 +1721,7 @@ async function handle(req, res) {
           await registry.revokeWhere({ bundleId, role: { in: ["STUDENT", "PROCTOR"] } });
         }
         await registry.revokeWhere({ campaignId: actor.campaignId, role: "CHAIR" });
-        return respond(res, 200, { canceled: true, campaignCode: canceled.campaignCode, revokedBundles: canceled.bundleIds.length });
+        return respond(res, 200, { canceled: !closing, closed: closing, campaignCode: canceled.campaignCode, revokedBundles: canceled.bundleIds.length });
       }
       if (path === "/api/chair/export-result") {
         const actor = await asRoomStaff(req, ["CHAIR"]);
@@ -1782,7 +1794,7 @@ async function handle(req, res) {
       }
       if (path === "/api/admin/package-preview") {
         await asAdmin(req);
-        return respond(res, 200, await importBundle(body, true));
+        return respond(res, 200, await importBundle(body.format === "exam" ? decodeBatchPackage(body) : body, true));
       }
       if (path === "/api/admin/release-student-login") {
         const admin = await asAdmin(req),
@@ -1939,7 +1951,7 @@ async function handle(req, res) {
         error("Không hỗ trợ hàng đợi gói thi", 409);
       if (path === "/api/admin/import") {
         await asAdmin(req);
-        return respond(res, 200, await importBundle(body));
+        return respond(res, 200, await importBundle(body.format === "exam" ? decodeBatchPackage(body) : body));
       }
       if (path === "/api/admin/package-preview-xlsx") {
         await asAdmin(req);
@@ -2061,6 +2073,8 @@ async function handle(req, res) {
       }
       if (path === "/api/admin/purge") {
         await asAdmin(req);
+        if (state.bundle?.campaign?.id && roomStore.accounts.campaignKeys?.[state.bundle.campaign.id])
+          error("Kỳ thi đã đăng ký: chỉ Chủ tịch được đóng và xóa dữ liệu toàn kỳ thi",409);
         if (!state.acknowledged || !state.bundle)
           error("Cần biên nhận từ Khảo thí trước khi xóa dữ liệu phòng");
         if (body.confirm !== `PURGE_${state.bundle.room.code}`)
@@ -2196,6 +2210,7 @@ async function handle(req, res) {
         const a = state.attempts[u.code];
         const finished = resultFor(u.code);
         if (finished) return respond(res, 200, finished);
+        if (roomStore.isArchived) error("Ca thi đã kết thúc",409);
         if (state.exports.length) error("Đã xuất kết quả");
         if (!a || a.status !== "IN_PROGRESS")
           error("Chưa bắt đầu bài thi hoặc bài đã được nộp");
@@ -2563,10 +2578,6 @@ async function handle(req, res) {
           false,
         );
         state = roomStore.state;
-        await registry.revokeWhere({
-          bundleId: state.lastClosure?.bundleId,
-          role: { in: ["STUDENT", "PROCTOR"] },
-        });
         return respond(res, 200, r);
       }
       if (path === "/api/admin/extend") {
@@ -2684,9 +2695,13 @@ export async function socketIdentity(token) {
   return { role: "STUDENT" };
 }
 export async function tick() {
-  await refreshState();
-  const changed = await finishExpired();
-  reusableState = true;
+  let changed=false;
+  for (const room of await roomStore.roomList()) {
+    if (!room.active) continue;
+    await selectRoom(room.code);
+    changed = (await finishExpired()) || changed;
+  }
+  reusableState = false;
   return changed;
 }
 export const hasBundle = () => roomStore.hasBundle();
@@ -2700,14 +2715,14 @@ export async function dispatch(req, res) {
     if (api && !["/api/health", "/api/public/rooms"].includes(path)) {
       const token = authHeader(req);
       const session = token ? await registry.access(token) : null;
-      const roomForSession = session?.bundleId
-        ? await roomStore.roomForBundle(session.bundleId)
-        : null;
       const headerRoom = req.headers["x-exam-room"];
       const roomHint = Array.isArray(headerRoom) ? headerRoom[0] : headerRoom;
-      await selectRoom(
-        roomForSession || roomHint || roomStore.initialRoomCode || "",
-      );
+      if (session?.bundleId) {
+        if (!(await roomStore.selectForBundle(session.bundleId))) error("Ca thi không tồn tại hoặc kỳ thi đã đóng",403);
+        state=roomStore.state;
+      } else {
+        await selectRoom(roomHint || roomStore.initialRoomCode || "");
+      }
     }
     await handle(req, res);
     if (api)

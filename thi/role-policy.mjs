@@ -36,7 +36,7 @@ const chairGlobal = new Set([
   ...set("GET", "chair/overview chair/results chair/role-credentials"),
   ...set(
     "POST",
-    "chair/assign-package chair/package-batch-preview chair/import-batch chair/export-result chair/results.zip chair/receipt chair/receipt-batch chair/cancel-campaign",
+    "chair/assign-package chair/package-batch-preview chair/import-batch chair/export-result chair/results.zip chair/receipt chair/receipt-batch chair/cancel-campaign chair/close-campaign",
   ),
 ]);
 

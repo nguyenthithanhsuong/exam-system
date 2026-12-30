@@ -92,7 +92,7 @@ II. CHI TIẾT CÁC MẪU
     Vào Khảo thí > Phân phòng > Nhập Excel giám thị.
 
 06. BÀN GIAO GÓI THI CHO LAN (JSON mã hóa, KHÔNG CÓ MẪU)
-    Khảo thí > Xuất gói thi theo phòng: tệp .goithi.json được tạo tự động.
+    Khảo thí > Xuất gói thi theo phòng: tệp .exam được tạo tự động (vẫn nhận .goithi.json cũ).
     Mang tệp qua máy chủ LAN > đăng nhập ADMIN > Nhập gói thi.
     Không sửa nội dung trong file; không chuyển sang Word/Excel.
     Dữ liệu đề thi, đáp án và PIN dạng băm nằm trong nội dung mã hóa.

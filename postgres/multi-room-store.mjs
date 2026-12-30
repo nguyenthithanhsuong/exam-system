@@ -94,7 +94,7 @@ export async function openMultiRoomStore(
 ) {
   let snapshot = await readRuntimeSnapshot(db, TABLES);
   let data = decodeMultiRoomData(snapshot.rows);
-  let activeRoomCode = "";
+  let activeRoomCode = "", activeArchiveBundleId = null;
   let activeState = emptyRoomState();
   data.scheduledSessions = Array.isArray(data.scheduledSessions) ? data.scheduledSessions : [];
 
@@ -170,14 +170,18 @@ export async function openMultiRoomStore(
     await persistMetadata();
   }
 
+  const archivedFor = bundleId => data.archived.find(a=>a.kind==="CLOSED" && a.state?.bundle?.bundleId===bundleId);
+  const sessionState = bundleId => Object.values(data.rooms).find(room=>room.bundle?.bundleId===bundleId) || archivedFor(bundleId)?.state || null;
+  const selectedState = () => activeArchiveBundleId ? archivedFor(activeArchiveBundleId)?.state : data.rooms[activeRoomCode];
   const refresh = async () => {
     snapshot = await readRuntimeSnapshot(db, TABLES, snapshot);
     data = decodeMultiRoomData(snapshot.rows);
     activeState = structuredClone(
-      data.rooms[activeRoomCode] || emptyRoomState(),
+      selectedState() || emptyRoomState(),
     );
   };
   const save = async () => {
+    if (activeArchiveBundleId) throw Object.assign(Error("Ca đã kết thúc; chỉ được xem"),{status:409});
     if (!activeRoomCode) {
       throw Error("Room code is required before saving LAN room state");
     }
@@ -186,6 +190,7 @@ export async function openMultiRoomStore(
     await persistMetadata();
   };
   const select = async (roomCode = "") => {
+    activeArchiveBundleId = null;
     activeRoomCode = String(roomCode || "").trim().toUpperCase();
     activeState = structuredClone(
       data.rooms[activeRoomCode] || emptyRoomState(),
@@ -232,6 +237,7 @@ export async function openMultiRoomStore(
     set state(next) {
       activeState = next;
     },
+    get isArchived() { return Boolean(activeArchiveBundleId); },
     get activeRoomCode() {
       return activeRoomCode;
     },
@@ -264,6 +270,7 @@ export async function openMultiRoomStore(
           durationMinutes: room.bundle?.campaign?.durationMinutes || null,
           started: !!room.startedAt,
           active: !!room.bundle,
+          retained: data.archived.some(a=>a.kind==="CLOSED" && a.roomCode===code && a.state?.bundle),
           total: room.bundle?.students?.length || 0,
           submitted: room.bundle?.students?.filter((student) =>
             ["SUBMITTED", "AUTO_SUBMITTED"].includes(room.attempts?.[student.code]?.status),
@@ -322,6 +329,7 @@ export async function openMultiRoomStore(
       return assignments.sort((a, b) =>
         a.roomCode.localeCompare(b.roomCode, "vi", { numeric: true }) ||
         String(a.plannedStart || "").localeCompare(String(b.plannedStart || "")) ||
+        Number(b.role==="PRIMARY") - Number(a.role==="PRIMARY") ||
         a.name.localeCompare(b.name, "vi", { sensitivity: "base" }),
       );
     },
@@ -482,11 +490,30 @@ export async function openMultiRoomStore(
     },
     async stateForBundle(bundleId) {
       await refresh();
-      return (
-        Object.values(data.rooms).find(
-          (room) => room.bundle?.bundleId === bundleId,
-        ) || null
-      );
+      return sessionState(bundleId);
+    },
+    // Snapshot lookup for synchronous refresh-token validator. Never selects a
+    // scheduled or canceled bundle, and never mutates the physical room.
+    sessionState,
+    isArchivedBundle: bundleId => Boolean(archivedFor(bundleId)),
+    async selectForBundle(bundleId) {
+      await refresh();
+      const current = Object.entries(data.rooms).find(([,r])=>r.bundle?.bundleId===bundleId);
+      if (current) { await select(current[0]); return true; }
+      const archive = archivedFor(bundleId);
+      if (!archive) return false;
+      activeRoomCode = archive.roomCode;
+      activeArchiveBundleId = bundleId;
+      activeState = structuredClone(archive.state);
+      return true;
+    },
+    async loginSessions(roomCode) {
+      await refresh();
+      const code = String(roomCode||"").toUpperCase();
+      return [
+        ...(data.rooms[code]?.bundle ? [{state:data.rooms[code],archived:false}] : []),
+        ...data.archived.filter(a=>a.kind==="CLOSED" && a.roomCode===code && a.state?.bundle).map(a=>({state:a.state,archived:true}))
+      ];
     },
     hasBundle() {
       return Object.values(data.rooms).some((room) => !!room.bundle);
@@ -598,7 +625,21 @@ export async function openMultiRoomStore(
       if (changed) await persistMetadata();
       return { released: ids.size };
     },
-    async cancelCampaign(campaignId, reason, confirmation) {
+    isClosedCampaign(campaignId) { return data.campaignCancellations.some(a=>a.campaignId===campaignId && a.kind==="CLOSED"); },
+    async closeCampaign(campaignId, confirmation) {
+      await refresh();
+      const key = data.accounts.campaignKeys?.[campaignId];
+      if (!key || confirmation !== `CLOSE_CAMPAIGN_${key.campaignCode}`)
+        throw Object.assign(Error("Mã xác nhận đóng kỳ thi không hợp lệ"),{status:400});
+      const active = Object.values(data.rooms).some(r=>r.bundle?.campaign?.id===campaignId);
+      const pending = data.pendingPackages.some(p=>p.campaignId===campaignId || p.bundle?.campaign?.id===campaignId);
+      const scheduled = data.scheduledSessions.some(p=>p.state?.bundle?.campaign?.id===campaignId);
+      const complete = data.archived.filter(a=>a.kind==="CLOSED" && a.state?.bundle?.campaign?.id===campaignId && a.state.acknowledged && a.state.exports?.length && !a.state.exports[0].internalOnly);
+      if (active || pending || scheduled || !key.rooms?.length || !key.rooms.every(r=>complete.some(a=>a.state.bundle.room.id===r.roomId)))
+        throw Object.assign(Error("Chỉ đóng kỳ thi khi tất cả ca đã kết thúc và nhận đủ biên nhận Khảo thí"),{status:409});
+      return this.cancelCampaign(campaignId,"Đóng kỳ thi sau khi bàn giao và xác nhận đầy đủ kết quả",`CANCEL_CAMPAIGN_${key.campaignCode}`,"CLOSED");
+    },
+    async cancelCampaign(campaignId, reason, confirmation, kind = "CANCELED") {
       await refresh();
       if (typeof campaignId !== "string" || !campaignId.trim()) throw Object.assign(Error("Thiếu mã kỳ thi"), { status: 400 });
       const key = data.accounts?.campaignKeys?.[campaignId];
@@ -642,7 +683,7 @@ export async function openMultiRoomStore(
       for (const [accountKey, account] of Object.entries(data.accounts?.chairs || {})) if (account?.campaignId === campaignId) delete data.accounts.chairs[accountKey];
       if (data.accounts?.campaignKeys) delete data.accounts.campaignKeys[campaignId];
       data.campaignCancellations ||= [];
-      data.campaignCancellations.push({ campaignId, campaignCode, at: new Date().toISOString(), reason: reason.trim() });
+      data.campaignCancellations.push({ campaignId, campaignCode, kind, at: new Date().toISOString(), reason: reason.trim() });
       await persistMetadata();
       return { canceled: true, campaignId, campaignCode, bundleIds };
     },

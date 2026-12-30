@@ -9,7 +9,7 @@ export const routes = {
   "khao-thi": [
     ...map(
       "GET",
-      `health state ui-drafts questions/template.docx questions/export.docx papers/:id.docx questions/template.xlsx questions/export.xlsx matrices/template.xlsx matrices/export.xlsx students/template.xlsx proctors/template.xlsx questions/import/draft subjects/template.xlsx subjects/export.xlsx export/:campaignId/:roomId/preview matrices matrices/:id demo/cleanup/preview summary campaigns/:id/roster campaigns/:id/public-roster.docx reports/:id/public.docx campaigns/:id/public-roster.xlsx reports/:id/public.xlsx campaigns/:id/roster.xlsx reports/:id.xlsx reports/:id reports/:id/rooms/:roomId/students/:studentCode reports/:id/score-versions.xlsx incidents/:id/attachment results/receipt/:id`,
+      `health state ui-drafts questions/template.docx questions/export.docx papers/:id.docx questions/template.xlsx questions/export.xlsx matrices/template.xlsx matrices/export.xlsx students/template.xlsx proctors/template.xlsx questions/import/draft subjects/template.xlsx subjects/export.xlsx export/:campaignId/:roomId/preview matrices matrices/:id demo/cleanup/preview summary campaigns/:id/roster campaigns/:id/public-roster.docx reports/:id/public.docx campaigns/:id/public-roster.xlsx reports/:id/public.xlsx campaigns/:id/roster.xlsx reports/:id.xlsx reports/student-search reports/:id reports/:id/rooms/:roomId/students/:studentCode reports/:id/score-versions.xlsx incidents/:id/attachment results/receipt/:id`,
     ),
     ...map(
       "POST",
@@ -29,7 +29,7 @@ export const routes = {
     ),
     ...map(
       "POST",
-      `auth auth/refresh auth/logout admin/register-campaign chair/export-result chair/results.zip chair/receipt chair/receipt-batch chair/cancel-campaign chair/package-batch-preview chair/import-batch staff/notify-device admin/system-incident admin/package-preview admin/package-batch-preview admin/import-batch admin/assign-package chair/assign-package admin/release-student-login student/heartbeat student/incidents incidents/status admin/import admin/package-preview-xlsx admin/import-xlsx admin/export-results-xlsx admin/export-results admin/receipt-xlsx admin/receipt admin/cancel-package admin/activate-queued admin/remove-queued admin/purge room/start student/answer student/mark student/navigate student/submit admin/incident admin/extend-room admin/force-stop admin/close admin/extend`,
+      `auth auth/refresh auth/logout admin/register-campaign chair/export-result chair/results.zip chair/receipt chair/receipt-batch chair/cancel-campaign chair/close-campaign chair/package-batch-preview chair/import-batch staff/notify-device admin/system-incident admin/package-preview admin/package-batch-preview admin/import-batch admin/assign-package chair/assign-package admin/release-student-login student/heartbeat student/incidents incidents/status admin/import admin/package-preview-xlsx admin/import-xlsx admin/export-results-xlsx admin/export-results admin/receipt-xlsx admin/receipt admin/cancel-package admin/activate-queued admin/remove-queued admin/purge room/start student/answer student/mark student/navigate student/submit admin/incident admin/extend-room admin/force-stop admin/close admin/extend`,
     ),
   ],
 };

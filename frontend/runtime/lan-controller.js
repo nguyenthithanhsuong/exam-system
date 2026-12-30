@@ -1,3 +1,4 @@
+import { questionMediaMarkup, installQuestionMedia } from "../../ui/question-media.js";
 // Next client workflow module. Called once by the React portal after commit.
 import {
   viewForPath,
@@ -222,6 +223,7 @@ export function planQuickSubjectAssignment(items = [], rooms = [], selectedByBun
 }
 
 export function initializeLanController() {
+installQuestionMedia();
 const el = (id) => document.getElementById(id),
   html = (s) =>
     String(s ?? "").replace(
@@ -737,22 +739,20 @@ async function refreshRoleCredentials() {
   } else if (activeRole === "chair") {
     // The chair endpoint is protected; always send the authenticated chair token.
     const result = await api("/chair/role-credentials", "GET", undefined, adminToken());
-    roleCredentialCache.chair = sortProctorCredentialEntries((result.proctors || []).map((item) => {
+    roleCredentialCache.chair = sortProctorCredentialEntries((result.proctors || []).flatMap((item) => {
       const assignments = item.assignments || [];
-      const detail = assignments.map((assignment) =>
-        `${assignment.roomCode}: ${assignment.role === "PRIMARY" ? "Giám thị chính" : "Giám thị phụ"}${assignment.subjectName ? ` · ${assignment.subjectName}` : ""}`,
-      ).join(" | ");
-      return {
-        label: `${item.roomCode || "Phòng"} · ${item.name}`,
-        detail,
-        // One PIN may cover several sessions; put the account first when it
-        // has at least one primary assignment in the displayed room/session set.
-        role: assignments.some((assignment) => assignment.role === "PRIMARY")
-          ? "PRIMARY"
-          : "SECONDARY",
-        code: item.code,
-        pin: item.pin,
-      };
+      const rooms = [...new Set(assignments.map(a=>a.roomCode))];
+      return (rooms.length ? rooms : [item.roomCode || "Phòng"]).map(room=>{
+        const inRoom=assignments.filter(a=>a.roomCode===room);
+        const primary=inRoom.some(a=>a.role==="PRIMARY"), secondary=inRoom.some(a=>a.role==="SECONDARY");
+        return {
+          label: `${room} · ${item.name}`,
+          detail: inRoom.map(a=>`${room}: ${a.role==="PRIMARY"?"Giám thị chính":"Giám thị phụ"}${a.subjectName?` · ${a.subjectName}`:""}${a.plannedStart?` · ${date(a.plannedStart)}`:""}`).join(" | "),
+          role: primary ? "PRIMARY" : secondary ? "SECONDARY" : "",
+          mixed: primary && secondary,
+          code:item.code,pin:item.pin,
+        };
+      });
     }));
     renderIssuedCredentials(
       "PIN giám thị · Kỳ thi của Chủ tịch",
@@ -1021,6 +1021,27 @@ el("toggle-pin").onclick = () => {
     show ? "Ẩn mã truy cập" : "Hiện mã truy cập",
   );
 };
+function chooseLoginSession(choices) {
+  return new Promise(resolve => {
+    const dialog = document.createElement("dialog");
+    dialog.className = "modal";
+    dialog.innerHTML = '<form method="dialog" class="card"><h2>Chọn ca thi</h2><p>Có nhiều ca phù hợp với thông tin đăng nhập. Ca đã chốt chỉ được xem lại.</p><div class="field"><label for="retained-session-choice">Ca thi</label><select id="retained-session-choice" required></select></div><div class="actions"><button type="submit" value="cancel" class="btn secondary">Hủy</button><button type="submit" value="select" class="btn">Tiếp tục</button></div></form>';
+    const select = dialog.querySelector("select");
+    for (const choice of choices) {
+      const option = document.createElement("option");
+      option.value = choice.bundleId;
+      option.textContent = [choice.campaign, choice.subject, choice.plannedStart ? date(choice.plannedStart) : "", choice.finished ? "Đã chốt · chỉ xem" : "Ca hiện tại"].filter(Boolean).join(" · ");
+      select.append(option);
+    }
+    dialog.addEventListener("close", () => {
+      const selected = dialog.returnValue === "select" ? select.value : "";
+      dialog.remove();
+      resolve(selected);
+    }, {once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
 el("room-login").addEventListener("submit", async (e) => {
   e.preventDefault();
   const error = el("room-auth-error");
@@ -1040,12 +1061,14 @@ el("room-login").addEventListener("submit", async (e) => {
   if (fixedRole) roleSelect.value = fixedRole;
   loading(true);
   try {
-    const f = new FormData(e.currentTarget),
-      r = await api("/auth", "POST", {
-        code: f.get("code"),
-        pin: f.get("pin"),
-        role: fixedRole || f.get("role"),
-      });
+    const f = new FormData(e.currentTarget);
+    const credentials = {code:f.get("code"), pin:f.get("pin"), role:fixedRole || f.get("role")};
+    let r = await api("/auth", "POST", credentials);
+    if (r.sessionChoices?.length) {
+      const bundleId = await chooseLoginSession(r.sessionChoices);
+      if (!bundleId) return;
+      r = await api("/auth", "POST", {...credentials,bundleId});
+    }
     const previousRoute = lanRoute();
     if (
       previousRoute?.view === "global-login" ||
@@ -1103,7 +1126,7 @@ function renderRoom(r, id) {
     renderIncidentStudentOptions();
   }
   el("room-headline").textContent =
-    `${r.campaign.name} · ${r.room.code} · ${r.room.physicalCode}`;
+    `${r.campaign.name} · ${r.room.code} · ${r.room.physicalCode}${r.archived ? " · Đã chốt (chỉ xem)" : ""}`;
   if (activeRole === "proctor" && r.proctorRole) {
     el("active-role-badge").textContent = r.proctorRole === "PRIMARY"
       ? "Vai trò: Giám thị chính · Có quyền mở phòng"
@@ -1179,7 +1202,7 @@ function renderRoom(r, id) {
         .map((i) => `<small class="tag">${html(i.category)}</small>`)
         .join(
           "",
-        )}</td><td><span class="status-pill">${html(formatStatus(s.status))}</span></td><td>${connected}<small class="table-subline">${s.lastSeenAt ? "Lần cuối: " + date(s.lastSeenAt) : "Chưa ghi nhận truy cập"}</small></td><td><strong>${s.answered}/${s.questionCount}</strong></td><td>${html(countdown(s.secondsLeft))}</td><td>${attention}</td><td>${s.loginStatus === "SIGNED_IN" ? "Đang đăng nhập" : "Đã đăng xuất / chưa vào"}<button class="btn secondary" data-quick-incident="${html(s.code)}">Sự cố</button></td></tr>`;
+        )}</td><td><span class="status-pill">${html(formatStatus(s.status))}</span></td><td>${connected}<small class="table-subline">${s.lastSeenAt ? "Lần cuối: " + date(s.lastSeenAt) : "Chưa ghi nhận truy cập"}</small></td><td><strong>${s.answered}/${s.questionCount}</strong></td><td>${html(countdown(s.secondsLeft))}</td><td>${attention}</td><td>${s.loginStatus === "SIGNED_IN" ? "Đang đăng nhập" : "Đã đăng xuất / chưa vào"}${r.archived ? "" : `<button class="btn secondary" data-quick-incident="${html(s.code)}">Sự cố</button>`}</td></tr>`;
     })
     .join("");
   el(id).innerHTML =
@@ -1191,8 +1214,8 @@ function renderRoom(r, id) {
     const canOpenRoom =
       activeRole === "admin" ||
       (activeRole === "proctor" && r.primaryProctorCode === users.proctor?.code);
-    startButton.classList.toggle("hidden", !canOpenRoom);
-    startButton.disabled = Boolean(r.startedAt);
+    startButton.classList.toggle("hidden", !canOpenRoom || r.archived);
+    startButton.disabled = Boolean(r.startedAt || r.archived);
     startButton.textContent = r.startedAt ? "Phòng đã mở" : "Mở phòng thi";
   }
 }
@@ -1238,6 +1261,7 @@ async function refreshRoom(options = {}) {
     const resultRecords = archive.results || [];
     const allResultsReady = resultRecords.length > 0 && resultRecords.every((record) => record.ready);
     const campaignCode = overview.campaign?.code || "";
+    const canCloseCampaign = allResultsReady && resultRecords.every(r=>r.acknowledged) && !activeRooms.length && !scheduledSessions.length && !pendingList.length;
     const resultGroups = groupLanResults(resultRecords);
     const activeRoomsHtml = activeRooms.length
       ? `<div class="lan-room-overview">${activeRooms
@@ -1322,7 +1346,7 @@ async function refreshRoom(options = {}) {
           </div>
         </div>
         <div class="lan-import-bar">
-          <input id="chair-package-file" type="file" multiple accept=".json,.xlsx,.zip">
+          <input id="chair-package-file" type="file" multiple accept=".exam,.json,.xlsx,.zip">
           <button class="btn" id="chair-import" type="button">Xem trước</button>
         </div>
       </section>
@@ -1358,7 +1382,12 @@ async function refreshRoom(options = {}) {
           <button id="chair-receipt-send" class="btn" type="button">Xác nhận biên nhận</button>
         </div>
       </section>
-      ${campaignCode ? `<section class="lan-chair-section lan-danger-zone"><details>
+      ${campaignCode ? `<section class="lan-chair-section">
+        <h2>Đóng kỳ thi</h2>
+        <p>Ca thi đã chốt vẫn cho phép đăng nhập xem lại. Chỉ đóng kỳ thi sau khi hoàn tất tất cả ca và xác nhận đủ biên nhận Khảo thí. Đóng sẽ xóa dữ liệu kỳ thi này khỏi Thi LAN và thu hồi toàn bộ PIN/phiên đăng nhập.</p>
+        <button class="btn danger" id="chair-close-campaign" type="button" ${canCloseCampaign ? "" : "disabled"}>Đóng kỳ thi và xóa dữ liệu</button>
+        ${canCloseCampaign ? "" : '<p class="muted">Chưa đủ điều kiện đóng kỳ thi.</p>'}
+      </section><section class="lan-chair-section lan-danger-zone"><details>
         <summary><strong>Hủy kỳ thi và xóa dữ liệu Thi LAN</strong></summary>
         <p class="lan-section-desc">Chỉ sử dụng khi kỳ thi bị hủy hoàn toàn. Thao tác này xóa hồ sơ sinh viên, giám thị, PIN, phòng, phiên và kết quả của riêng kỳ thi ${html(campaignCode)} khỏi máy chủ Thi LAN. Không thể hoàn tác.</p>
         <div class="fields">
@@ -1412,6 +1441,18 @@ async function refreshRoom(options = {}) {
           }
         }
       });
+    el("chair-close-campaign")?.addEventListener("click", () =>
+      on(async () => {
+        if (!canCloseCampaign) throw Error("Chưa đủ điều kiện đóng kỳ thi");
+        const expected = `CLOSE_CAMPAIGN_${campaignCode}`;
+        const confirmText = window.prompt(`Đóng kỳ thi ${campaignCode} sẽ xóa dữ liệu Thi LAN và thu hồi PIN. Nhập chính xác ${expected} để xác nhận.`);
+        if (confirmText === null) return;
+        if (confirmText.trim() !== expected) throw Error("Mã xác nhận không đúng");
+        await api("/chair/close-campaign","POST",{confirm:expected},adminToken());
+        window.alert("Đã đóng kỳ thi và thu hồi PIN của kỳ thi này.");
+        resetAuthentication();
+      }),
+    );
     el("chair-cancel-campaign")?.addEventListener("click", () =>
       on(async () => {
         const reason = el("chair-cancel-reason").value.trim();
@@ -1669,7 +1710,7 @@ function renderAttempt(result) {
   el("questions").innerHTML = result.questions
     .map(
       (q, i) =>
-        `<article class="lan-question-card ${i !== studentQuestionIndex ? "hidden" : ""}" data-question-card="${i}"><div class="lan-question-heading"><h3>Câu ${i + 1}. ${html(q.stem)}</h3><button type="button" class="btn secondary mark-question" data-mark-question="${html(q.id)}" aria-pressed="${(result.marked || []).includes(q.id)}">${(result.marked || []).includes(q.id) ? "★ Bỏ đánh dấu" : "☆ Đánh dấu câu"}</button></div><p class="muted">${html(q.subjectName)} · ${html(q.outcomeCode)}</p>${(q.attachments || []).map((a) => (a.mime.startsWith("image/") ? `<figure class="exam-question-media"><img src="data:${html(a.mime)};base64,${a.data}" alt="${html(a.name)}" loading="lazy"><figcaption>${html(a.name)}</figcaption></figure>` : `<p><a href="data:application/pdf;base64,${a.data}" download="${html(a.name)}">Download ${html(a.name)}</a></p>`)).join("")}${q.choices.map((choice, j) => `<label class="qchoice"><input type="radio" name="ans_${html(q.id)}" value="${j}" data-question="${html(q.id)}" ${result.answers?.[q.id] === j ? "checked" : ""}>${"ABCD"[j]}. ${html(choice)}</label>`).join("")}<span id="saved_${html(q.id)}" class="lan-save-state" aria-live="polite"></span></article>`,
+        `<article class="lan-question-card ${i !== studentQuestionIndex ? "hidden" : ""}" data-question-card="${i}"><div class="lan-question-heading"><h3>Câu ${i + 1}. ${html(q.stem)}</h3><button type="button" class="btn secondary mark-question" data-mark-question="${html(q.id)}" aria-pressed="${(result.marked || []).includes(q.id)}">${(result.marked || []).includes(q.id) ? "★ Bỏ đánh dấu" : "☆ Đánh dấu câu"}</button></div><p class="muted">${html(q.subjectName)} · ${html(q.outcomeCode)}</p>${questionMediaMarkup(q.attachments,{scope:"lan"})}${q.choices.map((choice, j) => `<label class="qchoice"><input type="radio" name="ans_${html(q.id)}" value="${j}" data-question="${html(q.id)}" ${result.answers?.[q.id] === j ? "checked" : ""}>${"ABCD"[j]}. ${html(choice)}</label>`).join("")}<span id="saved_${html(q.id)}" class="lan-save-state" aria-live="polite"></span></article>`,
     )
     .join("");
   renderQuestionMap();
@@ -2388,7 +2429,7 @@ function renderIssuedCredentials(
 ) {
   if (!parent) return;
   parent.classList.remove("hidden");
-  parent.innerHTML = `<div class="lan-issued-credentials"><h3>${html(title)}</h3><p>PIN được lưu an toàn và có thể xem lại bất cứ lúc nào theo quyền truy cập.</p>${entries.length ? entries.map((entry) => `<div class="lan-issued-credential"><strong>${html(entry.label)}</strong><code>${html(entry.code)}</code>${entry.detail ? `<small class="lan-credential-detail">${html(entry.detail)}</small>` : ""}<span>PIN: <code>${html(entry.pin)}</code></span></div>`).join("") : '<p>Chưa có tài khoản PIN nào.</p>'}</div>`;
+  parent.innerHTML = `<div class="lan-issued-credentials"><h3>${html(title)}</h3><p>PIN được lưu an toàn và có thể xem lại bất cứ lúc nào theo quyền truy cập.</p>${entries.length ? sortProctorCredentialEntries(entries).map((entry) => `<div class="lan-issued-credential"><strong>${html(entry.label)} ${entry.role === "PRIMARY" ? `<span class="tag proctor-primary-badge">${entry.mixed ? "Có ca giám thị chính" : "Giám thị chính"}</span>` : entry.role === "SECONDARY" ? '<span class="tag">Giám thị phụ</span>' : ""}</strong><code>${html(entry.code)}</code>${entry.detail ? `<small class="lan-credential-detail">${html(entry.detail)}</small>` : ""}<span>PIN: <code>${html(entry.pin)}</code></span></div>`).join("") : '<p>Chưa có tài khoản PIN nào.</p>'}</div>`;
 }
 function renderPendingPackages(container, packages = [], rooms = [], endpoint) {
   if (!container) return;
@@ -2729,12 +2770,14 @@ async function previewChairPackages(input) {
     files.reduce((sum, file) => sum + file.size, 0) > 40_000_000
   )
     throw Error(
-      "Mỗi gói JSON/Excel tối đa 9 MB; ZIP và tổng dung lượng tối đa 40 MB",
+      "Mỗi gói .exam/JSON/Excel tối đa 9 MB; ZIP và tổng dung lượng tối đa 40 MB",
     );
   const packages = [];
   for (const file of files) {
     const name = file.name.toLowerCase();
-    if (name.endsWith(".xlsx"))
+    if (name.endsWith(".exam"))
+      packages.push({ format: "exam", content: await fileToBase64(file) });
+    else if (name.endsWith(".xlsx"))
       packages.push({ format: "xlsx", content: await fileToBase64(file) });
     else if (name.endsWith(".zip"))
       packages.push({ format: "zip", content: await fileToBase64(file) });
@@ -2742,7 +2785,7 @@ async function previewChairPackages(input) {
       packages.push({ format: "json", content: JSON.parse(await file.text()) });
     else
       throw Error(
-        `Không hỗ trợ file ${file.name}; chỉ nhận JSON, XLSX hoặc ZIP`,
+        `Không hỗ trợ file ${file.name}; chỉ nhận .exam, JSON, XLSX hoặc ZIP`,
       );
   }
   const preview = await api(

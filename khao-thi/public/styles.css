@@ -2825,6 +2825,10 @@
   background: var(--soft);
   font-weight: 600;
 }
+.handoff-campaign-cell { min-width: 165px; vertical-align: top; background: var(--soft); }
+.handoff-campaign-cell > small { display: block; margin: 5px 0; }
+.handoff-campaign-cell > .tag { display: inline-flex; margin: 3px 0; }
+.handoff-campaign-cell > .btn, .handoff-group-row td > .btn { display: block; margin-top: 8px; white-space: normal; }
 @media (max-width: 700px) {
   .three-fields,
   .matrix-meta-fields {

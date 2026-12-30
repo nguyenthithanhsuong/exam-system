@@ -64,6 +64,13 @@ async function readEnvelope(path) {
     throw Error("Sai định dạng gói mã hóa");
   return json;
 }
+async function readPackage(path) {
+  if (!path) throw Error("Thiếu --file=đường_dẫn_file.exam hoặc .json");
+  if (!/\.exam$/i.test(path)) return readEnvelope(path);
+  const bytes = await readFile(resolve(path));
+  if (!bytes.length || bytes.length > 9_000_000) throw Error("File .exam rỗng hoặc vượt 9MB");
+  return {format:"exam",content:bytes.toString("base64")};
+}
 async function saveOutput(path, data) {
   if (!path) throw Error("Thiếu --output=đường_dẫn_file.json");
   const file = resolve(path);
@@ -81,7 +88,7 @@ async function main() {
     )
   ) {
     console.log(`Chuyển dữ liệu qua IP:PORT (chỉ LAN; token giữ trong ENV):
-  send-package --file=exam-P1.json --to=http://192.168.1.10:3001 (ROOM_ADMIN_TOKEN)
+  send-package --file=exam-P1.exam --to=http://192.168.1.10:3001 (ROOM_ADMIN_TOKEN)
   get-results  --to=http://192.168.1.10:3001 --output=results-P1.json (ROOM_ADMIN_TOKEN)
   send-results --file=results-P1.json --to=http://127.0.0.1:3000 --output=receipt-P1.json (OFFICE_ADMIN_TOKEN)
   send-receipt --file=receipt-P1.json --to=http://192.168.1.10:3001 (ROOM_ADMIN_TOKEN)
@@ -101,7 +108,7 @@ Dùng --file và USB để chuyển offline; HTTP LAN chỉ phù hợp mạng ki
       url,
       "/api/admin/import",
       process.env.ROOM_ADMIN_TOKEN,
-      await readEnvelope(get("file")),
+      await readPackage(get("file")),
     );
     console.log(
       "Gói thi đã nhận tại phòng:",

@@ -8,6 +8,7 @@ export const wordingSignature = (q) =>
   JSON.stringify([
     normalizeWording(q.stem),
     (q.choices || []).map(normalizeWording).sort(),
+    ...((q.attachments || []).length ? [(q.attachments || []).map(a => [a.mime, a.data])] : []),
   ]);
 const words = (value) =>
   new Set(normalizeWording(value).split(/\s+/u).filter(Boolean));

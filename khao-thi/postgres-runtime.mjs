@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { matrixOutsideQuestions } from "../ui/paper-matrix.js";
 import { validateCampaignKey } from "../shared/campaign-handoff.mjs";
 // Independent office application; no imports from Prototype or the LAN exam application.
 import { serveUiAsset, uiPolicy } from "../shared/ui-static.mjs";
@@ -29,7 +30,7 @@ import {
   buildCampaignExportToFile,
   buildCampaignPinsExportToFile,
 } from "./campaign-export.mjs";
-import { decodeExamFile } from "../shared/exam-file.mjs";
+import { decodeExamFile, encodeExamFile } from "../shared/exam-file.mjs";
 import { normalizeExamMedia } from "../shared/exam-media.mjs";
 import { recoverReceiptChecksum, receiptFor, buildCampaignReceiptsToFile } from "./receipt-recovery.mjs";
 import { publicRoom } from "./store.mjs";
@@ -499,7 +500,7 @@ const answerIndex = (v) => {
   if (i < 0) fail("Đáp án phải là A, B, C hoặc D");
   return i;
 };
-const excelQuestionRows = (questions = data.questions.filter(questionActive)) =>
+const excelQuestionRows = (questions = data.questions.filter(questionActive), withMedia = false) =>
   questions.map((q) => [
     data.subjects.find((s) => s.id === q.subjectId)?.code || "",
     q.outcomeCode,
@@ -507,6 +508,7 @@ const excelQuestionRows = (questions = data.questions.filter(questionActive)) =>
     q.stem,
     ...q.choices,
     "ABCD"[q.correctIndex],
+    ...(withMedia && q.attachments?.length ? [q.attachments] : []),
   ]);
 function normalizeExcelQuestionRows(rows) {
   if (rows.length < 1 || rows.length > 300)
@@ -527,6 +529,7 @@ function normalizeExcelQuestionRows(rows) {
         stem: r[3],
         choices: r.slice(4, 8),
         correctIndex: answerIndex(r[8]),
+        attachments: normalizeExamMedia(Array.isArray(r[9]) ? r[9] : []),
       };
     } catch (e) {
       fail(`Dòng ${i + 2}: ${e.message}`);
@@ -801,9 +804,11 @@ function checkImportItems(items) {
   });
 }
 async function saveQuestionImportStage(items) {
+  const checked = checkImportItems(items);
+  if (Buffer.byteLength(JSON.stringify(checked)) > 35_000_000) fail("Bản nháp vượt 35 MB; hãy lưu từng đợt câu hỏi", 413);
   questionImportStage = {
     version: 1,
-    items: checkImportItems(items),
+    items: checked,
     updatedAt: new Date().toISOString(),
   };
   await officeStore.metaWrite("question-import-stage", questionImportStage);
@@ -976,6 +981,8 @@ function validateSelected(c, matrix, selectedIds, strict, subjectId = null) {
     )
       fail("Câu hỏi không thuộc môn của đề thi");
   }
+  const outside = matrixOutsideQuestions(matrix, selectedIds.map(id=>find(data.questions,id,"Câu hỏi")));
+  if (strict && outside.length) fail(`Có ${outside.length} câu ngoài ma trận CĐR × độ khó; không thể khóa đề`);
   const stats = matrixStats(matrix, selectedIds);
   if (
     strict &&
@@ -1834,7 +1841,7 @@ async function handle(req, res) {
               JSON.stringify([q.subjectId, q.outcomeCode, q.difficulty]),
             ),
         ),
-        rows = excelQuestionRows(questions);
+        rows = excelQuestionRows(questions, path.endsWith(".docx"));
       if (!rows.length)
         fail("Không có câu hỏi đang sử dụng trong phạm vi đã chọn");
       if (path.endsWith(".xlsx"))
@@ -1850,11 +1857,18 @@ async function handle(req, res) {
       }
       const files = {};
       let index = 0;
-      for (const group of groups.values())
-        for (let i = 0; i < group.length; i += 300)
-          files[`cau-hoi-${++index}.docx`] = writeQuestionsWord(
-            group.slice(i, i + 300),
-          );
+      for (const group of groups.values()) {
+        let chunk = [], bytes = 0;
+        for (const row of group) {
+          const size = (row[9] || []).reduce((n,a) => n + Math.ceil(a.data.length*3/4),0);
+          if (chunk.length && (chunk.length >= 300 || bytes + size > 5_500_000)) {
+            files[`cau-hoi-${++index}.docx`] = writeQuestionsWord(chunk);
+            chunk = []; bytes = 0;
+          }
+          chunk.push(row); bytes += size;
+        }
+        if (chunk.length) files[`cau-hoi-${++index}.docx`] = writeQuestionsWord(chunk);
+      }
       if (index === 1)
         return sendWord(res, "ngan-hang-cau-hoi.docx", Object.values(files)[0]);
       const zip = zipOffice(files);
@@ -1869,7 +1883,7 @@ async function handle(req, res) {
     if (req.method === "GET" && path === "/api/questions/template.docx")
       return sendWord(res, "mau-cau-hoi.docx", writeQuestionsWord([]));
     if (req.method === "GET" && path === "/api/questions/export.docx") {
-      const all = excelQuestionRows();
+      const all = excelQuestionRows(undefined, true);
       const sample = all.find(
         (r) =>
           (!url.searchParams.get("subject") ||
@@ -3096,6 +3110,7 @@ async function handle(req, res) {
               audits: data.audits,
               persist, timings,
               outputPath: archivePath,
+              format: url.searchParams.get("format") === "exam" ? "exam" : "json",
             });
             res.statusCode = 200;
             res.setHeader("Content-Type", "application/zip");
@@ -3157,7 +3172,9 @@ async function handle(req, res) {
             room =
               c.rooms.find((r) => r.id === exp[2]) ||
               fail("Phòng thi không tồn tại");
-          return exportRoomPackage(c, room);
+          if (body.format !== "exam") return exportRoomPackage(c, room);
+          const result = await exportRoomPackage(c, room);
+          return { ...result, examFileBase64: encodeExamFile("exam-package", result.envelope).toString("base64") };
         });
       if (path === "/api/results/import/preview")
         return respond(res, 200, previewResultImport(resultEnvelope));
@@ -3241,7 +3258,7 @@ async function handle(req, res) {
       fail("API không tồn tại", 404);
     }
     if (req.method === "PATCH") {
-      const body = await readJson(req);
+      const body = await readJson(req, /^\/api\/questions\/[^/]+$/.test(path) ? 12_000_000 : 3_000_000);
       const roomEdit = path.match(
         /^\/api\/campaigns\/([^/]+)\/rooms\/([^/]+)$/,
       );
@@ -3999,6 +4016,30 @@ async function handle(req, res) {
             "Lich su diem",
           ),
         );
+      }
+      if (path === "/api/reports/student-search") {
+        const normalizeName = value => String(value || "").normalize("NFC").trim().replace(/\s+/gu," ").toLocaleLowerCase("vi");
+        const code = String(url.searchParams.get("code") || "").trim().toUpperCase();
+        const name = normalizeName(url.searchParams.get("name"));
+        if (!code || code.length > 50 || !name || name.length > 200) fail("Nhập đúng MSSV và đầy đủ họ tên");
+        const results = [];
+        for (const record of data.imports) {
+          const campaign = data.campaigns.find(c=>c.id===record.campaignId) || data.archivedCampaigns?.find(c=>c.id===record.campaignId);
+          for (const result of record.results || []) {
+            if (String(result.studentCode).toUpperCase() !== code) continue;
+            const studentName = result.studentName || campaign?.students?.find(s=>s.code===result.studentCode)?.name || "";
+            if (normalizeName(studentName) !== name) continue;
+            results.push({
+              campaignId: record.campaignId, campaignName: record.campaignSnapshot?.name || campaign?.name || record.campaignId,
+              roomId: record.roomId, roomCode: record.roomSnapshot?.code || record.roomId,
+              subjectName: data.subjects.find(s=>s.id===record.paperSnapshot?.subjectId)?.name || record.paperSnapshot?.questions?.[0]?.subjectName || record.paperSnapshot?.title || "—",
+              studentCode: result.studentCode, studentName, status: result.status, correct: result.correct, total: result.total,
+              recordedScore: currentScore(data,record,result.studentCode), receivedAt: record.receivedAt
+            });
+          }
+        }
+        results.sort((a,b)=>String(b.receivedAt||"").localeCompare(String(a.receivedAt||"")));
+        return respond(res,200,{results});
       }
       const studentReport = path.match(
         /^\/api\/reports\/([^/]+)\/rooms\/([^/]+)\/students\/([^/]+)$/,

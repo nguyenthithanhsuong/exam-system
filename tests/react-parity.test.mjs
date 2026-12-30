@@ -146,6 +146,6 @@ test("Proctor room-open button stays stable during background room polling", () 
     source.indexOf("function renderRoom(r, id)"),
     source.indexOf("function setMonitorChrome(isChairOverview)"),
   );
-  assert.match(renderer, /startButton\.classList\.toggle\(\"hidden\", !canOpenRoom\)/);
+  assert.match(renderer, /startButton\.classList\.toggle\(\"hidden\", !canOpenRoom \|\| r.archived\)/);
   assert.match(renderer, /startButton\.textContent = r\.startedAt \? \"Phòng đã mở\" : \"Mở phòng thi\"/);
 });

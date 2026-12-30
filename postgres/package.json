@@ -21,6 +21,7 @@
     "docker:apps:up": "docker compose --profile apps up -d --build --wait",
     "api:khao-thi": "tsx start.mjs khao-thi",
     "api:thi": "tsx start.mjs thi",
+    "media:migrate": "tsx migrate-question-media.mjs",
     "db:status": "tsx db-operations.mjs status",
     "db:snapshot": "tsx db-operations.mjs snapshot",
     "db:clean": "tsx db-operations.mjs clean",

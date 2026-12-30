@@ -20,7 +20,7 @@ import {existsSync,readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:f
 import {join} from 'node:path';
 export async function connect(app){const tables=app==='khao-thi'?officeTables:[...lanTables,...lanMultiRoomTables],dir=process.env[app==='khao-thi'?'KHAO_THI_DATA_DIR':'THI_DATA_DIR'];mkdirSync(dir,{recursive:true});const file=join(dir,'mock.json');const read=()=>existsSync(file)?JSON.parse(readFileSync(file,'utf8')):Object.fromEntries(tables.map(t=>[t,[]]));const client=rows=>Object.fromEntries(tables.map(t=>[t[0].toLowerCase()+t.slice(1),{findMany:async()=>structuredClone(rows[t]),createMany:async({data})=>rows[t].push(...structuredClone(data)),deleteMany:async({where})=>{let k=keyFor(t);rows[t]=rows[t].filter(x=>!where[k].in.includes(x[k]));},update:async({where,data})=>{let k=keyFor(t);const index=rows[t].findIndex(x=>x[k]===where[k]);const row=rows[t][index];Object.assign(row,structuredClone(data));if(t==='ExamRoom'){rows[t].splice(index,1);rows[t].push(row);}}}]));return {$transaction:async fn=>{const rows=read(),result=await fn(client(rows));const tmp=file+'.'+process.pid;writeFileSync(tmp,JSON.stringify(rows));renameSync(tmp,file);return result;},$disconnect:async()=>{}};}
 `);
-    writeFileSync(join(dir,'postgres','persistent-auth.mjs'),`import {createSessionRegistry} from './auth-session.mjs';export function createPersistentRegistry(model,app,secret){const r=createSessionRegistry(app,secret);return {...r,revokeWhere:async w=>{for(const [id,s] of r.sessions)if((!w.bundleId||w.bundleId===s.bundleId)&&(!w.code||w.code===s.code)&&(!w.role||(typeof w.role==='object'?w.role.in?.includes(s.role):w.role===s.role)))r.sessions.delete(id);}};}`);
+    writeFileSync(join(dir,'postgres','persistent-auth.mjs'),`import {createSessionRegistry} from './auth-session.mjs';export function createPersistentRegistry(model,app,secret){const r=createSessionRegistry(app,secret);return {...r,revokeWhere:async w=>{for(const [id,s] of r.sessions)if((!w.bundleId||w.bundleId===s.bundleId)&&(!w.campaignId||w.campaignId===s.campaignId)&&(!w.code||w.code===s.code)&&(!w.role||(typeof w.role==='object'?w.role.in?.includes(s.role):w.role===s.role)))r.sessions.delete(id);}};}`);
     writeFileSync(join(dir,'postgres','passwords.mjs'),`export {verifyOfficePassword} from '../khao-thi/office-auth.mjs';export {pinHash as hashPin,verifyPin} from '../thi/secure.mjs';`);
 
     writeFileSync(join(dir,'khao-thi','http-test.mjs'),`import http from 'node:http';import {dispatch} from './postgres-runtime.mjs';let tail=Promise.resolve();http.createServer((req,res)=>{tail=tail.then(()=>dispatch(req,res));}).listen(Number(process.env.KHAO_THI_PORT),'127.0.0.1');`);
@@ -122,9 +122,25 @@ export async function connect(app){const tables=app==='khao-thi'?officeTables:[.
     const chairListedProctor = issuedAfterSecondAssignment.proctors.find((p) => p.code === secondPc.code);
     assert.equal(chairListedProctor.pin, firstPcForSameProctor.pin, 'Chair PIN list must show the canonical stable PIN');
     assert.deepEqual(chairListedProctor.bundleIds.sort(), [single.bundleId, bid].sort(), 'One credential records every assigned bundle');
-    const secondProctor=(await lo('/auth','POST',{role:'PROCTOR',code:secondPc.code,pin:firstPcForSameProctor.pin})).token;
+    const proctorChoices=await lo('/auth','POST',{role:'PROCTOR',code:secondPc.code,pin:firstPcForSameProctor.pin});
+    assert.equal(proctorChoices.sessionChoices.length,2);
+    assert.equal(proctorChoices.token,undefined);
+    const secondProctor=(await lo('/auth','POST',{role:'PROCTOR',code:secondPc.code,pin:firstPcForSameProctor.pin,bundleId:bid})).token;
+    assert(secondProctor);
     await lo('/room/start','POST',{},secondProctor);
-    const secondLogin=await lo('/auth','POST',{role:'STUDENT',code:roster[0][1],pin:roster[0][5]});
+    const studentChoices=await lo('/auth','POST',{role:'STUDENT',code:roster[0][1],pin:roster[0][5]});
+    assert.equal(studentChoices.sessionChoices.length,2);
+    const oldLogin=await lo('/auth','POST',{role:'STUDENT',code:roster[0][1],pin:roster[0][5],bundleId:single.bundleId});
+    assert.equal(oldLogin.role,'STUDENT');
+    const oldAttempt=await lo('/student/attempt','GET',undefined,oldLogin.token);
+    assert(!oldAttempt.questions);
+    assert.equal((await lr('/student/answer','POST',{questionId:'fake',choice:0},oldLogin.token)).status,409);
+    const oldProctor=await lo('/auth','POST',{role:'PROCTOR',code:secondPc.code,pin:firstPcForSameProctor.pin,bundleId:single.bundleId});
+    assert.equal(oldProctor.role,'PROCTOR');
+    assert.equal((await lo('/admin/status','GET',undefined,oldProctor.token)).bundleId,single.bundleId);
+    assert.equal((await lr('/room/start','POST',{},oldProctor.token)).status,409);
+    assert.equal((await lr('/chair/close-campaign','POST',{confirm:`CLOSE_CAMPAIGN_${campaign.code}`},chair)).status,409);
+    const secondLogin=await lo('/auth','POST',{role:'STUDENT',code:roster[0][1],pin:roster[0][5],bundleId:bid});
     assert.equal(secondLogin.role,'STUDENT','Same shared campaign PIN must work in the second subject/sitting');
     await lo('/admin/force-stop','POST',{confirm:'STOP_M1',reason:'QA kết thúc ca thi'},chair);await lo('/admin/close','POST',{confirm:'CLOSE_M1'},chair);
     const records=(await lo('/chair/results','GET',undefined,chair)).results;assert.equal(records.length,2);assert(records.every(r=>r.ready));
@@ -171,6 +187,9 @@ export async function connect(app){const tables=app==='khao-thi'?officeTables:[.
     assert.equal(retained.proctors.length,2,'proctor roster must survive campaign archive');
     assert.equal(retained.rooms.length,2,'room assignments must survive campaign archive');
     assert.equal(retained.papers.length,2,'issued papers must remain attached to the archived campaign');
+    const search=await ok('/reports/student-search?'+new URLSearchParams({code:roster[0][1],name:' Test  Student '}));
+    assert.equal(search.results.length,2);
+    assert.equal((await ok('/reports/student-search?'+new URLSearchParams({code:roster[0][1],name:'Wrong name'}))).results.length,0);
     const archivedReceiptZip=await req(`/campaigns/${campaign.id}/receipts.zip`,'POST');
     assert.equal(archivedReceiptZip.status,200,archivedReceiptZip.ok?'':await archivedReceiptZip.text());
     assert.equal(archivedReceiptZip.headers.get('X-Receipt-Count'),'2','archived campaign can still export its receipt ZIP');
@@ -192,6 +211,10 @@ export async function connect(app){const tables=app==='khao-thi'?officeTables:[.
       const queued=await lo('/chair/assign-package','POST',{bundleId:future[5].bundleId,roomCode:'M1'},chairB);assert.equal(queued.scheduled,true);
       const queuedOverview=await lo('/chair/overview','GET',undefined,chairB);assert.equal(queuedOverview.pendingPackages.length,0);assert.equal(queuedOverview.scheduledSessions.length,1);assert.equal(queuedOverview.scheduledSessions[0].physicalCode,'LAB900');
       assert.equal((await lr('/room','GET',undefined,chair,'M2')).status,403);
+      assert.equal((await lo('/chair/close-campaign','POST',{confirm:`CLOSE_CAMPAIGN_${campaign.code}`},chair)).closed,true);
+      assert.equal((await lr('/student/entry','GET',undefined,oldLogin.token)).status,403);
+      assert.equal((await lr('/admin/register-campaign','POST',handoff.envelope)).status,409);
+      assert.equal((await lo('/chair/overview','GET',undefined,chairB)).rooms.length,5);
     } finally {if(old===undefined)delete process.env.EXAM_TRANSFER_KEY;else process.env.EXAM_TRANSFER_KEY=old;}
 
   } finally {await stopTestServersAndRemoveTemp(children,dir);}

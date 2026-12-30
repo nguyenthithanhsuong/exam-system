@@ -1,6 +1,7 @@
 // Offline DOCX: McMIX-style MCQ exchange (A-D, underlined correct answer, [] separator),
 // plus backwards-compatible parsing of the previous ten-label template.
 import { zipOffice, unzipOffice } from "./subject-xlsx.mjs";
+import { normalizeExamMedia, imageDimensions } from "../shared/exam-media.mjs";
 const escape = (s) =>
   String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -22,24 +23,39 @@ const unescape = (s) =>
   );
 const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 function docx(paragraphs) {
+  const files = {}, relations = [], extensions = new Map();
+  const drawing = (media) => normalizeExamMedia(media).map(a => {
+    const ext = {"image/png":"png","image/jpeg":"jpeg","image/gif":"gif","image/webp":"webp"}[a.mime];
+    if (!ext) throw Error("Word chỉ xuất ảnh PNG/JPEG/GIF/WebP; PDF cần xuất riêng");
+    const n = relations.length + 1, target = "media/question-" + n + "." + ext;
+    relations.push('<Relationship Id="rIdImage'+n+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="'+target+'"/>');
+    extensions.set(ext,a.mime); files["word/"+target] = Buffer.from(a.data,"base64");
+    const {width,height} = imageDimensions(a.mime, files["word/"+target]);
+    const scale = Math.min(4572000/width, 5486400/height, 9525);
+    const cx = Math.round(width*scale), cy = Math.round(height*scale);
+    return '<w:p><w:r><w:drawing><wp:inline><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+n+'" name="Question image '+n+'"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+n+'" name="'+escape(a.name)+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImage'+n+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+  }).join("");
   const ps = paragraphs
     .map(
-      ({ text, bold = false, underline = false, breakBefore = false }) =>
+      ({ text, media, bold = false, underline = false, breakBefore = false }) => media ? drawing(media) :
         `<w:p>${breakBefore ? "<w:pPr><w:pageBreakBefore/></w:pPr>" : ""}<w:r>${bold || underline ? `<w:rPr>${bold ? '<w:b/><w:sz w:val="26"/>' : ""}${underline ? '<w:u w:val="single"/>' : ""}</w:rPr>` : ""}<w:t xml:space="preserve">${escape(text)}</w:t></w:r></w:p>`,
     )
     .join("");
   const document =
     xml +
-    `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${ps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>`;
-  return zipOffice({
+    `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${ps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>`;
+  const archive = zipOffice({
     "[Content_Types].xml":
       xml +
-      `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`,
+      `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${[...extensions].map(([ext,mime])=>'<Default Extension="'+ext+'" ContentType="'+mime+'"/>').join("")}<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`,
     "_rels/.rels":
       xml +
       `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,
     "word/document.xml": document,
+    ...(relations.length ? {"word/_rels/document.xml.rels": xml + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+relations.join("")+'</Relationships>', ...files} : {}),
   });
+  if (archive.length > 8_000_000) throw Object.assign(Error("Word vượt 8 MB; chia nhỏ phạm vi hoặc giảm dung lượng ảnh"), {status:413});
+  return archive;
 }
 // McMIX-Pro single-choice exchange. The document-level subject is required because
 // McMIX C= identifies a knowledge unit, not a subject. Each question owns its C/D.
@@ -97,6 +113,7 @@ export function writeQuestionsWord(rows = [], metadata = {}) {
     )
       throw Error(`Câu ${i + 1}: thiếu CĐR hoặc mức độ khó 1–6`);
     ps.push({ text: `Câu ${i + 1}. ${r[3]}`, bold: true });
+    if (Array.isArray(r[9]) && r[9].length) ps.push({ media: r[9] });
     for (let j = 0; j < 4; j++)
       ps.push({
         text: `${"ABCD"[j]}. ${r[4 + j]}`,
@@ -108,8 +125,32 @@ export function writeQuestionsWord(rows = [], metadata = {}) {
   return docx(ps);
 }
 function extractParagraphs(buffer) {
-  const entries = unzipOffice(buffer),
-    content = entries.get("word/document.xml");
+  const entries = unzipOffice(buffer, {binary:true,maxEntries:600,maxTotalBytes:24_000_000}),
+    content = entries.get("word/document.xml")?.toString("utf8");
+  const rels = entries.get("word/_rels/document.xml.rels")?.toString("utf8") || "";
+  const relationships = new Map();
+  for (const m of rels.matchAll(/<(?:\w+:)?Relationship\b([^>]*?)\/?\s*>/g)) {
+    const attrs = Object.fromEntries([...m[1].matchAll(/([\w:]+)\s*=\s*(["'])(.*?)\2/g)].map(x=>[x[1],unescape(x[3])]));
+    if (attrs.Id && relationships.has(attrs.Id)) throw Error("Word có mã relationship trùng");
+    if (attrs.Id) relationships.set(attrs.Id,attrs);
+  }
+  function paragraphImages(markup) {
+    if (/<(?:\w+:)?(?:imagedata|object)\b/i.test(markup)) throw Error("Ảnh VML/OLE không hỗ trợ; lưu lại dưới dạng ảnh PNG/JPEG chèn trực tiếp");
+    const result = [];
+    for (const m of markup.matchAll(/<(?:\w+:)?blip\b([^>]*)>/g)) {
+      const id = m[1].match(/\br:embed\s*=\s*["']([^"']+)["']/)?.[1];
+      const rel = relationships.get(id);
+      if (!rel || rel.TargetMode || !/\/image$/.test(rel.Type || "") || !/^media\/[A-Za-z0-9_.-]+$/.test(rel.Target || ""))
+        throw Error("Ảnh Word phải nhúng nội bộ, không dùng ảnh liên kết ngoài hoặc đường dẫn bất hợp lệ");
+      const target = "word/" + rel.Target, bytes = entries.get(target);
+      const ext = rel.Target.split(".").pop().toLowerCase();
+      const mime = {png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp"}[ext];
+      if (!bytes || !mime) throw Error("Không đọc được ảnh Word hoặc định dạng ảnh không hỗ trợ");
+      result.push({name:rel.Target.split("/").pop(), mime, data:bytes.toString("base64")});
+    }
+    if (/<(?:\w+:)?drawing\b/i.test(markup) && !result.length) throw Error("Word chứa đối tượng vẽ không phải ảnh nhúng hỗ trợ");
+    return normalizeExamMedia(result);
+  }
   if (!content) throw Error("File Word không có nội dung văn bản");
   return [...content.matchAll(/<w:p(?:\s[^>]*)?>([\s\S]*?)<\/w:p>/g)].map(
     (m) => {
@@ -139,6 +180,7 @@ function extractParagraphs(buffer) {
       const leading = raw.length - raw.trimStart().length;
       return {
         text: raw.trim(),
+        attachments: paragraphImages(m[1]),
         pieces: pieces.map((r) => ({
           ...r,
           start: r.start - leading,
@@ -148,7 +190,7 @@ function extractParagraphs(buffer) {
     },
   );
 }
-function readOldLabeledWord(lines) {
+function readOldLabeledWord(paragraphs) {
   // Older ten-label Word files can still be read; the author label is ignored.
   const rows = [],
     labels = [
@@ -165,14 +207,21 @@ function readOldLabeledWord(lines) {
     ];
   let current = null,
     at = -1;
-  for (const line of lines) {
+  let media = [];
+  for (const p of paragraphs) {
+    const line = p.text;
+    if (p.attachments.length) {
+      if (!current || at !== 3 || line) throw Error("Ảnh Word mẫu cũ phải ở đoạn riêng sau Nội dung và trước A");
+      media.push(...p.attachments); continue;
+    }
     if (/^CÂU\s+\d+\s*$/i.test(line)) {
       if (current) {
         if (at !== 8 && at !== 9)
           throw Error(`Câu ${rows.length + 1} bị thiếu trường`);
-        rows.push(current.slice(0, 9));
+        rows.push(media.length ? [...current.slice(0,9),normalizeExamMedia(media)] : current.slice(0,9));
       }
       current = [];
+      media = [];
       at = -1;
       continue;
     }
@@ -192,7 +241,7 @@ function readOldLabeledWord(lines) {
   if (current) {
     if (at !== 8 && at !== 9)
       throw Error(`Câu ${rows.length + 1} bị thiếu trường`);
-    rows.push(current.slice(0, 9));
+    rows.push(media.length ? [...current.slice(0,9),normalizeExamMedia(media)] : current.slice(0,9));
   }
   if (!rows.length) throw Error("Không tìm thấy câu hỏi");
   return rows;
@@ -216,7 +265,7 @@ export function readQuestionsWord(buffer, options = {}) {
   const paragraphs = extractParagraphs(buffer),
     lines = paragraphs.map((p) => p.text);
   if (lines.some((line) => /^CÂU\s+\d+\s*$/i.test(line)))
-    return readOldLabeledWord(lines);
+    return readOldLabeledWord(paragraphs);
   const meta = {};
   for (const line of lines) {
     for (const [key, re] of [
@@ -275,19 +324,20 @@ export function readQuestionsWord(buffer, options = {}) {
       current.stem.trim(),
       ...current.choices,
       "ABCD"[correct],
+      ...(current.attachments?.length ? [normalizeExamMedia(current.attachments)] : []),
     ]);
     current = null;
   }
   for (const p of paragraphs) {
     const line = p.text;
-    if (!line) continue;
+    if (!line && !p.attachments.length) continue;
     if (
       /^(?:Mã môn|CĐR|Độ khó|Giảng viên)\s*:/i.test(line) ||
       /^(?:MẪU |NGÂN HÀNG CÂU HỎI|Dùng một file|Mỗi câu |Không gạch chân|Chỉ dùng)/i.test(
         line,
       )
     )
-      continue;
+      { if (p.attachments.length) throw Error("Ảnh ngoài câu hỏi"); continue; }
     const annotations = [...line.matchAll(annotationRe)];
     if (annotations.length > 1)
       throw Error(
@@ -308,6 +358,7 @@ export function readQuestionsWord(buffer, options = {}) {
           markedUnderlined: [],
           markedColored: [],
           attrs: {},
+          attachments: [],
         };
       } else {
         // Accept one choice per line and McMIX-Pro samples with all A-D in one paragraph.
@@ -362,8 +413,14 @@ export function readQuestionsWord(buffer, options = {}) {
             markedUnderlined: [],
             markedColored: [],
             attrs: {},
+          attachments: [],
           };
       }
+    }
+    if (p.attachments.length) {
+      if (!current || current.choices.length || annotations.length || boundaries.length) throw Error(`Câu ${rows.length + 1}: đặt ảnh sau nội dung, trước phương án A`);
+      current.attachments.push(...p.attachments);
+      normalizeExamMedia(current.attachments);
     }
     if (annotations.length) {
       if (!current) throw Error(`Thẻ <O ...> xuất hiện ngoài câu hỏi`);
@@ -387,6 +444,7 @@ export function writePaperWord(campaign, paper, subject, questions) {
   ];
   for (const [i, q] of questions.entries()) {
     ps.push({ text: `Câu ${i + 1}. ${q.stem}`, bold: true });
+    if (q.attachments?.length) ps.push({media:q.attachments});
     q.choices.forEach((a, j) => ps.push({ text: `${"ABCD"[j]}. ${a}` }));
   }
   ps.push({ text: "ĐÁP ÁN – TÀI LIỆU NỘI BỘ", bold: true, breakBefore: true });

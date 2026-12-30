@@ -1,3 +1,4 @@
+import { mediaRows } from "./tables.mjs";
 import { cleanCampaign } from "../khao-thi/store.mjs";
 import { officeTables } from "./tables.mjs";
 import {
@@ -145,6 +146,7 @@ export const encodeOffice = (data) => {
   return result;
 };
 export function decodeOffice(snapshot) {
+  snapshot = mediaRows(snapshot, false);
   snapshot = normalizeOfficeSnapshot(snapshot);
   const records = (t) => snapshot[t];
   const next = {

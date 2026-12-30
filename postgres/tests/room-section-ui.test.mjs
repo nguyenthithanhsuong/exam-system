@@ -100,6 +100,7 @@ function fixture() {
     row: (items) => `<tr>${items.map((x) => `<td>${x}</td>`).join("")}</tr>`,
   });
   vm.runInContext(
+    source.slice(source.indexOf("const campaignEnded ="), source.indexOf("let renderedActiveCampaignIds")) + "\n" +
     source.slice(
       source.indexOf("function roomSubjectId("),
       source.indexOf(
@@ -158,12 +159,15 @@ test("assigned room sections preserve collapse state and expose reset only for u
     /data-room-fold="\[&quot;assigned&quot;,&quot;c1&quot;,&quot;s1&quot;\]"\s*>/,
   );
 });
-test("handoff is a flat eight-column table, filters by room and retains export controls", () => {
+test("handoff groups all subjects by campaign in an eight-column table and retains export controls", () => {
   const { elements, call } = fixture();
   call("drawExport");
   const markup = elements["export-rooms"].innerHTML;
   assert.equal((markup.match(/<th>/g) || []).length, 8);
-  assert.equal((markup.match(/<tr>/g) || []).length, 2);
+  assert.equal((markup.match(/<tr>/g) || []).length, 2); // two room rows
+  assert.equal((markup.match(/data-handoff-fold=/g) || []).length, 1);
+  assert.match(markup, /rowspan="2" class="handoff-campaign-cell"/);
+  assert.match(markup, /data-handoff-fold="c1"/);
   assert.match(markup, /data-export="c1:r1"/);
   assert.match(markup, /data-export="c1:r2"\s*>Xuất lại gói thi<\/button>/);
   assert.match(markup, /data-export-pins="c1:r2"/);
@@ -210,7 +214,7 @@ test("published campaign keeps unfinished subject allocation enabled and tells a
   assert.match(elements["roster-output"].textContent, /không nhập lại Excel/);
 });
 
-test("sort by subject exam date and retain independently collapsed package groups", () => {
+test("sort by subject exam date and retain collapsed campaign package groups", () => {
   const { c, elements, call, context, state } = fixture();
   c.subjectExams[0].plannedStart = "2026-12-09T08:00:00Z";
   c.subjectExams[1].plannedStart = "2026-12-07T08:00:00Z";
@@ -236,7 +240,7 @@ test("sort by subject exam date and retain independently collapsed package group
     /data-result-receipt="receipt1"/,
   );
   vm.runInContext(
-    `handoffFolds.set(JSON.stringify(['c1','s1']),false)`,
+    `handoffFolds.set("c1",false)`,
     context,
   );
   call("drawExport");
@@ -244,7 +248,8 @@ test("sort by subject exam date and retain independently collapsed package group
     elements["export-rooms"].innerHTML,
     /data-export="c1:r1"/,
   );
-  assert.match(elements["export-rooms"].innerHTML, /data-export="c1:r2"/);
+  assert.doesNotMatch(elements["export-rooms"].innerHTML, /data-export="c1:r2"/);
+  assert.match(elements["export-rooms"].innerHTML, /data-handoff-receipts-zip="c1"/);
   elements["handoff-search"].value = "r2";
   call("drawExport");
   elements["handoff-search"].value = "";
@@ -315,4 +320,44 @@ test("seven lifecycle stages follow actual room progress, never the clock or ano
   assert.equal(rank(), 6);
   assert.equal(call("subjectLifecycle", c, "s2").rank, 0);
   assert.match(call("campaignLifecycleMarkup", c), /Đã nhận kết quả/);
+});
+
+
+test("handoff dropdowns exclude ended and archived campaigns; their grouped receipt downloads remain available", () => {
+  const {c, state, elements, call, context} = fixture();
+  const now=Date.now();
+  const past={...c,id:"past",code:"PAST",name:"Kỳ đã kết thúc",subjectExams:c.subjectIds.map(subjectId=>({subjectId,plannedStart:new Date(now-7200000).toISOString(),durationMinutes:60})),rooms:[{...c.rooms[0],id:"old-room"}]};
+  const archive={...past,id:"archive",code:"ARCHIVE",rooms:[{...past.rooms[0],id:"archive-room"}]};
+  // A campaign with a past first subject and future final subject is still active.
+  c.subjectExams=c.subjectIds.map((subjectId,i)=>({subjectId,plannedStart:new Date(now+(i?7200000:-7200000)).toISOString(),durationMinutes:60}));
+  state.campaigns.push(past);
+  state.archivedCampaigns=[archive];
+  state.imports=[
+    {id:"i1",campaignId:c.id,roomId:"r2",hasReceipt:true},
+    {id:"i2",campaignId:past.id,roomId:"old-room",hasReceipt:true},
+    {id:"i3",campaignId:archive.id,roomId:"archive-room",hasReceipt:true},
+  ];
+  for(const id of ["handoff-campaign-zip","receipt-campaign","export-campaign-zip","export-campaign-key","export-campaign-receipts-zip"]) elements[id]={value:"past"};
+  context.document={querySelector:()=>null};
+  call("drawExport");
+  for(const id of ["handoff-campaign-zip","receipt-campaign"]) {
+    assert.match(elements[id].innerHTML,/value="c1"/);
+    assert.doesNotMatch(elements[id].innerHTML,/value="(?:past|archive)"/);
+    assert.equal(elements[id].disabled,false);
+  }
+  let markup=elements["export-rooms"].innerHTML;
+  assert.equal((markup.match(/data-handoff-fold=/g)||[]).length,3);
+  assert.match(markup,/data-handoff-receipts-zip="past"/);
+  assert.match(markup,/data-handoff-receipts-zip="archive"/);
+  assert.doesNotMatch(markup,/data-export="(?:past|archive):/);
+  vm.runInContext('handoffFolds.set("c1",false)',context);
+  call("drawExport");
+  markup=elements["export-rooms"].innerHTML;
+  assert.match(markup,/data-handoff-fold="c1" aria-expanded="false"/);
+  assert.doesNotMatch(markup,/data-export="c1:/);
+  assert.match(markup,/data-handoff-receipts-zip="past"/);
+  // Once all subjects have ended, the two dropdowns must refuse selection.
+  c.subjectExams=past.subjectExams;
+  call("drawExport");
+  for(const id of ["handoff-campaign-zip","receipt-campaign","export-campaign-zip","export-campaign-receipts-zip"]) assert.equal(elements[id].disabled,true);
 });

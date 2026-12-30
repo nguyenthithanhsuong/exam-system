@@ -140,6 +140,7 @@ export function studentResultDetail(record, result) {
           id,
           number: i + 1,
           stem: q.stem,
+          attachments: q.attachments || [],
           options: indexes.map((original, j) => ({
             letter: "ABCD"[j],
             text: q.choices?.[original] || "",

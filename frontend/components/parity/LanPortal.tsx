@@ -575,6 +575,7 @@ function LanPageExam() {
           {"\n                        "}
           <div className={"lan-student-question-work"}>
             {"\n                            "}
+            <div data-question-media-settings="lan" />
             <div id={"questions"} />
             {"\n                            "}
             <div aria-label={"Chuyển câu hỏi"} className={"lan-exam-nav"} role={"group"}>

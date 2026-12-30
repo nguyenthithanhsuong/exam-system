@@ -8,7 +8,7 @@ add(source,'frontend','thi','lan-role-ui proctor-credential-sort');
 add(source,'backend','thi','lan-session-completion proctor-accounts');
 add(source,'backend','khaothi','mcmix-pro-format official-word-header question-import-startup campaign-export room-pins');
 add(source,'backend','thi','lan-role-policy campaign-handoff');
-add(source,'backend','shared','exam-file request-limits');
+add(source,'backend','shared','exam-file request-limits question-media followup-workflow');
 add(source,'database','khaothi','campaign-office-migration');
 add(source,'database','shared','docker-build-ownership docker-isolation-contract');
 add(pg,'frontend','shared','frontend-static next-static');

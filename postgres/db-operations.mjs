@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { parse as parseEnv } from "dotenv";
 import { connect } from "./client.mjs";
 import {
   officeTables,
@@ -34,6 +35,17 @@ const kinds = { "khao-thi": officeTables, thi: [...lanTables, ...lanMultiRoomTab
 const scope = opt("scope");
 if (scope && !Object.hasOwn(kinds, scope)) throw Error("Invalid scope");
 const names = scope ? [scope] : Object.keys(kinds);
+// Maintenance uses the same at-rest key as the selected app(s), never generates one.
+if (!process.env.EXAM_MEDIA_KEY && !process.env.EXAM_TRANSFER_KEY) {
+  const keys = names.map(app => {
+    try {
+      const env = parseEnv(readFileSync(new URL(`../${app}/.env`, import.meta.url)));
+      return env.EXAM_MEDIA_KEY || env.EXAM_TRANSFER_KEY || "";
+    } catch (e) { if (e.code !== "ENOENT") throw e; return ""; }
+  });
+  if (new Set(keys.filter(Boolean)).size > 1) throw Error("Different media keys: use --scope=khao-thi or --scope=thi separately");
+  if (keys.find(Boolean)) process.env.EXAM_MEDIA_KEY = keys.find(Boolean);
+}
 const count = (rows) =>
   Object.fromEntries(Object.entries(rows).map(([t, v]) => [t, v.length]));
 const hash = (state) =>
@@ -277,14 +289,14 @@ try {
       const changed = [];
       try {
         for (const a of names) {
-          await replaceTables(dbs[a], kinds[a], current[a], desired[a]);
-          changed.push(a);
+          const after = await replaceTables(dbs[a], kinds[a], current[a], desired[a]);
+          changed.push({a,after});
         }
       } catch (e) {
         const failures = [];
-        for (const a of changed.reverse()) {
+        for (const {a,after} of changed.reverse()) {
           try {
-            await replaceTables(dbs[a], kinds[a], desired[a], current[a]);
+            await replaceTables(dbs[a], kinds[a], after, current[a]);
           } catch (err) {
             failures.push(a + ": " + err.message);
           }

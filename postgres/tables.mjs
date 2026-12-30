@@ -1,3 +1,4 @@
+import { questionMediaRow } from "../shared/question-media-storage.mjs";
 export const officeTables = [
   "Subject",
   "Question",
@@ -63,6 +64,9 @@ export function canonical(rows, t) {
 export function equalRows(a, b, t) {
   return JSON.stringify(canonical(a, t)) === JSON.stringify(canonical(b, t));
 }
+export function mediaRows(rows, encrypt) {
+  return Object.fromEntries(Object.entries(rows).map(([t, records]) => [t, records.map(row => questionMediaRow(t, row[keyFor(t)], row, encrypt))]));
+}
 export async function readTables(db, tables) {
   const data = {};
   for (const t of tables) data[t] = await model(db, t).findMany();
@@ -93,11 +97,11 @@ async function writeDiff(tx, tables, current, desired) {
     for (const row of desired[t]) {
       const prior = old.get(row[k]);
       if (!prior) {
-        created.push(row);
+        created.push(questionMediaRow(t, row[k], row, true));
         continue;
       }
       if (!rowEqual(prior, row)) {
-        const { [k]: id, ...data } = row;
+        const { [k]: id, ...data } = questionMediaRow(t, row[k], row, true);
         await model(tx, t).update({ where: { [k]: id }, data });
       }
     }
@@ -135,7 +139,7 @@ export async function readRuntimeSnapshot(db, tables, prior) {
   return db.$transaction(async (tx) => {
     const version = await revision(tx);
     if (version !== null && prior?.version === version) return prior;
-    return { version, rows: await readTables(tx, tables) };
+    return { version, rows: mediaRows(await readTables(tx, tables), false) };
   }, options);
 }
 export async function replaceRuntimeTables(
@@ -151,13 +155,13 @@ export async function replaceRuntimeTables(
       if (version !== null) {
         if (version !== prior.version) throw conflict();
       } else {
-        const current = await readTables(tx, tables);
+        const current = mediaRows(await readTables(tx, tables), false);
         for (const t of tables)
           if (!equalRows(current[t], prior.rows[t], t)) throw conflict();
       }
       await writeDiff(tx, tables, prior.rows, desired);
       if (archive)
-        await model(tx, "CanceledPackage").createMany({ data: [archive] });
+        await model(tx, "CanceledPackage").createMany({ data: [questionMediaRow("CanceledPackage", archive.id, archive, true)] });
       return { version: await revision(tx), rows: desired };
     }, options);
   } catch (e) {

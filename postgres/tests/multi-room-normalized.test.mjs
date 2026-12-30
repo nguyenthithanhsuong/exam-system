@@ -255,6 +255,18 @@ test("one physical room supports multiple non-overlapping sessions and promotes 
   const room = (await store.roomList()).find((item) => item.code === "M1");
   assert.equal(room.active, true);
   assert.equal(room.bundleId, "multi-2");
+  assert.equal(room.retained, true);
+  assert.deepEqual((await store.loginSessions("M1")).map(x=>[x.state.bundle.bundleId,x.archived]), [["multi-2",false],["multi-1",true]]);
+  assert.equal(await store.selectForBundle("multi-1"),true);
+  assert.equal(store.isArchived,true);
+  assert.equal(store.state.bundle.bundleId,"multi-1");
+  await assert.rejects(store.save(), {status:409});
+  await store.refresh();
+  assert.equal(store.state.bundle.bundleId,"multi-1");
+  assert.equal((await store.stateForBundle("multi-2")).bundle.bundleId,"multi-2");
+  await store.select("M1");
+  assert.equal(store.isArchived,false);
+  assert.equal(store.state.bundle.bundleId,"multi-2");
 });
 
 test("proctor assignments expose primary/secondary per room session, including the queued next session", async () => {
@@ -295,8 +307,8 @@ test("proctor assignments expose primary/secondary per room session, including t
     [
       { bundleId: "role-active", roomCode: "M1", code: "GV01", role: "PRIMARY" },
       { bundleId: "role-active", roomCode: "M1", code: "GV02", role: "SECONDARY" },
-      { bundleId: "role-queued", roomCode: "M1", code: "GV01", role: "SECONDARY" },
       { bundleId: "role-queued", roomCode: "M1", code: "GV02", role: "PRIMARY" },
+      { bundleId: "role-queued", roomCode: "M1", code: "GV01", role: "SECONDARY" },
     ],
   );
 });
@@ -365,4 +377,23 @@ test("chair campaign cancellation removes only the selected campaign and preserv
   assert.equal(persisted.accounts.campaignKeys["cancel-c1"], undefined);
   assert.deepEqual(persisted.campaignCancellations.map(({ campaignId, campaignCode }) => ({ campaignId, campaignCode })), [{ campaignId: "cancel-c1", campaignCode: "CANCEL-1" }]);
   assert.equal(JSON.stringify(persisted.campaignCancellations).includes("SV-SECRET"), false);
+});
+
+test("chair closes only an acknowledged campaign; retains unrelated archived sessions",async()=>{
+  const bundle = (id,campaignId,roomId,code)=>({bundleId:id,campaign:{id:campaignId,code},room:{id:roomId,code:"M1",physicalCode:"LAB"},students:[],proctors:[],paper:{questions:[]}});
+  const a=bundle("closed-1","c1","r1","C1"), b=bundle("closed-2","c2","r2","C2");
+  const data={rooms:{M1:emptyRoomState()},archived:[
+    {kind:"CLOSED",roomCode:"M1",state:{...emptyRoomState(),bundle:a,exports:[{exportId:"e1",internalOnly:false}]}},
+    {kind:"CLOSED",roomCode:"M1",state:{...emptyRoomState(),bundle:b,exports:[{exportId:"e2",internalOnly:false}]}}
+  ],pendingPackages:[],scheduledSessions:[],accounts:{campaignKeys:{c1:{campaignCode:"C1",rooms:[{roomId:"r1"}]},c2:{campaignCode:"C2",rooms:[{roomId:"r2"}]}},chairs:{},proctors:{}},campaignCancellations:[]};
+  let db=createMemoryDb({...encodeMultiRoomData(data),AppMeta:[]}), store=await openMultiRoomStore(db,emptyRoomState(),{initialize:false});
+  await assert.rejects(store.closeCampaign("c1","CLOSE_CAMPAIGN_C1"),{status:409});
+  data.archived[0].state.acknowledged={exportId:"e1"};
+  db=createMemoryDb({...encodeMultiRoomData(data),AppMeta:[]});
+  store=await openMultiRoomStore(db,emptyRoomState(),{initialize:false});
+  await assert.rejects(store.closeCampaign("c1","CLOSE_CAMPAIGN_C2"),{status:400});
+  await store.closeCampaign("c1","CLOSE_CAMPAIGN_C1");
+  assert.equal(await store.selectForBundle("closed-1"),false);
+  assert.equal(await store.selectForBundle("closed-2"),true);
+  assert.equal((await store.loginSessions("M1")).length,1);
 });

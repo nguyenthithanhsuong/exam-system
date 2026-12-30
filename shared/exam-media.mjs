@@ -43,7 +43,7 @@ export function normalizeExamMedia(items = []) {
       .slice(0, 120);
     const mime = String(item?.mime || "").toLowerCase();
     const data = String(item?.data || "");
-    if (!ALLOWED.has(mime) || !/^[A-Za-z0-9+/]+={0,2}$/.test(data))
+    if (!ALLOWED.has(mime) || data.length > Math.ceil(MAX_FILE_BYTES / 3) * 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data))
       invalid("Unsupported or invalid exam attachment");
     const bytes = Buffer.from(data, "base64");
     if (
@@ -57,6 +57,43 @@ export function normalizeExamMedia(items = []) {
       invalid(
         "Exam attachment exceeds the limit or does not match its file type",
       );
+    if (mime.startsWith("image/")) imageDimensions(mime, bytes);
     return { name, mime, data };
   });
+}
+
+// Bound decoded pixel count as well as compressed byte count; no image decoder
+// or remote lookup is invoked by the server.
+export function imageDimensions(mime, b) {
+  let width, height;
+  if (mime === "image/png" && b.length >= 24 && b.toString("ascii",12,16) === "IHDR") {
+    width = b.readUInt32BE(16); height = b.readUInt32BE(20);
+  } else if (mime === "image/gif" && b.length >= 13) {
+    width = b.readUInt16LE(6); height = b.readUInt16LE(8);
+  } else if (mime === "image/jpeg") {
+    for (let i = 2; i + 4 < b.length;) {
+      if (b[i++] !== 255) break;
+      while (b[i] === 255) i++;
+      const marker = b[i++];
+      if (marker === 0xd9 || marker === 0xda || i+2 > b.length) break;
+      if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+      const len = b.readUInt16BE(i);
+      if (len < 2 || i + len > b.length) break;
+      if ([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker) && len >= 8) {
+        height = b.readUInt16BE(i+3); width = b.readUInt16BE(i+5); break;
+      }
+      i += len;
+    }
+  } else if (mime === "image/webp" && b.length >= 25) {
+    const kind = b.toString("ascii",12,16);
+    if (kind === "VP8X" && b.length >= 30) { width = 1+b.readUIntLE(24,3); height = 1+b.readUIntLE(27,3); }
+    else if (kind === "VP8 " && b.length >= 30 && b[23]===0x9d && b[24]===0x01 && b[25]===0x2a) {
+      width = b.readUInt16LE(26)&0x3fff; height = b.readUInt16LE(28)&0x3fff;
+    } else if (kind === "VP8L" && b[20] === 0x2f) {
+      const bits=b.readUInt32LE(21); width=1+(bits&0x3fff); height=1+((bits>>>14)&0x3fff);
+    }
+  }
+  if (!width || !height || width > 8192 || height > 8192 || width*height > 32_000_000)
+    invalid("Kích thước ảnh không hợp lệ hoặc quá lớn (tối đa 8192 px mỗi chiều, 32 MP)");
+  return {width,height};
 }

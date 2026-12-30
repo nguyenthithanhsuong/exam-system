@@ -1,3 +1,4 @@
+import { encodeExamFile } from "../shared/exam-file.mjs";
 import { performance } from "node:perf_hooks";
 import { fail } from './io.mjs';
 import { zipOffice, zipOfficeToFile } from '../shared/office-xlsx.mjs';
@@ -27,7 +28,7 @@ const safe = value => String(value || '').replace(/[^A-Za-z0-9_-]/g, '_').slice(
 // API requests are serialized by ExamDispatchService. Stage mutations on a
 // campaign clone, build the archive, then save once. Failed batches never
 // publish a partially updated campaign or audit log in memory.
-export async function buildCampaignExport({ campaign, papers, resolvePaper, exportRoom, audits, persist, maxRooms = 100, maxBytes = 45_000_000, timings = null }) {
+export async function buildCampaignExport({ campaign, papers, resolvePaper, exportRoom, audits, persist, maxRooms = 100, maxBytes = 45_000_000, timings = null, format = "json" }) {
   const begin = performance.now();
   const draft = structuredClone(campaign);
   const eligible = eligibleCampaignRooms(draft, papers, resolvePaper);
@@ -38,9 +39,9 @@ export async function buildCampaignExport({ campaign, papers, resolvePaper, expo
   const pinCache = new Map();
   for (const room of eligible) {
     const result = await exportRoom(draft, room, pendingAudits, pinCache);
-    const name = `goi-thi-${safe(draft.code)}-${safe(room.code)}-${result.bundleId}.json`;
+    const name = `goi-thi-${safe(draft.code)}-${safe(room.code)}-${result.bundleId}.${format === "exam" ? "exam" : "json"}`;
     if (Object.hasOwn(files, name)) fail('Trùng mã gói thi trong ZIP', 409);
-    const content = JSON.stringify(result.envelope, null, 2);
+    const content = format === "exam" ? encodeExamFile("exam-package", result.envelope) : JSON.stringify(result.envelope, null, 2);
     const entryBytes = Buffer.byteLength(content);
     if (entryBytes > 9_000_000) fail('Gói vượt giới hạn 9 MB của Thi LAN', 413);
     totalBytes += entryBytes;
@@ -71,7 +72,7 @@ export async function buildCampaignExport({ campaign, papers, resolvePaper, expo
 // never needs all member buffers plus a second concatenated ZIP in RAM.
 export async function buildCampaignExportToFile({
   campaign, papers, resolvePaper, exportRoom, audits, persist,
-  outputPath, maxRooms = 100, maxBytes = 45_000_000, timings = null,
+  outputPath, maxRooms = 100, maxBytes = 45_000_000, timings = null, format = "json",
 }) {
   if (!outputPath) throw Error('Thiếu đường dẫn lưu ZIP tạm');
   const begin = performance.now();
@@ -86,10 +87,10 @@ export async function buildCampaignExportToFile({
     const names = new Set();
     for (const room of eligible) {
       const result = await exportRoom(draft, room, pendingAudits, pinCache);
-      const name = `goi-thi-${safe(draft.code)}-${safe(room.code)}-${result.bundleId}.json`;
+      const name = `goi-thi-${safe(draft.code)}-${safe(room.code)}-${result.bundleId}.${format === "exam" ? "exam" : "json"}`;
       if (names.has(name)) fail('Trùng mã gói thi trong ZIP', 409);
       names.add(name);
-      const content = JSON.stringify(result.envelope, null, 2);
+      const content = format === "exam" ? encodeExamFile("exam-package", result.envelope) : JSON.stringify(result.envelope, null, 2);
       const entryBytes = Buffer.byteLength(content);
       if (entryBytes > 9_000_000) fail('Gói vượt giới hạn 9 MB của Thi LAN', 413);
       totalBytes += entryBytes;

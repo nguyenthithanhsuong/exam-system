@@ -372,7 +372,7 @@ test("Primary proctor sees the room-opening button only after the room identity 
   );
   assert.match(portal, /id=\{\"room-start\"\}[\s\S]*?Mở phòng thi/);
   assert.match(render, /r\.primaryProctorCode === users\.proctor\?\.code/);
-  assert.match(render, /startButton\.classList\.toggle\(\"hidden\", !canOpenRoom\)/);
+  assert.match(render, /startButton\.classList\.toggle\(\"hidden\", !canOpenRoom \|\| r.archived\)/);
   assert.match(refresh, /Visibility is decided after \/room returns the authoritative primary-proctor identity/);
   assert.doesNotMatch(refresh, /latestMonitor\?\.primaryProctorCode !== users\.proctor\?\.code/);
 });
@@ -401,7 +401,8 @@ test("proctor dashboard and chair PIN list identify primary and secondary duties
   assert.match(runtime, /roomStore\.proctorAssignments\(actor\.campaignId\)/);
   assert.match(controller, /Giám thị chính · Có quyền mở phòng/);
   assert.match(controller, /Giám thị phụ · Không có quyền mở phòng/);
-  assert.match(controller, /assignment\.role === "PRIMARY" \? "Giám thị chính" : "Giám thị phụ"/);
+  assert.match(controller, /a\.role==="PRIMARY"\?"Giám thị chính":"Giám thị phụ"/);
+  assert.match(controller, /proctor-primary-badge/);
 });
 
 test("all-terminal student roster triggers automatic session completion and queue promotion", async () => {
@@ -411,6 +412,8 @@ test("all-terminal student roster triggers automatic session completion and queu
   assert.match(runtime, /RESULT_FINALIZED_INTERNAL/);
   assert.match(runtime, /roomStore\.closeBundle\([\s\S]*?CLOSE_\$\{roomCode\}/);
   assert.match(runtime, /registry\.revokeWhere\([\s\S]*?bundleId,[\s\S]*?STUDENT[\s\S]*?PROCTOR/);
-  assert.match(runtime, /if \(state\.operatorClosureRequired\) return false/);
+  assert.match(runtime, /if \(roomStore\.isArchived \|\| state\.operatorClosureRequired\) return false/);
+  const autoClose=runtime.slice(runtime.indexOf("async function autoCloseCompletedSession"),runtime.indexOf("autoClosingBundles.delete(bundleId)"));
+  assert.doesNotMatch(autoClose,/registry\.revokeWhere/);
   assert.match(runtime, /state\.operatorClosureRequired = true;[\s\S]*?await persist\(\);/);
 });

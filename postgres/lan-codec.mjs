@@ -1,3 +1,4 @@
+import { mediaRows } from "./tables.mjs";
 import {
   createEvidenceWriter,
   createEvidenceReader,
@@ -238,6 +239,7 @@ export function encodeLan(state) {
   return { ...result, EvidenceFile: evidence.rows() };
 }
 export function decodeLan(snapshot) {
+  snapshot = mediaRows(snapshot, false);
   snapshot = normalizeLanSnapshot(snapshot);
   const main = snapshot.RoomSession.find((x) => x.id === 1),
     header = main ? parse(main.data) : emptyRoomState();

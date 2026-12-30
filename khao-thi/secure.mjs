@@ -25,10 +25,14 @@ function secretKey() {
   return createHash('sha256').update('exam-offline-transfer-v1\0').update(secret).digest();
 }
 export function seal(kind, body) {
+  const plain = JSON.stringify(body);
+  // A package must fit the LAN JSON/ZIP entry limit before the room is published.
+  if (kind === 'exam-package' && Buffer.byteLength(plain) > 6_500_000)
+    throw Object.assign(Error('Gói thi quá lớn; giảm dung lượng ảnh hoặc số câu rồi xuất lại (tối đa 6,5 MB nội dung).'), { status: 413 });
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', secretKey(), iv);
   cipher.setAAD(Buffer.from(`EXAM-TRANSFER-V1:${kind}`));
-  const encrypted = Buffer.concat([cipher.update(JSON.stringify(body), 'utf8'), cipher.final()]);
+  const encrypted = Buffer.concat([cipher.update(plain, 'utf8'), cipher.final()]);
   return { format: 'exam-transfer-v1', kind, iv: iv.toString('base64'), ciphertext: encrypted.toString('base64'), tag: cipher.getAuthTag().toString('base64') };
 }
 export function unseal(kind, container) {

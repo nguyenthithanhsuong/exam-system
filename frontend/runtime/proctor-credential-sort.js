@@ -23,6 +23,7 @@ function getSortFields(entry = {}) {
     room: firstRoom || "Phòng",
     name: nameLabel.trim() || String(entry.code || ""),
     code: String(entry.code || ""),
+    primary: entry.role === "PRIMARY" || (!entry.role && /Giám thị chính/i.test(String(entry.detail||""))),
   };
 }
 
@@ -33,6 +34,7 @@ export function sortProctorCredentialEntries(entries = []) {
     const b = getSortFields(right);
     return (
       roomCollator.compare(a.room, b.room) ||
+      Number(b.primary) - Number(a.primary) ||
       roomCollator.compare(a.name, b.name) ||
       roomCollator.compare(a.code, b.code)
     );
